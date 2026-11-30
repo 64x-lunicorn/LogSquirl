@@ -201,13 +201,10 @@ void addSearchBlock( QMenu& menu, const Opened& opened )
         = addEntry( menu, PresentationMenu::tr( "&Add to search" ), entries.addToSearch );
     addToSearch->setStatusTip( PresentationMenu::tr( "Add the selection to the current search" ) );
     addToSearch->setEnabled( textWithinLogLine );
-    addEntry( menu, PresentationMenu::tr( "&Exclude from search" ),
-              [ textWithinLogLine, excludeFromSearch = entries.excludeFromSearch ]() {
-                  if ( textWithinLogLine && excludeFromSearch ) {
-                      excludeFromSearch();
-                  }
-              } )
-        ->setStatusTip( PresentationMenu::tr( "Excludes the selection from search" ) );
+    auto* excludeFromSearch = addEntry( menu, PresentationMenu::tr( "&Exclude from search" ),
+                                        entries.excludeFromSearch );
+    excludeFromSearch->setStatusTip( PresentationMenu::tr( "Excludes the selection from search" ) );
+    excludeFromSearch->setEnabled( textWithinLogLine );
     // The Table View's cell: the Search narrowed to the Log Lines whose
     // field has the cell's value, as a Field Term (#798).
     if ( entries.searchValueInColumn && !report.columnUnderCursor.isEmpty() ) {
