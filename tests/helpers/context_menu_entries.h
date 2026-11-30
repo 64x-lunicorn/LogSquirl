@@ -116,6 +116,27 @@ inline QStringList unreachableEntries( const QMenu& menu, const QStringList& ent
     return unreachable;
 }
 
+// Those of the entries the context menu has enabled, at its top level or under
+// More; an entry it lacks is not enabled.
+inline QStringList enabledEntries( const QMenu& menu, const QStringList& entries )
+{
+    QStringList enabled;
+    for ( const auto& entry : entries ) {
+        if ( const auto* action = contextMenuEntry( menu, entry );
+             action != nullptr && action->isEnabled() ) {
+            enabled << entry;
+        }
+    }
+    return enabled;
+}
+
+// The entries of the context menu of the Log Lines changing the Search with
+// the selection (#995).
+inline QStringList searchEntries()
+{
+    return { "&Replace search", "&Add to search", "&Exclude from search" };
+}
+
 // The most entries the top level of the context menu of the Log Lines has,
 // the More submenu and the view's own entries counted, the plugins' not
 // (#894); the scratchpad entries moved up from More (#994). The Value Names

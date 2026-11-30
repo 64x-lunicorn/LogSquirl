@@ -81,6 +81,11 @@
 - **Scrolling up by a few lines on Windows**: built with the newer Visual
   Studio compiler, a move up by an odd number of Visual Lines, such as one
   press of the up arrow, left the view where it was. (#980)
+- **Exclude from search needs a selection**: in the context menu of the Text
+  View, the Filtered View and the Table View, *Exclude from search* is
+  disabled unless text within a Log Line is selected, as *Replace search* and
+  *Add to search* already were. Before, it was always enabled and did nothing
+  without such a selection. (#995)
 
 ## Build and packaging
 

@@ -1563,3 +1563,121 @@ SCENARIO( "Export as CSV in the Table View writes the chosen Rows and columns",
         }
     }
 }
+
+SCENARIO( "Exclude from search in the context menu needs text selected within a Log Line, as "
+          "Replace search and Add to search do",
+          "[logtableview][contextmenu]" )
+{
+    const auto format = makeFormat();
+    FakeLogData logData( SaveLines );
+
+    GIVEN( "a Text View" )
+    {
+        QuickFindPattern quickFindPattern;
+        quickFindPattern.changeSearchPattern( QStringLiteral( "host2" ),
+                                              /* useExtendedRegexp */ false );
+        TextView view( &logData, &quickFindPattern );
+        view.resize( 800, 400 );
+
+        WHEN( "the context menu is opened without a selection" )
+        {
+            const auto menu = view.createContextMenu( QPoint( 100, 2 ) );
+
+            THEN( "the three search entries are disabled (#995)" )
+            {
+                REQUIRE( enabledEntries( *menu, searchEntries() ).isEmpty() );
+            }
+        }
+
+        WHEN( "the context menu is opened with one whole Log Line selected" )
+        {
+            view.selectAndDisplayLine( 0_lnum );
+            const auto menu = view.createContextMenu( QPoint( 100, 2 ) );
+
+            THEN( "the three search entries are disabled (#995)" )
+            {
+                REQUIRE( enabledEntries( *menu, searchEntries() ).isEmpty() );
+            }
+        }
+
+        AND_GIVEN( "the text host2 selected within a Log Line" )
+        {
+            QSignalSpy selected( &view, &AbstractLogView::newSelection );
+            view.selectAndDisplayLine( 0_lnum );
+            selected.clear();
+            view.searchForward();
+            REQUIRE( ( !selected.isEmpty() || selected.wait( 10000 ) ) );
+            REQUIRE( view.getSelectedText() == "host2" );
+
+            WHEN( "the context menu is opened and Exclude from search chosen" )
+            {
+                QSignalSpy excluded(
+                    &view, qOverload<const QString&>( &AbstractLogView::excludeFromSearch ) );
+                const auto menu = view.createContextMenu( QPoint( 100, 2 ) );
+                const auto enabled = enabledEntries( *menu, searchEntries() );
+                choose( *menu, "&Exclude from search" );
+
+                THEN( "the three search entries are enabled, and the selection is excluded from "
+                      "the search (#995)" )
+                {
+                    REQUIRE( enabled == searchEntries() );
+                    REQUIRE( excluded.count() == 1 );
+                    REQUIRE( excluded.at( 0 ).at( 0 ).toString() == "host2" );
+                }
+            }
+        }
+    }
+
+    GIVEN( "a Table View" )
+    {
+        InspectedTableView view;
+        open( view, format, logData );
+        view.setActive( true );
+        showUntilExposed( view );
+        QCoreApplication::processEvents();
+
+        WHEN( "the context menu is opened without a selection" )
+        {
+            view.clearSelection();
+            const auto menu = view.createContextMenu( centerOfRow( view, 0 ) );
+
+            THEN( "the three search entries are disabled (#995)" )
+            {
+                REQUIRE( enabledEntries( *menu, searchEntries() ).isEmpty() );
+            }
+        }
+
+        WHEN( "the context menu is opened with one whole Row selected" )
+        {
+            selectRows( view, { 0 } );
+            const auto menu = view.createContextMenu( centerOfRow( view, 0 ) );
+
+            THEN( "the three search entries are disabled (#995)" )
+            {
+                REQUIRE( enabledEntries( *menu, searchEntries() ).isEmpty() );
+            }
+        }
+
+        AND_GIVEN( "the word host2 selected within its cell" )
+        {
+            doubleClickWord( view, 1, "host2" );
+            REQUIRE( view.selectedText() == "host2" );
+
+            WHEN( "the context menu is opened and Exclude from search chosen" )
+            {
+                QSignalSpy excluded( &view, &LogTableView::excludeFromSearch );
+                const auto menu = view.createContextMenu( centerOfRow( view, 1 ) );
+                const auto enabled = enabledEntries( *menu, searchEntries() );
+                choose( *menu, "&Exclude from search" );
+
+                THEN( "the three search entries are enabled, and the selection is excluded from "
+                      "the search (#995)" )
+                {
+                    REQUIRE( enabled == searchEntries() );
+                    REQUIRE( excluded.count() == 1 );
+                    REQUIRE( excluded.at( 0 ).at( 0 ).toString() == "host2" );
+                }
+            }
+        }
+    }
+}

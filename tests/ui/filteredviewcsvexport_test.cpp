@@ -486,3 +486,67 @@ SCENARIO( "The Filtered View's CSV export follows the Column Layout kept for the
         }
     }
 }
+
+SCENARIO( "Exclude from search in the Filtered View's context menu needs text selected within a "
+          "Log Line, as Replace search and Add to search do",
+          "[filteredview][contextmenu]" )
+{
+    ExportLogFile logFile;
+    QuickFindPattern quickFindPattern;
+    quickFindPattern.changeSearchPattern( QStringLiteral( "failed" ),
+                                          /* useExtendedRegexp */ false );
+    ExportingFilteredView view( logFile.filteredData.get(), &quickFindPattern, false );
+    view.resize( 800, 400 );
+    showUntilExposed( view );
+    QCoreApplication::processEvents();
+
+    WHEN( "the context menu is opened without a selection" )
+    {
+        const auto menu = view.createContextMenu( QPoint( 1, 1 ) );
+
+        THEN( "the three search entries are disabled (#995)" )
+        {
+            REQUIRE( enabledEntries( *menu, searchEntries() ).isEmpty() );
+        }
+    }
+
+    WHEN( "the context menu is opened with one whole Log Line selected" )
+    {
+        view.selectAndDisplayLine( 1_lnum );
+        const auto menu = view.createContextMenu( QPoint( 1, 1 ) );
+
+        THEN( "the three search entries are disabled (#995)" )
+        {
+            REQUIRE( enabledEntries( *menu, searchEntries() ).isEmpty() );
+        }
+    }
+
+    GIVEN( "the text failed selected within a Log Line" )
+    {
+        QSignalSpy selected( &view, &AbstractLogView::newSelection );
+        view.selectAndDisplayLine( 0_lnum );
+        selected.clear();
+        view.searchForward();
+        REQUIRE( ( !selected.isEmpty() || selected.wait( 10000 ) ) );
+        REQUIRE( view.getSelectedText() == "failed" );
+
+        WHEN( "the context menu is opened and Exclude from search chosen" )
+        {
+            QSignalSpy excluded( &view,
+                                 qOverload<const QString&>( &AbstractLogView::excludeFromSearch ) );
+            const auto menu = view.createContextMenu( QPoint( 1, 1 ) );
+            const auto enabled = enabledEntries( *menu, searchEntries() );
+            auto* exclude = contextMenuEntry( *menu, "&Exclude from search" );
+            REQUIRE( exclude != nullptr );
+            exclude->trigger();
+
+            THEN( "the three search entries are enabled, and the selection is excluded from the "
+                  "search (#995)" )
+            {
+                REQUIRE( enabled == searchEntries() );
+                REQUIRE( excluded.count() == 1 );
+                REQUIRE( excluded.at( 0 ).at( 0 ).toString() == "failed" );
+            }
+        }
+    }
+}
