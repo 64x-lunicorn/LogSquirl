@@ -50,8 +50,8 @@ class QWidget;
 // - label Log Lines: Mark them, give them a Color Label;
 // - make a lasting rule from the selection: a Predefined Filter, a
 //   Highlighter, a Value Name;
-// - how the view looks: its Highlighters, and the Value Names submenu next to
-//   them;
+// - how the view looks: its Highlighters; the Value Names submenu is to go
+//   next to them (#997);
 // - the More submenu: the entries used rarely;
 // - the plugin block at the end: the entries plugins added.
 // The top level keeps at most 14 entries, the plugins' not counted.

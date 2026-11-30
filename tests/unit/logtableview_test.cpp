@@ -585,7 +585,7 @@ SCENARIO( "The Text View and the Table View offer one context menu", "[logtablev
                 REQUIRE( moreEntriesOf( *textMenu ) == textMore );
             }
 
-            THEN( "each has at most 12 entries at its top level" )
+            THEN( "each has at most 14 entries at its top level" )
             {
                 REQUIRE( entriesOf( *textMenu ).size() <= MaxTopLevelEntries );
                 REQUIRE( entriesOf( *tableMenu ).size() <= MaxTopLevelEntries );

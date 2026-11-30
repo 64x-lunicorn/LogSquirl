@@ -240,7 +240,8 @@ void addLabelBlock( QMenu& menu, const Opened& opened )
 }
 
 // The entry naming the value the user points at (#883); one a Naming Rule
-// captures already is named in its Name Table (#885).
+// captures already is named in its Name Table (#885). Only for a Presentation
+// that sets Entries::nameValue.
 void addNameValue( QMenu& menu, const Opened& opened )
 {
     const auto& report = opened.report;
@@ -326,7 +327,8 @@ void addRuleBlock( QMenu& menu, const Opened& opened )
 }
 
 // How the view looks: its Highlighters (#994). An entry about how the view
-// colors and shows the Log Lines goes here, as the Value Names submenu will.
+// colors and shows the Log Lines goes here; the Value Names submenu is to go
+// here too (#997).
 void addViewBlock( QMenu& menu, const Opened& opened )
 {
     menu.addSeparator();
