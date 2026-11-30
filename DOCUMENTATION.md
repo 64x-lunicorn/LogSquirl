@@ -113,8 +113,8 @@ catalog replaces the copy it came with.
 
 ### The Dashboard
 
-When *Show dashboard on startup* is enabled (`Settings->General`, it is by
-default), the first tab is the Dashboard, which cannot be closed. It shows the
+When *Show dashboard on startup* is enabled (on the *General* tab of
+*Tools → Preferences...*, it is by default), the first tab is the Dashboard, which cannot be closed. It shows the
 buttons *Open File* and *Load Session*, cards for your recent files, your
 favorites and the status of your plugins, a line with the keys of
 `File->Open...`, `File->Close`, `Edit->Find...` and `View->Reload` as the
@@ -196,7 +196,7 @@ The buttons left of the search line switch, for the next search:
 
 - *Match case*, whether upper and lower case must match (`4`);
 - *Use regex*, a regular expression or the text as written (`5`); it starts
-  as `Settings->General` says;
+  as *Main search type* on the *Search* tab of *Tools → Preferences...* says;
 - *Inverse match*, which shows the lines that do *not* match (`6`);
 - the logical combining described above (`7`);
 - *Auto-refresh*, which runs the search again as the file grows (`8`).
@@ -209,12 +209,14 @@ changed in the shortcut settings.
 
 *Open in Regex Lab...* in the context menu of the search text box opens the
 pattern in the [Regex Lab](#regex-lab), to try it out on the Log Lines of the
-tab.
+tab, and *Add as Predefined Filter...* there saves it as a
+[predefined filter](#predefined-filters).
 
 *logsquirl* keeps track of used search patterns and provides autocomplete
 for them. This history can be edited or cleared from the search text box context menu.
 Autocomplete is case-sensitive if this option is selected for matching 
-regular expressions. The size of autocomplete history is configured in general options.
+regular expressions. The size of autocomplete history is *Search history size* on
+the *Search* tab of *Tools → Preferences...*.
 
 In addition to the filtered window, the match overview on the right-hand
 side of the screen offers a view of the position of matches in the log
@@ -262,7 +264,7 @@ opens the same menu, sorted by how often its entries are used:
 The breadcrumbs are the lines around each match and mark, shown dimmed in the
 filtered view, so that it shows what happened around a match without going back
 to the main view: 5 lines before and after by default. *Context lines around
-matches* in `Settings->View` sets the number, and 0 turns them off. Where the
+matches* on the *Search* tab of *Tools → Preferences...* sets the number, and 0 turns them off. Where the
 lines around two matches overlap, each line is shown once.
 
 #### Exporting the filtered view as CSV
@@ -299,8 +301,8 @@ without changing the search results, and jumps from one occurrence to the next.
 backward. The bar has the text to find, *Ignore case*, and *Previous* and *Next*;
 `Enter` finds the next occurrence, `Esc` closes the bar. `F3` and `n` find the
 next occurrence, `Shift+F3` and `N` the previous one (`Cmd+G` and
-`Cmd+Shift+G` on macOS). With incremental QuickFind (`Settings->General`, on by
-default) it searches as you type.
+`Cmd+Shift+G` on macOS). With *Incremental QuickFind* (on the *Search* tab of
+*Tools → Preferences...*, on by default) it searches as you type.
 
 #### Go to timestamp
 
@@ -377,15 +379,15 @@ user who uninstalls, where that opens the installation being removed; other user
 those of a portable *logsquirl* stay. The page also offers *Open with LogSquirl in the context menu of every
 file*, checked: right-clicking any file in Explorer then offers *Open with LogSquirl* (on Windows 11 under
 *Show more options*), also for files whose type *logsquirl* does not open on a double-click, such as
-rotated logs like `app.log.1`, whose extension Windows sees as `.1`. The *File Associations* page of the
-Options chooses the types and the context menu entry later, for your user (see
+rotated logs like `app.log.1`, whose extension Windows sees as `.1`. The *File Associations* tab of
+*Tools → Preferences...* chooses the types and the context menu entry later, for your user (see
 [File Associations](#File-Associations)).
 
 On macOS, the app declares the file types it opens: `.log`, the Android Logcat traces (`.adb0` to `.adb9`
 are the type *Android Logcat trace*; macOS keeps calling `.adb` Ada source), `.out`/`.err`, `.trace`,
 `.txt` and every other plain text file, and the compressed `.gz` and `.zip`. Finder offers *logsquirl*
 under *Open with* for all of them, and installing it makes it the default for none. To open a type with
-*logsquirl* by double-click, check it on the *File Associations* page of the Options (see
+*logsquirl* by double-click, check it on the *File Associations* tab of *Tools → Preferences...* (see
 [File Associations](#File-Associations)), or choose *Get Info*, *Open with*, *logsquirl* and *Change
 All...*: its files then show the *logsquirl* document icon, a sheet with the squirrel. Logcat traces
 show it anyway.
@@ -478,8 +480,8 @@ without anything else to install: `ssh host tail -f /var/log/syslog`,
   line: `python -u script.py`, `stdbuf -oL some-tool` (Linux),
   `grep --line-buffered ERROR`.
 * Any number of commands and standard input can be followed side by side in
-  one window. `File->Open Command Output...` can be given a key in
-  `Settings->Shortcuts`, and it is in the command palette.
+  one window. `File->Open Command Output...` can be given a key on the
+  *Shortcuts* tab of *Tools → Preferences...*, and it is in the command palette.
 
 #### Archives
 
@@ -509,7 +511,7 @@ anything you did not ask for.
 #### Recent files
 
 *logsquirl* saves a history of recent opened files, available from the `File`
-menu: 5 by default, up to 25 as set in `Settings->File`. Standard input, a
+menu: 5 by default, up to 25 as set on the *File* tab of *Tools → Preferences...*. Standard input, a
 command's output, a merged tab, what a data source writes and text opened from
 the clipboard exist only while *logsquirl* runs, so they are not added to it.
 
@@ -547,24 +549,47 @@ A predefined filter has a name, a pattern and a setting to treat the pattern as
 a regular expression or as plain text. The filters are listed in the Filters
 tab of the [Filters Panel](#filters-panel): checking filters there makes the
 checked ones the search pattern, as alternatives of each other, and
-double-clicking a filter or a group checks only that one.
-
-It is possible to save the current search pattern as a predefined filter with
-*Save as Filter* from the search input context menu.
+double-clicking a filter or a group checks only that one (*Show only this*,
+see [Filters Panel](#filters-panel)).
 
 Text selected within a line of the main or the filtered view becomes a
 predefined filter with *Add as Predefined Filter...* in the context menu of the
-lines. The dialog proposes the selection, on one line and cut short when long,
+lines. The dialog shows, from top to bottom, what is added, the filter group it
+goes into, a preview and the buttons. It proposes the selection, on one line and cut short when long,
 as the name, numbered `(2)`, `(3)` and so on when the group has a filter of
 that name, and the selection as the pattern, as plain text: the filter finds
 the selected text as it is whether *Use regex* of the search line is on or off.
 Checking *Regular expression* turns the pattern into the selection escaped as
 a regular expression, `a\.b\[1\]` for `a.b[1]`, to edit into one; the dialog
-then checks that it is valid. Both name and pattern can be edited. It adds the
-filter to the Default group unless you pick another of your own groups; *OK*
-is disabled, with the reason below the fields, while the group has a filter of
-the name. With *Search with it now* checked, OK also makes the filter the
-search pattern of the tab and runs the search at once.
+then checks that it is valid. Both name and pattern can be edited.
+
+*Filter Group* lists your own groups under *My Filter Groups* and, with the
+Team Folder on, the Team groups under *Team Filter Groups*, followed by *New
+Filter Group...* and *New Team Filter Group...*, which add a group of the name
+typed below the choice on OK. A filter added to a Team group is shared with the
+team on OK; when someone else changed that group meanwhile, you are asked as in
+the *Predefined Filters* dialog. The group chosen last is proposed the next
+time, the Default group when it is gone. *OK* is disabled, with the reason
+below the fields, while the pattern is empty or no valid regular expression,
+while the group has a filter of the name, or while a new group has no name or
+one that is taken.
+
+The preview searches the Log File of the tab with the pattern as the filter
+will, says how many Log Lines it finds and shows the first one, its matches
+marked. With *Search with it now* checked, OK also makes the filter the search
+pattern of the tab and runs the search at once.
+
+*Add as Predefined Filter...* in the context menu of the search line opens the
+same dialog for the search line's pattern; it is disabled while the search line
+is empty. The pattern is read as the search line's *Use regex* reads it: a
+regular expression is saved as one, so that the filter finds what the search
+found. A predefined filter keeps a name, a pattern and whether it is a regular
+expression, nothing more, so the dialog says what it does not keep: with *Match
+case* on, that the filter matches as the search it is used in says; with
+*Inverse match* on, that it finds the matching lines, not the others; with the
+logical combination on and a pattern without field terms, that the filter
+searches for the pattern as one string and will not find what the search line
+found. OK stays enabled all the same.
 
 With *Also highlight it* checked, OK also adds a highlighter with the same
 pattern, so that what the filter finds is colored while you search for
@@ -573,9 +598,11 @@ only the matched text is colored, and the highlighter set it goes into: one of
 your own, a Team highlighter set, or a new one of either. A pattern of plain text is
 escaped for the highlighter, which always reads a regular expression; the
 highlighter is a copy that later changes to the filter leave as it is. The
-preview shows its line in the chosen colors, and the set is activated at once.
-The dialog opens with the check as you left it, and proposes the set you used
-last.
+preview shows its line in the chosen colors, and the set is activated at once;
+a Team highlighter set is shared with the team. *OK* is disabled while a new
+set has no name or one that is taken, and while the pattern has field terms,
+which a highlighter cannot read. The dialog opens with the check as you left
+it, and proposes the set you used last.
 
 Predefined filters are kept in filter groups. The dialog lists the groups
 (*New Filter Group*, *Delete Filter Group*, *Move Filter Group Up* and *Move
@@ -585,7 +612,8 @@ The *Predefined Filters*, *Highlighters* and *Value Names* dialogs list their
 groups the same way, in one list on the left: your own under *My Filter
 Groups* (*My Highlighter Sets*, *My Naming Groups*), the team's under *Team
 Filter Groups* when the Team Folder is on, and those of enabled plugins under
-*Plugin Filter Groups*. Below the list, *New Filter Group* adds a group of your
+*Plugin Filter Groups*, read-only, with the plugin as their source; disabling
+the plugin removes them. Below the list, *New Filter Group* adds a group of your
 own; when the Team groups can be changed, the arrow beside it offers *New Team
 Filter Group*. *Delete*, *Move Up* and *Move Down* act on the selected group
 (*Delete* asks first for a Team group: it goes for the whole team), *Share
@@ -807,24 +835,43 @@ tab of highlighters configuration dialog.
 **Naming a value from its Log Line.** Select a value in the main view or a
 filtered view -- `EsimState=9`, or just the `9` -- or right-click on it without
 selecting anything, and choose *Name this value...* in the context menu. The
-dialog it opens proposes everything from the Log Line, and all of it can be
-changed:
+value can be a number, a word, an id such as a UUID, or any text you select.
+The dialog it opens is laid out as *Add as Predefined Filter...*: what is
+added, where it goes, a preview and the buttons. It proposes everything from
+the Log Line, and all of it can be changed:
 
+- the **Value**: the value as the key of a row of the Name Table, and beside it
+  the name it is shown with, waiting for you to type it. *More rows...* shows
+  every row of the Name Table instead, to add and remove rows;
 - the **Naming Rule**: a regex of the text around the value, with the value as
   its capture group -- `EsimState=(\d+)` for `EsimState=9`. Hexadecimal
   values (`0x1F`), negative ones (`-5`) and values with a fraction (`3.25`) are
-  captured as such, and regex characters in the text around them are escaped;
-- the **Name Table**: a new one named after the text before the value
-  (`EsimState`), or one the Naming Group already has;
+  captured as such, and regex characters in the text around them are escaped.
+  A text value is captured up to the separator after it -- `user=([^,]+)` for
+  the `alice` of `user=alice, role=admin` -- so that the rule captures the
+  other values in the same place, and the new row names exactly the value you
+  chose;
 - the **Template**: `{name} ({value})`;
-- the **Naming Group**: one of your own, or a new one.
+- the **Naming Group**: one of your own under *My Naming Groups* or, with the
+  Team Folder on, a Team Naming Group under *Team Naming Groups*, or a new one
+  of either with *New Naming Group...* and *New Team Naming Group...*, named
+  below the choice. A value named into a Team Naming Group is shared with the
+  team on OK. The group chosen last is proposed again;
+- the **Name Table**: a new one named after the text before the value
+  (`EsimState`), or one the Naming Group already has.
 
-Below, the table's rows can be edited; the value is already entered as a key,
-waiting for its name. The preview shows the Log Line you clicked as it will
-look, and warns when the regex does not match it -- OK is possible all the
-same. *OK* adds the Naming Rule and the Name Table to the group, checks the
-group, and turns *Show Value Names* on in the tab, so the Log Line shows the
-name at once. Everything else -- several capture groups, key regexes, CSV
+The preview shows the message of the Log Line you clicked as it will look,
+with the value marked, and warns when the regex does not match it -- OK is
+possible all the same. *OK* adds the Naming Rule and the Name Table to the
+group, checks the group, and turns *Show Value Names* on in the tab, so the
+Log Line shows the name at once.
+
+On a value that a Naming Rule captures already, the context menu offers
+*Name 4 in EsimState...* instead, and on a Named Value *Rename EsimState
+9...*. Both open the same dialog on that rule's Name Table: the rule, its
+group and its table stay as they are, and OK adds the row for the value, or
+changes its name, there. For a rule of a Team Naming Group that cannot be
+changed, the entry is disabled and says so. Everything else -- several capture groups, key regexes, CSV
 import, sharing -- is done in the *Value Names* dialog described below.
 
 Value Names show the raw values of a Log Line -- an ECU address, an error
@@ -875,34 +922,44 @@ as CSV...* always writes the raw values.
 group's check checks or unchecks all its rules. The checks hold for every tab
 and are kept across restarts. A search box narrows the list to the groups and
 rules whose name or regex contains the text; *Select All* and *Deselect All*
-check or uncheck what it shows. A double-click on a rule checks only that rule,
-on a group only that group's rules. When two rules name the same text, the one
-higher in the list wins.
+check or uncheck what it shows, and the rules it hides keep their checks.
+*Show only this*, in the context menu of a rule or a group, checks only that
+rule, or only that group's rules, and unchecks every other, the hidden ones
+included; a double-click does the same, as the tool tip of every rule and group
+says. *Restore previous selection*, in the same menu, brings back the checks as
+they were before the last *Show only this*. When two rules name the same text,
+the one higher in the list wins.
 
 **Editing Naming Groups.** *Edit...* in the tab, or *Tools → Value
 Names...*, opens the *Value Names* dialog. On the left are the Naming Groups,
 which can be added, deleted and moved up or down (see
 [Predefined filters](#predefined-filters) for the list all three group dialogs
 share); every group needs a name of
-its own. *View → Value Names Tab* shows the tab. On the right, for the selected group:
+its own. *View → Value Names Tab* shows the tab. On the right, for the
+selected group, in the order they are filled in:
 
-- **Naming Rules**, each with a *Name*, a *Regex* and a *Template*. The
-  template says how a named value is shown: `{name}` is the name and `{value}`
-  the raw value; `{name}({value})` unless changed. Beside the rules, every
-  capture group of the selected rule's regex gets its Name Table, or *(none)*
-  to leave it as it is: unnamed groups by their number, named groups such as
-  `(?<ecu>...)` by their name. A regex without capture groups looks up its
-  whole match. When the regex changes, a table stays with its capture group:
-  a named group renamed keeps it, the whole match's moves to the first capture
-  group added, and that of a group removed goes. A rule's name is unique in
-  its group.
 - **Name Tables**, with the rows of the selected one: a *Key regex*, which has
   to match the whole value, and the *Name* it gives. The first row that matches
   wins; keys ignore case unless *Keys are case-sensitive* is checked. The name
   can use the key's capture groups as `{1}`, `{2}`, ...: the key `0x2([0-9A-F])`
-  with the name `Door{1}` shows `0x23` as `Door3(0x23)`. A table is renamed with
-  a double-click, and the rules using it follow; removed, the rules use no
-  table where they used it. A rule only uses the tables of its own group.
+  with the name `Door{1}` shows `0x23` as `Door3(0x23)`. The selected table's
+  *Name* field renames it, and the rules using it follow; a new table is called
+  *Name Table 1*, *Name Table 2*, ..., with its name field ready for typing.
+  Removed, the rules use no table where they used it. A rule only uses the
+  tables of its own group.
+- **Naming Rules**, each with a *Name*, a *Regex* and a *Template*, which the
+  selected rule also has fields of its own for. The template says how a named
+  value is shown: `{name}` is the name and `{value}` the raw value;
+  `{name}({value})` unless changed. Below the rules, every capture group of the
+  selected rule's regex gets its Name Table, chosen from the group's tables, or
+  *(none)* to leave it as it is: unnamed groups by their number, named groups
+  such as `(?<ecu>...)` by their name. *New Name Table...* at the end of the
+  choice creates a table named after the capture group (`(?<state>\d+)` gives
+  `state`), assigns it and selects it, so that its rows can be filled in at
+  once. A regex without capture groups looks up its whole match. When the regex
+  changes, a table stays with its capture group: a named group renamed keeps
+  it, the whole match's moves to the first capture group added, and that of a
+  group removed goes. A rule's name is unique in its group.
 - **Preview**: paste a sample Log Line and see it as the group shows it, with
   all its rules, checked or not. Below it the dialog warns of what is wrong: a regex or key
   that is not valid, a key already in an earlier row (that row is never used),
@@ -957,8 +1014,8 @@ level, body, and any custom fields defined by the format).
 
 #### Enabling the feature
 
-Enable auto-detection in **Options → Log Formats → "Auto-detect log format
-(table view)"**. The same tab shows a scrollable list of all available format
+Enable auto-detection with *Auto-detect log format (table view)* on the *Log
+Formats* tab of *Tools → Preferences...*. The same tab shows a scrollable list of all available format
 definitions and provides an "Open Formats Folder..." button to quickly access
 the user formats directory. The list's *Source* column tells where each
 format comes from: *Built-in* for one shipped with *logsquirl*, *User* for a
@@ -1030,8 +1087,8 @@ formats can be placed in the platform data directory:
 A portable *logsquirl* reads them from the `formats` folder beside its
 executable instead (see [Installing](#installing)).
 
-Format definitions are read when *logsquirl* starts and again whenever the
-Options dialog is applied. A file that is already open keeps the format it
+Format definitions are read when *logsquirl* starts and again whenever
+*Tools → Preferences...* is applied with OK or Apply. A file that is already open keeps the format it
 was recognized with; reload it (or reopen it) to have an added or edited
 user format picked up. The one exception is a file that was too short to be
 recognized: while it has fewer than 50 lines and no format matched them, it
@@ -1190,7 +1247,11 @@ text of a non-matching line included. The file is UTF-8 with a byte order
 mark, so that Excel reads accented characters correctly when the file is
 double-clicked (pandas reads it with `encoding="utf-8-sig"`), and its lines
 end with CR LF. A field is quoted with `"` when it holds the separator, a
-`"`, or a line break, and a `"` inside it is doubled (RFC 4180).
+`"`, or a line break, and a `"` inside it is doubled (RFC 4180). A field
+starting with `=`, `+`, `-` or `@`, or with a tab or a carriage return followed
+by one of them, is written with an apostrophe before it, so that a spreadsheet
+shows it as text instead of running it as a formula; a negative number such as
+`-5` gets the apostrophe too. The dialog says so.
 
 The export runs in the background with a progress dialog. Cancelling it, or
 a failed write, leaves an existing file as it was and creates no new one.
@@ -1348,7 +1409,7 @@ This is reliable but can be slow for large files and for slow file systems
 (e.g. network shares). The other option is to check hashes for only the 
 first and last parts of the file. This usually works quickly 
 but can skip over changes in the middle of the file. You can choose your 
-preferred option in `Settings->File` tab.
+preferred option on the *File* tab of *Tools → Preferences...*.
 
 The following file mode requires monitoring of the file system for any changes.
 If native monitoring or polling are both disabled in settings, then the 
@@ -1418,15 +1479,17 @@ a colleague.
 the extension `.logsquirl-session` (its content is JSON). It holds:
 
 - the open files in tab order, and which tab was in front;
-- each tab's view state: the splitter position, the search options, `follow`
-  mode, the marked lines, the charts and the line the view stands on;
+- each tab's view state: the splitter position, its searches -- every kept
+  search with its pattern and buttons, and which one is current --, `follow`
+  mode, the marked lines, the charts, the line the view stands on and the
+  filters checked in the [Filters Panel](#filters-panel);
 - the custom tab names and the [tab groups](#tab-groups) (name and color) of
   these files;
 - for a file opened from an archive, the archive and the member taken from it.
 
 It does not hold the window's size and position or the sidebar width, which
-depend on the screen, nor the search pattern, the kept searches or the search
-limits. A file that exists only while *logsquirl* runs -- standard input, a
+depend on the screen, nor the search results, which are searched again once
+the file has loaded, nor the search limits. A file that exists only while *logsquirl* runs -- standard input, a
 merged tab, text pasted from the clipboard, a file downloaded from a URL, the
 output of a converter plugin or a data source -- is not written.
 
@@ -1455,13 +1518,31 @@ and the Scratchpad. It contains three tabs:
 
 *   **Filters tab** -- checks Predefined Filters to search the tab in front
     with. Each tab keeps its own checks: a tab brought to the front shows the
-    filters checked in it, and a new tab shows none. The checks are saved
-    with the Session and come back with their tab after a restart. Toggling
-    a filter changes the Search Line of the tab in front.
+    filters checked in it, and switching runs no search; a new tab and the
+    Dashboard show none. The checks are saved with the Session and come back
+    with their tab after a restart, without running its search again; a check
+    whose filter is gone is dropped, and one of a plugin's or a Team group is
+    checked again once the plugins have loaded and the Team Folder has synced.
+    Toggling a filter changes the Search Line of the tab in front.
 *   **Scratchpad tab** -- the same Scratchpad tool described below, accessible
     from the sidebar for convenience.
 *   **Value Names tab** -- checks the Naming Rules and Naming Groups of Value
     Names for every tab; see [Value Names](#value-names).
+
+The Filters and the Value Names tab work alike. A search box above the list
+narrows it to the groups and entries whose name or pattern contains the text;
+it only changes what is listed, so the filters it hides keep their checks and
+come back checked when the search is cleared. *Select All* and *Deselect All*
+check or uncheck what is listed, and *Edit...* opens the dialog of the tab.
+
+*Show only this*, in the context menu of a filter or a Naming Rule, checks
+only that one and unchecks every other, in every group, the ones the search
+hides included; on a group, it checks only that group's entries. A
+double-click on a filter, a rule or a group does the same, and their tool tips
+say so. *Restore previous selection*, in the same context menu, brings back
+the checks as they were before the last *Show only this*, once; it is disabled
+when there is nothing to restore. In the Filters tab, bringing another tab to
+the front forgets what could be restored.
 
 The Filters Panel can be toggled using the filter icon in the toolbar.
 
@@ -1589,7 +1670,12 @@ the plugin, with a *Cancel* button. A plugin converts one file at a time, so
 a second file for the same plugin waits its turn; files for different plugins
 convert at the same time. A cancelled conversion opens no tab, and a failed
 one tells you which plugin could not convert which file. Any plugin that
-offers a converter converts, whatever its kind.
+offers a converter converts, whatever its kind. A converter is chosen by the
+file's extension; for a file whose extension no converter lists -- a `.log`,
+a `.bin` or a capture without an extension --, a converter can also claim the
+file by its first bytes, and the first one, by plugin id, that does converts
+it. When two converters list the same extension, the one with the smallest
+plugin id converts the file.
 
 `Plugins->Plugin Management...` opens the Plugin Management dialog. It lists the
 plugins in the catalog and the ones installed on your machine under the tabs
@@ -1600,7 +1686,14 @@ plugin is enabled and has settings. With *Auto-load enabled
 plugins on startup* the enabled plugins are loaded when *logsquirl* starts, and
 *Plugin Folder* opens the user plugin directory. The catalog
 is fetched when the dialog opens; if that fails, the error is shown in the
-status line at the bottom. Menu items that a UI extension plugin adds appear
+status line at the bottom. A plugin is installed from the catalog only when
+its catalog entry carries a SHA-256 checksum the download matches and its
+addresses are https; one that fails either is listed as not installable,
+with the reason. On the first start the plugins found are enabled once; from
+then on a plugin that appears in a plugin folder is listed but not loaded until
+you enable it, and disabling every plugin leaves them all disabled. A plugin
+built against a newer Qt than the one *logsquirl* runs on, or another Qt major
+version, is not loaded, and its card says why. Menu items that a UI extension plugin adds appear
 in the `Plugins` menu, above `Plugin Management...`. A UI extension plugin can
 also go to a line of the tab in front -- it is selected and scrolled into view
 as with *Go to Line* -- and read the lines you selected there; a selection
@@ -1641,6 +1734,12 @@ you chose it in. Without a data source plugin the menu says
 "(no data source plugins)".
 
 ## Settings
+
+*Tools → Preferences...* (on macOS, the entry is in the application menu)
+opens the settings. Its tabs are *General*, *Search*,
+*View*, *File*, *File Associations*, *Shortcuts*, *Advanced*, *Team Folder* and
+*Log Formats*; a tab whose content is taller than the dialog scrolls. *OK* and
+*Apply* take the changes over, *Cancel* drops them.
 
 ### General
 
@@ -1819,7 +1918,7 @@ appended to the theme's stylesheet.
 French (Français), Brazilian Portuguese (Português (Brasil)), European
 Portuguese (Português (Portugal)), Ukrainian (Українська), Simplified Chinese
 (中文 (简体)) and Traditional Chinese (中文 (繁體)). Choose the language under
-`Settings->View->Language`. When you press OK or Apply with another language,
+*Language* on the *View* tab of *Tools → Preferences...*. When you press OK or Apply with another language,
 *logsquirl* tells you that it needs to be restarted to apply the change, so
 restart it to have every part of the interface in the new language.
 
@@ -2053,9 +2152,9 @@ The main commands are:
 |Ctrl+Shift+N    |show or hide Value Names in the current tab                       |
 |                |(see [Value Names](#value-names))                                 |
 
-Every key in this table is a default and can be changed in the shortcuts tab of
-the options dialog, where the commands without a default key, such as
-*Open scratchpad* or *Full Screen*, can be given one as well.
+Every key in this table is a default and can be changed on the *Shortcuts* tab
+of *Tools → Preferences...*, where the commands without a default key, such as
+*Scratchpad* or *Full Screen*, can be given one as well.
 
 A count before a command repeats it, as in *vi*: type `0`, the number, then
 the command. `05j` moves the selection five lines down, `012k` twelve lines up,
@@ -2070,7 +2169,7 @@ the beginning of the line, with or without a count after it.
 ## Mouse navigation
 
 Holding `Alt` while scrolling scrolls faster, by the *Fast scroll multiplier*
-of `Settings->View`. Holding `Shift` while scrolling scrolls a page at a time.
+on the *View* tab of *Tools → Preferences...*. Holding `Shift` while scrolling scrolls a page at a time.
 Scrolling sideways, on a trackpad or a tilting wheel, scrolls horizontally.
 
 ## Command line options
