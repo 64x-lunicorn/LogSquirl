@@ -60,6 +60,8 @@ void ValueNamesMenu::populate()
         auto* entry = addAction( index >= firstTeamGroup ? tr( "%1 (Team)" ).arg( name ) : name );
         entry->setCheckable( true );
         entry->setChecked( group.isEnabled() );
+        // Named from the group, in no language, as a Highlighter Set's entry.
+        entry->setData( group.id() );
         connect( entry, &QAction::triggered, this,
                  [ this, checkKey = ValueNamesCollection::groupCheckKey( group.id() ) ](
                      bool checked ) { setGroupChecked( checkKey, checked ); } );

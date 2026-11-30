@@ -2539,7 +2539,7 @@ std::unique_ptr<QMenu> AbstractLogView::createContextMenu( const QPoint& pos )
         report.selectedText = getSelectedText();
     }
     report.showsValueNames = showsValueNames();
-    report.valueNamesShownSet = valueNamesShown_;
+    report.valueNamesSwitchedOn = valueNamesShown_;
 
     report.logLineUnderCursor = logLineAtY( pos.y() );
 

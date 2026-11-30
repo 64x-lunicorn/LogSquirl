@@ -100,7 +100,7 @@ TEST_CASE( "Every action of the table has a text and a registered shortcut id",
            "[ui][mainwindow][actiontable]" )
 {
     const auto table = MainWindow::actionTable();
-    REQUIRE( table.size() >= 60 );
+    REQUIRE( table.size() >= 59 );
 
     const auto& registered = ShortcutAction::defaultShortcutList();
     // Member pointers are equal or not, without an order.

@@ -847,6 +847,7 @@ void MainWindow::reTranslateUI()
     // menu follow the language (#915).
     updateHighlightersMenu();
     updateSourcesMenu();
+    valueNamesMenu->populate();
 
     // trayIcon
     trayIcon_->setToolTip( QApplication::translate(

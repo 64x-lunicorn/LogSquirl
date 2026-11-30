@@ -35,7 +35,8 @@ class QAction;
 //   Edit Value Names...
 //
 // "Show Value Names" is the tab's own switch, an action the caller owns and
-// keeps checked as the tab is (View -> Show Value Names in the Tools menu).
+// keeps checked as the tab is: in the Tools menu, View -> Show Value Names
+// itself; in the context menu, one made for it from what the view reports.
 //
 // The checks are those of ValueNamesCollection: global for every tab, kept
 // across restarts. A check changed here is written to the collection and

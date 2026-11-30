@@ -58,6 +58,7 @@
 #include "abstractlogview.h"
 #include "applicationplugins.h"
 #include "context_menu_entries.h"
+#include "crawler_children.h"
 #include "crawlerwidget.h"
 #include "groupexchange.h"
 #include "logformatcatalog.h"
@@ -1659,8 +1660,9 @@ struct ValueNamesWindow {
             crawler = window->findChild<CrawlerWidget*>();
             return crawler != nullptr;
         } ) );
-        view = crawler->findChild<AbstractLogView*>();
-        REQUIRE( view != nullptr );
+        view = &textViewOf( *crawler );
+        filteredView = frontFilteredViewOf( *crawler );
+        REQUIRE( filteredView != nullptr );
         REQUIRE( waitUiState( [ this ] { return view->showsValueNames(); } ) );
     }
 
@@ -1714,7 +1716,9 @@ struct ValueNamesWindow {
     }
 
     std::unique_ptr<MainWindow> window;
+    // The Text View.
     AbstractLogView* view = nullptr;
+    AbstractLogView* filteredView = nullptr;
 };
 
 QString writeLogFile( const QTemporaryDir& dir, const QString& name )
@@ -1844,6 +1848,45 @@ SCENARIO( "Value Names are switched in a submenu of the Tools menu and the conte
         {
             REQUIRE(
                 layoutOf( *shown.toolsValueNames() ).contains( QStringLiteral( "[x] Stored" ) ) );
+        }
+    }
+
+    WHEN( "the context menu of the Filtered View is opened" )
+    {
+        const auto menu = ViewAccess::contextMenu( *shown.filteredView );
+        auto* valueNames = submenuOf( *menu, QStringLiteral( "Value Names" ) );
+        openMenu( *valueNames );
+
+        THEN( "Value Names follows Highlighters, with the tab's switch, the group and Edit Value "
+              "Names..." )
+        {
+            const auto entries = entriesOf( *menu );
+            REQUIRE( entries.indexOf( QStringLiteral( "Value Names" ) )
+                     == entries.indexOf( QStringLiteral( "Highlighters" ) ) + 1 );
+            REQUIRE( layoutOf( *valueNames )
+                     == QStringList{ "[x] Show Value Names", "--", "[x] BAP", "--",
+                                     "Edit Value Names..." } );
+        }
+
+        AND_WHEN( "Show Value Names is chosen there" )
+        {
+            entryOf( *valueNames, QStringLiteral( "Show Value Names" ) )->trigger();
+
+            THEN( "View -> Show Value Names is unchecked, and the Text View names nothing" )
+            {
+                REQUIRE_FALSE( showValueNames->isChecked() );
+                REQUIRE_FALSE( view->showsValueNames() );
+            }
+        }
+
+        AND_WHEN( "the group is unchecked there" )
+        {
+            entryOf( *valueNames, QStringLiteral( "BAP" ) )->trigger();
+
+            THEN( "the Text View no longer names values" )
+            {
+                REQUIRE( waitUiState( [ view ] { return !view->showsValueNames(); } ) );
+            }
         }
     }
 

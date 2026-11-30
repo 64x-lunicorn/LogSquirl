@@ -90,7 +90,7 @@ public:
         bool showsValueNames = false;
         // Whether the tab's own switch, View -> Show Value Names, is on: the
         // Value Names submenu shows it checked (#997).
-        bool valueNamesShownSet = false;
+        bool valueNamesSwitchedOn = false;
         // The column of the Log Format whose cell is under the cursor, when
         // the cell shows a value of a field (the Table View, #798); empty
         // elsewhere, and the menu offers no Search this value in <column>.

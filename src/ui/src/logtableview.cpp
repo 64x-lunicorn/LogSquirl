@@ -1371,7 +1371,7 @@ std::unique_ptr<QMenu> LogTableView::createContextMenu( const QPoint& pos )
                                        .testFlag( AbstractLogData::LineTypeFlags::Mark );
                        } );
     report.colorLabels = state_.colorLabelWords();
-    report.valueNamesShownSet = valueNamesShown_;
+    report.valueNamesSwitchedOn = valueNamesShown_;
 
     PresentationMenu::Entries entries;
     entries.highlightersChange = [ this ]() { Q_EMIT highlightersChange(); };

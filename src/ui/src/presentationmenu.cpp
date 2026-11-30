@@ -37,6 +37,15 @@
 
 namespace {
 
+// Calls what an entry does, if the Presentation set it.
+template <class... Args>
+void callIfSet( const std::function<void( Args... )>& action, Args... args )
+{
+    if ( action ) {
+        action( args... );
+    }
+}
+
 // An entry calling action when chosen, if there is an action.
 QAction* addEntry( QMenu& menu, const QString& text, std::function<void()> action )
 {
@@ -334,28 +343,17 @@ void addValueNamesSubmenu( QMenu& menu, const Opened& opened )
     showValueNames->setStatusTip(
         PresentationMenu::tr( "Show the values of the Log Lines by their names" ) );
     showValueNames->setCheckable( true );
-    showValueNames->setChecked( opened.report.valueNamesShownSet );
-    QObject::connect( showValueNames, &QAction::triggered, showValueNames,
-                      [ show = entries.showValueNames ]( bool checked ) {
-                          if ( show ) {
-                              show( checked );
-                          }
-                      } );
+    showValueNames->setChecked( opened.report.valueNamesSwitchedOn );
+    QObject::connect(
+        showValueNames, &QAction::triggered, showValueNames,
+        [ show = entries.showValueNames ]( bool checked ) { callIfSet( show, checked ); } );
 
     auto* valueNamesMenu
         = new ValueNamesMenu( PresentationMenu::tr( "Value Names" ), showValueNames, &menu );
     QObject::connect( valueNamesMenu, &ValueNamesMenu::valueNamesChanged, valueNamesMenu,
-                      [ change = entries.valueNamesChange ]() {
-                          if ( change ) {
-                              change();
-                          }
-                      } );
+                      [ change = entries.valueNamesChange ]() { callIfSet( change ); } );
     QObject::connect( valueNamesMenu, &ValueNamesMenu::editRequested, valueNamesMenu,
-                      [ edit = entries.editValueNames ]() {
-                          if ( edit ) {
-                              edit();
-                          }
-                      } );
+                      [ edit = entries.editValueNames ]() { callIfSet( edit ); } );
     menu.addMenu( valueNamesMenu );
 }
 
