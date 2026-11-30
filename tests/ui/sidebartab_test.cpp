@@ -17,8 +17,8 @@
  * along with LogSquirl.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-// The SidebarTab the sidebar's Filters tab and Value Names tab are built on
-// (#923): what it does with the groups and checks a tab hands it.
+// The SidebarTab the sidebar's Filters tab is built on, as the Value Names
+// tab was until #997 (#923): what it does with the groups and checks a tab hands it.
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -412,7 +412,7 @@ SCENARIO( "A sidebar tab shows its empty hint while it has no groups", "[ui][sid
 SCENARIO( "A sidebar tab's rows are as tall whenever its groups were set",
           "[ui][sidebartab][look]" )
 {
-    // #924: the Value Names tab, filled before the window placed it in the
+    // #924: the Value Names tab (gone since #997), filled before the window placed it in the
     // sidebar, showed its entries without the rows' padding of the Theme.
     Theme::apply( Theme::defaultTheme() );
     const auto groups = someGroups();

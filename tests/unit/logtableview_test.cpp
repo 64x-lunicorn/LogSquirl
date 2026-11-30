@@ -551,7 +551,7 @@ SCENARIO( "The Text View and the Table View offer one context menu", "[logtablev
                     { "&Replace search", "&Add to search", "&Exclude from search",
                       "Search this value in timestamp" },
                     { "&Mark", "Color labels" },
-                    { "Highlighters" },
+                    { "Highlighters", "Value Names" },
                     { "More" },
                 };
                 const QList<QStringList> textBlocks = {
@@ -560,7 +560,7 @@ SCENARIO( "The Text View and the Table View offer one context menu", "[logtablev
                     { "&Replace search", "&Add to search", "&Exclude from search" },
                     { "&Mark", "Color labels" },
                     { "Add as Predefined Filter...", "Highlight this...", "Name this value..." },
-                    { "Highlighters" },
+                    { "Highlighters", "Value Names" },
                     { "More" },
                 };
                 // More holds what it held before, but the scratchpad entries.
@@ -585,10 +585,24 @@ SCENARIO( "The Text View and the Table View offer one context menu", "[logtablev
                 REQUIRE( moreEntriesOf( *textMenu ) == textMore );
             }
 
-            THEN( "each has at most 14 entries at its top level" )
+            THEN( "each has at most 15 entries at its top level" )
             {
                 REQUIRE( entriesOf( *textMenu ).size() <= MaxTopLevelEntries );
                 REQUIRE( entriesOf( *tableMenu ).size() <= MaxTopLevelEntries );
+            }
+
+            THEN( "the Value Names submenu of each opens with the tab's switch, Show Value Names, "
+                  "off as the tab has it (#997)" )
+            {
+                for ( const auto* menu : { textMenu.get(), tableMenu.get() } ) {
+                    const auto* valueNames = contextMenuEntry( *menu, "Value Names" );
+                    REQUIRE( valueNames != nullptr );
+                    REQUIRE( valueNames->menu() != nullptr );
+                    const auto* show = valueNames->menu()->actions().front();
+                    REQUIRE( show->text() == QStringLiteral( "Show Value Names" ) );
+                    REQUIRE( show->isCheckable() );
+                    REQUIRE_FALSE( show->isChecked() );
+                }
             }
 
             THEN( "each still offers every entry it offered before, at the top or under More" )
@@ -1677,6 +1691,39 @@ SCENARIO( "Exclude from search in the context menu needs text selected within a 
                     REQUIRE( excluded.count() == 1 );
                     REQUIRE( excluded.at( 0 ).at( 0 ).toString() == "host2" );
                 }
+            }
+        }
+    }
+}
+
+SCENARIO( "The Value Names submenu of the Table View switches the tab's Value Names",
+          "[logtableview][contextmenu][valuenames]" )
+{
+    const auto format = makeFormat();
+    FakeLogData logData( SaveLines );
+    InspectedTableView tableView;
+    open( tableView, format, logData );
+    QSignalSpy requested( &tableView, &LogTableView::showValueNamesRequested );
+
+    GIVEN( "the tab showing Value Names" )
+    {
+        tableView.valueNamesShownSet( true );
+        const auto menu = tableView.createContextMenu( centerOfRow( tableView, 0 ) );
+        auto* show = contextMenuEntry( *menu, "Value Names" )->menu()->actions().front();
+
+        THEN( "Show Value Names is checked" )
+        {
+            REQUIRE( show->isChecked() );
+        }
+
+        WHEN( "it is chosen" )
+        {
+            show->trigger();
+
+            THEN( "the Table View asks for the tab's Value Names switched off" )
+            {
+                REQUIRE( requested.count() == 1 );
+                REQUIRE_FALSE( requested.front().front().toBool() );
             }
         }
     }

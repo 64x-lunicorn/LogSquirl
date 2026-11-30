@@ -251,7 +251,8 @@ opens the same menu, grouped by what you want to do, one block for each:
 - Make a lasting rule of it, in the main and the filtered view: *Add as
   Predefined Filter...*, *Highlight this...* and *Name this value...* (see
   [Value Names](#value-names)).
-- How the view looks: *Highlighters*.
+- How the view looks: *Highlighters* and *Value Names* (see
+  [Value Names](#value-names)).
 - **More** holds the rest: *Chart this value...* (in the main and the filtered
   view, see [Charting a number of a line](#charting-a-number-of-a-line)),
   *Copy with line numbers*, *Find next* and *Find previous*, the search
@@ -925,25 +926,30 @@ the check *With Value Names*: checked, the Log Lines are saved as shown. It is
 off at first, and can only be checked while the tab shows Value Names. *Export
 as CSV...* always writes the raw values.
 
-**The Value Names tab.** The sidebar's third tab, after *Filters* and
-*Scratchpad*, lists the Naming Groups, one check each, the Team groups last. A
-Naming Group is switched on or off as a whole: a checked group names with all
-its Naming Rules, an unchecked one with none. The checks hold for every tab
-and are kept across restarts. A search box narrows the list to the groups
-whose name contains the text; *Select All* and *Deselect All* check or uncheck
-what it shows, and the groups it hides keep their checks. *Show only this* in
-the context menu of a group, or a double-click on it, checks only that group,
-and *Restore previous selection* brings back the checks of before, as in the
-Filters tab (see [Filters Panel](#filters-panel)). When two rules name the
-same text, the one higher in the *Value Names* dialog wins: the groups in the
-order of the tab, the rules of a group in their order.
+**The Value Names submenu.** *Value Names*, in the context menu of the main
+view, the filtered view and the table view right after *Highlighters*, and in
+the *Tools* menu next to *Highlighters*, switches them:
 
-**Editing Naming Groups.** *Edit...* in the tab, or *Tools → Value
-Names...*, opens the *Value Names* dialog. On the left are the Naming Groups,
+- *Show Value Names*, the tab's own switch, the same as *View → Show Value
+  Names*;
+- the Naming Groups, one check each, the Team groups last, after a
+  separator;
+- *Edit Value Names...*, which opens the *Value Names* dialog.
+
+A Naming Group is switched on or off as a whole: a checked group names with
+all its Naming Rules, an unchecked one with none. The checks hold for every
+tab and every window at once and are kept across restarts. The submenu lists
+the groups as they are when it opens, so a group added, imported or shared by
+the team shows without a restart. When two rules name the same text, the one
+higher in the *Value Names* dialog wins: the groups in the order of the
+submenu, the rules of a group in their order.
+
+**Editing Naming Groups.** *Edit Value Names...* in the submenu, or *Tools →
+Value Names...*, opens the *Value Names* dialog. On the left are the Naming Groups,
 which can be added, deleted and moved up or down (see
 [Predefined filters](#predefined-filters) for the list all three group dialogs
 share); every group needs a name of
-its own. *View → Value Names Tab* shows the tab. On the right, for the
+its own. On the right, for the
 selected group, in the order they are filled in:
 
 - **Name Tables**, with the rows of the selected one: a *Key regex*, which has
@@ -1004,7 +1010,7 @@ imported as a filter group or highlighter set, and their files never as a
 Naming Group.
 
 With the Team Folder on, the team's Naming Groups are listed below your own in
-the dialog, under *Team Naming Groups*, and last in the *Value Names* tab,
+the dialog, under *Team Naming Groups*, and last in the *Value Names* submenu,
 marked *(Team)*; their checks are yours alone. *Share with team* publishes a
 copy of the selected group of your own, *New Team Naming Group* beside *New
 Naming Group* adds one, and changes to a Team group are published on *OK* or
@@ -1523,7 +1529,7 @@ and both are in the Command Palette.
 ### Filters Panel
 
 The Filters Panel is a right sidebar dock that provides quick access to filters
-and the Scratchpad. It contains three tabs:
+and the Scratchpad. It contains two tabs:
 
 *   **Filters tab** -- checks Predefined Filters to search the tab in front
     with. Each tab keeps its own checks: a tab brought to the front shows the
@@ -1535,23 +1541,23 @@ and the Scratchpad. It contains three tabs:
     Toggling a filter changes the Search Line of the tab in front.
 *   **Scratchpad tab** -- the same Scratchpad tool described below, accessible
     from the sidebar for convenience.
-*   **Value Names tab** -- checks the Naming Groups of Value Names for every
-    tab; see [Value Names](#value-names).
 
-The Filters and the Value Names tab work alike. A search box above the list
-narrows it to the groups and entries whose name or pattern contains the text;
-it only changes what is listed, so the filters it hides keep their checks and
-come back checked when the search is cleared. *Select All* and *Deselect All*
-check or uncheck what is listed, and *Edit...* opens the dialog of the tab.
+The Naming Groups of Value Names are switched in the *Value Names* submenu of
+the context menu and the *Tools* menu (see [Value Names](#value-names)).
 
-*Show only this*, in the context menu of a filter or a Naming Group, checks
-only that one and unchecks every other, in every group, the ones the search
+A search box above the Filters tab's list narrows it to the groups and
+entries whose name or pattern contains the text; it only changes what is
+listed, so the filters it hides keep their checks and come back checked when
+the search is cleared. *Select All* and *Deselect All* check or uncheck what
+is listed, and *Edit...* opens the *Predefined Filters* dialog.
+
+*Show only this*, in the context menu of a filter, checks only that one and unchecks every other, in every group, the ones the search
 hides included; on a Filter Group, it checks only that group's filters. A
 double-click on a filter or a group does the same, and their tool tips
 say so. *Restore previous selection*, in the same context menu, brings back
 the checks as they were before the last *Show only this*, once; it is disabled
-when there is nothing to restore. In the Filters tab, bringing another tab to
-the front forgets what could be restored.
+when there is nothing to restore. Bringing another tab to the front forgets
+what could be restored.
 
 The Filters Panel can be toggled using the filter icon in the toolbar.
 
@@ -1626,7 +1632,7 @@ what the window shows in **View**, settings and dialogs in **Tools**.
   [Switching between opened files](#switching-between-opened-files)), then
   the sidebar and the panels: `Sidebar` (checked while the sidebar shows;
   the toolbar's sidebar button is the same entry), `Filters Panel`, `Scratchpad` (see
-  [Scratchpad](#scratchpad)), `Value Names Tab`, `Chart Panel` (see
+  [Scratchpad](#scratchpad)), `Chart Panel` (see
   [Chart Panel](#chart-panel)) and `Show Filter Frequency`, which charts how
   often the current search matched, one series for every alternative of the
   search pattern (it does nothing while the search line is empty). Then
@@ -1636,7 +1642,8 @@ what the window shows in **View**, settings and dialogs in **Tools**.
   [Encodings](#encodings)), `Follow File` and `Reload`.
 - **Tools**: the `Highlighters` submenu, with the list of highlighter sets to
   activate and `Configure Highlighters...` (see
-  [Using highlighters](#using-highlighters)), `Predefined Filters...`,
+  [Using highlighters](#using-highlighters)), the `Value Names` submenu (see
+  [Value Names](#value-names)), `Predefined Filters...`,
   `Import Chipmunk Filters...`, `Value Names...` (see
   [Value Names](#value-names)), `Regex Lab...` (see [Regex Lab](#regex-lab)),
   `Manage Tab Groups...` (see [Tab groups](#tab-groups)) and

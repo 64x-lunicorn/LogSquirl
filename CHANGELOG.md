@@ -2,6 +2,16 @@
 
 ## Changes
 
+- **Value Names moved from the sidebar to the context menu and the Tools
+  menu**: a *Value Names* submenu, right after *Highlighters* in the context
+  menu of the main view, the filtered view and the table view, and next to
+  *Highlighters* in the *Tools* menu, holds *Show Value Names* (the tab's own
+  switch, in step with *View → Show Value Names*), one check per Naming
+  Group with the Team groups last, and *Edit Value Names...*. A check
+  changed there reaches every open tab at once and is kept across restarts;
+  a group added, imported or shared by the team shows the next time the
+  submenu opens. The sidebar's Value Names tab and *View → Value Names Tab*
+  are gone. (#997)
 - **Add as Predefined Filter... of the Search Line**: the Search Line's
   context menu offers *Add as Predefined Filter...* instead of *Save as
   Filter*, and it opens the dialog a selection in the Text View opens: a

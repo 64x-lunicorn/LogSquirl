@@ -2539,6 +2539,7 @@ std::unique_ptr<QMenu> AbstractLogView::createContextMenu( const QPoint& pos )
         report.selectedText = getSelectedText();
     }
     report.showsValueNames = showsValueNames();
+    report.valueNamesSwitchedOn = valueNamesShown_;
 
     report.logLineUnderCursor = logLineAtY( pos.y() );
 
@@ -2551,6 +2552,9 @@ std::unique_ptr<QMenu> AbstractLogView::createContextMenu( const QPoint& pos )
 
     PresentationMenu::Entries entries;
     entries.highlightersChange = [ this ]() { Q_EMIT highlightersChange(); };
+    entries.showValueNames = [ this ]( bool shown ) { Q_EMIT showValueNamesRequested( shown ); };
+    entries.valueNamesChange = [ this ]() { Q_EMIT valueNamesChange(); };
+    entries.editValueNames = [ this ]() { Q_EMIT editValueNamesRequested(); };
     entries.addColorLabel = [ this ]( size_t label ) { Q_EMIT addColorLabel( label ); };
     entries.clearColorLabels = [ this ]() { Q_EMIT clearColorLabels(); };
     entries.mark = [ this ]() { markSelected(); };

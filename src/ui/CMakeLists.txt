@@ -38,7 +38,7 @@ add_library(
   ${CMAKE_CURRENT_SOURCE_DIR}/include/valuecountmodel.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/valuecounttab.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/valuenamescollection.h
-  ${CMAKE_CURRENT_SOURCE_DIR}/include/valuenamespanel.h
+  ${CMAKE_CURRENT_SOURCE_DIR}/include/valuenamesmenu.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/valuenamesdialog.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/namevaluedialog.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/teamgroupedits.h
@@ -169,7 +169,7 @@ add_library(
   ${CMAKE_CURRENT_SOURCE_DIR}/src/valuecountmodel.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/valuecounttab.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/valuenamescollection.cpp
-  ${CMAKE_CURRENT_SOURCE_DIR}/src/valuenamespanel.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/valuenamesmenu.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/valuenamesdialog.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/namevaluedialog.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/grouplist.cpp

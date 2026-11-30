@@ -15,6 +15,7 @@ const char* menu::viewTitle = QT_TR_NOOP( "&View" );
 const char* menu::openedFilesTitle = QT_TR_NOOP( "Opened Files" );
 const char* menu::toolsTitle = QT_TR_NOOP( "&Tools" );
 const char* menu::highlightersTitle = QT_TR_NOOP( "&Highlighters" );
+const char* menu::valueNamesTitle = QT_TR_NOOP( "Value &Names" );
 const char* menu::favoritesTitle = QT_TR_NOOP( "F&avorites" );
 const char* menu::helpTitle = QT_TR_NOOP( "&Help" );
 const char* menu::encodingTitle = QT_TR_NOOP( "E&ncoding" );
@@ -147,9 +148,6 @@ const char* action::pluginManagementText = QT_TR_NOOP( "Plugin Management..." );
 const char* action::pluginManagementStatusTip = QT_TR_NOOP( "Manage, install, and update plugins" );
 const char* action::showFiltersPanelText = QT_TR_NOOP( "Filters Panel" );
 const char* action::showFiltersPanelStatusTip = QT_TR_NOOP( "Show the filters panel" );
-const char* action::showValueNamesPanelText = QT_TR_NOOP( "Value Names Tab" );
-const char* action::showValueNamesPanelStatusTip
-    = QT_TR_NOOP( "Show the Value Names tab of the sidebar" );
 const char* action::valueNamesDialogText = QT_TR_NOOP( "Value Names..." );
 const char* action::valueNamesDialogStatusTip
     = QT_TR_NOOP( "Show dialog to edit the Naming Groups of Value Names" );

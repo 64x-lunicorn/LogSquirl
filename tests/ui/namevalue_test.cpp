@@ -44,7 +44,6 @@
 #include <QTemporaryDir>
 #include <QTest>
 #include <QTimer>
-#include <QTreeWidget>
 #include <QUrl>
 
 #include <functional>
@@ -71,7 +70,7 @@
 #include "valuenamer.h"
 #include "valuenames_fixture.h"
 #include "valuenamescollection.h"
-#include "valuenamespanel.h"
+#include "valuenamesmenu.h"
 
 // The Team Folder helpers of the unit tests, which run it against real Git
 // repositories.
@@ -1621,12 +1620,12 @@ SCENARIO( "Rename and Name ... in ... keep the group and the Name Table of the r
 
 namespace {
 
-// Whether the Value Names tab of the window lists the Team group of the name,
-// and that group has a rule of the name.
+// Whether Tools -> Value Names of the window lists the Team group of the
+// name, and that group has a rule of the name.
 bool listsRule( MainWindow& window, const QString& teamGroup, const QString& rule )
 {
-    // The tab has no rows for rules (#993): the rule is looked for in the
-    // collection the tab shows.
+    // The submenu has no entries for rules (#993, #997): the rule is looked
+    // for in the collection the submenu shows.
     const auto& collection = ValueNamesCollection::get();
     const auto& groups = collection.groups();
     const auto hasRule = std::any_of(
@@ -1639,17 +1638,15 @@ bool listsRule( MainWindow& window, const QString& teamGroup, const QString& rul
         return false;
     }
     const auto shown = QStringLiteral( "%1 (Team)" ).arg( teamGroup );
-    auto* panel = window.findChild<ValueNamesPanel*>();
-    auto* tree = panel != nullptr ? panel->findChild<QTreeWidget*>() : nullptr;
-    if ( tree == nullptr ) {
+    auto* menu = window.findChild<ValueNamesMenu*>();
+    if ( menu == nullptr ) {
         return false;
     }
-    for ( int row = 0; row < tree->topLevelItemCount(); ++row ) {
-        if ( tree->topLevelItem( row )->text( 0 ) == shown ) {
-            return true;
-        }
-    }
-    return false;
+    // As it shows when it opens.
+    menu->populate();
+    const auto entries = menu->actions();
+    return std::any_of( entries.cbegin(), entries.cend(),
+                        [ &shown ]( const auto* entry ) { return entry->text() == shown; } );
 }
 
 } // namespace

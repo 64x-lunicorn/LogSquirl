@@ -200,7 +200,7 @@ SCENARIO( "The Filtered View offers Export as CSV only for a recognized Log Form
             {
                 const auto menu = view.createContextMenu( QPoint( 1, 1 ) );
 
-                THEN( "it has at most 14 entries at its top level, and every entry it offered "
+                THEN( "it has at most 15 entries at its top level, and every entry it offered "
                       "before is still there, at the top or under More (#894)" )
                 {
                     REQUIRE( entriesOf( *menu ).size() <= MaxTopLevelEntries );
@@ -221,7 +221,7 @@ SCENARIO( "The Filtered View offers Export as CSV only for a recognized Log Form
                         { "&Mark", "Color labels" },
                         { "Add as Predefined Filter...", "Highlight this...",
                           "Name this value..." },
-                        { "Highlighters" },
+                        { "Highlighters", "Value Names" },
                         { "More" },
                     };
                     REQUIRE( blocksOf( *menu ) == blocks );

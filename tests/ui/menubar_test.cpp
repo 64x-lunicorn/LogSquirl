@@ -198,7 +198,6 @@ const std::vector<ListedAction> actionsBefore892 = {
     { "Manage Tab Groups...", nullptr },
     { "Scratchpad", ShortcutAction::MainWindowScratchpad },
     { "Filters Panel", nullptr },
-    { "Value Names Tab", nullptr },
     { "Command Palette...", ShortcutAction::MainWindowCommandPalette },
     // Highlighters
     { "Configure Highlighters...", nullptr },
@@ -484,15 +483,19 @@ SCENARIO( "No action of the menu bar is lost, and each keeps its shortcut", "[ui
         const ShownWindow shown;
         const auto entries = menuBarEntries( *shown.window );
 
-        THEN( "every action the menus had before #892 is in the menu bar once, with the keys of "
-              "its Shortcuts list entry" )
+        THEN( "every action the menus had before #892 is in the menu bar as one action, with the "
+              "keys of its Shortcuts list entry; the sidebar's Value Names tab went (#997)" )
         {
             const auto& shortcutList = ShortcutAction::defaultShortcutList();
             for ( const auto& listed : actionsBefore892 ) {
                 const auto text = QString::fromLatin1( listed.text );
                 INFO( text.toStdString() );
                 const auto found = entriesNamed( entries, text );
-                REQUIRE( found.size() == 1 );
+                REQUIRE_FALSE( found.empty() );
+                // Show Value Names is in two menus, one action (#997).
+                for ( const auto& entry : found ) {
+                    REQUIRE( entry.action == found.front().action );
+                }
                 const auto* action = found.front().action;
                 if ( listed.shortcutId == nullptr ) {
                     CHECK( action->shortcuts().isEmpty() );
@@ -549,10 +552,9 @@ SCENARIO( "The menu bar is ordered by task in seven menus", "[ui][menubar]" )
 
         THEN( "the panels, the sidebar and Encoding are in the View menu" )
         {
-            for ( const auto* text :
-                  { "Sidebar", "Filters Panel", "Scratchpad", "Value Names Tab", "Chart Panel",
-                    "Show Filter Frequency", "Show Value Names", "Wrap Text", "Follow File",
-                    "Matches Overview", "Reload" } ) {
+            for ( const auto* text : { "Sidebar", "Filters Panel", "Scratchpad", "Chart Panel",
+                                       "Show Filter Frequency", "Wrap Text", "Follow File",
+                                       "Matches Overview", "Reload" } ) {
                 INFO( text );
                 CHECK( pathOf( entries, QString::fromLatin1( text ) ) == "View" );
             }
@@ -564,6 +566,16 @@ SCENARIO( "The menu bar is ordered by task in seven menus", "[ui][menubar]" )
         THEN( "Highlighters, the dialogs and Options are in the Tools menu" )
         {
             CHECK( pathOf( entries, QStringLiteral( "Highlighters" ) ) == "Tools" );
+            // Next to Highlighters, with View -> Show Value Names itself (#997).
+            CHECK( pathOf( entries, QStringLiteral( "Value Names" ) ) == "Tools" );
+            CHECK( pathOf( entries, QStringLiteral( "Edit Value Names..." ) )
+                   == "Tools/Value Names" );
+            const auto showValueNames
+                = entriesNamed( entries, QStringLiteral( "Show Value Names" ) );
+            REQUIRE( showValueNames.size() == 2 );
+            CHECK( showValueNames[ 0 ].path == "View" );
+            CHECK( showValueNames[ 1 ].path == "Tools/Value Names" );
+            CHECK( showValueNames[ 0 ].action == showValueNames[ 1 ].action );
             CHECK( pathOf( entries, QStringLiteral( "Configure Highlighters..." ) )
                    == "Tools/Highlighters" );
             for ( const auto* text :

@@ -383,7 +383,7 @@ _Avoid_: replace, rewrite, lookup (taken by the timestamp lookup of the Time Nav
 A regex plus, per capture group, the Name Table it uses, plus a display template with the
 placeholders `{name}` and `{value}`. Only its capture groups are looked up, a rule without
 any looks up its whole match. Every Naming Rule sees the raw text; on overlap the earlier
-one wins, in the order of the groups in the sidebar and of the rules in
+one wins, in the order of the groups in the Value Names submenu and of the rules in
 their group. A rule has no check of its own: it applies while its Naming Group
 is checked.
 
@@ -394,8 +394,8 @@ key's capture groups as `{1}`, `{2}`, … A value no row matches stays as it is.
 
 **Naming Group**:
 A named group of Naming Rules and the Name Tables they use; the unit that is enabled, exported
-and shared. It is checked as a whole, one check in the sidebar's Value Names
-tab. A rule only uses the Name Tables of its own group. The Group Exchange hands it on
+and shared. It is checked as a whole, one check in the Value Names submenu of the
+context menu and the Tools menu (#997). A rule only uses the Name Tables of its own group. The Group Exchange hands it on
 as `<name>_valuenames.conf` with the same conflict answers as a Filter Group; the file names
 its kind (`kind=valuenames`), and only a file that does is read as a Naming Group, while a
 file with a kind entry is never read as a Filter Group or Highlighter Set. Its check stays

@@ -81,7 +81,6 @@
 #include "tabbedcrawlerwidget.h"
 #include "tabbedscratchpad.h"
 #include "tabgroupmanagerdialog.h"
-#include "valuenamespanel.h"
 #include "welcomedashboard.h"
 
 class CommandPalette;
@@ -97,6 +96,7 @@ struct PublishOutcome;
 }
 
 class HighlightersMenu;
+class ValueNamesMenu;
 
 // Main window of the application, creates menus, toolbar and
 // the CrawlerWidget
@@ -222,8 +222,8 @@ public:
     // again, in whichever window it was opened (#642).
     bool showView( const ViewInterface* view ) override;
 
-    // The Naming Groups or their checks changed: the sidebar shows them
-    // again (#647).
+    // The Naming Groups or their checks changed: Tools -> Value Names shows
+    // them again (#647, #997).
     void applyValueNamesChange() override;
 
     // A Highlighter Set changed, or which are active: the Highlighters menu
@@ -319,7 +319,6 @@ private Q_SLOTS:
     void documentation();
     void showScratchPad();
     void showFiltersPanel();
-    void showValueNamesPanel();
     void clearIndexCache();
     void manageTabGroups();
     void showCommandPalette();
@@ -579,6 +578,8 @@ private:
     QMenu* toolsMenu;
     QMenu* favoritesMenu;
     HighlightersMenu* highlightersMenu;
+    // Tools -> Value Names (#997).
+    ValueNamesMenu* valueNamesMenu;
     QMenu* openedFilesMenu;
     QMenu* pluginsMenu;
     QMenu* sourcesMenu;
@@ -641,7 +642,6 @@ private:
     QAction* showScratchPadAction;
     QAction* commandPaletteAction;
     QAction* showFiltersPanelAction;
-    QAction* showValueNamesPanelAction;
     QAction* toggleSidebarAction;
     QAction* toggleChartPanelAction;
     QAction* showFilterFrequencyAction;
@@ -695,8 +695,6 @@ private:
 
     FiltersPanel filtersPanel_;
 
-    ValueNamesPanel valueNamesPanel_;
-
     // Right sidebar dock with tabbed panels
     QDockWidget* sidebarDock_{ nullptr };
     QToolButton* sidebarFloatButton_{ nullptr };
@@ -704,7 +702,6 @@ private:
     QTabWidget* sidebarTabs_{ nullptr };
     static constexpr int SidebarFiltersPanelTab = 0;
     static constexpr int SidebarScratchPadTab = 1;
-    static constexpr int SidebarValueNamesTab = 2;
     // The share of the window the sidebar opens at while no width was saved.
     static constexpr int SidebarDefaultWidthPercent = 27;
     // The width the sidebar opens at, or was last left at while docked; 0

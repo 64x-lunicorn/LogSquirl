@@ -18,8 +18,8 @@
  */
 
 // "Show only this" of the sidebar's trees and the way back (#889): the
-// SoloSelection both tabs use, and the Value Names tab with it. The Filters
-// tab's are in filterspanel_test.cpp.
+// SoloSelection the sidebar's tabs use. The Filters tab's are in
+// filterspanel_test.cpp.
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -31,12 +31,6 @@
 #include <QTreeWidgetItem>
 
 #include "soloselection.h"
-#include "valuenames_fixture.h"
-#include "valuenamescollection.h"
-#include "valuenamespanel.h"
-
-using valuenamesfixture::NamingGroup;
-using valuenamesfixture::NamingRule;
 
 namespace {
 
@@ -268,141 +262,6 @@ SCENARIO( "The context menu of a sidebar tree offers Show only this and Restore"
             {
                 REQUIRE( checked( tree ).isEmpty() );
                 REQUIRE_FALSE( solo.canRestore() );
-            }
-        }
-    }
-}
-
-namespace {
-
-// Restores the collection, and what is stored of it, when it goes.
-class StoredValueNamesGuard {
-public:
-    StoredValueNamesGuard()
-        : before_( ValueNamesCollection::get().ownGroups() )
-        , teamBefore_( ValueNamesCollection::get().groups().mid(
-              ValueNamesCollection::get().ownGroups().size() ) )
-    {
-    }
-
-    ~StoredValueNamesGuard()
-    {
-        auto& collection = ValueNamesCollection::get();
-        collection.setTeamGroups( teamBefore_ );
-        collection.setGroups( before_ );
-        collection.save();
-    }
-
-    StoredValueNamesGuard( const StoredValueNamesGuard& ) = delete;
-    StoredValueNamesGuard& operator=( const StoredValueNamesGuard& ) = delete;
-
-private:
-    QList<NamingGroup> before_;
-    QList<NamingGroup> teamBefore_;
-};
-
-NamingRule namingRule( const QString& name, const QString& pattern )
-{
-    NamingRule rule;
-    rule.name = name;
-    rule.pattern = pattern;
-    return rule;
-}
-
-// Whether each of the collection's groups is checked.
-QList<bool> groupChecks()
-{
-    QList<bool> checks;
-    for ( const auto& group : ValueNamesCollection::get().groups() ) {
-        checks.append( group.isEnabled() );
-    }
-    return checks;
-}
-
-} // namespace
-
-SCENARIO( "The Value Names tab shows only one Naming Group and restores the checks",
-          "[ui][valuenames][valuenamespanel][soloselection]" )
-{
-    const StoredValueNamesGuard guard;
-    auto first = NamingGroup::createNewGroup( QStringLiteral( "A" ) );
-    first.setRules( { namingRule( QStringLiteral( "One" ), QStringLiteral( "one=(\\d)" ) ),
-                      namingRule( QStringLiteral( "Two" ), QStringLiteral( "two=(\\d)" ) ) } );
-    auto second = NamingGroup::createNewGroup( QStringLiteral( "B" ) );
-    second.setRules( { namingRule( QStringLiteral( "Three" ), QStringLiteral( "three=(\\d)" ) ) } );
-    auto third = NamingGroup::createNewGroup( QStringLiteral( "C" ) );
-    third.setRules( { namingRule( QStringLiteral( "Four" ), QStringLiteral( "four=(\\d)" ) ) } );
-    auto& collection = ValueNamesCollection::get();
-    collection.setTeamGroups( {} );
-    collection.setGroups( { first, second, third } );
-    collection.save();
-
-    GIVEN( "the tab with the group B unchecked" )
-    {
-        ValueNamesPanel panel;
-        QSignalSpy changed( &panel, &ValueNamesPanel::valueNamesChanged );
-        auto* tree = panel.findChild<QTreeWidget*>();
-        REQUIRE( tree != nullptr );
-        auto* groupA = tree->topLevelItem( 0 );
-        auto* groupC = tree->topLevelItem( 2 );
-        tree->topLevelItem( 1 )->setCheckState( 0, Qt::Unchecked );
-        QCoreApplication::processEvents();
-        REQUIRE( groupChecks() == QList<bool>{ true, false, true } );
-        changed.clear();
-
-        THEN( "the tool tips of the groups name the double-click" )
-        {
-            const auto hint = SoloSelection::doubleClickHint();
-            REQUIRE( groupA->toolTip( 0 ).contains( hint ) );
-            REQUIRE( groupC->toolTip( 0 ).contains( hint ) );
-        }
-
-        THEN( "the context menu of a group offers Show only this, and Restore disabled" )
-        {
-            const auto menu = panel.findChild<SoloSelection*>()->contextMenu( groupC );
-            REQUIRE( actionOf( *menu, ShowOnlyThis ) != nullptr );
-            REQUIRE_FALSE( actionOf( *menu, RestorePrevious )->isEnabled() );
-        }
-
-        WHEN( "Show only this of the group C's context menu is triggered" )
-        {
-            auto* solo = panel.findChild<SoloSelection*>();
-            REQUIRE( solo != nullptr );
-            actionOf( *solo->contextMenu( groupC ), ShowOnlyThis )->trigger();
-
-            THEN( "only C is checked, as by the double-click" )
-            {
-                REQUIRE( groupChecks() == QList<bool>{ false, false, true } );
-                REQUIRE( changed.count() == 1 );
-            }
-
-            AND_WHEN( "Restore previous selection is triggered" )
-            {
-                const auto menu = solo->contextMenu( groupC );
-                REQUIRE( actionOf( *menu, RestorePrevious )->isEnabled() );
-                actionOf( *menu, RestorePrevious )->trigger();
-
-                THEN( "the checks from before are back" )
-                {
-                    REQUIRE( groupChecks() == QList<bool>{ true, false, true } );
-                    REQUIRE( changed.count() == 2 );
-                    REQUIRE_FALSE( solo->canRestore() );
-                }
-            }
-        }
-
-        WHEN( "the group A is double-clicked and the previous selection restored" )
-        {
-            REQUIRE( QMetaObject::invokeMethod( &panel, "onItemDoubleClicked",
-                                                Q_ARG( QTreeWidgetItem*, groupA ),
-                                                Q_ARG( int, 0 ) ) );
-            const auto soloed = groupChecks();
-            panel.findChild<SoloSelection*>()->restore();
-
-            THEN( "first A alone, then the checks from before" )
-            {
-                REQUIRE( soloed == QList<bool>{ true, false, false } );
-                REQUIRE( groupChecks() == QList<bool>{ true, false, true } );
             }
         }
     }
