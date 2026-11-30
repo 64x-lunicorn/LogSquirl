@@ -301,7 +301,9 @@ without changing the search results, and jumps from one occurrence to the next.
 backward. The bar has the text to find, *Ignore case*, and *Previous* and *Next*;
 `Enter` finds the next occurrence, `Esc` closes the bar. `F3` and `n` find the
 next occurrence, `Shift+F3` and `N` the previous one (`Cmd+G` and
-`Cmd+Shift+G` on macOS). With *Incremental QuickFind* (on the *Search* tab of
+`Cmd+Shift+G` on macOS). When the regex engine gave up on some Log Lines,
+the notice at the end or the beginning of the file says how many: they may
+match. With *Incremental QuickFind* (on the *Search* tab of
 *Tools → Preferences...*, on by default) it searches as you type.
 
 #### Go to timestamp
@@ -354,6 +356,11 @@ fast, but it doesn't support some patterns, most notably any lookahead is not su
 (check [hyperscan documentation](https://intel.github.io/hyperscan/dev-reference/compilation.html#pattern-support) for 
 supported syntax). To overcome this *logsquirl* will switch to Qt regular expression engine with full PCRE syntax support
 if Hyperscan can't handle the search pattern. However, in this case search will be significantly slower.
+
+A Log Line too long to read is shown as `LOGSQUIRL WARNING: this line is too
+long`. A Log Line whose tabs would expand past a million columns is shown cut
+there, its last columns reading `LOGSQUIRL WARNING: tab expansion cut here`;
+ordinary Log Lines expand as before.
 
 ### Opening files
 
@@ -555,7 +562,7 @@ see [Filters Panel](#filters-panel)).
 Text selected within a line of the main or the filtered view becomes a
 predefined filter with *Add as Predefined Filter...* in the context menu of the
 lines. The dialog shows, from top to bottom, what is added, the filter group it
-goes into, a preview and the buttons. It proposes the selection, on one line and cut short when long,
+goes into, *Also highlight it*, a preview and the buttons. It proposes the selection, on one line and cut short when long,
 as the name, numbered `(2)`, `(3)` and so on when the group has a filter of
 that name, and the selection as the pattern, as plain text: the filter finds
 the selected text as it is whether *Use regex* of the search line is on or off.
@@ -570,7 +577,8 @@ typed below the choice on OK. A filter added to a Team group is shared with the
 team on OK; when someone else changed that group meanwhile, you are asked as in
 the *Predefined Filters* dialog. The group chosen last is proposed the next
 time, the Default group when it is gone. *OK* is disabled, with the reason
-below the fields, while the pattern is empty or no valid regular expression,
+below the fields, while the name or the pattern is empty, the pattern is no
+valid regular expression,
 while the group has a filter of the name, or while a new group has no name or
 one that is taken.
 
@@ -586,8 +594,8 @@ regular expression is saved as one, so that the filter finds what the search
 found. A predefined filter keeps a name, a pattern and whether it is a regular
 expression, nothing more, so the dialog says what it does not keep: with *Match
 case* on, that the filter matches as the search it is used in says; with
-*Inverse match* on, that it finds the matching lines, not the others; with the
-logical combination on and a pattern without field terms, that the filter
+*Inverse match* on, that it finds the matching lines, not the others; with
+*Boolean combining* on and a pattern without field terms, that the filter
 searches for the pattern as one string and will not find what the search line
 found. OK stays enabled all the same.
 
@@ -870,8 +878,8 @@ On a value that a Naming Rule captures already, the context menu offers
 *Name 4 in EsimState...* instead, and on a Named Value *Rename EsimState
 9...*. Both open the same dialog on that rule's Name Table: the rule, its
 group and its table stay as they are, and OK adds the row for the value, or
-changes its name, there. For a rule of a Team Naming Group that cannot be
-changed, the entry is disabled and says so. Everything else -- several capture groups, key regexes, CSV
+changes its name, there. On a rule of a Team Naming Group, which is
+read-only there, the entry is disabled and says *(Team group, read-only)*. Everything else -- several capture groups, key regexes, CSV
 import, sharing -- is done in the *Value Names* dialog described below.
 
 Value Names show the raw values of a Log Line -- an ECU address, an error
@@ -923,12 +931,11 @@ group's check checks or unchecks all its rules. The checks hold for every tab
 and are kept across restarts. A search box narrows the list to the groups and
 rules whose name or regex contains the text; *Select All* and *Deselect All*
 check or uncheck what it shows, and the rules it hides keep their checks.
-*Show only this*, in the context menu of a rule or a group, checks only that
-rule, or only that group's rules, and unchecks every other, the hidden ones
-included; a double-click does the same, as the tool tip of every rule and group
-says. *Restore previous selection*, in the same menu, brings back the checks as
-they were before the last *Show only this*. When two rules name the same text,
-the one higher in the list wins.
+*Show only this* in the context menu of a rule or a group, or a double-click
+on it, checks only that rule or that group's rules, and *Restore previous
+selection* brings back the checks of before, as in the Filters tab (see
+[Filters Panel](#filters-panel)). When two rules name the same text, the one
+higher in the list wins.
 
 **Editing Naming Groups.** *Edit...* in the tab, or *Tools → Value
 Names...*, opens the *Value Names* dialog. On the left are the Naming Groups,
@@ -1216,7 +1223,8 @@ The table view renders the same highlighting as the main text view:
 
 Lines that do not match the detected format's regex are displayed in the
 **body** column with all other columns empty. This ensures no data is lost
-in the table view.
+in the table view. A Log Line longer than a million characters is not parsed
+and shows the same way.
 
 #### Exporting as CSV
 
@@ -1746,8 +1754,9 @@ opens the settings. Its tabs are *General*, *Search*,
 #### Session options
 
 *   Load last session -- if enabled, *logsquirl* will reopen files that were
-    opened when *logsquirl* was closed. View configuration, marked lines and
-    `follow` mode settings are restored for each file.
+    opened when *logsquirl* was closed. Each file gets back its view state as
+    a [session file](#session-files) keeps it: its searches, marked lines,
+    `follow` mode and the filters checked in the Filters Panel.
 *   Follow file on load -- if enabled, *logsquirl* will enter `follow` mode
     for for all new opened files.
 *   Minimize to tray -- if enabled, *logsquirl* will minimize to tray instead

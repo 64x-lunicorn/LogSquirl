@@ -90,19 +90,19 @@
   Team Folder line names Naming Groups beside Filter Groups and Highlighter
   Sets, *Understand* has a line for Value Names and one for the Table View's
   Sort Order and Column Layout, and *Search fast* one for Field Terms. (#988)
-- **The user guide describes what 26.12 changed**: *Show only this*,
-  *Restore previous selection* and the double-click of the sidebar's Filters
-  and Value Names tabs, the tabs' search that keeps the checks, *Add as
-  Predefined Filter...* of the Search Line with what the filter does not
-  keep, the Filter Group and Naming Group choice with the Team groups and new
-  groups, the previews of both dialogs, *Name this value...* on text values
-  and on values a rule captures already (*Name 4 in EsimState...*, *Rename
-  EsimState 9...*), the Value Names dialog's order and *New Name Table...*,
-  the converters' claim by content, plugin installs and Qt checks, and the
-  CSV export's apostrophe before formula characters. Settings are named as
-  the UI names them, the tabs of *Tools → Preferences...*, the search
-  settings on its *Search* tab, and a Session File holds a tab's Searches
-  and filter checks. (#989)
+- **The user guide describes what 26.12 changed**: it documents *Show only
+  this*, *Restore previous selection* and the double-click of the sidebar's
+  Filters and Value Names tabs, and *Add as Predefined Filter...* of the
+  Search Line with what the filter does not keep. Add as Predefined Filter
+  and Name This Value choose Team and new groups and preview the Log Line;
+  *Name this value...* names text values, and *Name 4 in EsimState...* and
+  *Rename EsimState 9...* name a further value. The Value Names dialog shows
+  the Name Tables first and offers *New Name Table...*. The guide also tells
+  how converters claim a file by its content, which plugins are installed and
+  loaded, and why the CSV export writes an apostrophe before formula
+  characters. It names the settings by the tabs of *Tools →
+  Preferences...*, the search settings on the *Search* tab, and says that a
+  Session File keeps a tab's Searches and filter checks. (#989)
 
 # v26.12.0-beta3 (2026-11-13)
 
