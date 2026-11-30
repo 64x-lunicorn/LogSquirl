@@ -709,8 +709,8 @@ SCENARIO( "The context menu of the Text View and the Filtered View offers Add as
             selectText( textView );
             const auto menu = ViewAccess::contextMenu( textView );
 
-            THEN( "the entry is offered at the top level with the selection's entries, enabled, "
-                  "the top level kept short" )
+            THEN( "the entry is offered at the top level with the rules made from the selection, "
+                  "enabled, the top level kept short" )
             {
                 const auto entries = entriesOf( *menu );
                 REQUIRE( entries.contains( AddAsPredefinedFilter ) );

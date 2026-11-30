@@ -210,6 +210,24 @@ SCENARIO( "The Filtered View offers Export as CSV only for a recognized Log Form
                     INFO( "unreachable: " << unreachable.join( ", " ).toStdString() );
                     REQUIRE( unreachable.isEmpty() );
                 }
+
+                THEN( "it groups the entries by intent in the blocks of the Text View, the "
+                      "scratchpad entries at the top (#994)" )
+                {
+                    const QList<QStringList> blocks = {
+                        { "&Copy this line", "Copy as shown", "Send to scratchpad",
+                          "Replace scratchpad" },
+                        { "&Replace search", "&Add to search", "&Exclude from search" },
+                        { "&Mark", "Color labels" },
+                        { "Add as Predefined Filter...", "Highlight this...",
+                          "Name this value..." },
+                        { "Highlighters" },
+                        { "More" },
+                    };
+                    REQUIRE( blocksOf( *menu ) == blocks );
+                    REQUIRE_FALSE( moreEntriesOf( *menu ).contains( "Send to scratchpad" ) );
+                    REQUIRE_FALSE( moreEntriesOf( *menu ).contains( "Replace scratchpad" ) );
+                }
             }
         }
 

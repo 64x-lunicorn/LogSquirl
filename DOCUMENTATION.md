@@ -241,22 +241,22 @@ It is possible to quickly jump to a specific line using `Ctrl+L` shortcut.
 #### The context menu of the lines
 
 Right-clicking the lines of the main view, the filtered view or the table view
-opens the same menu, sorted by how often its entries are used:
+opens the same menu, grouped by what you want to do, one block for each:
 
-- At the top, what you do with the selection: *Copy*, *Copy as shown* (in the
-  main and the filtered view), *Replace search*, *Add to search*, *Exclude from
-  search* (and, in the table view, *Search this value in* the column; in the
-  main and the filtered view, *Add as Predefined Filter...*), *Mark* and, in
-  the main and the filtered view, *Name this value...* (see
+- Take the selection elsewhere: *Copy*, *Copy as shown* (in the main and the
+  filtered view), *Send to scratchpad* and *Replace scratchpad*.
+- Search with it: *Replace search*, *Add to search*, *Exclude from search*
+  and, in the table view, *Search this value in* the column.
+- Label the lines: *Mark* and *Color labels*.
+- Make a lasting rule of it, in the main and the filtered view: *Add as
+  Predefined Filter...*, *Highlight this...* and *Name this value...* (see
   [Value Names](#value-names)).
-- Then the view's own entries: *Highlight this...* (in the main and the
-  filtered view), *Highlighters* and *Color labels*.
+- How the view looks: *Highlighters*.
 - **More** holds the rest: *Chart this value...* (in the main and the filtered
   view, see [Charting a number of a line](#charting-a-number-of-a-line)),
-  *Copy with line numbers*, the scratchpad entries,
-  *Find next* and *Find previous*, the search limits, *Set selection start* and
-  *Set selection end*, *Save selected to file*, *Save to file*, *Export as
-  CSV...* and *Save splitter position*.
+  *Copy with line numbers*, *Find next* and *Find previous*, the search
+  limits, *Set selection start* and *Set selection end*, *Save selected to
+  file*, *Save to file*, *Export as CSV...* and *Save splitter position*.
 - The entries plugins add come last, below a separator.
 
 #### Breadcrumbs
@@ -1560,8 +1560,8 @@ The Filters Panel can be toggled using the filter icon in the toolbar.
 Sometimes in log files there are text in base64 encoding, unformatted
 xml/json, etc. For such cases *logsquirl* provides Scratchpad tool. Text can
 be copied to this window and transformed to human-readable form.
-Use *More* in the context menu to either add data to the current scratchpad tab or 
-replace its content with selected text. There are shortcuts `Ctrl+Z` and `Ctrl+Shift+Z` for these actions.
+*Send to scratchpad* and *Replace scratchpad* in the context menu either add
+the selected text to the current scratchpad tab or replace its content with it. There are shortcuts `Ctrl+Z` and `Ctrl+Shift+Z` for these actions.
 
 New tabs can be opened in Scratchpad using the `Ctrl+N` hotkey.
 

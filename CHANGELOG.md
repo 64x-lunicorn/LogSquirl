@@ -62,6 +62,14 @@
   again while its group is on. The checks of single rules are removed from
   the settings at the first start; the checks of the groups are kept.
   (#993)
+- **The context menu of the lines is grouped by what you want to do**: in
+  the main view, the filtered view and the table view the entries come in
+  blocks, separated from each other: copying the selection and sending it to
+  the scratchpad, then the search entries, then *Mark* and *Color labels*,
+  then the rules made from the selection (*Add as Predefined Filter...*,
+  *Highlight this...*, *Name this value...*), then *Highlighters*, then
+  *More*. *Send to scratchpad* and *Replace scratchpad* moved from *More* to
+  the top level. (#994)
 
 ## Bug fixes
 
