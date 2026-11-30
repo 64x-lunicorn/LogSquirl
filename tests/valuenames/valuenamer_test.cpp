@@ -623,12 +623,12 @@ TEST_CASE( "A Naming Group checked all over is the same group, checked", "[value
     auto unchecked = bapGroup();
     unchecked.setEnabled( false );
 
-    const auto checked = unchecked.withEverythingChecked();
+    const auto checked = unchecked.withChecked();
 
     CHECK( checked.isEnabled() );
     CHECK( checked.sameAs( unchecked ) );
     CHECK( checked.id() == unchecked.id() );
-    CHECK( checked.withEverythingChecked() == checked );
+    CHECK( checked.withChecked() == checked );
 }
 
 TEST_CASE( "The value a Naming Rule captures in a range of a Log Line is found, named or not",

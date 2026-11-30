@@ -242,7 +242,8 @@ SCENARIO( "The rule checks stored before #993 are removed once, the group checks
                 auto expected = QStringList{ offKey, awayKey };
                 expected.sort();
                 REQUIRE( keys == expected );
-                REQUIRE( settings.value( "ValueNamesChecks/version" ).toInt() == 2 );
+                // A release before #993 still reads the group checks.
+                REQUIRE( settings.value( "ValueNamesChecks/version" ).toInt() == 1 );
             }
         }
     }

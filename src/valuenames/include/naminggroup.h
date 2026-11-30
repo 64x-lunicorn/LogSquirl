@@ -99,7 +99,7 @@ public:
     NamingGroup withId( const QString& id ) const;
 
     // A copy of this group, checked, as everything new is.
-    NamingGroup withEverythingChecked() const;
+    NamingGroup withChecked() const;
 
     QString name() const
     {

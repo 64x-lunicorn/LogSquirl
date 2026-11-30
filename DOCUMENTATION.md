@@ -969,7 +969,7 @@ selected group, in the order they are filled in:
   it, the whole match's moves to the first capture group added, and that of a
   group removed goes. A rule's name is unique in its group.
 - **Preview**: paste a sample Log Line and see it as the group shows it, with
-  all its rules, checked or not. Below it the dialog warns of what is wrong: a regex or key
+  all its rules, whether the group is checked or not. Below it the dialog warns of what is wrong: a regex or key
   that is not valid, a key already in an earlier row (that row is never used),
   a name using a key group the key does not have, a capture group given a
   table its regex or its group does not have, a line break in a template or a

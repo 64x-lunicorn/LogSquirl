@@ -128,8 +128,9 @@ public:
 
 private:
     static constexpr int ValueNamesCollection_VERSION = 1;
-    // 2: the checks of groups only (#993); 1 held those of rules too.
-    static constexpr int ValueNamesChecks_VERSION = 2;
+    // Still 1 after #993, which stores the same group keys and drops the
+    // rule keys: a release before it reads the group checks all the same.
+    static constexpr int ValueNamesChecks_VERSION = 1;
 
     void saveChecksToStorage( QSettings& settings ) const;
     // Sets the checks of the groups from uncheckedKeys_.

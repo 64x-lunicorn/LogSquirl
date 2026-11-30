@@ -394,10 +394,11 @@ key's capture groups as `{1}`, `{2}`, … A value no row matches stays as it is.
 
 **Naming Group**:
 A named group of Naming Rules and the Name Tables they use; the unit that is enabled, exported
-and shared. It is checked as a whole, one check in the sidebar's Value Names tab. A rule only uses the Name Tables of its own group. The Group Exchange hands it on
+and shared. It is checked as a whole, one check in the sidebar's Value Names
+tab. A rule only uses the Name Tables of its own group. The Group Exchange hands it on
 as `<name>_valuenames.conf` with the same conflict answers as a Filter Group; the file names
 its kind (`kind=valuenames`), and only a file that does is read as a Naming Group, while a
-file with a kind entry is never read as a Filter Group or Highlighter Set. Its checks stay
+file with a kind entry is never read as a Filter Group or Highlighter Set. Its check stays
 with the user.
 
 **Named Value**:

@@ -62,7 +62,7 @@ NamingGroup NamingGroup::withId( const QString& id ) const
     return copy;
 }
 
-NamingGroup NamingGroup::withEverythingChecked() const
+NamingGroup NamingGroup::withChecked() const
 {
     auto copy = *this;
     copy.enabled_ = true;

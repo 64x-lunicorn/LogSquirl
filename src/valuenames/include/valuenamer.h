@@ -184,8 +184,8 @@ struct Problem {
         // A rule gives a capture group a second table, by number and by name
         // or twice: only the first is used. detail: the group as given.
         DuplicateCaptureGroup,
-        // A rule has the name of a rule before it in the group; the name is
-        // what the rule's check is kept by. detail: the name.
+        // A rule has the name of a rule before it in the group; the warnings
+        // tell the rules apart by their names. detail: the name.
         DuplicateRuleName,
         // A rule's template holds a line break or control character, shown
         // as a space. detail: the template.
