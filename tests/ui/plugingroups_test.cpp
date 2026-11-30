@@ -215,9 +215,13 @@ QStringList filterPanelGroups( const MainWindow& window )
     REQUIRE( panel != nullptr );
     auto* tree = panel->findChild<QTreeWidget*>();
     REQUIRE( tree != nullptr );
+    // The groups are under the sections of the tab (#998).
     QStringList names;
-    for ( int i = 0; i < tree->topLevelItemCount(); ++i ) {
-        names.append( tree->topLevelItem( i )->text( 0 ) );
+    for ( int s = 0; s < tree->topLevelItemCount(); ++s ) {
+        const auto* section = tree->topLevelItem( s );
+        for ( int g = 0; g < section->childCount(); ++g ) {
+            names.append( section->child( g )->text( 0 ) );
+        }
     }
     return names;
 }
@@ -350,13 +354,10 @@ SCENARIO( "A plugin's Predefined Filters and Highlighter Sets are offered while 
         {
             auto* panel = window->findChild<FiltersPanel*>();
             auto* tree = panel->findChild<QTreeWidget*>();
-            QTreeWidgetItem* group = nullptr;
-            for ( int i = 0; i < tree->topLevelItemCount(); ++i ) {
-                if ( tree->topLevelItem( i )->text( 0 ) == CrashesShown ) {
-                    group = tree->topLevelItem( i );
-                }
-            }
-            REQUIRE( group != nullptr );
+            const auto found
+                = tree->findItems( CrashesShown, Qt::MatchExactly | Qt::MatchRecursive );
+            REQUIRE( found.size() == 1 );
+            auto* group = found.first();
             REQUIRE( group->childCount() == 1 );
             QSignalSpy changed( panel, &FiltersPanel::filtersChanged );
             group->child( 0 )->setCheckState( 0, Qt::Checked );

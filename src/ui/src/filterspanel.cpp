@@ -20,6 +20,7 @@
 #include "filterspanel.h"
 
 #include "containers.h"
+#include "grouplist.h"
 
 // The key of a filter's check: "groupId/filterName".
 static QString checkKey( const QString& groupId, const QString& filterName )
@@ -53,7 +54,7 @@ void FiltersPanel::refreshFilters()
     }
     allFilterSets_.append( teamFilterSets_ );
     rebuildFilterIndex();
-    setGroups( shownGroups() );
+    setSections( shownSections() );
 
     // The Search of the tab in front hears of its checked filters only when
     // one of them has changed or gone, never with none checked (#897). A
@@ -84,7 +85,7 @@ QHash<QString, PredefinedFilter> FiltersPanel::checkedFilters() const
 void FiltersPanel::showChecks( const QStringList& keys )
 {
     checkedFilterKeys_ = QSet<QString>( keys.cbegin(), keys.cend() );
-    setGroups( shownGroups() );
+    setSections( shownSections() );
     // What Restore previous selection brought back was of the tab shown before.
     forgetPreviousSelection();
 }
@@ -102,36 +103,57 @@ void FiltersPanel::setTeamGroups( const QList<PredefinedFilterSet>& groups )
     refreshFilters();
 }
 
-QList<SidebarTab::Group> FiltersPanel::shownGroups() const
+QList<SidebarTab::Section> FiltersPanel::shownSections() const
 {
-    QList<SidebarTab::Group> groups;
-    groups.reserve( allFilterSets_.size() );
+    using logsquirl::groupexchange::GroupKind;
+    using Kind = SidebarTab::Group::Kind;
 
-    // The plugins' groups come after the user's own, and the Team groups last.
-    const auto firstTeamGroup = allFilterSets_.size() - teamFilterSets_.size();
-    const auto firstPluginGroup = firstTeamGroup - pluginFilterGroups_.size();
-    for ( qsizetype index = 0; index < allFilterSets_.size(); ++index ) {
-        const auto& set = allFilterSets_[ index ];
-        SidebarTab::Group group;
-        group.name = set.name();
-        if ( index >= firstPluginGroup && index < firstTeamGroup ) {
-            group.kind = SidebarTab::Group::Kind::Plugin;
-            group.pluginName = pluginFilterGroups_[ index - firstPluginGroup ].pluginName;
-        }
-        else if ( index >= firstTeamGroup ) {
-            group.kind = SidebarTab::Group::Kind::Team;
-        }
-        // A Filter Group without filters is no check of its own: no key.
-        for ( const auto& filter : set.filters() ) {
-            const auto key = checkKey( set.id(), filter.name );
-            group.entries.append( { .key = key,
-                                    .name = filter.name,
-                                    .pattern = filter.pattern,
-                                    .checked = checkedFilterKeys_.contains( key ) } );
-        }
-        groups.append( std::move( group ) );
+    // allFilterSets_ holds the user's own groups, the plugins' and the Team
+    // groups, in that order; the sections are those of the dialog: My, Team,
+    // Plugin (#998).
+    const auto ownCount
+        = allFilterSets_.size() - pluginFilterGroups_.size() - teamFilterSets_.size();
+    const auto titled = []( GroupList::Section section ) {
+        return SidebarTab::Section{ .title
+                                    = GroupList::sectionTitle( GroupKind::Filter, section ) };
+    };
+
+    auto own = titled( GroupList::Section::Own );
+    for ( qsizetype index = 0; index < ownCount; ++index ) {
+        own.groups.append( shownGroup( allFilterSets_[ index ] ) );
     }
-    return groups;
+
+    auto team = titled( GroupList::Section::Team );
+    for ( const auto& set : teamFilterSets_ ) {
+        auto group = shownGroup( set );
+        group.kind = Kind::Team;
+        team.groups.append( std::move( group ) );
+    }
+
+    auto plugin = titled( GroupList::Section::Plugin );
+    for ( const auto& pluginGroup : pluginFilterGroups_ ) {
+        auto group = shownGroup( pluginGroup.group );
+        group.kind = Kind::Plugin;
+        group.pluginName = pluginGroup.pluginName;
+        plugin.groups.append( std::move( group ) );
+    }
+
+    return { std::move( own ), std::move( team ), std::move( plugin ) };
+}
+
+SidebarTab::Group FiltersPanel::shownGroup( const PredefinedFilterSet& set ) const
+{
+    SidebarTab::Group group;
+    group.name = set.name();
+    // A Filter Group without filters is no check of its own: no key.
+    for ( const auto& filter : set.filters() ) {
+        const auto key = checkKey( set.id(), filter.name );
+        group.entries.append( { .key = key,
+                                .name = filter.name,
+                                .pattern = filter.pattern,
+                                .checked = checkedFilterKeys_.contains( key ) } );
+    }
+    return group;
 }
 
 void FiltersPanel::rebuildFilterIndex()

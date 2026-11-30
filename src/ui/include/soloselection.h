@@ -42,6 +42,9 @@ class QTreeWidgetItem;
 // brings back. A double-click and the context menu's "Show only this" both
 // end in showOnly().
 //
+// The groups may be held under headings, such as the Filters tab's sections
+// (#998): a heading is no unit, and showOnly() of a heading does nothing.
+//
 // The checks are remembered by their unit keys, so that they outlive the
 // tree being built again. A unit not there at the time of the last
 // showOnly() keeps its check on restore().
@@ -55,11 +58,14 @@ public:
     // The key of the unit an item is, empty when the item is no unit: a group
     // with items under it.
     using UnitKey = std::function<QString( const QTreeWidgetItem* )>;
+    // Whether an item is a heading over groups; none is when not given.
+    using IsHeading = std::function<bool( const QTreeWidgetItem* )>;
 
-    SoloSelection( QTreeWidget* tree, UnitKey unitKey );
+    SoloSelection( QTreeWidget* tree, UnitKey unitKey, IsHeading isHeading = {} );
 
     // Checks the units of `item` and unchecks every other one; remembers the
-    // checks from before, those of the last showOnly().
+    // checks from before, those of the last showOnly(). Does nothing for a
+    // heading.
     void showOnly( QTreeWidgetItem* item );
 
     // Whether showOnly() left checks restore() can bring back.
@@ -73,8 +79,8 @@ public:
     void forget();
 
     // The context menu for `item`, which is nullptr off the items: "Show only
-    // this" for an item, and "Restore previous selection", enabled while
-    // canRestore().
+    // this" for an item, disabled for a heading, and "Restore previous
+    // selection", enabled while canRestore().
     std::unique_ptr<QMenu> contextMenu( QTreeWidgetItem* item );
 
     // The tool tip line that names the double-click.
@@ -88,12 +94,14 @@ Q_SIGNALS:
     void checksChanged();
 
 private:
-    // Calls `visit` with every unit of the tree and its key.
+    // Calls `visit` with every unit of the tree and its key, at any depth.
     void forEachUnit( const std::function<void( QTreeWidgetItem*, const QString& )>& visit ) const;
+    bool isHeading( const QTreeWidgetItem* item ) const;
     void showContextMenu( const QPoint& position );
 
     QTreeWidget* tree_;
     UnitKey unitKey_;
+    IsHeading isHeading_;
     // Unit key to whether it was checked, before the last showOnly().
     QHash<QString, bool> checksBefore_;
     bool canRestore_ = false;

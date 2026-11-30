@@ -263,20 +263,17 @@ QTreeWidgetItem* GroupList::sectionItem( Section section, bool create )
         return nullptr;
     }
 
-    const auto texts = textsOf( kind_ );
     auto* item = new QTreeWidgetItem;
     item->setData( 0, SectionRole, static_cast<int>( section ) );
+    item->setText( 0, sectionTitle( kind_, section ) );
     switch ( section ) {
     case Section::Own:
-        item->setText( 0, texts.ownSection );
         break;
     case Section::Team:
-        item->setText( 0, texts.teamSection );
         item->setToolTip(
             0, tr( "Shared through the Team Folder: they change when the team changes them." ) );
         break;
     case Section::Plugin:
-        item->setText( 0, texts.pluginSection );
         item->setToolTip( 0, tr( "Shipped by the enabled plugins: read-only, and gone when the "
                                  "plugin is disabled." ) );
         break;
@@ -290,6 +287,20 @@ QTreeWidgetItem* GroupList::sectionItem( Section section, bool create )
     tree_->insertTopLevelItem( place, item );
     item->setExpanded( true );
     return item;
+}
+
+QString GroupList::sectionTitle( GroupKind kind, Section section )
+{
+    const auto texts = textsOf( kind );
+    switch ( section ) {
+    case Section::Own:
+        return texts.ownSection;
+    case Section::Team:
+        return texts.teamSection;
+    case Section::Plugin:
+        return texts.pluginSection;
+    }
+    return {};
 }
 
 bool GroupList::hasSection( Section section ) const

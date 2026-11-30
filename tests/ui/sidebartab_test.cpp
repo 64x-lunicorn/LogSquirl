@@ -18,13 +18,16 @@
  */
 
 // The SidebarTab the sidebar's Filters tab is built on, as the Value Names
-// tab was until #997 (#923): what it does with the groups and checks a tab hands it.
+// tab was until #997 (#923): what it does with the sections, groups and checks
+// a tab hands it (#998).
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <QAction>
 #include <QCoreApplication>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMenu>
 #include <QMetaObject>
 #include <QPushButton>
 #include <QSignalSpy>
@@ -42,12 +45,14 @@ namespace {
 
 using Entry = SidebarTab::Entry;
 using Group = SidebarTab::Group;
+using Section = SidebarTab::Section;
 
-// Own with the entries "Error — ERROR" (checked) and "WARN"; the plugin's
-// Crashes with "FATAL"; the Team's Shared with "Debug — DEBUG" (checked);
-// Empty without entries and no check; Alone without entries, a check of its
-// own.
-QList<Group> someGroups()
+// The section "Mine" with Own, holding the entries "Error — ERROR" (checked)
+// and "WARN", Empty without entries and no check, and Alone without entries,
+// a check of its own; the section "Theirs" with the Team's Shared, holding
+// "Debug — DEBUG" (checked); the section "Shipped" with the plugin's Crashes,
+// holding "FATAL".
+QList<Section> someSections()
 {
     Group own{ .name = QStringLiteral( "Own" ) };
     own.entries = { { .key = QStringLiteral( "own/Error" ),
@@ -73,7 +78,9 @@ QList<Group> someGroups()
     const Group empty{ .name = QStringLiteral( "Empty" ) };
     const Group alone{ .name = QStringLiteral( "Alone" ), .key = QStringLiteral( "alone" ) };
 
-    return { own, plugin, team, empty, alone };
+    return { { .title = QStringLiteral( "Mine" ), .groups = { own, empty, alone } },
+             { .title = QStringLiteral( "Theirs" ), .groups = { team } },
+             { .title = QStringLiteral( "Shipped" ), .groups = { plugin } } };
 }
 
 QTreeWidget* treeOf( SidebarTab& tab )
@@ -83,9 +90,17 @@ QTreeWidget* treeOf( SidebarTab& tab )
     return tree;
 }
 
-QTreeWidgetItem* topLevel( SidebarTab& tab, int index )
+QTreeWidgetItem* sectionItem( SidebarTab& tab, int index )
 {
     auto* item = treeOf( tab )->topLevelItem( index );
+    REQUIRE( item != nullptr );
+    return item;
+}
+
+// The group at index of the section at section.
+QTreeWidgetItem* groupItem( SidebarTab& tab, int section, int index )
+{
+    auto* item = sectionItem( tab, section )->child( index );
     REQUIRE( item != nullptr );
     return item;
 }
@@ -101,22 +116,26 @@ QPushButton* button( SidebarTab& tab, const QString& text )
     return nullptr;
 }
 
-// The texts of the groups and entries shown, in tree order.
+// The texts of the item and the items under it that are shown, in tree
+// order.
+void appendShownTexts( const QTreeWidgetItem* item, QStringList& texts )
+{
+    if ( item->isHidden() ) {
+        return;
+    }
+    texts.append( item->text( 0 ) );
+    for ( int c = 0; c < item->childCount(); ++c ) {
+        appendShownTexts( item->child( c ), texts );
+    }
+}
+
+// The texts of the sections, groups and entries shown, in tree order.
 QStringList shownTexts( SidebarTab& tab )
 {
     QStringList texts;
     auto* tree = treeOf( tab );
-    for ( int g = 0; g < tree->topLevelItemCount(); ++g ) {
-        const auto* group = tree->topLevelItem( g );
-        if ( group->isHidden() ) {
-            continue;
-        }
-        texts.append( group->text( 0 ) );
-        for ( int e = 0; e < group->childCount(); ++e ) {
-            if ( !group->child( e )->isHidden() ) {
-                texts.append( group->child( e )->text( 0 ) );
-            }
-        }
+    for ( int s = 0; s < tree->topLevelItemCount(); ++s ) {
+        appendShownTexts( tree->topLevelItem( s ), texts );
     }
     return texts;
 }
@@ -134,7 +153,7 @@ const QString Dash = QStringLiteral( "  —  " );
 SCENARIO( "A sidebar tab shows the groups and entries a tab hands it", "[ui][sidebartab]" )
 {
     SidebarTab tab( QStringLiteral( "Search things..." ) );
-    tab.setGroups( someGroups() );
+    tab.setSections( someSections() );
 
     THEN( "the search field shows the tab's placeholder, and the buttons are there" )
     {
@@ -144,38 +163,94 @@ SCENARIO( "A sidebar tab shows the groups and entries a tab hands it", "[ui][sid
         button( tab, QStringLiteral( "Edit..." ) );
     }
 
-    THEN( "an entry shows its name and pattern, or its pattern alone, and the groups their "
-          "Source or (Team)" )
+    THEN( "the sections hold their groups, in the order handed over; an entry shows its name "
+          "and pattern, or its pattern alone, a plugin's group its Source, and a Team group "
+          "its name alone" )
     {
+        REQUIRE( treeOf( tab )->topLevelItemCount() == 3 );
         REQUIRE( shownTexts( tab )
-                 == QStringList{ "Own", "Error" + Dash + "ERROR", "WARN",
-                                 pluginGroupShownName( "Crashes", "Android" ), "FATAL",
-                                 "Shared (Team)", "Debug" + Dash + "DEBUG", "Empty", "Alone" } );
+                 == QStringList{ "Mine", "Own", "Error" + Dash + "ERROR", "WARN", "Empty", "Alone",
+                                 "Theirs", "Shared", "Debug" + Dash + "DEBUG", "Shipped",
+                                 pluginGroupShownName( "Crashes", "Android" ), "FATAL" } );
     }
 
     THEN( "the tool tips name the pattern, the Source or the Team, and the double-click" )
     {
         const auto hint = SoloSelection::doubleClickHint();
-        REQUIRE( topLevel( tab, 0 )->toolTip( 0 ) == hint );
-        REQUIRE( topLevel( tab, 0 )->child( 0 )->toolTip( 0 )
+        REQUIRE( groupItem( tab, 0, 0 )->toolTip( 0 ) == hint );
+        REQUIRE( groupItem( tab, 0, 0 )->child( 0 )->toolTip( 0 )
                  == SoloSelection::toolTipWithHint( "ERROR" ) );
-        REQUIRE( topLevel( tab, 1 )->toolTip( 0 ).contains( "Android" ) );
-        REQUIRE( topLevel( tab, 1 )->toolTip( 0 ).contains( hint ) );
-        REQUIRE( topLevel( tab, 2 )->toolTip( 0 ).contains( "Team Folder" ) );
-        REQUIRE( topLevel( tab, 2 )->toolTip( 0 ).contains( hint ) );
+        REQUIRE( groupItem( tab, 1, 0 )->toolTip( 0 ).contains( "Team Folder" ) );
+        REQUIRE( groupItem( tab, 1, 0 )->toolTip( 0 ).contains( hint ) );
+        REQUIRE( groupItem( tab, 2, 0 )->toolTip( 0 ).contains( "Android" ) );
+        REQUIRE( groupItem( tab, 2, 0 )->toolTip( 0 ).contains( hint ) );
     }
 
     THEN( "the checks are those handed over; a group without entries has one only with a key" )
     {
         REQUIRE( tab.checkedKeys() == QStringList{ "own/Error", "shared/Debug" } );
-        REQUIRE( tab.uncheckedKeys() == QStringList{ "own/WARN", "crashes/FATAL", "alone" } );
-        REQUIRE( topLevel( tab, 3 )->data( 0, Qt::CheckStateRole ).isNull() );
-        REQUIRE( topLevel( tab, 4 )->checkState( 0 ) == Qt::Unchecked );
+        REQUIRE( tab.uncheckedKeys() == QStringList{ "own/WARN", "alone", "crashes/FATAL" } );
+        REQUIRE( groupItem( tab, 0, 1 )->data( 0, Qt::CheckStateRole ).isNull() );
+        REQUIRE( groupItem( tab, 0, 2 )->checkState( 0 ) == Qt::Unchecked );
     }
 
-    THEN( "the groups with entries are expanded" )
+    THEN( "a section is a heading: no check, not checkable, and not selectable" )
     {
-        REQUIRE( topLevel( tab, 0 )->isExpanded() );
+        for ( int s = 0; s < 3; ++s ) {
+            const auto* section = sectionItem( tab, s );
+            REQUIRE( section->data( 0, Qt::CheckStateRole ).isNull() );
+            REQUIRE_FALSE( section->flags().testFlag( Qt::ItemIsUserCheckable ) );
+            REQUIRE_FALSE( section->flags().testFlag( Qt::ItemIsAutoTristate ) );
+            REQUIRE_FALSE( section->flags().testFlag( Qt::ItemIsSelectable ) );
+            REQUIRE( section->flags().testFlag( Qt::ItemIsEnabled ) );
+        }
+    }
+
+    THEN( "the sections and the groups with entries are expanded" )
+    {
+        REQUIRE( sectionItem( tab, 0 )->isExpanded() );
+        REQUIRE( groupItem( tab, 0, 0 )->isExpanded() );
+    }
+
+    WHEN( "a section is collapsed and the sections are set again" )
+    {
+        sectionItem( tab, 1 )->setExpanded( false );
+        tab.setSections( someSections() );
+
+        THEN( "it stays collapsed, and the others expanded" )
+        {
+            REQUIRE_FALSE( sectionItem( tab, 1 )->isExpanded() );
+            REQUIRE( sectionItem( tab, 0 )->isExpanded() );
+            REQUIRE( sectionItem( tab, 2 )->isExpanded() );
+        }
+    }
+
+    WHEN( "a section is collapsed and expanded" )
+    {
+        sectionItem( tab, 1 )->setExpanded( false );
+        REQUIRE_FALSE( sectionItem( tab, 1 )->isExpanded() );
+        sectionItem( tab, 1 )->setExpanded( true );
+
+        THEN( "it shows its groups again" )
+        {
+            REQUIRE( sectionItem( tab, 1 )->isExpanded() );
+            REQUIRE( shownTexts( tab ).contains( "Shared" ) );
+        }
+    }
+}
+
+SCENARIO( "A sidebar tab shows no section without groups", "[ui][sidebartab]" )
+{
+    SidebarTab tab( QStringLiteral( "Search..." ) );
+    auto sections = someSections();
+    sections[ 1 ].groups.clear();
+    sections[ 2 ].groups.clear();
+    tab.setSections( sections );
+
+    THEN( "only the section with groups is there" )
+    {
+        REQUIRE( treeOf( tab )->topLevelItemCount() == 1 );
+        REQUIRE( sectionItem( tab, 0 )->text( 0 ) == "Mine" );
     }
 }
 
@@ -183,7 +258,7 @@ SCENARIO( "A sidebar tab tells the tab of the checks the user changes", "[ui][si
 {
     SidebarTab tab( QStringLiteral( "Search..." ) );
     QSignalSpy changed( &tab, &SidebarTab::checksChanged );
-    tab.setGroups( someGroups() );
+    tab.setSections( someSections() );
     QCoreApplication::processEvents();
 
     THEN( "setting the groups is no change of the user's" )
@@ -193,7 +268,7 @@ SCENARIO( "A sidebar tab tells the tab of the checks the user changes", "[ui][si
 
     WHEN( "a group's check is clicked" )
     {
-        topLevel( tab, 0 )->setCheckState( 0, Qt::Checked );
+        groupItem( tab, 0, 0 )->setCheckState( 0, Qt::Checked );
         QCoreApplication::processEvents();
 
         THEN( "all its entries are checked, and the tab is told once" )
@@ -203,10 +278,28 @@ SCENARIO( "A sidebar tab tells the tab of the checks the user changes", "[ui][si
         }
     }
 
+    WHEN( "every group of a section is checked" )
+    {
+        groupItem( tab, 0, 0 )->setCheckState( 0, Qt::Checked );
+        groupItem( tab, 0, 2 )->setCheckState( 0, Qt::Checked );
+        groupItem( tab, 2, 0 )->setCheckState( 0, Qt::Checked );
+        QCoreApplication::processEvents();
+
+        THEN( "their sections still have no check" )
+        {
+            REQUIRE( tab.checkedKeys()
+                     == QStringList{ "own/Error", "own/WARN", "alone", "shared/Debug",
+                                     "crashes/FATAL" } );
+            for ( int s = 0; s < 3; ++s ) {
+                REQUIRE( sectionItem( tab, s )->data( 0, Qt::CheckStateRole ).isNull() );
+            }
+        }
+    }
+
     WHEN( "the groups are set again while a click is not yet told" )
     {
-        topLevel( tab, 0 )->child( 1 )->setCheckState( 0, Qt::Checked );
-        tab.setGroups( someGroups() );
+        groupItem( tab, 0, 0 )->child( 1 )->setCheckState( 0, Qt::Checked );
+        tab.setSections( someSections() );
         QCoreApplication::processEvents();
 
         THEN( "the groups set overtake it" )
@@ -233,7 +326,7 @@ SCENARIO( "The search of a sidebar tab hides entries and keeps their checks",
           "[ui][sidebartab][search]" )
 {
     SidebarTab tab( QStringLiteral( "Search..." ) );
-    tab.setGroups( someGroups() );
+    tab.setSections( someSections() );
     QSignalSpy changed( &tab, &SidebarTab::checksChanged );
     QSignalSpy searched( &tab, &SidebarTab::searchChanged );
     auto* search = tab.findChild<QLineEdit*>();
@@ -242,10 +335,10 @@ SCENARIO( "The search of a sidebar tab hides entries and keeps their checks",
     {
         search->setText( QStringLiteral( "debug" ) );
 
-        THEN( "only that entry and its group show, and every check stays" )
+        THEN( "only that entry, its group and its section show, and every check stays" )
         {
             REQUIRE( shownTexts( tab )
-                     == QStringList{ "Shared (Team)", "Debug" + Dash + "DEBUG" } );
+                     == QStringList{ "Theirs", "Shared", "Debug" + Dash + "DEBUG" } );
             REQUIRE( tab.checkedKeys() == QStringList{ "own/Error", "shared/Debug" } );
             REQUIRE( searched.count() == 1 );
             REQUIRE( changed.isEmpty() );
@@ -260,7 +353,7 @@ SCENARIO( "The search of a sidebar tab hides entries and keeps their checks",
             {
                 REQUIRE( changed.count() == 1 );
                 REQUIRE( tab.checkedKeys() == QStringList{ "own/Error" } );
-                REQUIRE( shownTexts( tab ).size() == 9 );
+                REQUIRE( shownTexts( tab ).size() == 12 );
             }
         }
     }
@@ -271,7 +364,8 @@ SCENARIO( "The search of a sidebar tab hides entries and keeps their checks",
 
         THEN( "the group shows with all its entries" )
         {
-            REQUIRE( shownTexts( tab ) == QStringList{ "Own", "Error" + Dash + "ERROR", "WARN" } );
+            REQUIRE( shownTexts( tab )
+                     == QStringList{ "Mine", "Own", "Error" + Dash + "ERROR", "WARN" } );
         }
 
         AND_WHEN( "Select All is clicked" )
@@ -306,19 +400,67 @@ SCENARIO( "The search of a sidebar tab hides entries and keeps their checks",
 
         THEN( "Select All checks it" )
         {
-            REQUIRE( tab.checkedKeys() == QStringList{ "own/Error", "shared/Debug", "alone" } );
+            REQUIRE( tab.checkedKeys() == QStringList{ "own/Error", "alone", "shared/Debug" } );
+        }
+    }
+
+    WHEN( "the search matches a section's title only" )
+    {
+        search->setText( QStringLiteral( "theirs" ) );
+
+        THEN( "nothing shows: a section is no group" )
+        {
+            REQUIRE( shownTexts( tab ).isEmpty() );
+        }
+
+        AND_WHEN( "Select All is clicked" )
+        {
+            button( tab, QStringLiteral( "Select All" ) )->click();
+
+            THEN( "no check changes" )
+            {
+                REQUIRE( tab.checkedKeys() == QStringList{ "own/Error", "shared/Debug" } );
+            }
+        }
+    }
+
+    WHEN( "the search is cleared again" )
+    {
+        search->setText( QStringLiteral( "fatal" ) );
+        search->clear();
+
+        THEN( "every section shows again" )
+        {
+            REQUIRE( shownTexts( tab ).size() == 12 );
+        }
+    }
+
+    WHEN( "Select All is clicked while the search shows entries of two sections" )
+    {
+        search->setText( QStringLiteral( "a" ) );
+        button( tab, QStringLiteral( "Select All" ) )->click();
+        search->clear();
+
+        THEN( "the entries shown in all sections are checked" )
+        {
+            // "a": WARN, Alone, Shared (by its name, all its entries),
+            // FATAL; not Error.
+            REQUIRE( tab.checkedKeys()
+                     == QStringList{ "own/Error", "own/WARN", "alone", "shared/Debug",
+                                     "crashes/FATAL" } );
         }
     }
 
     WHEN( "the groups are set again while searching" )
     {
         search->setText( QStringLiteral( "fatal" ) );
-        tab.setGroups( someGroups() );
+        tab.setSections( someSections() );
 
         THEN( "the search applies to them" )
         {
             REQUIRE( shownTexts( tab )
-                     == QStringList{ pluginGroupShownName( "Crashes", "Android" ), "FATAL" } );
+                     == QStringList{ "Shipped", pluginGroupShownName( "Crashes", "Android" ),
+                                     "FATAL" } );
         }
     }
 }
@@ -327,14 +469,14 @@ SCENARIO( "A sidebar tab shows only one entry or group and restores the checks",
           "[ui][sidebartab][soloselection]" )
 {
     SidebarTab tab( QStringLiteral( "Search..." ) );
-    tab.setGroups( someGroups() );
+    tab.setSections( someSections() );
     QSignalSpy changed( &tab, &SidebarTab::checksChanged );
     auto* solo = tab.findChild<SoloSelection*>();
     REQUIRE( solo != nullptr );
 
     WHEN( "an entry is double-clicked" )
     {
-        doubleClick( tab, topLevel( tab, 1 )->child( 0 ) );
+        doubleClick( tab, groupItem( tab, 2, 0 )->child( 0 ) );
 
         THEN( "only it is checked, and the tab is told at once" )
         {
@@ -358,7 +500,7 @@ SCENARIO( "A sidebar tab shows only one entry or group and restores the checks",
     WHEN( "a group is double-clicked while the search hides some of the checked entries" )
     {
         tab.findChild<QLineEdit*>()->setText( QStringLiteral( "warn" ) );
-        doubleClick( tab, topLevel( tab, 0 ) );
+        doubleClick( tab, groupItem( tab, 0, 0 ) );
 
         THEN( "all its entries, and nothing else, are checked" )
         {
@@ -368,11 +510,58 @@ SCENARIO( "A sidebar tab shows only one entry or group and restores the checks",
 
     WHEN( "a group without entries that is a check of its own is double-clicked" )
     {
-        doubleClick( tab, topLevel( tab, 4 ) );
+        doubleClick( tab, groupItem( tab, 0, 2 ) );
 
         THEN( "only it is checked" )
         {
             REQUIRE( tab.checkedKeys() == QStringList{ "alone" } );
+        }
+    }
+}
+
+SCENARIO( "A sidebar tab's section is no check to show alone", "[ui][sidebartab][soloselection]" )
+{
+    SidebarTab tab( QStringLiteral( "Search..." ) );
+    tab.setSections( someSections() );
+    QSignalSpy changed( &tab, &SidebarTab::checksChanged );
+    QSignalSpy searched( &tab, &SidebarTab::searchChanged );
+    auto* solo = tab.findChild<SoloSelection*>();
+    REQUIRE( solo != nullptr );
+
+    WHEN( "a section is double-clicked" )
+    {
+        doubleClick( tab, sectionItem( tab, 0 ) );
+
+        THEN( "no check changes, the tab is told nothing, and there is nothing to restore" )
+        {
+            REQUIRE( tab.checkedKeys() == QStringList{ "own/Error", "shared/Debug" } );
+            REQUIRE( changed.isEmpty() );
+            REQUIRE( searched.isEmpty() );
+            REQUIRE_FALSE( solo->canRestore() );
+        }
+    }
+
+    WHEN( "the context menu of a section is opened" )
+    {
+        const auto menu = solo->contextMenu( sectionItem( tab, 1 ) );
+
+        THEN( "Show only this is there but disabled" )
+        {
+            const auto actions = menu->actions();
+            REQUIRE( actions.size() == 2 );
+            REQUIRE( actions.at( 0 )->text() == "Show only this" );
+            REQUIRE_FALSE( actions.at( 0 )->isEnabled() );
+        }
+
+        AND_WHEN( "it is triggered all the same" )
+        {
+            menu->actions().at( 0 )->trigger();
+
+            THEN( "no check changes" )
+            {
+                REQUIRE( tab.checkedKeys() == QStringList{ "own/Error", "shared/Debug" } );
+                REQUIRE( changed.isEmpty() );
+            }
         }
     }
 }
@@ -385,7 +574,7 @@ SCENARIO( "A sidebar tab shows its empty hint while it has no groups", "[ui][sid
 
     GIVEN( "no hint" )
     {
-        tab.setGroups( {} );
+        tab.setSections( {} );
 
         THEN( "none shows" )
         {
@@ -401,9 +590,9 @@ SCENARIO( "A sidebar tab shows its empty hint while it has no groups", "[ui][sid
         {
             REQUIRE_FALSE( hint->isHidden() );
             REQUIRE( hint->text() == "Nothing yet" );
-            tab.setGroups( someGroups() );
+            tab.setSections( someSections() );
             REQUIRE( hint->isHidden() );
-            tab.setGroups( {} );
+            tab.setSections( {} );
             REQUIRE_FALSE( hint->isHidden() );
         }
     }
@@ -415,21 +604,21 @@ SCENARIO( "A sidebar tab's rows are as tall whenever its groups were set",
     // #924: the Value Names tab (gone since #997), filled before the window placed it in the
     // sidebar, showed its entries without the rows' padding of the Theme.
     Theme::apply( Theme::defaultTheme() );
-    const auto groups = someGroups();
+    const auto sections = someSections();
 
     // The heights of the rows of the tab placed behind another in a tab
     // widget, then brought to the front; its groups set before it was placed
     // or after.
-    const auto rowHeights = [ &groups ]( bool setBeforePlaced ) {
+    const auto rowHeights = [ &sections ]( bool setBeforePlaced ) {
         auto* tab = new SidebarTab( QStringLiteral( "Search..." ) );
         if ( setBeforePlaced ) {
-            tab->setGroups( groups );
+            tab->setSections( sections );
         }
         QTabWidget tabs;
         tabs.addTab( new SidebarTab( QStringLiteral( "Search..." ) ), QStringLiteral( "front" ) );
         tabs.addTab( tab, QStringLiteral( "back" ) );
         if ( !setBeforePlaced ) {
-            tab->setGroups( groups );
+            tab->setSections( sections );
         }
         tabs.resize( 300, 400 );
         showUntilExposed( tabs );
@@ -438,12 +627,9 @@ SCENARIO( "A sidebar tab's rows are as tall whenever its groups were set",
 
         QList<int> heights;
         auto* tree = treeOf( *tab );
-        for ( int g = 0; g < tree->topLevelItemCount(); ++g ) {
-            const auto* group = tree->topLevelItem( g );
-            heights.append( tree->visualItemRect( group ).height() );
-            for ( int e = 0; e < group->childCount(); ++e ) {
-                heights.append( tree->visualItemRect( group->child( e ) ).height() );
-            }
+        for ( auto* item = tree->topLevelItem( 0 ); item != nullptr;
+              item = tree->itemBelow( item ) ) {
+            heights.append( tree->visualItemRect( item ).height() );
         }
         return heights;
     };

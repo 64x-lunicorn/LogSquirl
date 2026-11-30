@@ -20,6 +20,7 @@
 #include "soloselection.h"
 
 #include <QAction>
+#include <QList>
 #include <QMenu>
 #include <QPersistentModelIndex>
 #include <QSignalBlocker>
@@ -30,10 +31,11 @@
 
 #include "plaintext.h"
 
-SoloSelection::SoloSelection( QTreeWidget* tree, UnitKey unitKey )
+SoloSelection::SoloSelection( QTreeWidget* tree, UnitKey unitKey, IsHeading isHeading )
     : QObject( tree )
     , tree_( tree )
     , unitKey_( std::move( unitKey ) )
+    , isHeading_( std::move( isHeading ) )
 {
     tree_->setContextMenuPolicy( Qt::CustomContextMenu );
     connect( tree_, &QTreeWidget::customContextMenuRequested, this,
@@ -43,25 +45,31 @@ SoloSelection::SoloSelection( QTreeWidget* tree, UnitKey unitKey )
 void SoloSelection::forEachUnit(
     const std::function<void( QTreeWidgetItem*, const QString& )>& visit ) const
 {
-    for ( int g = 0; g < tree_->topLevelItemCount(); ++g ) {
-        auto* groupItem = tree_->topLevelItem( g );
-        const auto groupKey = unitKey_( groupItem );
-        if ( !groupKey.isEmpty() ) {
-            visit( groupItem, groupKey );
+    // The groups may be under headings (#998): every item is looked at.
+    QList<QTreeWidgetItem*> pending;
+    for ( int t = tree_->topLevelItemCount() - 1; t >= 0; --t ) {
+        pending.append( tree_->topLevelItem( t ) );
+    }
+    while ( !pending.isEmpty() ) {
+        auto* item = pending.takeLast();
+        const auto key = unitKey_( item );
+        if ( !key.isEmpty() ) {
+            visit( item, key );
         }
-        for ( int c = 0; c < groupItem->childCount(); ++c ) {
-            auto* item = groupItem->child( c );
-            const auto key = unitKey_( item );
-            if ( !key.isEmpty() ) {
-                visit( item, key );
-            }
+        for ( int c = item->childCount() - 1; c >= 0; --c ) {
+            pending.append( item->child( c ) );
         }
     }
 }
 
+bool SoloSelection::isHeading( const QTreeWidgetItem* item ) const
+{
+    return isHeading_ && isHeading_( item );
+}
+
 void SoloSelection::showOnly( QTreeWidgetItem* item )
 {
-    if ( item == nullptr ) {
+    if ( item == nullptr || isHeading( item ) ) {
         return;
     }
 
@@ -117,6 +125,8 @@ std::unique_ptr<QMenu> SoloSelection::contextMenu( QTreeWidgetItem* item )
     auto menu = std::make_unique<QMenu>( tree_ );
     if ( item != nullptr ) {
         auto* showOnlyAction = menu->addAction( tr( "Show only this" ) );
+        // A heading holds groups but is no check (#998).
+        showOnlyAction->setEnabled( !isHeading( item ) );
         // The tree may be built again while the menu is open: the item is
         // followed by its index.
         const QPersistentModelIndex index( tree_->indexFromItem( item ) );

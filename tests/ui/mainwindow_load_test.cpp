@@ -417,10 +417,11 @@ SCENARIO( "Each tab keeps its own checks of the Filters panel", "[ui][search][fi
     const auto filterItem = [ & ]( int index ) {
         auto* tree = filtersPanel->findChild<QTreeWidget*>();
         REQUIRE( tree != nullptr );
-        for ( int group = 0; group < tree->topLevelItemCount(); ++group ) {
-            if ( tree->topLevelItem( group )->text( 0 ) == QStringLiteral( "PerTab" ) ) {
-                return tree->topLevelItem( group )->child( index );
-            }
+        // The groups are under the sections of the tab (#998).
+        const auto found
+            = tree->findItems( QStringLiteral( "PerTab" ), Qt::MatchExactly | Qt::MatchRecursive );
+        if ( found.size() == 1 ) {
+            return found.first()->child( index );
         }
         FAIL( "no group PerTab" );
         return static_cast<QTreeWidgetItem*>( nullptr );
@@ -728,13 +729,11 @@ SCENARIO( "A restored window shows each tab's own filter checks without a Search
         bringToFront( crawlers[ 1 ] );
         auto* tree = filtersPanel->findChild<QTreeWidget*>();
         REQUIRE( tree != nullptr );
-        QTreeWidgetItem* group = nullptr;
-        for ( int g = 0; g < tree->topLevelItemCount(); ++g ) {
-            if ( tree->topLevelItem( g )->text( 0 ) == QStringLiteral( "Restored" ) ) {
-                group = tree->topLevelItem( g );
-            }
-        }
-        REQUIRE( group != nullptr );
+        // The groups are under the sections of the tab (#998).
+        const auto found = tree->findItems( QStringLiteral( "Restored" ),
+                                            Qt::MatchExactly | Qt::MatchRecursive );
+        REQUIRE( found.size() == 1 );
+        auto* group = found.first();
         group->child( 0 )->setCheckState( 0, Qt::Checked );
         QTest::qWait( 300 );
 

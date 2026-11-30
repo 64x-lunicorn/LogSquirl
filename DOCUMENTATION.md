@@ -1538,7 +1538,11 @@ and the Scratchpad. It contains two tabs:
     with their tab after a restart, without running its search again; a check
     whose filter is gone is dropped, and one of a plugin's or a Team group is
     checked again once the plugins have loaded and the Team Folder has synced.
-    Toggling a filter changes the Search Line of the tab in front.
+    Toggling a filter changes the Search Line of the tab in front. The
+    Filter Groups are listed under the headings of the *Predefined Filters*
+    dialog: *My Filter Groups*, *Team Filter Groups* and *Plugin Filter
+    Groups*, in that order. A heading without groups is left out, has no
+    check of its own and can be collapsed like a group.
 *   **Scratchpad tab** -- the same Scratchpad tool described below, accessible
     from the sidebar for convenience.
 
@@ -1546,18 +1550,19 @@ The Naming Groups of Value Names are switched in the *Value Names* submenu of
 the context menu and the *Tools* menu (see [Value Names](#value-names)).
 
 A search box above the Filters tab's list narrows it to the groups and
-entries whose name or pattern contains the text; it only changes what is
-listed, so the filters it hides keep their checks and come back checked when
-the search is cleared. *Select All* and *Deselect All* check or uncheck what
-is listed, and *Edit...* opens the *Predefined Filters* dialog.
+entries whose name or pattern contains the text, and leaves out a heading
+whose groups it all hides; it only changes what is listed, so the filters it
+hides keep their checks and come back checked when the search is cleared.
+*Select All* and *Deselect All* check or uncheck what is listed, and *Edit...*
+opens the *Predefined Filters* dialog.
 
 *Show only this*, in the context menu of a filter, checks only that one and unchecks every other, in every group, the ones the search
 hides included; on a Filter Group, it checks only that group's filters. A
 double-click on a filter or a group does the same, and their tool tips
-say so. *Restore previous selection*, in the same context menu, brings back
-the checks as they were before the last *Show only this*, once; it is disabled
-when there is nothing to restore. Bringing another tab to the front forgets
-what could be restored.
+say so; on a heading, neither does anything. *Restore previous selection*, in
+the same context menu, brings back the checks as they were before the last
+*Show only this*, once; it is disabled when there is nothing to restore.
+Bringing another tab to the front forgets what could be restored.
 
 The Filters Panel can be toggled using the filter icon in the toolbar.
 
