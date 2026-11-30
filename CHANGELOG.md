@@ -55,6 +55,13 @@
   Session saved by an older release restores without checks. A refresh of the filter list, after a filter was added or the plugins
   loaded, no longer runs the Search of the tab in front again when none of
   its checked filters changed. (#985)
+- **A Naming Group is switched on or off as a whole**: the sidebar's Value
+  Names tab lists the Naming Groups only, one check each, the Team groups
+  last; a checked group names with all its Naming Rules. Naming Rules can no
+  longer be switched off one by one: a rule that was switched off applies
+  again while its group is on. The checks of single rules are removed from
+  the settings at the first start; the checks of the groups are kept.
+  (#993)
 
 ## Bug fixes
 

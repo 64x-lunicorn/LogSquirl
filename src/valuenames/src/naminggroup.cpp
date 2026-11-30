@@ -62,26 +62,16 @@ NamingGroup NamingGroup::withId( const QString& id ) const
     return copy;
 }
 
-NamingGroup NamingGroup::withEverythingChecked() const
+NamingGroup NamingGroup::withChecked() const
 {
     auto copy = *this;
     copy.enabled_ = true;
-    for ( auto& rule : copy.rules_ ) {
-        rule.enabled = true;
-    }
     return copy;
 }
 
 bool NamingGroup::sameAs( const NamingGroup& other ) const
 {
-    const auto unchecked = []( QList<NamingRule> rules ) {
-        for ( auto& rule : rules ) {
-            rule.enabled = true;
-        }
-        return rules;
-    };
-    return name_ == other.name_ && tables_ == other.tables_
-           && unchecked( rules_ ) == unchecked( other.rules_ );
+    return name_ == other.name_ && tables_ == other.tables_ && rules_ == other.rules_;
 }
 
 const NameTable* NamingGroup::table( const QString& name ) const

@@ -29,24 +29,20 @@ using logsquirl::valuenames::NamingGroup;
 
 namespace {
 
-// The id of the group a check key is of: a group's id holds no '/'.
-QString groupIdOfKey( const QString& key )
+// Whether a stored check key is that of a single rule, "<group id>/<rule
+// name>", as a version before #993 stored them: a group's id holds no '/'.
+bool isRuleCheckKey( const QString& key )
 {
-    return key.section( QLatin1Char( '/' ), 0, 0 );
+    return key.contains( QLatin1Char( '/' ) );
 }
 
-// The keys of what is unchecked of the groups.
+// The keys of the unchecked groups.
 QSet<QString> uncheckedOf( const QList<NamingGroup>& groups )
 {
     QSet<QString> keys;
     for ( const auto& group : groups ) {
         if ( !group.isEnabled() ) {
             keys.insert( ValueNamesCollection::groupCheckKey( group.id() ) );
-        }
-        for ( const auto& rule : group.rules() ) {
-            if ( !rule.enabled ) {
-                keys.insert( ValueNamesCollection::ruleCheckKey( group.id(), rule.name ) );
-            }
         }
     }
     return keys;
@@ -68,22 +64,8 @@ QString ValueNamesCollection::groupCheckKey( const QString& groupId )
     return groupId;
 }
 
-QString ValueNamesCollection::ruleCheckKey( const QString& groupId, const QString& ruleName )
-{
-    return groupId + QLatin1Char( '/' ) + ruleName;
-}
-
 bool ValueNamesCollection::setGroups( QList<NamingGroup> groups )
 {
-    // A group with rules is checked through its rules: its own check is only
-    // that of a group without any. An empty group unchecked, then given
-    // rules, is checked, as everything new is.
-    for ( auto& group : groups ) {
-        if ( !group.rules().isEmpty() ) {
-            group.setEnabled( true );
-        }
-    }
-
     // The checks of the groups replaced, and of those removed, are the ones
     // handed over now. A Team group's are not the user's to replace here.
     // (The keys of a Team group that leaves the Team Folder stay stored: a
@@ -92,7 +74,7 @@ bool ValueNamesCollection::setGroups( QList<NamingGroup> groups )
     replaced.subtract( idsOf( teamGroups_ ) );
     QSet<QString> keys;
     for ( const auto& key : std::as_const( uncheckedKeys_ ) ) {
-        if ( !replaced.contains( groupIdOfKey( key ) ) ) {
+        if ( !replaced.contains( key ) ) {
             keys.insert( key );
         }
     }
@@ -113,12 +95,12 @@ bool ValueNamesCollection::setUncheckedKeys( const QSet<QString>& keys )
     const auto held = idsOf( groups_ );
     QSet<QString> next;
     for ( const auto& key : std::as_const( uncheckedKeys_ ) ) {
-        if ( !held.contains( groupIdOfKey( key ) ) ) {
+        if ( !held.contains( key ) ) {
             next.insert( key );
         }
     }
     for ( const auto& key : keys ) {
-        if ( held.contains( groupIdOfKey( key ) ) ) {
+        if ( held.contains( key ) ) {
             next.insert( key );
         }
     }
@@ -130,11 +112,6 @@ void ValueNamesCollection::applyChecks( QList<NamingGroup>& groups ) const
 {
     for ( auto& group : groups ) {
         group.setEnabled( !uncheckedKeys_.contains( groupCheckKey( group.id() ) ) );
-        auto rules = group.rules();
-        for ( auto& rule : rules ) {
-            rule.enabled = !uncheckedKeys_.contains( ruleCheckKey( group.id(), rule.name ) );
-        }
-        group.setRules( rules );
     }
 }
 
@@ -175,13 +152,22 @@ void ValueNamesCollection::retrieveFromStorage( QSettings& settings )
     }
 
     QSet<QString> unchecked;
+    bool droppedRuleChecks = false;
     if ( settings.contains( "ValueNamesChecks/version" ) ) {
         settings.beginGroup( "ValueNamesChecks" );
         if ( settings.value( "version" ).toInt() <= ValueNamesChecks_VERSION ) {
             const int size = settings.beginReadArray( "unchecked" );
             for ( int i = 0; i < size; ++i ) {
                 settings.setArrayIndex( i );
-                unchecked.insert( settings.value( "key" ).toString() );
+                const auto key = settings.value( "key" ).toString();
+                // A rule has no check any more (#993): the rule applies
+                // again while its group is checked.
+                if ( isRuleCheckKey( key ) ) {
+                    droppedRuleChecks = true;
+                }
+                else {
+                    unchecked.insert( key );
+                }
             }
             settings.endArray();
         }
@@ -194,6 +180,11 @@ void ValueNamesCollection::retrieveFromStorage( QSettings& settings )
     uncheckedKeys_ = std::move( unchecked );
     ownGroups_ = std::move( groups );
     rebuild();
+
+    // Once: the rule checks are gone from the settings after the first start.
+    if ( droppedRuleChecks ) {
+        saveChecksToStorage( settings );
+    }
 }
 
 void ValueNamesCollection::saveToStorage( QSettings& settings ) const

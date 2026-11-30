@@ -950,7 +950,7 @@ QString ValueNamesDialog::editRule( int row, int column, QString text )
         auto& rule = rules[ row ];
         switch ( column ) {
         case RuleName:
-            // Its name is what the rule's check is kept by: unique in the group.
+            // Unique in the group: the warnings tell the rules apart by name.
             text = text.trimmed();
             if ( text.isEmpty() ) {
                 text = tr( "Rule" );
@@ -1547,15 +1547,9 @@ void ValueNamesDialog::updatePreview()
     }
     warnings_->addItems( csvWarnings_ );
 
-    // Every rule of the group, checked or not: the preview shows what the
-    // group does.
+    // The group checked or not: the preview shows what the group does.
     auto previewed = *group;
     previewed.setEnabled( true );
-    auto rules = previewed.rules();
-    for ( auto& rule : rules ) {
-        rule.enabled = true;
-    }
-    previewed.setRules( rules );
     previewNamer_ = logsquirl::valuenames::ValueNamer( { previewed } );
 
     showPreviewLine();
@@ -1770,6 +1764,6 @@ void ValueNamesDialog::copyGroup( GroupList::Section section, int row )
         return;
     }
     // A copy of the user's own is checked, as everything new is.
-    groups_.append( teamEdits_.copyFor( row, groups_ ).withEverythingChecked() );
+    groups_.append( teamEdits_.copyFor( row, groups_ ).withChecked() );
     populateGroups( static_cast<int>( groups_.size() ) - 1 );
 }

@@ -338,8 +338,9 @@ SCENARIO( "The Filters tab and the Value Names tab of the sidebar look alike",
     Theme::apply( Theme::defaultTheme() );
     const StoredGroupsGuard guard;
 
-    // The same group in both tabs: Default with Error — ERROR and Warn — WARN.
-    // The Filters tab always has its Default Filter Group.
+    // The same group in both tabs: Default with Error — ERROR and Warn — WARN,
+    // listed with its rules in the Filters tab only. The Filters tab always
+    // has its Default Filter Group.
     auto& filters = PredefinedFiltersCollection::getSynced();
     filters.setFilterSets( {} );
     filters.setFilters( { { "Error", "ERROR", true }, { "Warn", "WARN", true } } );
@@ -383,8 +384,10 @@ SCENARIO( "The Filters tab and the Value Names tab of the sidebar look alike",
     REQUIRE( filtersLook.rowHeights.size() == 3 );
     REQUIRE( filtersLook.rowHeights[ 1 ] > QFontMetrics( filtersTab->font() ).height() + 2 );
 
-    CHECK( valueNamesLook.rowHeights == filtersLook.rowHeights );
-    CHECK( valueNamesLook.rowLefts == filtersLook.rowLefts );
+    // The Value Names tab lists the group alone, one check, no rows for its
+    // rules (#993): its row looks like the Filters tab's group row.
+    REQUIRE( valueNamesLook.rowHeights == QList<int>{ filtersLook.rowHeights[ 0 ] } );
+    REQUIRE( valueNamesLook.rowLefts == QList<int>{ filtersLook.rowLefts[ 0 ] } );
     CHECK( valueNamesLook.indentation == filtersLook.indentation );
     CHECK( valueNamesLook.margins == filtersLook.margins );
     CHECK( valueNamesLook.spacing == filtersLook.spacing );
@@ -392,7 +395,6 @@ SCENARIO( "The Filters tab and the Value Names tab of the sidebar look alike",
     CHECK( valueNamesLook.treeFont == filtersLook.treeFont );
     CHECK( valueNamesLook.buttonTexts == filtersLook.buttonTexts );
     CHECK( valueNamesLook.buttons == filtersLook.buttons );
-    REQUIRE( valueNamesLook == filtersLook );
 
     window.mainWindow.reset();
     QTest::qWait( 50 );

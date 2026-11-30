@@ -35,17 +35,18 @@ class QSettings;
 // as the Highlighter Set Collection is, and the Value Namer built from them
 // that every Text View and Filtered View names values with (#647).
 //
-// The checks are the groups' and the rules' enabled flags
-// (NamingGroup::isEnabled(), NamingRule::enabled): global for every tab, as
-// the Predefined Filters' checks are. Only the enabled rules of the enabled
-// groups are in the namer.
+// The checks are the groups' enabled flags (NamingGroup::isEnabled()): global
+// for every tab, as the Predefined Filters' checks are. A Naming Group is
+// checked as a whole, its rules have no checks of their own (#993): every
+// rule of the enabled groups is in the namer.
 //
 // The groups are stored in the settings store under "ValueNamesCollection",
 // without their checks. The checks are stored apart, under
-// "ValueNamesChecks", as the Filters Panel's pinned filters are: as the keys
-// of what is unchecked, by group id and rule name. What is new -- a group
-// added, imported or shared by the team, a rule added -- is checked. A
-// check toggle writes the checks only, not every Name Table again.
+// "ValueNamesChecks", as the Filters Panel's pinned filters are: as the ids
+// of the unchecked groups. What is new -- a group added, imported or shared
+// by the team -- is checked. A check toggle writes the checks only, not
+// every Name Table again. The checks of single rules a version before #993
+// stored are dropped when they are read, and the checks written again then.
 //
 // Whoever changes the groups or the checks tells the Session:
 // Changed::ValueNames. The views read the namer when they read a Log Line,
@@ -89,7 +90,7 @@ public:
     // Team Folder holds them.
     bool setTeamGroups( QList<logsquirl::valuenames::NamingGroup> groups );
 
-    // The keys of what is unchecked, of groupCheckKey() and ruleCheckKey().
+    // The keys of the unchecked groups, of groupCheckKey().
     const QSet<QString>& uncheckedKeys() const
     {
         return uncheckedKeys_;
@@ -100,10 +101,8 @@ public:
     // synced yet) are kept. Returns whether groups() changed.
     bool setUncheckedKeys( const QSet<QString>& keys );
 
-    // What a group's and a rule's checks are kept by: the group's id, and its
-    // id and the rule's name. Rule names are unique within their group.
+    // What a group's check is kept by: its id.
     static QString groupCheckKey( const QString& groupId );
-    static QString ruleCheckKey( const QString& groupId, const QString& ruleName );
 
     // Built from the groups. Never changed once built: a copy may be taken
     // to another thread, as a save of the Log Lines shown does.
@@ -122,12 +121,15 @@ public:
     // Writes the checks alone to the settings store.
     void saveChecks() const;
 
-    // The user's own groups and the checks; read keeps the Team groups.
+    // The user's own groups and the checks; read keeps the Team groups. Read
+    // writes the checks back when it dropped the stored checks of rules.
     void retrieveFromStorage( QSettings& settings );
     void saveToStorage( QSettings& settings ) const;
 
 private:
     static constexpr int ValueNamesCollection_VERSION = 1;
+    // Still 1 after #993, which stores the same group keys and drops the
+    // rule keys: a release before it reads the group checks all the same.
     static constexpr int ValueNamesChecks_VERSION = 1;
 
     void saveChecksToStorage( QSettings& settings ) const;

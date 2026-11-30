@@ -72,9 +72,6 @@ struct NamingRule {
     QList<GroupTable> groupTables;
     // Shows a named value; {name} and {value} are its only placeholders.
     QString displayTemplate = defaultTemplate();
-    // Whether the rule is checked. Not part of the group's file: the checks
-    // are kept apart from the groups, as the Predefined Filters' are.
-    bool enabled = true;
 
     // The table the given capture group uses, empty for none.
     QString tableFor( const QString& group ) const;
@@ -101,9 +98,8 @@ public:
     // elsewhere takes the id of the one it replaces, or a fresh one.
     NamingGroup withId( const QString& id ) const;
 
-    // A copy of this group with the group and every rule checked, as
-    // everything new is.
-    NamingGroup withEverythingChecked() const;
+    // A copy of this group, checked, as everything new is.
+    NamingGroup withChecked() const;
 
     QString name() const
     {
@@ -135,7 +131,9 @@ public:
     // The first table of this group of that name, nullptr if there is none.
     const NameTable* table( const QString& name ) const;
 
-    // Whether the group is checked. Like a rule's check, not part of its file.
+    // Whether the group is checked, and so all its rules: a rule has no check
+    // of its own (#993). Not part of the group's file: the checks are kept
+    // apart from the groups, as the Predefined Filters' are.
     bool isEnabled() const
     {
         return enabled_;

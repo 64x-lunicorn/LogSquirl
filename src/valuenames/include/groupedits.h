@@ -44,8 +44,8 @@ QStringList ruleNames( const QList<NamingRule>& rules, qsizetype except = -1 );
 QStringList tableNames( const QList<NameTable>& tables, qsizetype except = -1 );
 
 // Adds the rule after the group's rules, under its name -- fallbackName when
-// it has none -- made unique in the group: a rule's check is kept by its
-// name. Returns the name it got.
+// it has none -- made unique in the group: the warnings tell the rules apart
+// by their names. Returns the name it got.
 QString addRule( NamingGroup& group, NamingRule rule, const QString& fallbackName );
 
 // Adds the table after the group's tables, under its name -- newTableName()

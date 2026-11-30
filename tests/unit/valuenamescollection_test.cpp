@@ -19,6 +19,8 @@
 
 // ValueNamesCollection stores the Naming Groups and, apart from them,
 // their checks, and keeps the checks of groups it does not hold now (#647).
+// A Naming Group is checked as a whole: there is no check per Naming Rule
+// (#993).
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -33,13 +35,31 @@ using valuenamesfixture::NamingGroup;
 
 namespace {
 
-// The example group with its rule "Id" unchecked.
-NamingGroup withIdUnchecked( NamingGroup group )
+QStringList storedKeys( QSettings& settings )
 {
-    auto rules = group.rules();
-    rules[ 1 ].enabled = false;
-    group.setRules( rules );
-    return group;
+    QStringList keys;
+    const int size = settings.beginReadArray( "ValueNamesChecks/unchecked" );
+    for ( int i = 0; i < size; ++i ) {
+        settings.setArrayIndex( i );
+        keys.append( settings.value( "key" ).toString() );
+    }
+    settings.endArray();
+    return keys;
+}
+
+// Writes the checks as a version before #993 stored them: the keys of the
+// unchecked groups and of the unchecked rules, "<group id>/<rule name>".
+void storeOldChecks( QSettings& settings, const QStringList& keys )
+{
+    settings.beginGroup( "ValueNamesChecks" );
+    settings.setValue( "version", 1 );
+    settings.beginWriteArray( "unchecked" );
+    for ( int i = 0; i < keys.size(); ++i ) {
+        settings.setArrayIndex( i );
+        settings.setValue( "key", keys[ i ] );
+    }
+    settings.endArray();
+    settings.endGroup();
 }
 
 } // namespace
@@ -51,11 +71,13 @@ SCENARIO( "ValueNamesCollection stores its groups and their checks apart",
     REQUIRE( dir.isValid() );
     const auto file = dir.filePath( QStringLiteral( "settings.conf" ) );
 
-    GIVEN( "a collection with a group whose rule Id is unchecked, and an unchecked group" )
+    GIVEN( "a collection with a checked group and an unchecked one" )
     {
-        auto unchecked = NamingGroup::createNewGroup( QStringLiteral( "Off" ) );
+        auto unchecked = exampleGroup();
+        unchecked.setName( QStringLiteral( "Off" ) );
+        unchecked = unchecked.withId( NamingGroup::createNewGroup( {} ).id() );
         unchecked.setEnabled( false );
-        const auto group = withIdUnchecked( exampleGroup() );
+        const auto group = exampleGroup();
 
         ValueNamesCollection collection;
         const auto generation = collection.generation();
@@ -75,19 +97,17 @@ SCENARIO( "ValueNamesCollection stores its groups and their checks apart",
             THEN( "it holds the same groups with the same checks" )
             {
                 REQUIRE( read.groups() == collection.groups() );
-                REQUIRE_FALSE( read.groups()[ 0 ].rules()[ 1 ].enabled );
-                REQUIRE( read.groups()[ 0 ].rules()[ 0 ].enabled );
+                REQUIRE( read.groups()[ 0 ].isEnabled() );
                 REQUIRE_FALSE( read.groups()[ 1 ].isEnabled() );
             }
 
-            THEN( "the checks are stored by key, apart from the groups" )
+            THEN( "the checks are stored by group, apart from the groups" )
             {
-                REQUIRE( settings.value( "ValueNamesChecks/unchecked/size" ).toInt() == 2 );
+                REQUIRE( storedKeys( settings )
+                         == QStringList{ ValueNamesCollection::groupCheckKey( unchecked.id() ) } );
                 REQUIRE(
                     read.uncheckedKeys()
-                    == QSet<QString>{
-                        ValueNamesCollection::ruleCheckKey( group.id(), QStringLiteral( "Id" ) ),
-                        ValueNamesCollection::groupCheckKey( unchecked.id() ) } );
+                    == QSet<QString>{ ValueNamesCollection::groupCheckKey( unchecked.id() ) } );
             }
         }
 
@@ -101,18 +121,129 @@ SCENARIO( "ValueNamesCollection stores its groups and their checks apart",
                 REQUIRE( collection.generation() == before );
             }
         }
+    }
+}
 
-        WHEN( "the rule Id is checked by its key" )
+SCENARIO( "A checked Naming Group names with all its rules, an unchecked one with none",
+          "[valuenames][valuenamescollection]" )
+{
+    GIVEN( "a collection with the example group, checked" )
+    {
+        ValueNamesCollection collection;
+        const auto group = exampleGroup();
+        collection.setGroups( { group } );
+
+        THEN( "every rule of the group names" )
+        {
+            REQUIRE( collection.namer().namedValues( QStringLiteral( "id=7" ) ).size() == 1 );
+            REQUIRE(
+                collection.namer().namedValues( QStringLiteral( "BAP << ECU 0x15 0x14" ) ).size()
+                == 2 );
+        }
+
+        WHEN( "the group is unchecked by its key" )
         {
             const auto before = collection.generation();
             REQUIRE( collection.setUncheckedKeys(
-                { ValueNamesCollection::groupCheckKey( unchecked.id() ) } ) );
+                { ValueNamesCollection::groupCheckKey( group.id() ) } ) );
 
-            THEN( "the namer names with it, under a new generation" )
+            THEN( "none of its rules names, under a new generation" )
             {
-                REQUIRE( collection.groups()[ 0 ].rules()[ 1 ].enabled );
+                REQUIRE_FALSE( collection.groups()[ 0 ].isEnabled() );
                 REQUIRE( collection.generation() > before );
-                REQUIRE( collection.namer().namedValues( QStringLiteral( "id=7" ) ).size() == 1 );
+                REQUIRE( collection.namer().namedValues( QStringLiteral( "id=7" ) ).isEmpty() );
+                REQUIRE( collection.namer()
+                             .namedValues( QStringLiteral( "BAP << ECU 0x15 0x14" ) )
+                             .isEmpty() );
+            }
+
+            AND_WHEN( "it is checked again" )
+            {
+                REQUIRE( collection.setUncheckedKeys( {} ) );
+
+                THEN( "all its rules name again" )
+                {
+                    REQUIRE( collection.groups()[ 0 ].isEnabled() );
+                    REQUIRE( collection.namer().namedValues( QStringLiteral( "id=7" ) ).size()
+                             == 1 );
+                    REQUIRE( collection.namer()
+                                 .namedValues( QStringLiteral( "BAP << ECU 0x15 0x14" ) )
+                                 .size()
+                             == 2 );
+                }
+            }
+        }
+
+        WHEN( "the dialog hands the group back unchecked" )
+        {
+            auto off = group;
+            off.setEnabled( false );
+            REQUIRE( collection.setGroups( { off } ) );
+
+            THEN( "it is unchecked, rules and all" )
+            {
+                REQUIRE( collection.uncheckedKeys()
+                         == QSet<QString>{ ValueNamesCollection::groupCheckKey( group.id() ) } );
+                REQUIRE( collection.namer().namedValues( QStringLiteral( "id=7" ) ).isEmpty() );
+            }
+        }
+    }
+}
+
+SCENARIO( "The rule checks stored before #993 are removed once, the group checks kept",
+          "[valuenames][valuenamescollection]" )
+{
+    QTemporaryDir dir;
+    REQUIRE( dir.isValid() );
+    const auto file = dir.filePath( QStringLiteral( "settings.conf" ) );
+
+    GIVEN( "stored groups, one of them unchecked, and an unchecked rule of the other" )
+    {
+        const auto group = exampleGroup();
+        auto off = NamingGroup::createNewGroup( QStringLiteral( "Off" ) );
+        off.setEnabled( false );
+        const auto offKey = ValueNamesCollection::groupCheckKey( off.id() );
+        // A group not held now, a Team group not synced yet, keeps its check.
+        const auto awayKey = QStringLiteral( "{a-team-group}" );
+        {
+            ValueNamesCollection stored;
+            stored.setGroups( { group, off } );
+            QSettings settings( file, QSettings::IniFormat );
+            stored.saveToStorage( settings );
+            storeOldChecks( settings, { group.id() + QStringLiteral( "/Id" ), offKey, awayKey,
+                                        awayKey + QStringLiteral( "/Rule" ) } );
+        }
+
+        WHEN( "they are read" )
+        {
+            ValueNamesCollection read;
+            {
+                QSettings settings( file, QSettings::IniFormat );
+                read.retrieveFromStorage( settings );
+            }
+
+            THEN( "the rule that was unchecked names again while its group is checked" )
+            {
+                REQUIRE( read.groups()[ 0 ].isEnabled() );
+                REQUIRE( read.namer().namedValues( QStringLiteral( "id=7" ) ).size() == 1 );
+            }
+
+            THEN( "the group checks are kept" )
+            {
+                REQUIRE_FALSE( read.groups()[ 1 ].isEnabled() );
+                REQUIRE( read.uncheckedKeys() == QSet<QString>{ offKey, awayKey } );
+            }
+
+            THEN( "the rule checks are gone from the settings" )
+            {
+                QSettings settings( file, QSettings::IniFormat );
+                auto keys = storedKeys( settings );
+                keys.sort();
+                auto expected = QStringList{ offKey, awayKey };
+                expected.sort();
+                REQUIRE( keys == expected );
+                // A release before #993 still reads the group checks.
+                REQUIRE( settings.value( "ValueNamesChecks/version" ).toInt() == 1 );
             }
         }
     }
@@ -121,14 +252,15 @@ SCENARIO( "ValueNamesCollection stores its groups and their checks apart",
 SCENARIO( "The checks of a Team group outlive the time it is not held",
           "[valuenames][valuenamescollection]" )
 {
-    GIVEN( "a collection holding a Team group with an unchecked rule" )
+    GIVEN( "a collection holding an unchecked Team group" )
     {
         ValueNamesCollection collection;
         const auto team = exampleGroup();
         collection.setTeamGroups( { team } );
         REQUIRE( collection.teamGroupCount() == 1 );
-        const auto key = ValueNamesCollection::ruleCheckKey( team.id(), QStringLiteral( "Id" ) );
+        const auto key = ValueNamesCollection::groupCheckKey( team.id() );
         REQUIRE( collection.setUncheckedKeys( { key } ) );
+        REQUIRE( collection.namer().namedValues( QStringLiteral( "id=7" ) ).isEmpty() );
 
         WHEN( "the Team group goes, its checks are set for the others, and it comes back" )
         {
@@ -137,12 +269,26 @@ SCENARIO( "The checks of a Team group outlive the time it is not held",
             collection.setGroups( { NamingGroup::createNewGroup( QStringLiteral( "Own" ) ) } );
             collection.setTeamGroups( { team } );
 
-            THEN( "its rule is unchecked again, and listed after the user's own group" )
+            THEN( "it is unchecked again, and listed after the user's own group" )
             {
                 REQUIRE( collection.groups().size() == 2 );
                 REQUIRE( collection.groups()[ 1 ].id() == team.id() );
-                REQUIRE_FALSE( collection.groups()[ 1 ].rules()[ 1 ].enabled );
+                REQUIRE_FALSE( collection.groups()[ 1 ].isEnabled() );
                 REQUIRE( collection.uncheckedKeys().contains( key ) );
+            }
+        }
+
+        WHEN( "it is checked again" )
+        {
+            collection.setUncheckedKeys( {} );
+
+            THEN( "all its rules name" )
+            {
+                REQUIRE( collection.namer().namedValues( QStringLiteral( "id=7" ) ).size() == 1 );
+                REQUIRE( collection.namer()
+                             .namedValues( QStringLiteral( "BAP << ECU 0x15 0x14" ) )
+                             .size()
+                         == 2 );
             }
         }
     }
@@ -151,12 +297,12 @@ SCENARIO( "The checks of a Team group outlive the time it is not held",
 SCENARIO( "The user's groups do not replace the checks of a Team group",
           "[valuenames][valuenamescollection]" )
 {
-    GIVEN( "a Team group with an unchecked rule, and an own group of the same id" )
+    GIVEN( "an unchecked Team group, and an own group of the same id" )
     {
         ValueNamesCollection collection;
         const auto team = exampleGroup();
         collection.setTeamGroups( { team } );
-        const auto key = ValueNamesCollection::ruleCheckKey( team.id(), QStringLiteral( "Id" ) );
+        const auto key = ValueNamesCollection::groupCheckKey( team.id() );
         collection.setUncheckedKeys( { key } );
 
         WHEN( "the own groups are set, all checked" )
@@ -171,52 +317,22 @@ SCENARIO( "The user's groups do not replace the checks of a Team group",
     }
 }
 
-SCENARIO( "An unchecked group without rules is checked once it has rules",
-          "[valuenames][valuenamescollection]" )
-{
-    GIVEN( "an empty group, unchecked" )
-    {
-        ValueNamesCollection collection;
-        auto group = NamingGroup::createNewGroup( QStringLiteral( "Empty" ) );
-        group.setEnabled( false );
-        collection.setGroups( { group } );
-        REQUIRE( collection.uncheckedKeys().contains(
-            ValueNamesCollection::groupCheckKey( group.id() ) ) );
-
-        WHEN( "it is given rules, as the dialog does" )
-        {
-            group.setRules( exampleGroup().rules() );
-            group.setTables( exampleGroup().tables() );
-            collection.setGroups( { group } );
-
-            THEN( "it is checked, and names" )
-            {
-                REQUIRE( collection.uncheckedKeys().isEmpty() );
-                REQUIRE( collection.groups()[ 0 ].isEnabled() );
-                REQUIRE( collection.namer().namedValues( QStringLiteral( "id=7" ) ).size() == 1 );
-            }
-        }
-    }
-}
-
 SCENARIO( "The checks are stored in a fixed order", "[valuenames][valuenamescollection]" )
 {
     QTemporaryDir dir;
     REQUIRE( dir.isValid() );
     const auto file = dir.filePath( QStringLiteral( "settings.conf" ) );
 
-    GIVEN( "a collection with three unchecked rules" )
+    GIVEN( "a collection with three unchecked groups" )
     {
-        auto group = exampleGroup();
-        auto rules = group.rules();
-        rules.append( rules[ 0 ] );
-        rules[ 2 ].name = QStringLiteral( "A" );
-        for ( auto& namingRule : rules ) {
-            namingRule.enabled = false;
+        QList<NamingGroup> groups;
+        for ( const auto* name : { "C", "A", "B" } ) {
+            auto group = NamingGroup::createNewGroup( QString::fromLatin1( name ) );
+            group.setEnabled( false );
+            groups.append( group );
         }
-        group.setRules( rules );
         ValueNamesCollection collection;
-        collection.setGroups( { group } );
+        collection.setGroups( groups );
 
         WHEN( "it is saved" )
         {
@@ -228,13 +344,7 @@ SCENARIO( "The checks are stored in a fixed order", "[valuenames][valuenamescoll
 
             THEN( "the keys are sorted" )
             {
-                QStringList keys;
-                const int size = settings.beginReadArray( "ValueNamesChecks/unchecked" );
-                for ( int i = 0; i < size; ++i ) {
-                    settings.setArrayIndex( i );
-                    keys.append( settings.value( "key" ).toString() );
-                }
-                settings.endArray();
+                const auto keys = storedKeys( settings );
                 REQUIRE( keys.size() == 3 );
                 auto sorted = keys;
                 sorted.sort();

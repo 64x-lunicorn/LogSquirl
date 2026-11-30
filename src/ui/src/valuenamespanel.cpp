@@ -63,17 +63,10 @@ QList<SidebarTab::Group> ValueNamesPanel::shownGroups()
         if ( index >= firstTeamGroup ) {
             group.kind = SidebarTab::Group::Kind::Team;
         }
-        // A group without rules has a check of its own; that of a group with
-        // rules is theirs.
+        // One check per group, no entries: a Naming Group is switched on or
+        // off as a whole (#993).
         group.key = ValueNamesCollection::groupCheckKey( namingGroup.id() );
         group.checked = namingGroup.isEnabled();
-        for ( const auto& rule : namingGroup.rules() ) {
-            group.entries.append(
-                { .key = ValueNamesCollection::ruleCheckKey( namingGroup.id(), rule.name ),
-                  .name = rule.name,
-                  .pattern = rule.pattern,
-                  .checked = namingGroup.isEnabled() && rule.enabled } );
-        }
         groups.append( std::move( group ) );
     }
     return groups;

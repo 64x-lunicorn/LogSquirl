@@ -110,9 +110,8 @@ private:
 // a preview line showing a sample Log Line with the group's Value Names and
 // what is wrong with the group.
 //
-// It edits a copy of the groups, checks included (a rule renamed keeps its
-// check). OK and Apply hand them to ValueNamesCollection, save it and,
-// if anything changed, say valueNamesChanged().
+// It edits a copy of the groups, their checks included. OK and Apply hand them to
+// ValueNamesCollection, save it and, if anything changed, say valueNamesChanged().
 //
 // The selected group is exported to a file and groups are imported from
 // files through the Group Exchange. The Team groups, when the Team Folder
@@ -289,7 +288,7 @@ private:
     int tableRow_ = -1;
     bool updating_ = false;
     QString shownPreview_;
-    // Built from the group as last edited, all its rules checked.
+    // Built from the group as last edited, checked whether it is or not.
     logsquirl::valuenames::ValueNamer previewNamer_;
     QStringList csvWarnings_;
     // The selected rule as it was when its regex field was first edited:

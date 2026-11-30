@@ -907,7 +907,7 @@ color of the text, and hovering over it tells where its name came from, as in
 `Cmd+Shift+N` on macOS) shows or hides them in the main view and every
 filtered view of the current tab, the way *Wrap Text* does; every tab keeps its
 own. A tab starts as *Show Value Names on file open* says, in the *View* tab of
-*Tools → Preferences...* (see [View](#view) under [Settings](#settings)). With Value Names hidden, or no Naming Rule enabled,
+*Tools → Preferences...* (see [View](#view) under [Settings](#settings)). With Value Names hidden, or no Naming Group checked,
 nothing is looked up, and the views are as fast as without them.
 
 **Search, filters and highlighters** work on the raw text. A match or a
@@ -926,16 +926,17 @@ off at first, and can only be checked while the tab shows Value Names. *Export
 as CSV...* always writes the raw values.
 
 **The Value Names tab.** The sidebar's third tab, after *Filters* and
-*Scratchpad*, lists the Naming Groups with a check for each Naming Rule; a
-group's check checks or unchecks all its rules. The checks hold for every tab
-and are kept across restarts. A search box narrows the list to the groups and
-rules whose name or regex contains the text; *Select All* and *Deselect All*
-check or uncheck what it shows, and the rules it hides keep their checks.
-*Show only this* in the context menu of a rule or a group, or a double-click
-on it, checks only that rule or that group's rules, and *Restore previous
-selection* brings back the checks of before, as in the Filters tab (see
-[Filters Panel](#filters-panel)). When two rules name the same text, the one
-higher in the list wins.
+*Scratchpad*, lists the Naming Groups, one check each, the Team groups last. A
+Naming Group is switched on or off as a whole: a checked group names with all
+its Naming Rules, an unchecked one with none. The checks hold for every tab
+and are kept across restarts. A search box narrows the list to the groups
+whose name contains the text; *Select All* and *Deselect All* check or uncheck
+what it shows, and the groups it hides keep their checks. *Show only this* in
+the context menu of a group, or a double-click on it, checks only that group,
+and *Restore previous selection* brings back the checks of before, as in the
+Filters tab (see [Filters Panel](#filters-panel)). When two rules name the
+same text, the one higher in the *Value Names* dialog wins: the groups in the
+order of the tab, the rules of a group in their order.
 
 **Editing Naming Groups.** *Edit...* in the tab, or *Tools → Value
 Names...*, opens the *Value Names* dialog. On the left are the Naming Groups,
@@ -968,7 +969,7 @@ selected group, in the order they are filled in:
   it, the whole match's moves to the first capture group added, and that of a
   group removed goes. A rule's name is unique in its group.
 - **Preview**: paste a sample Log Line and see it as the group shows it, with
-  all its rules, checked or not. Below it the dialog warns of what is wrong: a regex or key
+  all its rules, whether the group is checked or not. Below it the dialog warns of what is wrong: a regex or key
   that is not valid, a key already in an earlier row (that row is never used),
   a name using a key group the key does not have, a capture group given a
   table its regex or its group does not have, a line break in a template or a
@@ -1534,8 +1535,8 @@ and the Scratchpad. It contains three tabs:
     Toggling a filter changes the Search Line of the tab in front.
 *   **Scratchpad tab** -- the same Scratchpad tool described below, accessible
     from the sidebar for convenience.
-*   **Value Names tab** -- checks the Naming Rules and Naming Groups of Value
-    Names for every tab; see [Value Names](#value-names).
+*   **Value Names tab** -- checks the Naming Groups of Value Names for every
+    tab; see [Value Names](#value-names).
 
 The Filters and the Value Names tab work alike. A search box above the list
 narrows it to the groups and entries whose name or pattern contains the text;
@@ -1543,10 +1544,10 @@ it only changes what is listed, so the filters it hides keep their checks and
 come back checked when the search is cleared. *Select All* and *Deselect All*
 check or uncheck what is listed, and *Edit...* opens the dialog of the tab.
 
-*Show only this*, in the context menu of a filter or a Naming Rule, checks
+*Show only this*, in the context menu of a filter or a Naming Group, checks
 only that one and unchecks every other, in every group, the ones the search
-hides included; on a group, it checks only that group's entries. A
-double-click on a filter, a rule or a group does the same, and their tool tips
+hides included; on a Filter Group, it checks only that group's filters. A
+double-click on a filter or a group does the same, and their tool tips
 say so. *Restore previous selection*, in the same context menu, brings back
 the checks as they were before the last *Show only this*, once; it is disabled
 when there is nothing to restore. In the Filters tab, bringing another tab to

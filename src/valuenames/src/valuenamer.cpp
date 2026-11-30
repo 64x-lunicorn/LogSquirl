@@ -234,9 +234,6 @@ ValueNamer::ValueNamer( const QList<NamingGroup>& groups )
         // are first used.
         QHash<QString, size_t> tableIndexes;
         for ( const auto& rule : group.rules() ) {
-            if ( !rule.enabled ) {
-                continue;
-            }
             // Line breaks and control characters of the template are shown
             // as spaces, as those of a name are: a Log Line is drawn on one
             // line, whatever a Name Table says.
@@ -353,9 +350,6 @@ std::optional<CapturedValue> capturedValueIn( const QList<NamingGroup>& groups, 
         }
         std::map<QString, CompiledTable> tables;
         for ( const auto& rule : group.rules() ) {
-            if ( !rule.enabled ) {
-                continue;
-            }
             const auto regex = ruleRegex( rule.pattern );
             if ( !regex.isValid() ) {
                 continue;
