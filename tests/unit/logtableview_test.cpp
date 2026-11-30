@@ -539,68 +539,53 @@ SCENARIO( "The Text View and the Table View offer one context menu", "[logtablev
             const auto textMenu = textView.createContextMenu( QPoint( 100, 2 ) );
             const auto tableMenu = tableView.createContextMenu( centerOfRow( tableView, 0 ) );
 
-            THEN( "both put the selection's entries first, then the view's own, then More, in "
-                  "the same order; only the Text View copies as shown, names a value and lets a "
-                  "selection start and end be set, and only the Table View searches a cell's "
-                  "value in its column and exports as CSV" )
+            THEN( "both group the entries by intent in the same blocks, in the same order: carry "
+                  "the selection on, search, label Log Lines, make a lasting rule, how the view "
+                  "looks, More; only the Text View copies as shown, makes a rule of the selection "
+                  "and lets a selection start and end be set, and only the Table View searches a "
+                  "cell's value in its column and exports as CSV (#994)" )
             {
                 // The menu opened on the timestamp cell of the first Row (#798).
-                const QStringList tableTop = {
-                    "&Copy this line",
-                    "&Replace search",
-                    "&Add to search",
-                    "&Exclude from search",
-                    "Search this value in timestamp",
-                    "&Mark",
-                    "Highlighters",
-                    "Color labels",
-                    "More",
+                const QList<QStringList> tableBlocks = {
+                    { "&Copy this line", "Send to scratchpad", "Replace scratchpad" },
+                    { "&Replace search", "&Add to search", "&Exclude from search",
+                      "Search this value in timestamp" },
+                    { "&Mark", "Color labels" },
+                    { "Highlighters" },
+                    { "More" },
                 };
-                const QStringList textTop = {
-                    "&Copy this line",      "Copy as shown", "&Replace search",    "&Add to search",
-                    "&Exclude from search", "&Mark",         "Name this value...", "Highlighters",
-                    "Color labels",         "More",
+                const QList<QStringList> textBlocks = {
+                    { "&Copy this line", "Copy as shown", "Send to scratchpad",
+                      "Replace scratchpad" },
+                    { "&Replace search", "&Add to search", "&Exclude from search" },
+                    { "&Mark", "Color labels" },
+                    { "Add as Predefined Filter...", "Highlight this...", "Name this value..." },
+                    { "Highlighters" },
+                    { "More" },
                 };
+                // More holds what it held before, but the scratchpad entries.
                 const QStringList textMore = {
-                    "Copy this line with line number",
-                    "Send to scratchpad",
-                    "Replace scratchpad",
-                    "Find &next",
-                    "Find &previous",
-                    "Set search start",
-                    "Set search end",
-                    "Clear search limits",
-                    "Set selection start",
-                    "Set selection end",
-                    "Save selected to file",
-                    "Save to file",
-                    "Save splitter position",
+                    "Chart this value...", "Copy this line with line number",
+                    "Find &next",          "Find &previous",
+                    "Set search start",    "Set search end",
+                    "Clear search limits", "Set selection start",
+                    "Set selection end",   "Save selected to file",
+                    "Save to file",        "Save splitter position",
                 };
                 auto tableMore = textMore;
+                tableMore.removeAll( "Chart this value..." );
                 tableMore.removeAll( "Set selection start" );
                 tableMore.removeAll( "Set selection end" );
                 tableMore.insert( tableMore.indexOf( "Save splitter position" ),
                                   "Export as CSV..." );
-                // Only the Text View highlights the selection, first of the
-                // view's own entries (#896).
-                auto textTopShown = textTop;
-                textTopShown.insert( textTopShown.indexOf( "Highlighters" ), "Highlight this..." );
-                // and adds it as a Predefined Filter, with the Search entries
-                // (#897).
-                textTopShown.insert( textTopShown.indexOf( "&Mark" ),
-                                     "Add as Predefined Filter..." );
-                // and charts a number selected in it, first under More, the
-                // top level being full (#898).
-                auto textMoreShown = textMore;
-                textMoreShown.prepend( "Chart this value..." );
 
-                REQUIRE( entriesOf( *tableMenu ) == tableTop );
+                REQUIRE( blocksOf( *tableMenu ) == tableBlocks );
                 REQUIRE( moreEntriesOf( *tableMenu ) == tableMore );
-                REQUIRE( entriesOf( *textMenu ) == textTopShown );
-                REQUIRE( moreEntriesOf( *textMenu ) == textMoreShown );
+                REQUIRE( blocksOf( *textMenu ) == textBlocks );
+                REQUIRE( moreEntriesOf( *textMenu ) == textMore );
             }
 
-            THEN( "each has at most 12 entries at its top level" )
+            THEN( "each has at most 14 entries at its top level" )
             {
                 REQUIRE( entriesOf( *textMenu ).size() <= MaxTopLevelEntries );
                 REQUIRE( entriesOf( *tableMenu ).size() <= MaxTopLevelEntries );

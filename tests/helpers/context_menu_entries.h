@@ -45,6 +45,26 @@ inline QStringList entriesOf( const QMenu& menu )
     return entries;
 }
 
+// The entries of a menu split into its blocks, the runs of entries between
+// separators, in order; a submenu counts as one entry, its title, and no block
+// is empty.
+inline QList<QStringList> blocksOf( const QMenu& menu )
+{
+    QList<QStringList> blocks{ {} };
+    for ( const auto* action : menu.actions() ) {
+        if ( !action->isSeparator() ) {
+            blocks.last() << action->text();
+        }
+        else if ( !blocks.last().isEmpty() ) {
+            blocks.append( QStringList{} );
+        }
+    }
+    if ( blocks.last().isEmpty() ) {
+        blocks.removeLast();
+    }
+    return blocks;
+}
+
 // The More submenu of a context menu, or nullptr.
 inline QMenu* moreMenuOf( const QMenu& menu )
 {
@@ -98,8 +118,9 @@ inline QStringList unreachableEntries( const QMenu& menu, const QStringList& ent
 
 // The most entries the top level of the context menu of the Log Lines has,
 // the More submenu and the view's own entries counted, the plugins' not
-// (#894).
-constexpr qsizetype MaxTopLevelEntries = 12;
+// (#894); the scratchpad entries moved up from More (#994). The Value Names
+// submenu next to Highlighters will add one (#997).
+constexpr qsizetype MaxTopLevelEntries = 14;
 
 // The entries the context menu of the Log Lines offered before it was sorted
 // into a top level and More (#894), opened with one whole Log Line selected;

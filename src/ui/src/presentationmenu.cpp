@@ -155,13 +155,12 @@ struct Opened {
     bool oneWholeLogLine;
 };
 
-// The top of the menu: what the user does with the selection, copied,
-// searched for, Marked (#894). An entry for the selection goes here.
-void addSelectionBlock( QMenu& menu, const Opened& opened )
+// The top of the menu: the selection carried on, copied or sent to the
+// scratchpad (#994). An entry taking the selection elsewhere goes here.
+void addCarryOnBlock( QMenu& menu, const Opened& opened )
 {
     const auto& report = opened.report;
     const auto& entries = opened.entries;
-    const bool textWithinLogLine = opened.textWithinLogLine;
 
     auto* copy = addEntry( menu,
                            opened.oneWholeLogLine ? PresentationMenu::tr( "&Copy this line" )
@@ -178,6 +177,19 @@ void addSelectionBlock( QMenu& menu, const Opened& opened )
             PresentationMenu::tr( "Copy the selection as shown, with its Value Names" ) );
         copyAsShown->setEnabled( opened.hasSelection && report.showsValueNames );
     }
+    addEntry( menu, PresentationMenu::tr( "Send to scratchpad" ), entries.sendToScratchpad )
+        ->setEnabled( opened.hasSelection );
+    addEntry( menu, PresentationMenu::tr( "Replace scratchpad" ), entries.replaceScratchpad )
+        ->setEnabled( opened.hasSelection );
+}
+
+// The Search changed by the selection (#994). An entry searching for the
+// selection goes here.
+void addSearchBlock( QMenu& menu, const Opened& opened )
+{
+    const auto& report = opened.report;
+    const auto& entries = opened.entries;
+    const bool textWithinLogLine = opened.textWithinLogLine;
 
     menu.addSeparator();
     auto* replaceSearch
@@ -207,27 +219,35 @@ void addSelectionBlock( QMenu& menu, const Opened& opened )
                                 "of this cell, as a logical combination" )
                                 .arg( report.columnUnderCursor ) );
     }
-    // A Predefined Filter made from the text selected within a Log Line
-    // (#897).
-    if ( entries.addAsPredefinedFilter ) {
-        auto* addAsPredefinedFilter
-            = addEntry( menu, PresentationMenu::tr( "Add as Predefined Filter..." ),
-                        entries.addAsPredefinedFilter );
-        addAsPredefinedFilter->setStatusTip(
-            PresentationMenu::tr( "Save the selection as a Predefined Filter" ) );
-        addAsPredefinedFilter->setEnabled( textWithinLogLine && !report.selectedText.isEmpty() );
-    }
+}
 
+// The selected Log Lines labeled, Marked or given a Color Label (#994). An
+// entry labeling the Log Lines goes here.
+void addLabelBlock( QMenu& menu, const Opened& opened )
+{
     menu.addSeparator();
     addEntry( menu,
-              report.hasUnmarkedLogLines ? PresentationMenu::tr( "&Mark" )
-                                         : PresentationMenu::tr( "Unmark" ),
-              entries.mark )
+              opened.report.hasUnmarkedLogLines ? PresentationMenu::tr( "&Mark" )
+                                                : PresentationMenu::tr( "Unmark" ),
+              opened.entries.mark )
         ->setEnabled( opened.hasSelection );
 
-    // A Value Name made from the value the user points at (#883); one a
-    // Naming Rule captures already is named in its Name Table (#885).
-    if ( entries.nameValue && report.capturedValue ) {
+    auto* colorLabelsMenu = menu.addMenu( PresentationMenu::tr( "Color labels" ) );
+    colorLabelsMenu->setEnabled( opened.textWithinLogLine || opened.oneWholeLogLine );
+    if ( colorLabelsMenu->isEnabled() ) {
+        addColorLabels( *colorLabelsMenu, opened.report, opened.entries );
+    }
+}
+
+// The entry naming the value the user points at (#883); one a Naming Rule
+// captures already is named in its Name Table (#885). Only for a Presentation
+// that sets Entries::nameValue.
+void addNameValue( QMenu& menu, const Opened& opened )
+{
+    const auto& report = opened.report;
+    const auto& entries = opened.entries;
+
+    if ( report.capturedValue ) {
         const auto& captured = *report.capturedValue;
         // Shown as text: an & is no mnemonic, a long value is cut short.
         const auto shown = []( QString text ) {
@@ -261,7 +281,7 @@ void addSelectionBlock( QMenu& menu, const Opened& opened )
                 ? PresentationMenu::tr( "Change the name the Name Table gives this value" )
                 : PresentationMenu::tr( "Add the value to the Name Table its Naming Rule uses" ) );
     }
-    else if ( entries.nameValue ) {
+    else {
         auto* nameValue
             = addEntry( menu, PresentationMenu::tr( "Name this value..." ), entries.nameValue );
         nameValue->setStatusTip(
@@ -270,31 +290,53 @@ void addSelectionBlock( QMenu& menu, const Opened& opened )
     }
 }
 
-// Below the selection's entries: those of the view itself, how it colors and
-// shows the Log Lines (#894). An entry about the view goes here.
-void addViewBlock( QMenu& menu, const Opened& opened )
+// A lasting rule made from the selection: a Predefined Filter, a Highlighter
+// or a Value Name (#994). An entry turning the selection into a rule goes
+// here. A Presentation offering none of them has no such block.
+void addRuleBlock( QMenu& menu, const Opened& opened )
 {
+    const auto& entries = opened.entries;
+    if ( !entries.addAsPredefinedFilter && !entries.highlightThis && !entries.nameValue ) {
+        return;
+    }
+    const bool selectedTextWithinLogLine
+        = opened.textWithinLogLine && !opened.report.selectedText.isEmpty();
+
+    menu.addSeparator();
+    // A Predefined Filter made from the text selected within a Log Line
+    // (#897).
+    if ( entries.addAsPredefinedFilter ) {
+        auto* addAsPredefinedFilter
+            = addEntry( menu, PresentationMenu::tr( "Add as Predefined Filter..." ),
+                        entries.addAsPredefinedFilter );
+        addAsPredefinedFilter->setStatusTip(
+            PresentationMenu::tr( "Save the selection as a Predefined Filter" ) );
+        addAsPredefinedFilter->setEnabled( selectedTextWithinLogLine );
+    }
     // A Highlighter made from the text selected within a Log Line (#896).
-    if ( opened.entries.highlightThis ) {
-        auto* highlightThis = addEntry( menu, PresentationMenu::tr( "Highlight this..." ),
-                                        opened.entries.highlightThis );
+    if ( entries.highlightThis ) {
+        auto* highlightThis
+            = addEntry( menu, PresentationMenu::tr( "Highlight this..." ), entries.highlightThis );
         highlightThis->setStatusTip(
             PresentationMenu::tr( "Color the selected text with a new Highlighter" ) );
-        highlightThis->setEnabled( opened.textWithinLogLine
-                                   && !opened.report.selectedText.isEmpty() );
+        highlightThis->setEnabled( selectedTextWithinLogLine );
     }
+    if ( entries.nameValue ) {
+        addNameValue( menu, opened );
+    }
+}
 
+// How the view looks: its Highlighters (#994). An entry about how the view
+// colors and shows the Log Lines goes here; the Value Names submenu is to go
+// here too (#997).
+void addViewBlock( QMenu& menu, const Opened& opened )
+{
+    menu.addSeparator();
     auto* highlightersMenu = new HighlightersMenu( PresentationMenu::tr( "Highlighters" ), &menu );
     highlightersMenu->createHighlightersMenu();
     highlightersMenu->populateHighlightersMenu();
     highlightersMenu->setApplyChange( opened.entries.highlightersChange );
     menu.addMenu( highlightersMenu );
-
-    auto* colorLabelsMenu = menu.addMenu( PresentationMenu::tr( "Color labels" ) );
-    colorLabelsMenu->setEnabled( opened.textWithinLogLine || opened.oneWholeLogLine );
-    if ( colorLabelsMenu->isEnabled() ) {
-        addColorLabels( *colorLabelsMenu, opened.report, opened.entries );
-    }
 }
 
 // The More submenu: the entries used rarely, kept off the top so that it
@@ -305,6 +347,7 @@ void addMoreSubmenu( QMenu& menu, const Opened& opened )
     const auto& entries = opened.entries;
     const bool oneWholeLogLine = opened.oneWholeLogLine;
 
+    menu.addSeparator();
     auto& more = *menu.addMenu( PresentationMenu::tr( "More" ) );
 
     // A chart series of the number selected within a Log Line (#898).
@@ -321,10 +364,6 @@ void addMoreSubmenu( QMenu& menu, const Opened& opened )
               oneWholeLogLine ? PresentationMenu::tr( "Copy this line with line number" )
                               : PresentationMenu::tr( "Copy with line numbers" ),
               entries.copyWithLineNumbers )
-        ->setEnabled( opened.hasSelection );
-    addEntry( more, PresentationMenu::tr( "Send to scratchpad" ), entries.sendToScratchpad )
-        ->setEnabled( opened.hasSelection );
-    addEntry( more, PresentationMenu::tr( "Replace scratchpad" ), entries.replaceScratchpad )
         ->setEnabled( opened.hasSelection );
 
     more.addSeparator();
@@ -398,10 +437,11 @@ std::unique_ptr<QMenu> PresentationMenu::create( QWidget* parent, const Report& 
     auto menu = std::make_unique<QMenu>( parent );
     const Opened opened( report, entries );
 
-    addSelectionBlock( *menu, opened );
-    menu->addSeparator();
+    addCarryOnBlock( *menu, opened );
+    addSearchBlock( *menu, opened );
+    addLabelBlock( *menu, opened );
+    addRuleBlock( *menu, opened );
     addViewBlock( *menu, opened );
-    menu->addSeparator();
     addMoreSubmenu( *menu, opened );
     addPluginEntries( *menu, entries.plugins );
 

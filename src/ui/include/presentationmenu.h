@@ -43,14 +43,18 @@ class QWidget;
 // The menu is built from what the Presentation reports when it opens, and
 // each entry calls back into the Presentation it was opened on.
 //
-// It is built in four blocks, and a new entry goes into one of them (#894):
-// - the selection block at the top: what the user does with the selection,
-//   copied, searched for, Marked;
-// - the view block: the view's own entries, its Highlighters and Color
-//   Labels;
+// It is built in blocks, one per thing the user wants to do, separated from
+// each other, and a new entry goes into one of them (#894, #994):
+// - carry the selection on: copy it, send it to the scratchpad;
+// - search: change the Search with the selection;
+// - label Log Lines: Mark them, give them a Color Label;
+// - make a lasting rule from the selection: a Predefined Filter, a
+//   Highlighter, a Value Name;
+// - how the view looks: its Highlighters; the Value Names submenu is to go
+//   next to them (#997);
 // - the More submenu: the entries used rarely;
 // - the plugin block at the end: the entries plugins added.
-// The top level keeps at most 12 entries, the plugins' not counted.
+// The top level keeps at most 14 entries, the plugins' not counted.
 class PresentationMenu {
     // Its strings are translated under its name; lupdate finds them as
     // PresentationMenu::tr() (#911).
@@ -163,19 +167,19 @@ public:
         // menu offers no Name this value...
         std::function<void()> nameValue;
         // Open the dialog turning the text selected within a Log Line into a
-        // Highlighter (#896), offered with the view's own entries. Only for a
+        // Highlighter (#896), offered with the rules made from the selection. Only for a
         // Presentation drawn like the Text View; left empty, the menu offers
         // no Highlight this...
         std::function<void()> highlightThis;
         // Open the dialog turning the text selected within a Log Line into a
-        // Predefined Filter (#897), offered with the selection's Search
-        // entries. Only for a Presentation drawn like the Text View; left
+        // Predefined Filter (#897), offered first of the rules made from the
+        // selection. Only for a Presentation drawn like the Text View; left
         // empty, the menu offers no Add as Predefined Filter...
         std::function<void()> addAsPredefinedFilter;
         // Open the Chart Series dialog proposing a series of the number
-        // selected within a Log Line (#898), offered first under More: the
-        // top level is full. Only for a Presentation drawn like the Text
-        // View; left empty, the menu offers no Chart this value...
+        // selected within a Log Line (#898), offered first under More. Only
+        // for a Presentation drawn like the Text View; left empty, the menu
+        // offers no Chart this value...
         std::function<void()> chartThisValue;
         // The plugins' entries, in their order, below a separator at the end
         // of the menu, always enabled; without any, there is no separator.
