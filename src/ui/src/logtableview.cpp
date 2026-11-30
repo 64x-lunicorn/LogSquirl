@@ -1348,6 +1348,11 @@ void LogTableView::setColumnShown( int column, bool shown )
     saveColumnLayout();
 }
 
+void LogTableView::valueNamesShownSet( bool shown )
+{
+    valueNamesShown_ = shown;
+}
+
 std::unique_ptr<QMenu> LogTableView::createContextMenu( const QPoint& pos )
 {
     const auto currentSelection = selection();
@@ -1366,9 +1371,13 @@ std::unique_ptr<QMenu> LogTableView::createContextMenu( const QPoint& pos )
                                        .testFlag( AbstractLogData::LineTypeFlags::Mark );
                        } );
     report.colorLabels = state_.colorLabelWords();
+    report.valueNamesShownSet = valueNamesShown_;
 
     PresentationMenu::Entries entries;
     entries.highlightersChange = [ this ]() { Q_EMIT highlightersChange(); };
+    entries.showValueNames = [ this ]( bool shown ) { Q_EMIT showValueNamesRequested( shown ); };
+    entries.valueNamesChange = [ this ]() { Q_EMIT valueNamesChange(); };
+    entries.editValueNames = [ this ]() { Q_EMIT editValueNamesRequested(); };
     entries.addColorLabel = [ this ]( size_t label ) { Q_EMIT addColorLabel( label ); };
     entries.clearColorLabels = [ this ]() { Q_EMIT clearColorLabels(); };
     entries.mark = [ this ]() { markSelection(); };

@@ -310,6 +310,9 @@ public Q_SLOTS:
     void followSet( bool checked ) override;
     void highlightOverviewLine( LineNumber line );
     void removeOverviewHighlight();
+    // The tab's Show Value Names switched (#647): the Value Names submenu of
+    // the context menu shows it so (#997). The Table View names no values.
+    void valueNamesShownSet( bool shown );
 
 Q_SIGNALS:
     // The signals every Presentation emits, named and meant as the Text
@@ -328,6 +331,12 @@ Q_SIGNALS:
                        LineLength nSymbols );
     void markLines( const logsquirl::vector<LineNumber>& lines );
     void highlightersChange();
+    // The Value Names submenu of the context menu (#997): the tab's switch
+    // set on or off, a Naming Group's check changed and stored, the Value
+    // Names dialog asked for.
+    void showValueNamesRequested( bool shown );
+    void valueNamesChange();
+    void editValueNamesRequested();
     void addToSearch( const QString& selection );
     void excludeFromSearch( const QString& selection );
     void replaceSearch( const QString& selection );
@@ -562,6 +571,8 @@ private:
     std::shared_ptr<const RowMapping> rows_;
     std::shared_ptr<const RowMapping> baseRows_;
     bool matchesOnly_ = false;
+    // The tab's Show Value Names, as last handed (valueNamesShownSet()).
+    bool valueNamesShown_ = false;
     // The Matches' Rows, while Matches Only is on.
     std::shared_ptr<const MatchRows> matchRows_;
     // What the plugins offer at the end of the context menu (#859).

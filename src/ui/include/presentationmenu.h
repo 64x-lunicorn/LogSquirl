@@ -50,11 +50,10 @@ class QWidget;
 // - label Log Lines: Mark them, give them a Color Label;
 // - make a lasting rule from the selection: a Predefined Filter, a
 //   Highlighter, a Value Name;
-// - how the view looks: its Highlighters; the Value Names submenu is to go
-//   next to them (#997);
+// - how the view looks: its Highlighters, its Value Names (#997);
 // - the More submenu: the entries used rarely;
 // - the plugin block at the end: the entries plugins added.
-// The top level keeps at most 14 entries, the plugins' not counted.
+// The top level keeps at most 15 entries, the plugins' not counted.
 class PresentationMenu {
     // Its strings are translated under its name; lupdate finds them as
     // PresentationMenu::tr() (#911).
@@ -89,6 +88,9 @@ public:
         // Whether the Presentation shows Value Names now: only then does Copy
         // as Shown copy anything the Copy entry does not (#647).
         bool showsValueNames = false;
+        // Whether the tab's own switch, View -> Show Value Names, is on: the
+        // Value Names submenu shows it checked (#997).
+        bool valueNamesShownSet = false;
         // The column of the Log Format whose cell is under the cursor, when
         // the cell shows a value of a field (the Table View, #798); empty
         // elsewhere, and the menu offers no Search this value in <column>.
@@ -126,6 +128,12 @@ public:
     // What each entry does, on the Presentation the menu was opened on.
     struct Entries {
         std::function<void()> highlightersChange;
+        // The Value Names submenu (#997): the tab's switch set on or off, a
+        // Naming Group's check changed and stored (the views are to be
+        // told), the Value Names dialog asked for.
+        std::function<void( bool )> showValueNames;
+        std::function<void()> valueNamesChange;
+        std::function<void()> editValueNames;
         std::function<void( size_t )> addColorLabel;
         std::function<void()> clearColorLabels;
         std::function<void()> mark;

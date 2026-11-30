@@ -139,9 +139,9 @@ inline QStringList searchEntries()
 
 // The most entries the top level of the context menu of the Log Lines has,
 // the More submenu and the view's own entries counted, the plugins' not
-// (#894); the scratchpad entries moved up from More (#994). The Value Names
-// submenu next to Highlighters will add one (#997).
-constexpr qsizetype MaxTopLevelEntries = 14;
+// (#894); the scratchpad entries moved up from More (#994), the Value Names
+// submenu came next to Highlighters (#997).
+constexpr qsizetype MaxTopLevelEntries = 15;
 
 // The entries the context menu of the Log Lines offered before it was sorted
 // into a top level and More (#894), opened with one whole Log Line selected;

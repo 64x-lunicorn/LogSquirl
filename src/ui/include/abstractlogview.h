@@ -416,6 +416,12 @@ Q_SIGNALS:
     void addNextColorLabel();
     void clearColorLabels();
     void highlightersChange();
+    // The Value Names submenu of the context menu (#997): the tab's switch
+    // set on or off, a Naming Group's check changed and stored, the Value
+    // Names dialog asked for.
+    void showValueNamesRequested( bool shown );
+    void valueNamesChange();
+    void editValueNamesRequested();
     // Name this value... was chosen (#883): logLine is the raw Log Line,
     // tabs not expanded, the range [start, start + length) of it what the user
     // pointed at, in its characters, which holds a value.

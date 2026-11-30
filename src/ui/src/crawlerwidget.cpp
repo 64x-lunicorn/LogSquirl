@@ -1697,6 +1697,10 @@ void CrawlerWidget::setup()
     connect( this, &CrawlerWidget::textWrapSet, logMainView_, &LogMainView::textWrapSet );
     connect( this, &CrawlerWidget::valueNamesShownSet, logMainView_,
              &LogMainView::valueNamesShownSet );
+    // The Table View names no values, but its context menu shows the switch.
+    logTableView_->valueNamesShownSet( logMainView_->isValueNamesShownSet() );
+    connect( this, &CrawlerWidget::valueNamesShownSet, logTableView_,
+             &LogTableView::valueNamesShownSet );
 
     connect( tabbedFilteredView_, &QTabWidget::currentChanged, this,
              &CrawlerWidget::changeFilteredView );
@@ -1795,6 +1799,14 @@ void CrawlerWidget::connectSharedSignals( View* view )
     // A Highlighter Set ticked in a view's menu reaches every open Log File.
     connect( view, &View::highlightersChange, this,
              [ this ]() { reportChange( Changed::HighlighterSets ); } );
+
+    // The Value Names submenu of a view's context menu (#997): a Naming
+    // Group's check reaches every open Log File; the tab's switch and the
+    // dialog are the window's.
+    connect( view, &View::valueNamesChange, this,
+             [ this ]() { reportChange( Changed::ValueNames ); } );
+    connect( view, &View::showValueNamesRequested, this, &CrawlerWidget::showValueNamesRequested );
+    connect( view, &View::editValueNamesRequested, this, &CrawlerWidget::editValueNamesRequested );
 
     connect( view, QOverload<const QString&>::of( &View::addToSearch ), this,
              &CrawlerWidget::addToSearch );

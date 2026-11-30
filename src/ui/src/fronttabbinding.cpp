@@ -104,6 +104,12 @@ void FrontTabBinding::bind( CrawlerWidget* crawler )
                               &MainWindow::sendToScratchpad ),
             QObject::connect( crawler, &CrawlerWidget::nameValueRequested, &w,
                               &MainWindow::nameValue ),
+            // The Value Names submenu of the context menu switches the tab
+            // as View -> Show Value Names does, which stays in step (#997).
+            QObject::connect( crawler, &CrawlerWidget::showValueNamesRequested,
+                              w.showValueNamesAction, &QAction::setChecked ),
+            QObject::connect( crawler, &CrawlerWidget::editValueNamesRequested, &w,
+                              &MainWindow::editValueNames ),
             QObject::connect( crawler, &CrawlerWidget::replaceDataInScratchpad, &w,
                               &MainWindow::replaceDataInScratchpad ),
             QObject::connect( crawler, &CrawlerWidget::loadingProgressed, &w,

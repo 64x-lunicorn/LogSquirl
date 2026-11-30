@@ -43,7 +43,6 @@
 #include <QTemporaryFile>
 #include <QTest>
 #include <QToolButton>
-#include <QTreeWidget>
 #include <QUrl>
 
 #include <algorithm>
@@ -89,7 +88,7 @@
 #include "test_policies.h"
 #include "test_utils.h"
 #include "valuenamescollection.h"
-#include "valuenamespanel.h"
+#include "valuenamesmenu.h"
 
 using namespace logsquirl::teamfolder;
 
@@ -598,19 +597,19 @@ TEST_CASE( "Team Naming Groups reach the Value Names, and a conflict on one is a
     WindowFixture window( bob, team.policy() );
     ModalAnswers modals;
 
-    // The window hands the Team group to the Value Names, last, and its tab
-    // shows it as the team's.
+    // The window hands the Team group to the Value Names, last, and Tools ->
+    // Value Names shows it as the team's, last of the groups (#997).
     const auto& collection = ValueNamesCollection::get();
     REQUIRE( waitUiState( [ & ] { return collection.teamGroupCount() == 1; } ) );
     REQUIRE( collection.groups().back().id() == shared.id() );
-    auto* panel = window.mainWindow->findChild<ValueNamesPanel*>();
-    REQUIRE( panel != nullptr );
-    auto* tree = panel->findChild<QTreeWidget*>();
-    REQUIRE( tree != nullptr );
+    auto* valueNamesMenu = window.mainWindow->findChild<ValueNamesMenu*>();
+    REQUIRE( valueNamesMenu != nullptr );
     REQUIRE( waitUiState( [ & ] {
-        return tree->topLevelItemCount() > 0
-               && tree->topLevelItem( tree->topLevelItemCount() - 1 )->text( 0 )
-                      == QStringLiteral( "Shared (Team)" );
+        valueNamesMenu->populate();
+        // The groups end before the separator above Edit Value Names...
+        const auto entries = valueNamesMenu->actions();
+        return entries.size() >= 3
+               && entries[ entries.size() - 3 ]->text() == QStringLiteral( "Shared (Team)" );
     } ) );
 
     // Bob's edit, made against the group as he loaded it; Alice's meanwhile.

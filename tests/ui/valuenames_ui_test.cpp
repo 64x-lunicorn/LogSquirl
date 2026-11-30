@@ -17,9 +17,10 @@
  * along with LogSquirl.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-// The sidebar's Value Names tab and the Value Names dialog (#647): the tab
-// behaves like the Filters tab and keeps its checks across a restart, the
-// dialog edits the groups, and what either changes reaches the views.
+// The Value Names submenu of the Tools menu and the context menu (#997) and
+// the Value Names dialog (#647): the submenu switches the tab's Value Names
+// and each Naming Group, its checks outlive a restart, the dialog edits the
+// groups, and what either changes reaches the views.
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
@@ -37,6 +38,8 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
+#include <QMenu>
+#include <QMenuBar>
 #include <QMetaObject>
 #include <QPushButton>
 #include <QSignalSpy>
@@ -54,6 +57,7 @@
 
 #include "abstractlogview.h"
 #include "applicationplugins.h"
+#include "context_menu_entries.h"
 #include "crawlerwidget.h"
 #include "groupexchange.h"
 #include "logformatcatalog.h"
@@ -65,7 +69,7 @@
 #include "valuenames_fixture.h"
 #include "valuenamescollection.h"
 #include "valuenamesdialog.h"
-#include "valuenamespanel.h"
+#include "valuenamesmenu.h"
 
 #ifdef Q_OS_WIN
 #include <qt_windows.h>
@@ -135,24 +139,6 @@ QList<NamingGroup> twoGroups()
     return { first, second };
 }
 
-QTreeWidget* treeOf( ValueNamesPanel& panel )
-{
-    auto* tree = panel.findChild<QTreeWidget*>();
-    REQUIRE( tree != nullptr );
-    return tree;
-}
-
-QPushButton* buttonOf( QWidget& widget, const QString& text )
-{
-    for ( auto* button : widget.findChildren<QPushButton*>() ) {
-        if ( button->text() == text ) {
-            return button;
-        }
-    }
-    FAIL( "no button " << text.toStdString() );
-    return nullptr;
-}
-
 QToolButton* toolButtonOf( QWidget& widget, const QString& toolTipOrText )
 {
     for ( auto* button : widget.findChildren<QToolButton*>() ) {
@@ -174,54 +160,112 @@ QList<bool> groupChecks()
     return checks;
 }
 
-void doubleClick( ValueNamesPanel& panel, QTreeWidgetItem* item )
+// The entries of a menu, in order: a separator as "--", a checkable entry
+// with "[x] " or "[ ] " before its text.
+QStringList layoutOf( const QMenu& menu )
 {
-    REQUIRE( QMetaObject::invokeMethod( &panel, "onItemDoubleClicked",
-                                        Q_ARG( QTreeWidgetItem*, item ), Q_ARG( int, 0 ) ) );
+    QStringList layout;
+    for ( const auto* action : menu.actions() ) {
+        if ( action->isSeparator() ) {
+            layout << QStringLiteral( "--" );
+        }
+        else if ( action->isCheckable() ) {
+            layout << ( action->isChecked() ? QStringLiteral( "[x] " ) : QStringLiteral( "[ ] " ) )
+                          + action->text();
+        }
+        else {
+            layout << action->text();
+        }
+    }
+    return layout;
 }
+
+// The entry of a menu with the text.
+QAction* entryOf( const QMenu& menu, const QString& text )
+{
+    for ( auto* action : menu.actions() ) {
+        if ( !action->isSeparator() && action->text() == text ) {
+            return action;
+        }
+    }
+    FAIL( "no entry " << text.toStdString() );
+    return nullptr;
+}
+
+// Shows what the menu holds now, as it does when it opens.
+void openMenu( QMenu& menu )
+{
+    Q_EMIT menu.aboutToShow();
+}
+
+// The submenu of a menu with the title.
+QMenu* submenuOf( const QMenu& menu, const QString& title )
+{
+    auto* entry = entryOf( menu, title );
+    REQUIRE( entry->menu() != nullptr );
+    return entry->menu();
+}
+
+// The tab's switch, as the window has it.
+struct ShowValueNames {
+    ShowValueNames()
+    {
+        action.setCheckable( true );
+        action.setChecked( true );
+    }
+
+    QAction action{ QStringLiteral( "Show Value Names" ) };
+};
 
 } // namespace
 
-SCENARIO( "The Value Names tab has one check per Naming Group, none per Naming Rule",
-          "[ui][valuenames][valuenamespanel]" )
+SCENARIO( "The Value Names submenu switches the tab's Value Names and each Naming Group",
+          "[ui][valuenames][valuenamesmenu]" )
 {
     const StoredValueNamesGuard guard;
     storeGroups( twoGroups() );
 
-    GIVEN( "the tab showing two groups, both checked" )
+    GIVEN( "the submenu over two groups, both checked, of a tab showing Value Names" )
     {
-        ValueNamesPanel panel;
-        QSignalSpy changed( &panel, &ValueNamesPanel::valueNamesChanged );
-        auto* tree = treeOf( panel );
-        REQUIRE( tree->topLevelItemCount() == 2 );
-        auto* first = tree->topLevelItem( 0 );
-        auto* second = tree->topLevelItem( 1 );
-        REQUIRE( first->text( 0 ) == QStringLiteral( "A" ) );
-        REQUIRE( second->text( 0 ) == QStringLiteral( "B" ) );
+        ShowValueNames show;
+        ValueNamesMenu menu( QStringLiteral( "Value Names" ), &show.action );
+        QSignalSpy changed( &menu, &ValueNamesMenu::valueNamesChanged );
+        QSignalSpy edit( &menu, &ValueNamesMenu::editRequested );
+        openMenu( menu );
 
-        THEN( "the groups have no rows for their rules" )
+        THEN( "it has the tab's switch, one check per group and Edit Value Names..." )
         {
-            REQUIRE( first->childCount() == 0 );
-            REQUIRE( second->childCount() == 0 );
-            REQUIRE( first->checkState( 0 ) == Qt::Checked );
-            REQUIRE( second->checkState( 0 ) == Qt::Checked );
+            REQUIRE( layoutOf( menu )
+                     == QStringList{ "[x] Show Value Names", "--", "[x] A", "[x] B", "--",
+                                     "Edit Value Names..." } );
+            REQUIRE( entryOf( menu, QStringLiteral( "Show Value Names" ) ) == &show.action );
         }
 
         WHEN( "a group is unchecked" )
         {
-            first->setCheckState( 0, Qt::Unchecked );
-            QCoreApplication::processEvents();
+            entryOf( menu, QStringLiteral( "A" ) )->trigger();
 
-            THEN( "the collection has it unchecked, rules and all, in one change" )
+            THEN( "the collection has it unchecked, and the views are told once" )
             {
                 REQUIRE( groupChecks() == QList<bool>{ false, true } );
                 REQUIRE( changed.count() == 1 );
             }
 
+            AND_WHEN( "the submenu opens again" )
+            {
+                openMenu( menu );
+
+                THEN( "it shows the group unchecked" )
+                {
+                    REQUIRE( layoutOf( menu )
+                             == QStringList{ "[x] Show Value Names", "--", "[ ] A", "[x] B", "--",
+                                             "Edit Value Names..." } );
+                }
+            }
+
             AND_WHEN( "it is checked again" )
             {
-                first->setCheckState( 0, Qt::Checked );
-                QCoreApplication::processEvents();
+                entryOf( menu, QStringLiteral( "A" ) )->trigger();
 
                 THEN( "it is checked again" )
                 {
@@ -231,63 +275,46 @@ SCENARIO( "The Value Names tab has one check per Naming Group, none per Naming R
             }
         }
 
-        WHEN( "a group is double-clicked" )
+        WHEN( "Edit Value Names... is chosen" )
         {
-            doubleClick( panel, second );
+            entryOf( menu, QStringLiteral( "Edit Value Names..." ) )->trigger();
 
-            THEN( "only it is checked" )
+            THEN( "the dialog is asked for, and no check changes" )
             {
-                REQUIRE( groupChecks() == QList<bool>{ false, true } );
+                REQUIRE( edit.count() == 1 );
+                REQUIRE( changed.count() == 0 );
             }
         }
 
-        WHEN( "Deselect All and then Select All are clicked" )
+        WHEN( "Show Value Names is chosen" )
         {
-            buttonOf( panel, QStringLiteral( "Deselect All" ) )->click();
-            const auto deselected = groupChecks();
-            buttonOf( panel, QStringLiteral( "Select All" ) )->click();
+            entryOf( menu, QStringLiteral( "Show Value Names" ) )->trigger();
 
-            THEN( "first none, then every group is checked" )
+            THEN( "the tab's switch is off, and no group's check changes" )
             {
-                REQUIRE( deselected == QList<bool>{ false, false } );
+                REQUIRE_FALSE( show.action.isChecked() );
                 REQUIRE( groupChecks() == QList<bool>{ true, true } );
-                REQUIRE( changed.count() == 2 );
+                REQUIRE( changed.count() == 0 );
             }
         }
 
-        WHEN( "the search matches a group's name, and Deselect All is clicked" )
-        {
-            panel.findChild<QLineEdit*>()->setText( QStringLiteral( "b" ) );
-            buttonOf( panel, QStringLiteral( "Deselect All" ) )->click();
-
-            THEN( "only that group is shown and unchecked; the other keeps its check" )
-            {
-                REQUIRE( first->isHidden() );
-                REQUIRE_FALSE( second->isHidden() );
-                REQUIRE( groupChecks() == QList<bool>{ true, false } );
-            }
-        }
-
-        WHEN( "the collection gets a Team group" )
+        WHEN( "the collection gets a Team group, and the submenu opens again" )
         {
             auto team = NamingGroup::createNewGroup( QStringLiteral( "Shared" ) );
             team.setRules( { rule( QStringLiteral( "Five" ), QStringLiteral( "five=(\\d)" ) ) } );
             ValueNamesCollection::get().setTeamGroups( { team } );
-            panel.refresh();
-            auto* shared = tree->topLevelItem( 2 );
+            openMenu( menu );
 
-            THEN( "it is listed last, marked as a Team group, with one check and no rule rows" )
+            THEN( "it lists the Team group last, after a separator, with one check" )
             {
-                REQUIRE( tree->topLevelItemCount() == 3 );
-                REQUIRE( shared->text( 0 ) == QStringLiteral( "Shared (Team)" ) );
-                REQUIRE( shared->childCount() == 0 );
-                REQUIRE( shared->checkState( 0 ) == Qt::Checked );
+                REQUIRE( layoutOf( menu )
+                         == QStringList{ "[x] Show Value Names", "--", "[x] A", "[x] B", "--",
+                                         "[x] Shared (Team)", "--", "Edit Value Names..." } );
             }
 
             AND_WHEN( "it is unchecked" )
             {
-                shared->setCheckState( 0, Qt::Unchecked );
-                QCoreApplication::processEvents();
+                entryOf( menu, QStringLiteral( "Shared (Team)" ) )->trigger();
 
                 THEN( "the collection has it unchecked, as an own group" )
                 {
@@ -297,22 +324,50 @@ SCENARIO( "The Value Names tab has one check per Naming Group, none per Naming R
                 }
             }
         }
+
+        WHEN( "the collection holds no group, and the submenu opens again" )
+        {
+            storeGroups( {} );
+            openMenu( menu );
+
+            THEN( "it has the tab's switch and Edit Value Names... alone" )
+            {
+                REQUIRE( layoutOf( menu )
+                         == QStringList{ "[x] Show Value Names", "--", "Edit Value Names..." } );
+            }
+        }
     }
 }
 
-SCENARIO( "The checks of the Value Names tab outlive a restart",
-          "[ui][valuenames][valuenamespanel]" )
+SCENARIO( "A group's name is shown as it is in the Value Names submenu",
+          "[ui][valuenames][valuenamesmenu]" )
+{
+    const StoredValueNamesGuard guard;
+    storeGroups( { NamingGroup::createNewGroup( QStringLiteral( "Rock & Roll" ) ) } );
+
+    ShowValueNames show;
+    ValueNamesMenu menu( QStringLiteral( "Value Names" ), &show.action );
+    openMenu( menu );
+
+    THEN( "an & in it is no mnemonic" )
+    {
+        REQUIRE( layoutOf( menu ).contains( QStringLiteral( "[x] Rock && Roll" ) ) );
+    }
+}
+
+SCENARIO( "The checks of the Value Names submenu outlive a restart",
+          "[ui][valuenames][valuenamesmenu]" )
 {
     const StoredValueNamesGuard guard;
     storeGroups( twoGroups() );
 
-    GIVEN( "a group unchecked in the tab" )
+    GIVEN( "a group unchecked in the submenu" )
     {
         {
-            ValueNamesPanel panel;
-            auto* tree = treeOf( panel );
-            tree->topLevelItem( 0 )->setCheckState( 0, Qt::Unchecked );
-            QCoreApplication::processEvents();
+            ShowValueNames show;
+            ValueNamesMenu menu( QStringLiteral( "Value Names" ), &show.action );
+            openMenu( menu );
+            entryOf( menu, QStringLiteral( "A" ) )->trigger();
         }
         const auto checked = groupChecks();
         REQUIRE( checked == QList<bool>{ false, true } );
@@ -323,13 +378,16 @@ SCENARIO( "The checks of the Value Names tab outlive a restart",
             ValueNamesCollection::get().setUncheckedKeys( {} );
             REQUIRE( groupChecks() != checked );
             ValueNamesCollection::getSynced();
-            ValueNamesPanel panel;
+            ShowValueNames show;
+            ValueNamesMenu menu( QStringLiteral( "Value Names" ), &show.action );
+            openMenu( menu );
 
-            THEN( "the same groups are checked, in the collection and in the tab" )
+            THEN( "the same groups are checked, in the collection and in the submenu" )
             {
                 REQUIRE( groupChecks() == checked );
-                REQUIRE( treeOf( panel )->topLevelItem( 0 )->checkState( 0 ) == Qt::Unchecked );
-                REQUIRE( treeOf( panel )->topLevelItem( 1 )->checkState( 0 ) == Qt::Checked );
+                REQUIRE( layoutOf( menu )
+                         == QStringList{ "[x] Show Value Names", "--", "[ ] A", "[x] B", "--",
+                                         "Edit Value Names..." } );
             }
         }
     }
@@ -1571,7 +1629,19 @@ SCENARIO( "A CSV file is read in the encoding a spreadsheet saves it in",
     }
 }
 
+struct ValueNamesUiTest {};
+
+template <>
+struct AbstractLogView::access_by<ValueNamesUiTest> {
+    static std::unique_ptr<QMenu> contextMenu( AbstractLogView& view )
+    {
+        return view.createContextMenu( QPoint( view.viewport()->width() / 2, 1 ) );
+    }
+};
+
 namespace {
+
+using ViewAccess = AbstractLogView::access_by<ValueNamesUiTest>;
 
 // A window over the Session showing a Log File with Named Values, in a tab
 // that shows Value Names.
@@ -1592,9 +1662,6 @@ struct ValueNamesWindow {
         view = crawler->findChild<AbstractLogView*>();
         REQUIRE( view != nullptr );
         REQUIRE( waitUiState( [ this ] { return view->showsValueNames(); } ) );
-        panel = window->findChild<ValueNamesPanel*>();
-        REQUIRE( panel != nullptr );
-        tree = treeOf( *panel );
     }
 
     ~ValueNamesWindow()
@@ -1606,21 +1673,48 @@ struct ValueNamesWindow {
     ValueNamesWindow( const ValueNamesWindow& ) = delete;
     ValueNamesWindow& operator=( const ValueNamesWindow& ) = delete;
 
-    QAction* action( const QString& text ) const
+    // The window's actions with the text.
+    QList<QAction*> actions( const QString& text ) const
     {
+        QList<QAction*> found;
         for ( auto* candidate : window->findChildren<QAction*>() ) {
             if ( candidate->text() == text ) {
-                return candidate;
+                found.append( candidate );
             }
         }
-        FAIL( "no action " << text.toStdString() );
+        return found;
+    }
+
+    QAction* action( const QString& text ) const
+    {
+        const auto found = actions( text );
+        if ( found.isEmpty() ) {
+            FAIL( "no action " << text.toStdString() );
+        }
+        return found.front();
+    }
+
+    QMenu* toolsMenu() const
+    {
+        for ( auto* top : window->menuBar()->actions() ) {
+            if ( top->menu() != nullptr && top->text() == QStringLiteral( "&Tools" ) ) {
+                return top->menu();
+            }
+        }
+        FAIL( "no Tools menu" );
         return nullptr;
+    }
+
+    // Tools -> Value Names, as it shows when it opens.
+    QMenu* toolsValueNames() const
+    {
+        auto* menu = submenuOf( *toolsMenu(), QStringLiteral( "Value &Names" ) );
+        openMenu( *menu );
+        return menu;
     }
 
     std::unique_ptr<MainWindow> window;
     AbstractLogView* view = nullptr;
-    ValueNamesPanel* panel = nullptr;
-    QTreeWidget* tree = nullptr;
 };
 
 QString writeLogFile( const QTemporaryDir& dir, const QString& name )
@@ -1653,8 +1747,9 @@ void removeGroupInDialog()
 
 } // namespace
 
-SCENARIO( "What the Value Names dialog and tab change reaches the views of a window",
-          "[ui][valuenames][valuenamesdialog][valuenamespanel]" )
+SCENARIO( "Value Names are switched in a submenu of the Tools menu and the context menu, not in "
+          "the sidebar",
+          "[ui][valuenames][valuenamesdialog][valuenamesmenu]" )
 {
     const StoredValueNamesGuard guard;
     storeGroups( { exampleGroup() } );
@@ -1664,81 +1759,163 @@ SCENARIO( "What the Value Names dialog and tab change reaches the views of a win
     const auto session = valueNamesSession();
     ValueNamesWindow shown( session, writeLogFile( dir, QStringLiteral( "value-names.log" ) ),
                             QStringLiteral( "Main" ) );
-    auto* panel = shown.panel;
-    auto* tree = shown.tree;
     auto* view = shown.view;
+    auto* showValueNames = shown.action( QStringLiteral( "Show &Value Names" ) );
+    REQUIRE( showValueNames->isChecked() );
 
-    GIVEN( "the window's Value Names tab, third after Filters and Scratchpad" )
+    GIVEN( "the window" )
     {
-        auto* tabs = qobject_cast<QTabWidget*>( panel->parentWidget()->parentWidget() );
-        REQUIRE( tabs != nullptr );
-        REQUIRE( tabs->indexOf( panel ) == 2 );
-        REQUIRE( tabs->tabText( 2 ) == QStringLiteral( "Value Names" ) );
-
-        WHEN( "View -> Value Names Tab is chosen" )
+        THEN( "the sidebar has no Value Names tab, and no menu has an entry showing it" )
         {
-            tabs->setCurrentIndex( 0 );
-            shown.action( QStringLiteral( "Value Names Tab" ) )->trigger();
+            auto* tabs = shown.window->findChild<QTabWidget*>();
+            REQUIRE( tabs != nullptr );
+            for ( int index = 0; index < tabs->count(); ++index ) {
+                REQUIRE( tabs->tabText( index ) != QStringLiteral( "Value Names" ) );
+            }
+            REQUIRE( shown.actions( QStringLiteral( "Value Names Tab" ) ).isEmpty() );
+        }
 
-            THEN( "the sidebar shows the tab" )
+        THEN( "Tools -> Value Names follows Highlighters, with the tab's switch, the group and "
+              "Edit Value Names..." )
+        {
+            const auto entries = entriesOf( *shown.toolsMenu() );
+            REQUIRE( entries.indexOf( QStringLiteral( "Value &Names" ) )
+                     == entries.indexOf( QStringLiteral( "&Highlighters" ) ) + 1 );
+            REQUIRE( layoutOf( *shown.toolsValueNames() )
+                     == QStringList{ "[x] Show &Value Names", "--", "[x] BAP", "--",
+                                     "Edit Value Names..." } );
+        }
+    }
+
+    WHEN( "the group is unchecked in Tools -> Value Names" )
+    {
+        entryOf( *shown.toolsValueNames(), QStringLiteral( "BAP" ) )->trigger();
+
+        THEN( "the view no longer names values" )
+        {
+            REQUIRE( waitUiState( [ view ] { return !view->showsValueNames(); } ) );
+        }
+    }
+
+    WHEN( "Show Value Names is chosen in Tools -> Value Names" )
+    {
+        entryOf( *shown.toolsValueNames(), QStringLiteral( "Show &Value Names" ) )->trigger();
+
+        THEN( "View -> Show Value Names is unchecked too, and the view names nothing" )
+        {
+            REQUIRE_FALSE( showValueNames->isChecked() );
+            REQUIRE_FALSE( view->showsValueNames() );
+        }
+    }
+
+    WHEN( "the group is removed in the dialog opened by Edit Value Names..." )
+    {
+        removeGroupInDialog();
+        entryOf( *shown.toolsValueNames(), QStringLiteral( "Edit Value Names..." ) )->trigger();
+
+        THEN( "the view no longer names values, and the submenu lists no group" )
+        {
+            REQUIRE( ValueNamesCollection::get().groups().isEmpty() );
+            REQUIRE_FALSE( view->showsValueNames() );
+            REQUIRE( layoutOf( *shown.toolsValueNames() )
+                     == QStringList{ "[x] Show &Value Names", "--", "Edit Value Names..." } );
+        }
+    }
+
+    WHEN( "the dialog, opened by Tools -> Value Names..., reads other groups from the settings, "
+          "and is cancelled" )
+    {
+        // What another instance saved: the settings hold another group than
+        // this one does.
+        auto stored = exampleGroup();
+        stored.setName( QStringLiteral( "Stored" ) );
+        storeGroups( { stored } );
+        ValueNamesCollection::get().setGroups( { exampleGroup() } );
+        session->applyChange( Changed::ValueNames );
+
+        QTimer::singleShot( 0, [] {
+            auto* dialog = qobject_cast<ValueNamesDialog*>( QApplication::activeModalWidget() );
+            REQUIRE( dialog != nullptr );
+            dialog->findChild<QDialogButtonBox*>()->button( QDialogButtonBox::Cancel )->click();
+        } );
+        shown.action( QStringLiteral( "Value Names..." ) )->trigger();
+
+        THEN( "the submenu shows the groups read" )
+        {
+            REQUIRE(
+                layoutOf( *shown.toolsValueNames() ).contains( QStringLiteral( "[x] Stored" ) ) );
+        }
+    }
+
+    WHEN( "the context menu of the Text View is opened" )
+    {
+        const auto menu = ViewAccess::contextMenu( *view );
+        auto* valueNames = submenuOf( *menu, QStringLiteral( "Value Names" ) );
+        openMenu( *valueNames );
+
+        THEN( "Value Names follows Highlighters, with the tab's switch, the group and Edit Value "
+              "Names..." )
+        {
+            const auto entries = entriesOf( *menu );
+            REQUIRE( entries.indexOf( QStringLiteral( "Value Names" ) )
+                     == entries.indexOf( QStringLiteral( "Highlighters" ) ) + 1 );
+            REQUIRE( layoutOf( *valueNames )
+                     == QStringList{ "[x] Show Value Names", "--", "[x] BAP", "--",
+                                     "Edit Value Names..." } );
+        }
+
+        AND_WHEN( "Show Value Names is chosen there" )
+        {
+            entryOf( *valueNames, QStringLiteral( "Show Value Names" ) )->trigger();
+
+            THEN( "View -> Show Value Names is unchecked, and the view names nothing" )
             {
-                REQUIRE( tabs->currentIndex() == 2 );
-                REQUIRE( panel->isVisible() );
+                REQUIRE_FALSE( showValueNames->isChecked() );
+                REQUIRE_FALSE( view->showsValueNames() );
+            }
+
+            AND_WHEN( "the context menu is opened again" )
+            {
+                const auto again = ViewAccess::contextMenu( *view );
+                auto* valueNamesAgain = submenuOf( *again, QStringLiteral( "Value Names" ) );
+                openMenu( *valueNamesAgain );
+
+                THEN( "its Show Value Names is unchecked" )
+                {
+                    REQUIRE( layoutOf( *valueNamesAgain ).front()
+                             == QStringLiteral( "[ ] Show Value Names" ) );
+                }
             }
         }
 
-        WHEN( "its group is unchecked" )
+        AND_WHEN( "the group is unchecked there" )
         {
-            tree->topLevelItem( 0 )->setCheckState( 0, Qt::Unchecked );
+            entryOf( *valueNames, QStringLiteral( "BAP" ) )->trigger();
+
+            THEN( "the view no longer names values, and Tools -> Value Names shows it unchecked" )
+            {
+                REQUIRE( waitUiState( [ view ] { return !view->showsValueNames(); } ) );
+                REQUIRE(
+                    layoutOf( *shown.toolsValueNames() ).contains( QStringLiteral( "[ ] BAP" ) ) );
+            }
+        }
+
+        AND_WHEN( "Edit Value Names... is chosen there, and the group removed" )
+        {
+            removeGroupInDialog();
+            entryOf( *valueNames, QStringLiteral( "Edit Value Names..." ) )->trigger();
 
             THEN( "the view no longer names values" )
             {
-                REQUIRE( waitUiState( [ view ] { return !view->showsValueNames(); } ) );
-            }
-        }
-
-        WHEN( "the group is removed in the dialog opened by Edit..." )
-        {
-            removeGroupInDialog();
-            buttonOf( *panel, QStringLiteral( "Edit..." ) )->click();
-
-            THEN( "the view no longer names values, and the tab lists no group" )
-            {
                 REQUIRE( ValueNamesCollection::get().groups().isEmpty() );
-                REQUIRE( !view->showsValueNames() );
-                REQUIRE( tree->topLevelItemCount() == 0 );
-            }
-        }
-
-        WHEN( "the dialog, opened by Tools -> Value Names..., reads other groups from the "
-              "settings, and is cancelled" )
-        {
-            // What another instance saved: the settings hold another group
-            // than this one does.
-            auto stored = exampleGroup();
-            stored.setName( QStringLiteral( "Stored" ) );
-            storeGroups( { stored } );
-            ValueNamesCollection::get().setGroups( { exampleGroup() } );
-            session->applyChange( Changed::ValueNames );
-            REQUIRE( tree->topLevelItem( 0 )->text( 0 ) == QStringLiteral( "BAP" ) );
-
-            QTimer::singleShot( 0, [] {
-                auto* dialog = qobject_cast<ValueNamesDialog*>( QApplication::activeModalWidget() );
-                REQUIRE( dialog != nullptr );
-                dialog->findChild<QDialogButtonBox*>()->button( QDialogButtonBox::Cancel )->click();
-            } );
-            shown.action( QStringLiteral( "Value Names..." ) )->trigger();
-
-            THEN( "the tab shows the groups read" )
-            {
-                REQUIRE( tree->topLevelItem( 0 )->text( 0 ) == QStringLiteral( "Stored" ) );
+                REQUIRE_FALSE( view->showsValueNames() );
             }
         }
     }
 }
 
-SCENARIO( "What the Value Names dialog of one window changes reaches the other window",
-          "[ui][valuenames][valuenamesdialog][valuenamespanel]" )
+SCENARIO( "What the Value Names submenu or dialog of one window changes reaches the other window",
+          "[ui][valuenames][valuenamesdialog][valuenamesmenu]" )
 {
     const StoredValueNamesGuard guard;
     storeGroups( { exampleGroup() } );
@@ -1750,16 +1927,29 @@ SCENARIO( "What the Value Names dialog of one window changes reaches the other w
                             QStringLiteral( "First" ) );
     ValueNamesWindow second( session, writeLogFile( dir, QStringLiteral( "second.log" ) ),
                              QStringLiteral( "Second" ) );
-    REQUIRE( second.tree->topLevelItemCount() == 1 );
+
+    WHEN( "the group is unchecked in the first window's submenu" )
+    {
+        entryOf( *first.toolsValueNames(), QStringLiteral( "BAP" ) )->trigger();
+
+        THEN( "the second window's view names nothing, and its submenu shows the group "
+              "unchecked" )
+        {
+            REQUIRE( waitUiState( [ &second ] { return !second.view->showsValueNames(); } ) );
+            REQUIRE(
+                layoutOf( *second.toolsValueNames() ).contains( QStringLiteral( "[ ] BAP" ) ) );
+        }
+    }
 
     WHEN( "the group is removed in the first window's dialog" )
     {
         removeGroupInDialog();
-        buttonOf( *first.panel, QStringLiteral( "Edit..." ) )->click();
+        entryOf( *first.toolsValueNames(), QStringLiteral( "Edit Value Names..." ) )->trigger();
 
-        THEN( "the second window's tab lists no group, and its view names nothing" )
+        THEN( "the second window's submenu lists no group, and its view names nothing" )
         {
-            REQUIRE( second.tree->topLevelItemCount() == 0 );
+            REQUIRE( layoutOf( *second.toolsValueNames() )
+                     == QStringList{ "[x] Show &Value Names", "--", "Edit Value Names..." } );
             REQUIRE_FALSE( second.view->showsValueNames() );
         }
     }

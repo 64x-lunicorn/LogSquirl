@@ -143,6 +143,7 @@
 #include "theme.h"
 #include "valuenamescollection.h"
 #include "valuenamesdialog.h"
+#include "valuenamesmenu.h"
 
 namespace {
 
@@ -265,7 +266,6 @@ MainWindow::MainWindow( WindowSession session,
     sidebarTabs_ = new QTabWidget( sidebarDock_ );
     sidebarTabs_->addTab( &filtersPanel_, tr( "Filters" ) );
     sidebarTabs_->addTab( &scratchPad_, tr( "Scratchpad" ) );
-    sidebarTabs_->addTab( &valueNamesPanel_, tr( "Value Names" ) );
     sidebarDock_->setWidget( sidebarTabs_ );
     addDockWidget( Qt::RightDockWidgetArea, sidebarDock_ );
 
@@ -350,13 +350,6 @@ MainWindow::MainWindow( WindowSession session,
     // Open the predefined filters dialog when the sidebar "Edit..." button is clicked.
     connect( &filtersPanel_, &FiltersPanel::editFiltersRequested, this,
              [ this ]() { editPredefinedFilters(); } );
-
-    // A check of the Value Names tab is global: every open Log File and every
-    // window's sidebar is told (#647).
-    connect( &valueNamesPanel_, &ValueNamesPanel::valueNamesChanged, this,
-             [ this ]() { session_.applyChange( Changed::ValueNames ); } );
-    connect( &valueNamesPanel_, &ValueNamesPanel::editRequested, this,
-             [ this ]() { editValueNames(); } );
 
     connect( &mainTabWidget_, &TabbedCrawlerWidget::tabCloseRequested, this,
              [ this ]( int index ) { this->closeTab( index, ActionInitiator::User ); } );
@@ -833,6 +826,7 @@ void MainWindow::reTranslateUI()
     openedFilesMenu->setTitle( transMenu( menu::openedFilesTitle ) );
     toolsMenu->setTitle( transMenu( menu::toolsTitle ) );
     highlightersMenu->setTitle( transMenu( menu::highlightersTitle ) );
+    valueNamesMenu->setTitle( transMenu( menu::valueNamesTitle ) );
     favoritesMenu->setTitle( transMenu( menu::favoritesTitle ) );
     helpMenu->setTitle( transMenu( menu::helpTitle ) );
     recentFilesMenu->setTitle( transMenu( menu::recentFilesTitle ) );
@@ -992,8 +986,6 @@ std::span<const MainWindow::ActionEntry> MainWindow::actionTable()
                      action::commandPaletteStatusTip, SA::MainWindowCommandPalette },
         ActionEntry{ &MainWindow::showFiltersPanelAction, action::showFiltersPanelText,
                      action::showFiltersPanelStatusTip, nullptr },
-        ActionEntry{ &MainWindow::showValueNamesPanelAction, action::showValueNamesPanelText,
-                     action::showValueNamesPanelStatusTip, nullptr },
         ActionEntry{ &MainWindow::toggleSidebarAction, action::toggleSidebarText,
                      action::toggleSidebarStatusTip, SA::MainWindowToggleSidebar },
         ActionEntry{ &MainWindow::toggleChartPanelAction, action::toggleChartPanelText,
@@ -1212,9 +1204,6 @@ void MainWindow::createActions()
     connect( showFiltersPanelAction, &QAction::triggered, this,
              [ this ]( auto ) { this->showFiltersPanel(); } );
 
-    connect( showValueNamesPanelAction, &QAction::triggered, this,
-             [ this ]( auto ) { this->showValueNamesPanel(); } );
-
     toggleSidebarAction->setObjectName( "toggleSidebarAction" );
     // Checked while the sidebar shows, in the View menu and on the toolbar
     // alike (#890); the sidebar's own state sets it.
@@ -1423,7 +1412,6 @@ void MainWindow::createMenus()
     viewMenu->addAction( toggleSidebarAction );
     viewMenu->addAction( showFiltersPanelAction );
     viewMenu->addAction( showScratchPadAction );
-    viewMenu->addAction( showValueNamesPanelAction );
     viewMenu->addAction( toggleChartPanelAction );
     viewMenu->addAction( showFilterFrequencyAction );
     viewMenu->addSeparator();
@@ -1448,6 +1436,17 @@ void MainWindow::createMenus()
     // shows: the others would keep the colors their Color Labels had.
     highlightersMenu->setApplyChange(
         [ this ]() { session_.applyChange( Changed::HighlighterSets ); } );
+
+    // Next to Highlighters, with View -> Show Value Names itself as the tab's
+    // switch (#997). A check is global: every open Log File and every window
+    // is told (#647).
+    valueNamesMenu
+        = new ValueNamesMenu( tr( menu::valueNamesTitle ), showValueNamesAction, toolsMenu );
+    toolsMenu->addMenu( valueNamesMenu );
+    connect( valueNamesMenu, &ValueNamesMenu::valueNamesChanged, this,
+             [ this ]() { session_.applyChange( Changed::ValueNames ); } );
+    connect( valueNamesMenu, &ValueNamesMenu::editRequested, this,
+             [ this ]() { editValueNames(); } );
     toolsMenu->addSeparator();
 
     toolsMenu->addAction( predefinedFiltersDialogAction );
@@ -2133,7 +2132,7 @@ void MainWindow::nameValue( const QString& logLine, qsizetype start, qsizetype l
 
 void MainWindow::applyValueNamesChange()
 {
-    valueNamesPanel_.refresh();
+    valueNamesMenu->populate();
 }
 
 void MainWindow::applyHighlighterSetChange()
@@ -2548,11 +2547,6 @@ void MainWindow::documentation()
 void MainWindow::showScratchPad()
 {
     showSidebar( SidebarScratchPadTab );
-}
-
-void MainWindow::showValueNamesPanel()
-{
-    showSidebar( SidebarValueNamesTab );
 }
 
 void MainWindow::sendToScratchpad( QString newData )

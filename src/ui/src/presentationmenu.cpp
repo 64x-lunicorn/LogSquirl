@@ -33,6 +33,7 @@
 
 #include "highlighterset.h"
 #include "highlightersmenu.h"
+#include "valuenamesmenu.h"
 
 namespace {
 
@@ -323,9 +324,43 @@ void addRuleBlock( QMenu& menu, const Opened& opened )
     }
 }
 
-// How the view looks: its Highlighters (#994). An entry about how the view
-// colors and shows the Log Lines goes here; the Value Names submenu is to go
-// here too (#997).
+// The Value Names submenu (#997): the tab's switch, as the tab has it, and a
+// check per Naming Group.
+void addValueNamesSubmenu( QMenu& menu, const Opened& opened )
+{
+    const auto& entries = opened.entries;
+
+    auto* showValueNames = new QAction( PresentationMenu::tr( "Show Value Names" ), &menu );
+    showValueNames->setStatusTip(
+        PresentationMenu::tr( "Show the values of the Log Lines by their names" ) );
+    showValueNames->setCheckable( true );
+    showValueNames->setChecked( opened.report.valueNamesShownSet );
+    QObject::connect( showValueNames, &QAction::triggered, showValueNames,
+                      [ show = entries.showValueNames ]( bool checked ) {
+                          if ( show ) {
+                              show( checked );
+                          }
+                      } );
+
+    auto* valueNamesMenu
+        = new ValueNamesMenu( PresentationMenu::tr( "Value Names" ), showValueNames, &menu );
+    QObject::connect( valueNamesMenu, &ValueNamesMenu::valueNamesChanged, valueNamesMenu,
+                      [ change = entries.valueNamesChange ]() {
+                          if ( change ) {
+                              change();
+                          }
+                      } );
+    QObject::connect( valueNamesMenu, &ValueNamesMenu::editRequested, valueNamesMenu,
+                      [ edit = entries.editValueNames ]() {
+                          if ( edit ) {
+                              edit();
+                          }
+                      } );
+    menu.addMenu( valueNamesMenu );
+}
+
+// How the view looks: its Highlighters and its Value Names (#994, #997). An
+// entry about how the view colors and shows the Log Lines goes here.
 void addViewBlock( QMenu& menu, const Opened& opened )
 {
     menu.addSeparator();
@@ -334,6 +369,7 @@ void addViewBlock( QMenu& menu, const Opened& opened )
     highlightersMenu->populateHighlightersMenu();
     highlightersMenu->setApplyChange( opened.entries.highlightersChange );
     menu.addMenu( highlightersMenu );
+    addValueNamesSubmenu( menu, opened );
 }
 
 // The More submenu: the entries used rarely, kept off the top so that it
