@@ -543,7 +543,7 @@ NamingGroup NameValueDialog::groupAfter() const
         return group;
     }
     auto group = chosen != nullptr ? *chosen : NamingGroup::createNewGroup( group_->choice().name );
-    // What is named shows at once: the group is checked, as the new rule is.
+    // What is named shows at once: the group is checked.
     group.setEnabled( true );
     logsquirl::valuenames::addRuleWithTable( group, ruleWithTable(), tr( "Rule" ) );
     return group;
@@ -624,21 +624,10 @@ void NameValueDialog::accept()
 
     auto& collection = ValueNamesCollection::get();
     if ( chosen.section == GroupChooser::Section::Team && !captured_ ) {
-        // What is named shows at once: the group and the new rule are
-        // checked. A Team group's checks are the user's own, kept in the
-        // collection; the rules the user unchecked stay so.
+        // What is named shows at once: the group is checked. A Team group's
+        // check is the user's own, kept in the collection.
         auto unchecked = collection.uncheckedKeys();
         unchecked.remove( ValueNamesCollection::groupCheckKey( group.id() ) );
-        const auto* before = chosenGroup();
-        for ( const auto& rule : group.rules() ) {
-            const auto had
-                = before != nullptr
-                  && std::any_of( before->rules().cbegin(), before->rules().cend(),
-                                  [ &rule ]( const auto& old ) { return old.name == rule.name; } );
-            if ( !had ) {
-                unchecked.remove( ValueNamesCollection::ruleCheckKey( group.id(), rule.name ) );
-            }
-        }
         collection.setUncheckedKeys( unchecked );
 
         // Published as the Value Names dialog publishes a Team group: what

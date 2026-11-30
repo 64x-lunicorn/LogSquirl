@@ -164,16 +164,12 @@ QToolButton* toolButtonOf( QWidget& widget, const QString& toolTipOrText )
     return nullptr;
 }
 
-// Whether each rule of the collection's groups is checked, group by group.
-QList<QList<bool>> ruleChecks()
+// Whether each of the collection's groups is checked.
+QList<bool> groupChecks()
 {
-    QList<QList<bool>> checks;
+    QList<bool> checks;
     for ( const auto& group : ValueNamesCollection::get().groups() ) {
-        QList<bool> rules;
-        for ( const auto& namingRule : group.rules() ) {
-            rules.append( group.isEnabled() && namingRule.enabled );
-        }
-        checks.append( rules );
+        checks.append( group.isEnabled() );
     }
     return checks;
 }
@@ -186,34 +182,29 @@ void doubleClick( ValueNamesPanel& panel, QTreeWidgetItem* item )
 
 } // namespace
 
-SCENARIO( "The Value Names tab checks rules and groups like the Filters tab",
+SCENARIO( "The Value Names tab has one check per Naming Group, none per Naming Rule",
           "[ui][valuenames][valuenamespanel]" )
 {
     const StoredValueNamesGuard guard;
     storeGroups( twoGroups() );
 
-    GIVEN( "the tab showing two groups, all checked" )
+    GIVEN( "the tab showing two groups, both checked" )
     {
         ValueNamesPanel panel;
         QSignalSpy changed( &panel, &ValueNamesPanel::valueNamesChanged );
         auto* tree = treeOf( panel );
         REQUIRE( tree->topLevelItemCount() == 2 );
         auto* first = tree->topLevelItem( 0 );
+        auto* second = tree->topLevelItem( 1 );
         REQUIRE( first->text( 0 ) == QStringLiteral( "A" ) );
-        REQUIRE( first->childCount() == 3 );
-        REQUIRE( first->checkState( 0 ) == Qt::Checked );
+        REQUIRE( second->text( 0 ) == QStringLiteral( "B" ) );
 
-        WHEN( "a rule is unchecked" )
+        THEN( "the groups have no rows for their rules" )
         {
-            first->child( 1 )->setCheckState( 0, Qt::Unchecked );
-            QCoreApplication::processEvents();
-
-            THEN( "its group is partly checked and the collection names without it" )
-            {
-                REQUIRE( first->checkState( 0 ) == Qt::PartiallyChecked );
-                REQUIRE( ruleChecks() == QList<QList<bool>>{ { true, false, true }, { true } } );
-                REQUIRE( changed.count() == 1 );
-            }
+            REQUIRE( first->childCount() == 0 );
+            REQUIRE( second->childCount() == 0 );
+            REQUIRE( first->checkState( 0 ) == Qt::Checked );
+            REQUIRE( second->checkState( 0 ) == Qt::Checked );
         }
 
         WHEN( "a group is unchecked" )
@@ -221,84 +212,89 @@ SCENARIO( "The Value Names tab checks rules and groups like the Filters tab",
             first->setCheckState( 0, Qt::Unchecked );
             QCoreApplication::processEvents();
 
-            THEN( "all its rules are, in one change" )
+            THEN( "the collection has it unchecked, rules and all, in one change" )
             {
-                REQUIRE( ruleChecks() == QList<QList<bool>>{ { false, false, false }, { true } } );
+                REQUIRE( groupChecks() == QList<bool>{ false, true } );
                 REQUIRE( changed.count() == 1 );
             }
-        }
 
-        WHEN( "a rule is double-clicked" )
-        {
-            doubleClick( panel, first->child( 2 ) );
-
-            THEN( "only it is checked" )
+            AND_WHEN( "it is checked again" )
             {
-                REQUIRE( ruleChecks() == QList<QList<bool>>{ { false, false, true }, { false } } );
+                first->setCheckState( 0, Qt::Checked );
+                QCoreApplication::processEvents();
+
+                THEN( "it is checked again" )
+                {
+                    REQUIRE( groupChecks() == QList<bool>{ true, true } );
+                    REQUIRE( changed.count() == 2 );
+                }
             }
         }
 
         WHEN( "a group is double-clicked" )
         {
-            doubleClick( panel, tree->topLevelItem( 1 ) );
+            doubleClick( panel, second );
 
-            THEN( "only its rules are checked" )
+            THEN( "only it is checked" )
             {
-                REQUIRE( ruleChecks() == QList<QList<bool>>{ { false, false, false }, { true } } );
+                REQUIRE( groupChecks() == QList<bool>{ false, true } );
             }
         }
 
         WHEN( "Deselect All and then Select All are clicked" )
         {
             buttonOf( panel, QStringLiteral( "Deselect All" ) )->click();
-            const auto deselected = ruleChecks();
+            const auto deselected = groupChecks();
             buttonOf( panel, QStringLiteral( "Select All" ) )->click();
 
-            THEN( "first none, then every rule is checked" )
+            THEN( "first none, then every group is checked" )
             {
-                REQUIRE( deselected == QList<QList<bool>>{ { false, false, false }, { false } } );
-                REQUIRE( ruleChecks() == QList<QList<bool>>{ { true, true, true }, { true } } );
+                REQUIRE( deselected == QList<bool>{ false, false } );
+                REQUIRE( groupChecks() == QList<bool>{ true, true } );
                 REQUIRE( changed.count() == 2 );
             }
         }
 
-        WHEN( "the search shows the rule Two only, and Deselect All is clicked" )
-        {
-            panel.findChild<QLineEdit*>()->setText( QStringLiteral( "two" ) );
-            buttonOf( panel, QStringLiteral( "Deselect All" ) )->click();
-
-            THEN( "only Two is shown and unchecked; the others keep their checks" )
-            {
-                REQUIRE( first->child( 0 )->isHidden() );
-                REQUIRE_FALSE( first->child( 1 )->isHidden() );
-                REQUIRE( tree->topLevelItem( 1 )->isHidden() );
-                REQUIRE( ruleChecks() == QList<QList<bool>>{ { true, false, true }, { true } } );
-            }
-        }
-
-        WHEN( "the search matches a group's name" )
+        WHEN( "the search matches a group's name, and Deselect All is clicked" )
         {
             panel.findChild<QLineEdit*>()->setText( QStringLiteral( "b" ) );
+            buttonOf( panel, QStringLiteral( "Deselect All" ) )->click();
 
-            THEN( "the group shows all its rules, and the other group is hidden" )
+            THEN( "only that group is shown and unchecked; the other keeps its check" )
             {
                 REQUIRE( first->isHidden() );
-                REQUIRE_FALSE( tree->topLevelItem( 1 )->isHidden() );
-                REQUIRE_FALSE( tree->topLevelItem( 1 )->child( 0 )->isHidden() );
+                REQUIRE_FALSE( second->isHidden() );
+                REQUIRE( groupChecks() == QList<bool>{ true, false } );
             }
         }
 
         WHEN( "the collection gets a Team group" )
         {
             auto team = NamingGroup::createNewGroup( QStringLiteral( "Shared" ) );
-            team.setRules( { rule( QStringLiteral( "Five" ), QStringLiteral( "five" ) ) } );
+            team.setRules( { rule( QStringLiteral( "Five" ), QStringLiteral( "five=(\\d)" ) ) } );
             ValueNamesCollection::get().setTeamGroups( { team } );
             panel.refresh();
+            auto* shared = tree->topLevelItem( 2 );
 
-            THEN( "it is listed last, marked as a Team group" )
+            THEN( "it is listed last, marked as a Team group, with one check and no rule rows" )
             {
                 REQUIRE( tree->topLevelItemCount() == 3 );
-                REQUIRE( tree->topLevelItem( 2 )->text( 0 ) == QStringLiteral( "Shared (Team)" ) );
+                REQUIRE( shared->text( 0 ) == QStringLiteral( "Shared (Team)" ) );
+                REQUIRE( shared->childCount() == 0 );
+                REQUIRE( shared->checkState( 0 ) == Qt::Checked );
+            }
+
+            AND_WHEN( "it is unchecked" )
+            {
+                shared->setCheckState( 0, Qt::Unchecked );
+                QCoreApplication::processEvents();
+
+                THEN( "the collection has it unchecked, as an own group" )
+                {
+                    REQUIRE( groupChecks() == QList<bool>{ true, true, false } );
+                    REQUIRE( ValueNamesCollection::get().uncheckedKeys()
+                             == QSet<QString>{ ValueNamesCollection::groupCheckKey( team.id() ) } );
+                }
             }
         }
     }
@@ -310,32 +306,30 @@ SCENARIO( "The checks of the Value Names tab outlive a restart",
     const StoredValueNamesGuard guard;
     storeGroups( twoGroups() );
 
-    GIVEN( "a rule unchecked and a rule soloed in the tab" )
+    GIVEN( "a group unchecked in the tab" )
     {
         {
             ValueNamesPanel panel;
             auto* tree = treeOf( panel );
-            tree->topLevelItem( 0 )->child( 0 )->setCheckState( 0, Qt::Unchecked );
+            tree->topLevelItem( 0 )->setCheckState( 0, Qt::Unchecked );
             QCoreApplication::processEvents();
         }
-        const auto checked = ruleChecks();
-        REQUIRE( checked == QList<QList<bool>>{ { false, true, true }, { true } } );
+        const auto checked = groupChecks();
+        REQUIRE( checked == QList<bool>{ false, true } );
 
         WHEN( "the settings are read again, as at the next start" )
         {
             // Forgets the checks held, so that only what is stored counts.
             ValueNamesCollection::get().setUncheckedKeys( {} );
-            REQUIRE( ruleChecks() != checked );
+            REQUIRE( groupChecks() != checked );
             ValueNamesCollection::getSynced();
             ValueNamesPanel panel;
 
-            THEN( "the same rules are checked, in the collection and in the tab" )
+            THEN( "the same groups are checked, in the collection and in the tab" )
             {
-                REQUIRE( ruleChecks() == checked );
-                REQUIRE( treeOf( panel )->topLevelItem( 0 )->child( 0 )->checkState( 0 )
-                         == Qt::Unchecked );
-                REQUIRE( treeOf( panel )->topLevelItem( 0 )->checkState( 0 )
-                         == Qt::PartiallyChecked );
+                REQUIRE( groupChecks() == checked );
+                REQUIRE( treeOf( panel )->topLevelItem( 0 )->checkState( 0 ) == Qt::Unchecked );
+                REQUIRE( treeOf( panel )->topLevelItem( 1 )->checkState( 0 ) == Qt::Checked );
             }
         }
     }

@@ -81,17 +81,11 @@ TEST_CASE( "A Value Namer without rules names nothing", "[valuenames]" )
     CHECK( ValueNamer{ QList<NamingGroup>{} }.isEmpty() );
     CHECK( ValueNamer{}.namedValues( "BAP << ECU 0x15 0x14" ).isEmpty() );
 
-    SECTION( "nor with its rules or groups unchecked" )
+    SECTION( "nor with its groups unchecked" )
     {
         auto bap = bapGroup();
         bap.setEnabled( false );
         CHECK( ValueNamer{ { bap } }.isEmpty() );
-
-        auto rules = bapGroup().rules();
-        rules[ 0 ].enabled = false;
-        auto uncheckedRule = bapGroup();
-        uncheckedRule.setRules( rules );
-        CHECK( ValueNamer{ { uncheckedRule } }.isEmpty() );
     }
 
     SECTION( "nor with a rule whose regex does not compile" )
@@ -493,9 +487,6 @@ TEST_CASE( "A Naming Group round-trips through the settings", "[valuenames]" )
     {
         auto unchecked = original;
         unchecked.setEnabled( false );
-        auto uncheckedRules = unchecked.rules();
-        uncheckedRules[ 0 ].enabled = false;
-        unchecked.setRules( uncheckedRules );
 
         const auto other = dir.filePath( "unchecked.conf" );
         {
@@ -506,7 +497,6 @@ TEST_CASE( "A Naming Group round-trips through the settings", "[valuenames]" )
         NamingGroup readBack;
         readBack.retrieveFromStorage( in );
         CHECK( readBack.isEnabled() );
-        CHECK( readBack.rules()[ 0 ].enabled );
     }
 
     SECTION( "a file without a Naming Group gives an empty one" )
@@ -617,9 +607,6 @@ TEST_CASE( "Naming Groups compare with and without their checks", "[valuenames]"
 {
     const auto original = bapGroup();
     auto unchecked = original;
-    auto rules = unchecked.rules();
-    rules[ 0 ].enabled = false;
-    unchecked.setRules( rules );
     unchecked.setEnabled( false );
 
     CHECK_FALSE( unchecked == original );
@@ -631,23 +618,14 @@ TEST_CASE( "Naming Groups compare with and without their checks", "[valuenames]"
     CHECK_FALSE( renamed.sameAs( original ) );
 }
 
-TEST_CASE( "A Naming Group checked all over is the same group, every check set", "[valuenames]" )
+TEST_CASE( "A Naming Group checked all over is the same group, checked", "[valuenames]" )
 {
     auto unchecked = bapGroup();
-    auto rules = unchecked.rules();
-    rules.append( rule( "Id", "id=(\\d+)", {} ) );
-    for ( auto& rule : rules ) {
-        rule.enabled = false;
-    }
-    unchecked.setRules( rules );
     unchecked.setEnabled( false );
 
     const auto checked = unchecked.withEverythingChecked();
 
     CHECK( checked.isEnabled() );
-    for ( const auto& rule : checked.rules() ) {
-        CHECK( rule.enabled );
-    }
     CHECK( checked.sameAs( unchecked ) );
     CHECK( checked.id() == unchecked.id() );
     CHECK( checked.withEverythingChecked() == checked );
@@ -709,12 +687,6 @@ TEST_CASE( "The value a Naming Rule captures in a range of a Log Line is found, 
         auto unchecked = modem;
         unchecked.setEnabled( false );
         CHECK_FALSE( capturedValueIn( { unchecked }, line, four, 1 ).has_value() );
-
-        auto uncheckedRule = modem;
-        auto rules = uncheckedRule.rules();
-        rules[ 0 ].enabled = false;
-        uncheckedRule.setRules( rules );
-        CHECK_FALSE( capturedValueIn( { uncheckedRule }, line, four, 1 ).has_value() );
     }
 
     SECTION( "a rule whose table has no rows captures all the same" )

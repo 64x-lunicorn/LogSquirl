@@ -58,7 +58,7 @@ struct NamedValue {
 // The Naming Rules of a set of Naming Groups, compiled once, which give the
 // Named Values of a Log Line.
 //
-// Every match of every enabled rule is looked at, and every rule sees the
+// Every match of every rule of an enabled group is looked at, and every rule sees the
 // raw text only. On overlap the earlier rule wins in the order the groups
 // were handed over (the sidebar's: Team groups last), then the order of the
 // rules within a group; a later rule skips a range already taken. A rule
@@ -78,10 +78,10 @@ public:
     // Names nothing.
     ValueNamer() = default;
 
-    // The enabled rules of the enabled groups, in this order.
+    // The rules of the enabled groups, in this order.
     explicit ValueNamer( const QList<NamingGroup>& groups );
 
-    // Whether no rule could name anything -- none is enabled, compiles, or
+    // Whether no rule could name anything -- none is of an enabled group, compiles, or
     // gives a capture group a table with a usable row -- so a Log Line need
     // not be looked at. Constant time.
     bool isEmpty() const
@@ -124,7 +124,7 @@ struct CapturedValue {
     bool operator==( const CapturedValue& ) const = default;
 };
 
-// The value the enabled rules of the enabled groups capture in the range
+// The value the rules of the enabled groups capture in the range
 // [start, start + length) of the line, as the Text View shows it: a value a
 // rule names wins over one it overlaps that no row names, whichever rule comes
 // first, and otherwise the earlier rule wins, as for ValueNamer. Of several

@@ -21,6 +21,8 @@
 // Filtered View offers it for a value, the dialog it opens proposes a rule, a
 // table and a template from the Log Line, and OK names the value in the tab.
 
+#include <algorithm>
+
 #include <catch2/catch_test_macros.hpp>
 
 #include <QAction>
@@ -1121,12 +1123,10 @@ SCENARIO( "A further value of an existing Naming Rule is named from its Log Line
         }
     }
 
-    WHEN( "the rule is unchecked" )
+    WHEN( "the rule's group is unchecked" )
     {
         auto groups = ValueNamesCollection::get().ownGroups();
-        auto rules = groups[ 1 ].rules();
-        rules[ 0 ].enabled = false;
-        groups[ 1 ].setRules( rules );
+        groups[ 1 ].setEnabled( false );
         ValueNamesCollection::get().setGroups( groups );
         const auto menu = menuOn( textView, 0_lnum, QStringLiteral( "4" ) );
 
@@ -1621,25 +1621,32 @@ SCENARIO( "Rename and Name ... in ... keep the group and the Name Table of the r
 
 namespace {
 
-// Whether the Value Names tab of the window lists a rule of the name in the
-// Team group of the name.
+// Whether the Value Names tab of the window lists the Team group of the name,
+// and that group has a rule of the name.
 bool listsRule( MainWindow& window, const QString& teamGroup, const QString& rule )
 {
-    const auto group = QStringLiteral( "%1 (Team)" ).arg( teamGroup );
+    // The tab has no rows for rules (#993): the rule is looked for in the
+    // collection the tab shows.
+    const auto& collection = ValueNamesCollection::get();
+    const auto& groups = collection.groups();
+    const auto hasRule = std::any_of(
+        groups.cend() - collection.teamGroupCount(), groups.cend(), [ & ]( const auto& group ) {
+            return group.name() == teamGroup
+                   && std::any_of( group.rules().cbegin(), group.rules().cend(),
+                                   [ & ]( const auto& r ) { return r.name.startsWith( rule ); } );
+        } );
+    if ( !hasRule ) {
+        return false;
+    }
+    const auto shown = QStringLiteral( "%1 (Team)" ).arg( teamGroup );
     auto* panel = window.findChild<ValueNamesPanel*>();
     auto* tree = panel != nullptr ? panel->findChild<QTreeWidget*>() : nullptr;
     if ( tree == nullptr ) {
         return false;
     }
     for ( int row = 0; row < tree->topLevelItemCount(); ++row ) {
-        const auto* item = tree->topLevelItem( row );
-        if ( item->text( 0 ) != group ) {
-            continue;
-        }
-        for ( int child = 0; child < item->childCount(); ++child ) {
-            if ( item->child( child )->text( 0 ).startsWith( rule ) ) {
-                return true;
-            }
+        if ( tree->topLevelItem( row )->text( 0 ) == shown ) {
+            return true;
         }
     }
     return false;

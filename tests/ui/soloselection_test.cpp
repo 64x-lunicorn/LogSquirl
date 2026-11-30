@@ -309,23 +309,19 @@ NamingRule namingRule( const QString& name, const QString& pattern )
     return rule;
 }
 
-// Whether each rule of the collection's groups is checked, group by group.
-QList<QList<bool>> ruleChecks()
+// Whether each of the collection's groups is checked.
+QList<bool> groupChecks()
 {
-    QList<QList<bool>> checks;
+    QList<bool> checks;
     for ( const auto& group : ValueNamesCollection::get().groups() ) {
-        QList<bool> rules;
-        for ( const auto& rule : group.rules() ) {
-            rules.append( group.isEnabled() && rule.enabled );
-        }
-        checks.append( rules );
+        checks.append( group.isEnabled() );
     }
     return checks;
 }
 
 } // namespace
 
-SCENARIO( "The Value Names tab shows only one Naming Rule and restores the checks",
+SCENARIO( "The Value Names tab shows only one Naming Group and restores the checks",
           "[ui][valuenames][valuenamespanel][soloselection]" )
 {
     const StoredValueNamesGuard guard;
@@ -334,60 +330,61 @@ SCENARIO( "The Value Names tab shows only one Naming Rule and restores the check
                       namingRule( QStringLiteral( "Two" ), QStringLiteral( "two=(\\d)" ) ) } );
     auto second = NamingGroup::createNewGroup( QStringLiteral( "B" ) );
     second.setRules( { namingRule( QStringLiteral( "Three" ), QStringLiteral( "three=(\\d)" ) ) } );
+    auto third = NamingGroup::createNewGroup( QStringLiteral( "C" ) );
+    third.setRules( { namingRule( QStringLiteral( "Four" ), QStringLiteral( "four=(\\d)" ) ) } );
     auto& collection = ValueNamesCollection::get();
     collection.setTeamGroups( {} );
-    collection.setGroups( { first, second } );
+    collection.setGroups( { first, second, third } );
     collection.save();
 
-    GIVEN( "the tab with the rule Two unchecked" )
+    GIVEN( "the tab with the group B unchecked" )
     {
         ValueNamesPanel panel;
         QSignalSpy changed( &panel, &ValueNamesPanel::valueNamesChanged );
         auto* tree = panel.findChild<QTreeWidget*>();
         REQUIRE( tree != nullptr );
         auto* groupA = tree->topLevelItem( 0 );
-        auto* three = tree->topLevelItem( 1 )->child( 0 );
-        groupA->child( 1 )->setCheckState( 0, Qt::Unchecked );
+        auto* groupC = tree->topLevelItem( 2 );
+        tree->topLevelItem( 1 )->setCheckState( 0, Qt::Unchecked );
         QCoreApplication::processEvents();
-        REQUIRE( ruleChecks() == QList<QList<bool>>{ { true, false }, { true } } );
+        REQUIRE( groupChecks() == QList<bool>{ true, false, true } );
         changed.clear();
 
-        THEN( "the tool tips of the rules and the groups name the double-click" )
+        THEN( "the tool tips of the groups name the double-click" )
         {
             const auto hint = SoloSelection::doubleClickHint();
-            REQUIRE( three->toolTip( 0 ).contains( hint ) );
-            REQUIRE( three->toolTip( 0 ).contains( QStringLiteral( "three=" ) ) );
             REQUIRE( groupA->toolTip( 0 ).contains( hint ) );
+            REQUIRE( groupC->toolTip( 0 ).contains( hint ) );
         }
 
-        THEN( "the context menu of a rule offers Show only this, and Restore disabled" )
+        THEN( "the context menu of a group offers Show only this, and Restore disabled" )
         {
-            const auto menu = panel.findChild<SoloSelection*>()->contextMenu( three );
+            const auto menu = panel.findChild<SoloSelection*>()->contextMenu( groupC );
             REQUIRE( actionOf( *menu, ShowOnlyThis ) != nullptr );
             REQUIRE_FALSE( actionOf( *menu, RestorePrevious )->isEnabled() );
         }
 
-        WHEN( "Show only this of the rule Three's context menu is triggered" )
+        WHEN( "Show only this of the group C's context menu is triggered" )
         {
             auto* solo = panel.findChild<SoloSelection*>();
             REQUIRE( solo != nullptr );
-            actionOf( *solo->contextMenu( three ), ShowOnlyThis )->trigger();
+            actionOf( *solo->contextMenu( groupC ), ShowOnlyThis )->trigger();
 
-            THEN( "only Three is checked, as by the double-click" )
+            THEN( "only C is checked, as by the double-click" )
             {
-                REQUIRE( ruleChecks() == QList<QList<bool>>{ { false, false }, { true } } );
+                REQUIRE( groupChecks() == QList<bool>{ false, false, true } );
                 REQUIRE( changed.count() == 1 );
             }
 
             AND_WHEN( "Restore previous selection is triggered" )
             {
-                const auto menu = solo->contextMenu( three );
+                const auto menu = solo->contextMenu( groupC );
                 REQUIRE( actionOf( *menu, RestorePrevious )->isEnabled() );
                 actionOf( *menu, RestorePrevious )->trigger();
 
                 THEN( "the checks from before are back" )
                 {
-                    REQUIRE( ruleChecks() == QList<QList<bool>>{ { true, false }, { true } } );
+                    REQUIRE( groupChecks() == QList<bool>{ true, false, true } );
                     REQUIRE( changed.count() == 2 );
                     REQUIRE_FALSE( solo->canRestore() );
                 }
@@ -399,13 +396,13 @@ SCENARIO( "The Value Names tab shows only one Naming Rule and restores the check
             REQUIRE( QMetaObject::invokeMethod( &panel, "onItemDoubleClicked",
                                                 Q_ARG( QTreeWidgetItem*, groupA ),
                                                 Q_ARG( int, 0 ) ) );
-            const auto soloed = ruleChecks();
+            const auto soloed = groupChecks();
             panel.findChild<SoloSelection*>()->restore();
 
-            THEN( "first A's rules alone, then the checks from before" )
+            THEN( "first A alone, then the checks from before" )
             {
-                REQUIRE( soloed == QList<QList<bool>>{ { true, true }, { false } } );
-                REQUIRE( ruleChecks() == QList<QList<bool>>{ { true, false }, { true } } );
+                REQUIRE( soloed == QList<bool>{ true, false, false } );
+                REQUIRE( groupChecks() == QList<bool>{ true, false, true } );
             }
         }
     }

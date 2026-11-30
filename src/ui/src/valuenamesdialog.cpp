@@ -1547,15 +1547,9 @@ void ValueNamesDialog::updatePreview()
     }
     warnings_->addItems( csvWarnings_ );
 
-    // Every rule of the group, checked or not: the preview shows what the
-    // group does.
+    // The group checked or not: the preview shows what the group does.
     auto previewed = *group;
     previewed.setEnabled( true );
-    auto rules = previewed.rules();
-    for ( auto& rule : rules ) {
-        rule.enabled = true;
-    }
-    previewed.setRules( rules );
     previewNamer_ = logsquirl::valuenames::ValueNamer( { previewed } );
 
     showPreviewLine();

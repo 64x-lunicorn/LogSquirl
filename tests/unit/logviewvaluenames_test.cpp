@@ -636,14 +636,10 @@ SCENARIO( "Off, Value Names cost a text view nothing", "[logviewvaluenames]" )
         }
     }
 
-    GIVEN( "the switch on, but every Naming Rule unchecked" )
+    GIVEN( "the switch on, but the Naming Group unchecked" )
     {
         auto group = valuenamesfixture::exampleGroup();
-        auto rules = group.rules();
-        for ( auto& rule : rules ) {
-            rule.enabled = false;
-        }
-        group.setRules( rules );
+        group.setEnabled( false );
         const ScopedValueNames valueNames{ { group } };
         ValueNamesLogView view( &logData, &quickFindPattern, false );
         showForTest( view );

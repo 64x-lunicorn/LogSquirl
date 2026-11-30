@@ -26,10 +26,10 @@
 #include "sidebartab.h"
 
 // The sidebar's "Value Names" tab (#647), built on the SidebarTab like the
-// Filters tab (#924): the Naming Groups as a tree, each with a check per
-// Naming Rule, and a check of its own for a group without rules. The checks
-// are those of ValueNamesCollection: global for every tab, and kept across
-// restarts. Team groups are listed last.
+// Filters tab (#924): the Naming Groups as a list, one check each; a Naming
+// Group is switched on or off as a whole, its rules have no checks (#993).
+// The checks are those of ValueNamesCollection: global for every tab, and
+// kept across restarts. Team groups are listed last.
 //
 // A check changed here is written to the collection and stored at once;
 // valueNamesChanged() then asks for the views to be told
