@@ -500,26 +500,24 @@ SCENARIO( "Exclude from search in the Filtered View's context menu needs text se
     showUntilExposed( view );
     QCoreApplication::processEvents();
 
-    // Whether Replace search, Add to search and Exclude from search are
-    // enabled, in this order.
-    const auto searchEntriesEnabled = []( const QMenu& menu ) {
-        std::vector<bool> enabled;
-        for ( const auto* entry :
-              { "&Replace search", "&Add to search", "&Exclude from search" } ) {
-            const auto* action = contextMenuEntry( menu, entry );
-            REQUIRE( action != nullptr );
-            enabled.push_back( action->isEnabled() );
-        }
-        return enabled;
-    };
-
     WHEN( "the context menu is opened without a selection" )
     {
         const auto menu = view.createContextMenu( QPoint( 1, 1 ) );
 
         THEN( "the three search entries are disabled (#995)" )
         {
-            REQUIRE( searchEntriesEnabled( *menu ) == std::vector{ false, false, false } );
+            REQUIRE( enabledEntries( *menu, searchEntries() ).isEmpty() );
+        }
+    }
+
+    WHEN( "the context menu is opened with one whole Log Line selected" )
+    {
+        view.selectAndDisplayLine( 1_lnum );
+        const auto menu = view.createContextMenu( QPoint( 1, 1 ) );
+
+        THEN( "the three search entries are disabled (#995)" )
+        {
+            REQUIRE( enabledEntries( *menu, searchEntries() ).isEmpty() );
         }
     }
 
@@ -537,7 +535,7 @@ SCENARIO( "Exclude from search in the Filtered View's context menu needs text se
             QSignalSpy excluded( &view,
                                  qOverload<const QString&>( &AbstractLogView::excludeFromSearch ) );
             const auto menu = view.createContextMenu( QPoint( 1, 1 ) );
-            const auto enabled = searchEntriesEnabled( *menu );
+            const auto enabled = enabledEntries( *menu, searchEntries() );
             auto* exclude = contextMenuEntry( *menu, "&Exclude from search" );
             REQUIRE( exclude != nullptr );
             exclude->trigger();
@@ -545,7 +543,7 @@ SCENARIO( "Exclude from search in the Filtered View's context menu needs text se
             THEN( "the three search entries are enabled, and the selection is excluded from the "
                   "search (#995)" )
             {
-                REQUIRE( enabled == std::vector{ true, true, true } );
+                REQUIRE( enabled == searchEntries() );
                 REQUIRE( excluded.count() == 1 );
                 REQUIRE( excluded.at( 0 ).at( 0 ).toString() == "failed" );
             }

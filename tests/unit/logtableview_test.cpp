@@ -1564,26 +1564,6 @@ SCENARIO( "Export as CSV in the Table View writes the chosen Rows and columns",
     }
 }
 
-namespace {
-
-// Whether each search entry of a context menu is enabled: Replace search, Add
-// to search and Exclude from search, in this order.
-std::vector<bool> searchEntriesEnabled( const QMenu& menu )
-{
-    std::vector<bool> enabled;
-    for ( const auto* entry : { "&Replace search", "&Add to search", "&Exclude from search" } ) {
-        const auto* action = contextMenuEntry( menu, entry );
-        if ( action == nullptr ) {
-            FAIL( "no entry " << entry );
-            return {};
-        }
-        enabled.push_back( action->isEnabled() );
-    }
-    return enabled;
-}
-
-} // namespace
-
 SCENARIO( "Exclude from search in the context menu needs text selected within a Log Line, as "
           "Replace search and Add to search do",
           "[logtableview][contextmenu]" )
@@ -1605,7 +1585,7 @@ SCENARIO( "Exclude from search in the context menu needs text selected within a 
 
             THEN( "the three search entries are disabled (#995)" )
             {
-                REQUIRE( searchEntriesEnabled( *menu ) == std::vector{ false, false, false } );
+                REQUIRE( enabledEntries( *menu, searchEntries() ).isEmpty() );
             }
         }
 
@@ -1616,7 +1596,7 @@ SCENARIO( "Exclude from search in the context menu needs text selected within a 
 
             THEN( "the three search entries are disabled (#995)" )
             {
-                REQUIRE( searchEntriesEnabled( *menu ) == std::vector{ false, false, false } );
+                REQUIRE( enabledEntries( *menu, searchEntries() ).isEmpty() );
             }
         }
 
@@ -1634,13 +1614,13 @@ SCENARIO( "Exclude from search in the context menu needs text selected within a 
                 QSignalSpy excluded(
                     &view, qOverload<const QString&>( &AbstractLogView::excludeFromSearch ) );
                 const auto menu = view.createContextMenu( QPoint( 100, 2 ) );
-                const auto enabled = searchEntriesEnabled( *menu );
+                const auto enabled = enabledEntries( *menu, searchEntries() );
                 choose( *menu, "&Exclude from search" );
 
                 THEN( "the three search entries are enabled, and the selection is excluded from "
                       "the search (#995)" )
                 {
-                    REQUIRE( enabled == std::vector{ true, true, true } );
+                    REQUIRE( enabled == searchEntries() );
                     REQUIRE( excluded.count() == 1 );
                     REQUIRE( excluded.at( 0 ).at( 0 ).toString() == "host2" );
                 }
@@ -1663,7 +1643,7 @@ SCENARIO( "Exclude from search in the context menu needs text selected within a 
 
             THEN( "the three search entries are disabled (#995)" )
             {
-                REQUIRE( searchEntriesEnabled( *menu ) == std::vector{ false, false, false } );
+                REQUIRE( enabledEntries( *menu, searchEntries() ).isEmpty() );
             }
         }
 
@@ -1674,7 +1654,7 @@ SCENARIO( "Exclude from search in the context menu needs text selected within a 
 
             THEN( "the three search entries are disabled (#995)" )
             {
-                REQUIRE( searchEntriesEnabled( *menu ) == std::vector{ false, false, false } );
+                REQUIRE( enabledEntries( *menu, searchEntries() ).isEmpty() );
             }
         }
 
@@ -1687,13 +1667,13 @@ SCENARIO( "Exclude from search in the context menu needs text selected within a 
             {
                 QSignalSpy excluded( &view, &LogTableView::excludeFromSearch );
                 const auto menu = view.createContextMenu( centerOfRow( view, 1 ) );
-                const auto enabled = searchEntriesEnabled( *menu );
+                const auto enabled = enabledEntries( *menu, searchEntries() );
                 choose( *menu, "&Exclude from search" );
 
                 THEN( "the three search entries are enabled, and the selection is excluded from "
                       "the search (#995)" )
                 {
-                    REQUIRE( enabled == std::vector{ true, true, true } );
+                    REQUIRE( enabled == searchEntries() );
                     REQUIRE( excluded.count() == 1 );
                     REQUIRE( excluded.at( 0 ).at( 0 ).toString() == "host2" );
                 }
