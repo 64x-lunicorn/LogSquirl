@@ -12,10 +12,19 @@ https://logsquirl.lunicorn-lab.de/news/release-26-12/.
 
 ## Changes
 
+- **The Filters tab expands only the Filter Groups with a checked filter, and
+  keeps what you expand per tab**: a newly opened Log File, and every tab
+  after a restart, shows the groups without a checked filter collapsed.
+  Checking a filter in a collapsed group expands it. What you expand or
+  collapse in a tab stays so while LogSquirl runs, across tab switches and
+  changes to the filter list; while the tab's search has text, every group
+  it lists is expanded, and clearing it brings back what was expanded
+  before. Before, every group was expanded again on every tab switch and
+  every change to the filter list. (#999)
 - **The Filters tab groups its Filter Groups as the Edit dialog does**: under
   *My Filter Groups*, *Team Filter Groups* and *Plugin Filter Groups*, in that
   order, as in the *Predefined Filters* dialog. A heading has no check, can be
-  collapsed like a group, stays collapsed when another tab comes to the front,
+  collapsed like a group, stays collapsed in its tab across tab switches,
   and is left out while it has no groups, or while the
   tab's search hides all of them. Team groups lose their *(Team)* suffix: the
   heading says it. Before, all groups were listed at one level, the plugins'

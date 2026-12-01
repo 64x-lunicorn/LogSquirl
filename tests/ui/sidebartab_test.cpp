@@ -206,10 +206,12 @@ SCENARIO( "A sidebar tab shows the groups and entries a tab hands it", "[ui][sid
         }
     }
 
-    THEN( "the sections and the groups with entries are expanded" )
+    THEN( "the sections are expanded, and the groups with a checked entry" )
     {
         REQUIRE( sectionItem( tab, 0 )->isExpanded() );
         REQUIRE( groupItem( tab, 0, 0 )->isExpanded() );
+        REQUIRE( groupItem( tab, 1, 0 )->isExpanded() );
+        REQUIRE_FALSE( groupItem( tab, 2, 0 )->isExpanded() );
     }
 
     WHEN( "a section is collapsed and the sections are set again" )
@@ -235,6 +237,321 @@ SCENARIO( "A sidebar tab shows the groups and entries a tab hands it", "[ui][sid
         {
             REQUIRE( sectionItem( tab, 1 )->isExpanded() );
             REQUIRE( shownTexts( tab ).contains( "Shared" ) );
+        }
+    }
+}
+
+// What is expanded (#999): a group with a checked entry, every section; then
+// what the user expands or collapses, kept per tab in the Expansion.
+SCENARIO( "A sidebar tab expands only the groups with a checked entry",
+          "[ui][sidebartab][expansion]" )
+{
+    SidebarTab tab( QStringLiteral( "Search..." ) );
+    QSignalSpy expansionChanged( &tab, &SidebarTab::expansionChanged );
+
+    GIVEN( "nothing is checked" )
+    {
+        auto sections = someSections();
+        sections[ 0 ].groups[ 0 ].entries[ 0 ].checked = false;
+        sections[ 1 ].groups[ 0 ].entries[ 0 ].checked = false;
+        tab.setSections( sections );
+
+        THEN( "every group is collapsed, every section expanded" )
+        {
+            for ( int s = 0; s < 3; ++s ) {
+                REQUIRE( sectionItem( tab, s )->isExpanded() );
+                for ( int g = 0; g < sectionItem( tab, s )->childCount(); ++g ) {
+                    REQUIRE_FALSE( groupItem( tab, s, g )->isExpanded() );
+                }
+            }
+        }
+
+        THEN( "the Expansion knows every group and section, and says so once" )
+        {
+            REQUIRE( tab.expansion().size() == 3 + 5 );
+            REQUIRE( expansionChanged.count() == 1 );
+        }
+
+        AND_WHEN( "the same sections are set again" )
+        {
+            expansionChanged.clear();
+            tab.setSections( sections );
+
+            THEN( "the Expansion is unchanged and not told" )
+            {
+                REQUIRE( expansionChanged.isEmpty() );
+            }
+        }
+    }
+
+    GIVEN( "Error of Own and Debug of Shared are checked" )
+    {
+        tab.setSections( someSections() );
+
+        THEN( "Own and Shared are expanded, the others collapsed" )
+        {
+            REQUIRE( groupItem( tab, 0, 0 )->isExpanded() );
+            REQUIRE( groupItem( tab, 1, 0 )->isExpanded() );
+            REQUIRE_FALSE( groupItem( tab, 2, 0 )->isExpanded() );
+        }
+    }
+}
+
+SCENARIO( "A sidebar tab keeps what the user expands and collapses", "[ui][sidebartab][expansion]" )
+{
+    SidebarTab tab( QStringLiteral( "Search..." ) );
+    tab.setSections( someSections() );
+    QSignalSpy expansionChanged( &tab, &SidebarTab::expansionChanged );
+
+    WHEN( "Crashes is expanded and Own, with a checked entry, collapsed by hand" )
+    {
+        groupItem( tab, 2, 0 )->setExpanded( true );
+        groupItem( tab, 0, 0 )->setExpanded( false );
+
+        THEN( "the Expansion is told of each" )
+        {
+            REQUIRE( expansionChanged.count() == 2 );
+        }
+
+        AND_WHEN( "the sections are set again, as by a refresh" )
+        {
+            tab.setSections( someSections() );
+
+            THEN( "both stay as the user left them" )
+            {
+                REQUIRE( groupItem( tab, 2, 0 )->isExpanded() );
+                REQUIRE_FALSE( groupItem( tab, 0, 0 )->isExpanded() );
+                REQUIRE( groupItem( tab, 1, 0 )->isExpanded() );
+            }
+        }
+
+        AND_WHEN( "a refresh brings a new group with a checked entry and one without" )
+        {
+            auto sections = someSections();
+            Group fresh{ .name = QStringLiteral( "Fresh" ) };
+            fresh.entries = { { .key = QStringLiteral( "fresh/A" ),
+                                .pattern = QStringLiteral( "A" ),
+                                .checked = true } };
+            Group idle{ .name = QStringLiteral( "Idle" ) };
+            idle.entries
+                = { { .key = QStringLiteral( "idle/B" ), .pattern = QStringLiteral( "B" ) } };
+            sections[ 0 ].groups.append( { fresh, idle } );
+            tab.setSections( sections );
+
+            THEN( "the new groups follow the rule, the others keep their state" )
+            {
+                REQUIRE( groupItem( tab, 0, 3 )->isExpanded() );
+                REQUIRE_FALSE( groupItem( tab, 0, 4 )->isExpanded() );
+                REQUIRE( groupItem( tab, 2, 0 )->isExpanded() );
+                REQUIRE_FALSE( groupItem( tab, 0, 0 )->isExpanded() );
+            }
+        }
+
+        AND_WHEN( "another tab's Expansion is shown, then this one's again" )
+        {
+            const auto mine = tab.expansion();
+            auto sections = someSections();
+            sections[ 0 ].groups[ 0 ].entries[ 0 ].checked = false;
+            tab.setExpansion( {} );
+            tab.setSections( sections );
+
+            THEN( "the other tab, shown for the first time, follows the rule" )
+            {
+                REQUIRE_FALSE( groupItem( tab, 0, 0 )->isExpanded() );
+                REQUIRE( groupItem( tab, 1, 0 )->isExpanded() );
+                REQUIRE_FALSE( groupItem( tab, 2, 0 )->isExpanded() );
+            }
+
+            AND_WHEN( "the first tab comes back" )
+            {
+                tab.setExpansion( mine );
+                tab.setSections( someSections() );
+
+                THEN( "it is as the user left it" )
+                {
+                    REQUIRE( groupItem( tab, 2, 0 )->isExpanded() );
+                    REQUIRE_FALSE( groupItem( tab, 0, 0 )->isExpanded() );
+                    REQUIRE( tab.expansion() == mine );
+                }
+            }
+        }
+    }
+
+    WHEN( "the Expansion is set" )
+    {
+        expansionChanged.clear();
+        tab.setExpansion( {} );
+
+        THEN( "it is not told" )
+        {
+            REQUIRE( expansionChanged.isEmpty() );
+        }
+    }
+}
+
+SCENARIO( "A check expands its group in a sidebar tab, an uncheck collapses nothing",
+          "[ui][sidebartab][expansion]" )
+{
+    SidebarTab tab( QStringLiteral( "Search..." ) );
+    tab.setSections( someSections() );
+    QSignalSpy expansionChanged( &tab, &SidebarTab::expansionChanged );
+    auto* crashes = groupItem( tab, 2, 0 );
+    REQUIRE_FALSE( crashes->isExpanded() );
+
+    WHEN( "FATAL of the collapsed Crashes is checked" )
+    {
+        crashes->child( 0 )->setCheckState( 0, Qt::Checked );
+        QCoreApplication::processEvents();
+
+        THEN( "Crashes is expanded, and the Expansion is told" )
+        {
+            REQUIRE( crashes->isExpanded() );
+            REQUIRE( expansionChanged.count() == 1 );
+        }
+
+        AND_WHEN( "it is unchecked and the sections set again" )
+        {
+            crashes->child( 0 )->setCheckState( 0, Qt::Unchecked );
+            QCoreApplication::processEvents();
+            tab.setSections( someSections() );
+
+            THEN( "Crashes stays expanded" )
+            {
+                REQUIRE( groupItem( tab, 2, 0 )->isExpanded() );
+            }
+        }
+    }
+
+    WHEN( "Own, with a checked entry, is collapsed and a filter of another group checked" )
+    {
+        groupItem( tab, 0, 0 )->setExpanded( false );
+        crashes->child( 0 )->setCheckState( 0, Qt::Checked );
+        QCoreApplication::processEvents();
+
+        THEN( "Own stays collapsed" )
+        {
+            REQUIRE_FALSE( groupItem( tab, 0, 0 )->isExpanded() );
+            REQUIRE( crashes->isExpanded() );
+        }
+    }
+
+    WHEN( "Select All is clicked" )
+    {
+        groupItem( tab, 0, 0 )->setExpanded( false );
+        button( tab, QStringLiteral( "Select All" ) )->click();
+
+        THEN( "every group with a newly checked entry is expanded" )
+        {
+            REQUIRE( crashes->isExpanded() );
+            REQUIRE( groupItem( tab, 0, 0 )->isExpanded() );
+        }
+    }
+
+    WHEN( "FATAL is shown alone" )
+    {
+        doubleClick( tab, crashes->child( 0 ) );
+
+        THEN( "Crashes is expanded" )
+        {
+            REQUIRE( crashes->isExpanded() );
+        }
+    }
+
+    WHEN( "a check is handed over with the sections" )
+    {
+        auto sections = someSections();
+        groupItem( tab, 1, 0 )->setExpanded( false );
+        sections[ 1 ].groups[ 0 ].entries[ 0 ].checked = true;
+        sections[ 2 ].groups[ 0 ].entries[ 0 ].checked = true;
+        tab.setSections( sections );
+        QCoreApplication::processEvents();
+
+        THEN( "it expands no group the Expansion knows collapsed" )
+        {
+            REQUIRE_FALSE( groupItem( tab, 1, 0 )->isExpanded() );
+            REQUIRE_FALSE( groupItem( tab, 2, 0 )->isExpanded() );
+        }
+    }
+}
+
+SCENARIO( "The search of a sidebar tab expands what it shows, and clearing it brings back "
+          "the Expansion",
+          "[ui][sidebartab][expansion][search]" )
+{
+    SidebarTab tab( QStringLiteral( "Search..." ) );
+    tab.setSections( someSections() );
+    auto* search = tab.findChild<QLineEdit*>();
+    groupItem( tab, 0, 0 )->setExpanded( false );
+    sectionItem( tab, 1 )->setExpanded( false );
+    const auto before = tab.expansion();
+    QSignalSpy expansionChanged( &tab, &SidebarTab::expansionChanged );
+
+    WHEN( "the search shows FATAL of the collapsed Crashes" )
+    {
+        search->setText( QStringLiteral( "FATAL" ) );
+
+        THEN( "Crashes and its section are expanded, the Expansion unchanged" )
+        {
+            REQUIRE( groupItem( tab, 2, 0 )->isExpanded() );
+            REQUIRE( sectionItem( tab, 2 )->isExpanded() );
+            REQUIRE( tab.expansion() == before );
+            REQUIRE( expansionChanged.isEmpty() );
+        }
+
+        AND_WHEN( "the search is cleared" )
+        {
+            search->clear();
+
+            THEN( "Crashes is collapsed again" )
+            {
+                REQUIRE_FALSE( groupItem( tab, 2, 0 )->isExpanded() );
+            }
+        }
+    }
+
+    WHEN( "the search shows entries of the collapsed Own and the collapsed section" )
+    {
+        search->setText( QStringLiteral( "R" ) );
+        REQUIRE( groupItem( tab, 0, 0 )->isExpanded() );
+        REQUIRE( sectionItem( tab, 1 )->isExpanded() );
+
+        AND_WHEN( "the user collapses Crashes while searching, and the search is cleared" )
+        {
+            groupItem( tab, 2, 0 )->setExpanded( false );
+            search->clear();
+
+            THEN( "everything is as before the search" )
+            {
+                REQUIRE_FALSE( groupItem( tab, 0, 0 )->isExpanded() );
+                REQUIRE_FALSE( sectionItem( tab, 1 )->isExpanded() );
+                REQUIRE( groupItem( tab, 1, 0 )->isExpanded() );
+                REQUIRE( tab.expansion() == before );
+            }
+        }
+
+        AND_WHEN( "the sections are set again while searching, then the search is cleared" )
+        {
+            tab.setSections( someSections() );
+            REQUIRE( groupItem( tab, 0, 0 )->isExpanded() );
+            search->clear();
+
+            THEN( "Own is collapsed again" )
+            {
+                REQUIRE_FALSE( groupItem( tab, 0, 0 )->isExpanded() );
+            }
+        }
+    }
+
+    WHEN( "FATAL is checked while the search shows it, and the search is cleared" )
+    {
+        search->setText( QStringLiteral( "FATAL" ) );
+        groupItem( tab, 2, 0 )->child( 0 )->setCheckState( 0, Qt::Checked );
+        QCoreApplication::processEvents();
+        search->clear();
+
+        THEN( "Crashes stays expanded" )
+        {
+            REQUIRE( groupItem( tab, 2, 0 )->isExpanded() );
         }
     }
 }
