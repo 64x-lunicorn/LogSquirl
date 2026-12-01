@@ -248,6 +248,11 @@ SidebarTab::Expansion SidebarTab::expansion() const
     return expansion_;
 }
 
+bool SidebarTab::isSearching() const
+{
+    return !searchBox_->text().trimmed().isEmpty();
+}
+
 bool SidebarTab::learnNewItems()
 {
     bool learned = false;
@@ -271,7 +276,7 @@ void SidebarTab::applyExpansion()
 {
     // While the search has text, what it shows is expanded; clearing it
     // brings back the Expansion, which it left alone (#999).
-    const auto searching = !searchBox_->text().trimmed().isEmpty();
+    const auto searching = isSearching();
     const auto expanded = [ this, searching ]( const QTreeWidgetItem* item ) {
         return searching || expansion_.value( expansionKey( item ), expandedByRule( item ) );
     };
@@ -288,7 +293,7 @@ void SidebarTab::applyExpansion()
 void SidebarTab::rememberExpanded( QTreeWidgetItem* item, bool expanded )
 {
     // What the user expands or collapses while searching is the search's.
-    if ( updatingTree_ || !searchBox_->text().trimmed().isEmpty() ) {
+    if ( updatingTree_ || isSearching() ) {
         return;
     }
     expansion_.insert( expansionKey( item ), expanded );
@@ -311,7 +316,7 @@ QSet<QString> SidebarTab::checkedEntryKeys() const
 
 bool SidebarTab::expandNewlyChecked()
 {
-    const auto searching = !searchBox_->text().trimmed().isEmpty();
+    const auto searching = isSearching();
     bool expanded = false;
     updatingTree_ = true;
     for ( auto* groupItem : groupItems() ) {

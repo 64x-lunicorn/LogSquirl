@@ -175,6 +175,8 @@ private:
     // The items of the groups, of every section, in tree order.
     QList<QTreeWidgetItem*> groupItems() const;
     void applySearch();
+    // Whether the search box has text.
+    bool isSearching() const;
     // Expands what the search shows while it has text, else what the
     // Expansion says.
     void applyExpansion();
