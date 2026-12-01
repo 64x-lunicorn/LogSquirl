@@ -38,6 +38,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <algorithm>
+#include <cstdlib>
 
 // The four kinds of button every button of LogSquirl is one of, styled once
 // in the stylesheet template from Theme Tokens (#1002, ADR 0030).
@@ -176,16 +177,28 @@ SCENARIO( "A disabled push button only dims its text", "[ui][theme]" )
 
             THEN( "its text is drawn in DisabledButtonText" )
             {
-                const auto disabledText
-                    = theme.color( ColorToken::DisabledButtonText ).name().toStdString();
-                bool found = false;
-                for ( int x = 0; x < disabledImage.width() && !found; ++x ) {
-                    for ( int y = 0; y < disabledImage.height() && !found; ++y ) {
-                        found
-                            = disabledImage.pixelColor( x, y ).name().toStdString() == disabledText;
+                // Antialiased text may never hit the token's exact color, so the
+                // pixel inside the frame that differs most from the fill stands
+                // for the text, and it must be nearer to DisabledButtonText than
+                // to the ButtonText of an enabled button.
+                const auto distance = []( const QColor& a, const QColor& b ) {
+                    return std::abs( a.red() - b.red() ) + std::abs( a.green() - b.green() )
+                           + std::abs( a.blue() - b.blue() );
+                };
+                const auto fill = theme.color( ColorToken::Button );
+                const auto border = static_cast<int>( 3 * ratio );
+                QColor text = fill;
+                for ( int x = border; x < disabledImage.width() - border; ++x ) {
+                    for ( int y = border; y < disabledImage.height() - border; ++y ) {
+                        const auto pixel = disabledImage.pixelColor( x, y );
+                        if ( distance( pixel, fill ) > distance( text, fill ) ) {
+                            text = pixel;
+                        }
                     }
                 }
-                REQUIRE( found );
+                REQUIRE( text != fill );
+                CHECK( distance( text, theme.color( ColorToken::DisabledButtonText ) )
+                       < distance( text, theme.color( ColorToken::ButtonText ) ) );
             }
 
             Theme::apply( Theme::defaultTheme() );
