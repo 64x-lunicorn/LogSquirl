@@ -11,6 +11,17 @@
  */
 
 
+/* Every button is one of four kinds (ADR 0030): a bar button (a frameless
+ * QToolButton in a Button Bar), a push button, the default button and a split
+ * button (a QToolButton with a menu, MenuButtonPopup). New UI picks one of
+ * them instead of styling a button of its own.
+ *
+ * Push, default and split buttons, line edits and combo boxes are
+ * ControlHeight high, so that a row of them lines up. A min-height counts
+ * inside the border and the padding, so these controls have no vertical
+ * padding, and ControlContentHeight is ControlHeight inside the border. */
+
+
 /* ===========================================================
  *  Push buttons
  * =========================================================== */
@@ -19,6 +30,9 @@ QPushButton {
     border: @BorderWidth@ solid @InputBorder@;
     border-radius: @ControlRadius@;
     padding: @ButtonPadding@;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    min-height: @ControlContentHeight@;
     color: @ButtonText@;
 }
 QPushButton:hover    {
@@ -60,9 +74,13 @@ QPushButton[primaryAction="true"]:pressed {
     color: @PressedText@;
 }
 
+/* A disabled push button, default or not, keeps the frame and fill of an
+ * enabled one: only its text and icon dim. DisabledButtonBorder is the
+ * InputBorder, except in High Contrast, where a gray, dashed border tells a
+ * disabled button apart by more than its text. */
 QPushButton:disabled {
-    background-color: @DisabledBackground@;
-    border-color: @DisabledBorder@;
+    background-color: @Button@;
+    border-color: @DisabledButtonBorder@;
     border-style: @DisabledBorderStyle@;
     color: @DisabledButtonText@;
 }
@@ -98,6 +116,107 @@ QToolButton:focus {
 
 
 /* ===========================================================
+ *  Split buttons -- a QToolButton with a menu in MenuButtonPopup
+ *  mode: framed like a push button, the arrow inside the same
+ *  frame behind a thin divider. A button whose popup mode
+ *  changes is polished again (see GroupList::updateButtons).
+ * =========================================================== */
+QToolButton[popupMode="1"],
+QFrame[buttonBar="true"] QToolButton[popupMode="1"] {
+    background-color: @Button@;
+    border: @BorderWidth@ solid @InputBorder@;
+    border-radius: @ControlRadius@;
+    padding: 0px 22px 0px 10px;
+    min-height: @ControlContentHeight@;
+    color: @ButtonText@;
+}
+QToolButton[popupMode="1"]:hover,
+QFrame[buttonBar="true"] QToolButton[popupMode="1"]:hover {
+    background-color: @ButtonHover@;
+    border-color: @InputHoverBorder@;
+    color: @HoverText@;
+}
+QToolButton[popupMode="1"]:pressed,
+QFrame[buttonBar="true"] QToolButton[popupMode="1"]:pressed {
+    background-color: @ButtonPressed@;
+    border-color: @ButtonPressedBorder@;
+    color: @PressedText@;
+}
+QToolButton[popupMode="1"]:focus,
+QFrame[buttonBar="true"] QToolButton[popupMode="1"]:focus {
+    border-color: @Highlight@;
+}
+QToolButton[popupMode="1"]:disabled,
+QFrame[buttonBar="true"] QToolButton[popupMode="1"]:disabled {
+    background-color: @Button@;
+    border-color: @DisabledButtonBorder@;
+    border-style: @DisabledBorderStyle@;
+    color: @DisabledButtonText@;
+}
+QToolButton::menu-button {
+    subcontrol-origin: padding;
+    subcontrol-position: center right;
+    width: 18px;
+    top: 0px;
+    bottom: 0px;
+    border: none;
+    border-left: @BorderWidth@ solid @InputBorder@;
+    border-top-right-radius: @ControlRadius@;
+    border-bottom-right-radius: @ControlRadius@;
+    background-color: transparent;
+}
+QToolButton::menu-button:disabled {
+    border-left-color: @DisabledButtonBorder@;
+}
+QToolButton::menu-arrow {
+    image: @ArrowDownIcon@;
+    width: @ComboArrowSize@;
+    height: @ComboArrowSize@;
+}
+QToolButton::menu-arrow:open {
+    top: 1px;
+}
+
+
+/* ===========================================================
+ *  Button Bar -- requires the ButtonBar helper (buttonbar.h):
+ *  a frame attached to the bottom of a list. The list's border
+ *  continues around it, it is filled with Panel and rounded
+ *  only at the bottom, and it holds bar buttons, icon only,
+ *  with no frame: hover and pressed show a fill only.
+ * =========================================================== */
+QFrame[buttonBar="true"] {
+    background-color: @Panel@;
+    border: @BoxBorderWidth@ solid @Border@;
+    border-top: none;
+    border-radius: 0px;
+    border-bottom-left-radius: @ControlRadius@;
+    border-bottom-right-radius: @ControlRadius@;
+}
+QFrame[buttonBar="true"] QToolButton {
+    background-color: transparent;
+    border: @BorderWidth@ solid transparent;
+    border-radius: @ControlRadius@;
+    padding: 0px;
+}
+QFrame[buttonBar="true"] QToolButton:hover {
+    background-color: @ToolButtonHover@;
+    border-color: transparent;
+}
+QFrame[buttonBar="true"] QToolButton:pressed {
+    background-color: @ButtonPressed@;
+    border-color: transparent;
+}
+QFrame[buttonBar="true"] QToolButton:focus {
+    border-color: @Highlight@;
+}
+QFrame[buttonBarSeparator="true"] {
+    background-color: @Border@;
+    border: none;
+}
+
+
+/* ===========================================================
  *  Text inputs & combo boxes
  *  Base rule gives them a border so :focus only changes
  *  the color — no layout shift on focus.
@@ -111,6 +230,20 @@ QDoubleSpinBox {
     border-radius: @ControlRadius@;
     padding: @InputPadding@;
     color: @Text@;
+}
+/* Line edits and combo boxes are ControlHeight high, as push buttons are. */
+QLineEdit,
+QComboBox {
+    padding-top: 0px;
+    padding-bottom: 0px;
+    min-height: @ControlContentHeight@;
+}
+/* A line edit inside another widget -- an editable combo box, a spin box or
+ * the editor of an item view -- takes the height its parent gives it. */
+QComboBox QLineEdit,
+QAbstractSpinBox QLineEdit,
+QAbstractItemView QLineEdit {
+    min-height: 0px;
 }
 /* The popup is a list, not a menu, in every Theme: the ::item rules below
  * style its items, and the current item is highlighted. */

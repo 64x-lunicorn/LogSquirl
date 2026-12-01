@@ -123,7 +123,8 @@ class QObject;
     X( DefaultButtonText )                                                                         \
     X( DefaultButtonBorder )                                                                       \
     X( DefaultButtonHover )                                                                        \
-    X( DefaultButtonFocusBorder )
+    X( DefaultButtonFocusBorder )                                                                  \
+    X( DisabledButtonBorder )
 
 // Non-color Tokens: sizes, paddings, border styles and icon images, as
 // stylesheet values.
@@ -156,7 +157,8 @@ class QObject;
     X( DisabledIndeterminateIcon )                                                                 \
     X( ControlRadius )                                                                             \
     X( PopupRadius )                                                                               \
-    X( BoxBorderWidth )
+    X( BoxBorderWidth )                                                                            \
+    X( ControlHeight )
 
 #define LOGSQUIRL_TOKEN_ENUMERATOR( name ) name,
 // A sum term, not a value: parenthesised it would not add up.
@@ -322,6 +324,11 @@ private:
     void setColors( std::initializer_list<std::pair<ColorToken, const char*>> colors );
     void setValues( std::initializer_list<std::pair<StyleToken, const char*>> values );
     void applyOverrides( const std::map<QString, QString>& overrides );
+
+    // ControlHeight inside the border: the stylesheet template's
+    // @ControlContentHeight@, as a min-height counts inside the border and a
+    // stylesheet cannot calculate. Not a Token: it follows from two.
+    QString controlContentHeight() const;
 
     QString name_;
     bool isDark_ = false;

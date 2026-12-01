@@ -1,0 +1,62 @@
+/*
+ * Copyright (C) 2026 LogSquirl Contributors
+ *
+ * This file is part of LogSquirl.
+ *
+ * LogSquirl is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * LogSquirl is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with LogSquirl.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#ifndef LOGSQUIRL_BUTTONBAR_H
+#define LOGSQUIRL_BUTTONBAR_H
+
+#include <QFrame>
+#include <QSize>
+
+class QHBoxLayout;
+class QIcon;
+class QString;
+class QToolButton;
+
+// A Button Bar: the bar attached to the bottom of a list that holds the
+// list's icon actions (new, delete, up, down, more) as bar buttons, in groups
+// parted by thin separators (ADR 0030). The stylesheet template draws it from
+// its buttonBar property: the list's border continues around it, it is filled
+// with Panel and rounded only at the bottom, and its buttons have no frame.
+// Every list gets the same one by building it here.
+class ButtonBar : public QFrame {
+public:
+    // The size of a bar button.
+    static constexpr QSize ButtonSize{ 28, 24 };
+
+    explicit ButtonBar( QWidget* parent = nullptr );
+
+    // Adds a bar button for an action: its icon only, with the action's text
+    // as its tooltip and accessible name.
+    QToolButton* addButton( const QIcon& icon, const QString& text );
+
+    // Adds a thin line between the buttons before it and those after it.
+    void addSeparator();
+
+    // Moves the buttons added after it to the right end of the bar.
+    void addStretch();
+
+    // A widget showing list with bar attached below it, no gap between the
+    // two. It takes both as its children.
+    static QWidget* attach( QWidget* list, ButtonBar* bar, QWidget* parent = nullptr );
+
+private:
+    QHBoxLayout* layout_ = nullptr;
+};
+
+#endif
