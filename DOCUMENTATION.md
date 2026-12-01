@@ -1543,6 +1543,13 @@ and the Scratchpad. It contains two tabs:
     dialog: *My Filter Groups*, *Team Filter Groups* and *Plugin Filter
     Groups*, in that order. A heading without groups is left out, has no
     check of its own and can be collapsed like a group.
+    A Filter Group opens collapsed unless one of its filters is checked, in
+    a newly opened Log File and in every tab after a restart; checking a
+    filter in a collapsed group expands it, unchecking collapses nothing.
+    What you expand or collapse stays so in its tab while LogSquirl runs: a
+    tab brought to the front shows its groups as you left them, and a change
+    to the filter list keeps them. It is not saved; the Dashboard has no
+    state of its own.
 *   **Scratchpad tab** -- the same Scratchpad tool described below, accessible
     from the sidebar for convenience.
 
@@ -1553,6 +1560,8 @@ A search box above the Filters tab's list narrows it to the groups and
 entries whose name or pattern contains the text, and leaves out a heading
 whose groups it all hides; it only changes what is listed, so the filters it
 hides keep their checks and come back checked when the search is cleared.
+While searching, every group listed is expanded; clearing the search brings
+back what was expanded before.
 *Select All* and *Deselect All* check or uncheck what is listed, and *Edit...*
 opens the *Predefined Filters* dialog.
 

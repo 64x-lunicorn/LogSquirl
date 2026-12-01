@@ -19,7 +19,9 @@
 
 #pragma once
 
+#include <QHash>
 #include <QList>
+#include <QSet>
 #include <QString>
 #include <QStringList>
 #include <QWidget>
@@ -52,6 +54,14 @@ class SoloSelection;
 // only this" of its context menu, checks only it; "Restore previous
 // selection" brings back the checks from before (#889). On a section both do
 // nothing.
+//
+// A group is expanded when one of its entries is checked, and collapsed when
+// none is; a section starts expanded (#999). What the user expands or
+// collapses then stays so: the Expansion keeps it, which a tab built on this
+// one keeps per Log File tab (expansion(), setExpansion()). Checking an entry
+// of a collapsed group expands it; unchecking collapses nothing. While the
+// search has text, every group and section it shows is expanded; clearing it
+// brings back the Expansion from before.
 class SidebarTab : public QWidget {
     Q_OBJECT
 
@@ -84,6 +94,9 @@ public:
         // The check of a group without entries; that of one with entries is
         // theirs.
         bool checked = false;
+        // What the Expansion knows the group by within its section, such as
+        // a Filter Group's id; the name when empty.
+        QString id{};
     };
 
     // A heading over groups of a sidebar tab, such as "My Filter Groups".
@@ -92,14 +105,29 @@ public:
         QList<Group> groups{};
     };
 
+    // Which groups and sections are expanded, by their place in the tree
+    // (#999): kept while the app runs, never written. A group or section it
+    // does not know follows the rule: a group is expanded when one of its
+    // entries is checked, a section always.
+    using Expansion = QHash<QString, bool>;
+
     explicit SidebarTab( const QString& searchPlaceholder, QWidget* parent = nullptr );
 
     // Shows these sections and their groups, in this order, with their
-    // checks, and keeps the search and the sections collapsed. A section
-    // without groups is not shown. A
+    // checks, and keeps the search and the Expansion: a group or section new
+    // to it follows the rule. A section without groups is not shown. A
     // check changed and not yet told with checksChanged() is overtaken by
     // them.
     void setSections( const QList<Section>& sections );
+
+    // Shows this Expansion instead of the one shown, that of another tab, or
+    // an empty one for a tab shown for the first time: the groups and
+    // sections it does not know follow the rule. Not told with
+    // expansionChanged().
+    void setExpansion( const Expansion& expansion );
+    // What is expanded and collapsed, the search aside: every group and
+    // section shown since setExpansion().
+    Expansion expansion() const;
 
     // The line shown below the tree while it has no groups; none when empty,
     // as by default.
@@ -124,6 +152,11 @@ Q_SIGNALS:
     // Edit... was clicked.
     void editRequested();
 
+    // The Expansion changed: the user expanded or collapsed a group or
+    // section outside a search, a check expanded a group, or a group or
+    // section new to it came with setSections(). Not for setExpansion().
+    void expansionChanged();
+
 protected:
     void showEvent( QShowEvent* event ) override;
 
@@ -142,6 +175,21 @@ private:
     // The items of the groups, of every section, in tree order.
     QList<QTreeWidgetItem*> groupItems() const;
     void applySearch();
+    // Whether the search box has text.
+    bool isSearching() const;
+    // Expands what the search shows while it has text, else what the
+    // Expansion says.
+    void applyExpansion();
+    // Gives every group and section shown that the Expansion does not know
+    // what the rule says; true when there was one.
+    bool learnNewItems();
+    // Expands the groups in which an entry got checked since the last call,
+    // and remembers the checks for the next; true when one was expanded.
+    bool expandNewlyChecked();
+    QSet<QString> checkedEntryKeys() const;
+    // The user expanded or collapsed the item: outside a search, the
+    // Expansion keeps it.
+    void rememberExpanded( QTreeWidgetItem* item, bool expanded );
     // Checks or unchecks what the search shows.
     void setShownChecked( Qt::CheckState state );
     QStringList keysWithCheck( bool checked ) const;
@@ -160,7 +208,11 @@ private:
     // one checksChanged().
     QTimer* checksTimer_ = nullptr;
 
-    // Set while the tree is changed from here: its itemChanged() is not the
-    // user's.
+    // Set while the tree is changed from here: its itemChanged(),
+    // itemExpanded() and itemCollapsed() are not the user's.
     bool updatingTree_ = false;
+
+    Expansion expansion_;
+    // The checked entries as last seen: one checked since is newly checked.
+    QSet<QString> checkedSeen_;
 };

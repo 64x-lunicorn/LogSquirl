@@ -38,7 +38,9 @@
 // comes to the front (#984). Selected filters are emitted via signal.
 // A double-click on a filter or group, or "Show only this" of its context
 // menu, checks only it; "Restore previous selection" brings back the checks
-// from before (#889).
+// from before (#889). A Filter Group is expanded when one of its filters is
+// checked; what the user expands is kept per tab beside its checks, which the
+// window hands over with them (#999).
 class FiltersPanel : public SidebarTab {
     Q_OBJECT
 
@@ -64,8 +66,10 @@ public:
 
     // Shows these checks, the keys checkedKeys() gave in the tab now in
     // front, and tells its Search nothing: the Search already is what they
-    // built. Keys of filters that are gone check nothing (#984).
-    void showChecks( const QStringList& keys );
+    // built. Keys of filters that are gone check nothing (#984). Shows the
+    // groups expanded as expansion() gave them in that tab; those it does not
+    // know follow the rule (#999).
+    void showChecks( const QStringList& keys, const Expansion& expansion = {} );
 
     // The checks of the tab in front: those checkedKeys() gives, and those of
     // filters the panel has not, whose Plugin group or Team group may come

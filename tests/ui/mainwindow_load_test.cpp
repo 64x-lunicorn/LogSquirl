@@ -517,6 +517,161 @@ SCENARIO( "Each tab keeps its own checks of the Filters panel", "[ui][search][fi
     mainWindow.reset();
 }
 
+// What is expanded in the Filters panel belongs to the tab it was expanded
+// in, as its checks do; a group without a checked filter starts collapsed
+// (#999).
+SCENARIO( "Each tab keeps what is expanded in the Filters panel", "[ui][filterspanel][expansion]" )
+{
+    const KeepsPredefinedFilters keepsFilters;
+    auto groupG = PredefinedFilterSet::createNewSet( "GroupG" );
+    groupG.setFilters( { { "X", "alpha", false } } );
+    auto groupH = PredefinedFilterSet::createNewSet( "GroupH" );
+    groupH.setFilters( { { "Y", "beta", false } } );
+    {
+        auto& collection = PredefinedFiltersCollection::getSynced();
+        collection.setFilterSets( { groupG, groupH } );
+        collection.save();
+    }
+
+    auto appSession
+        = std::make_shared<Session>( testSettingsPolicies(), std::make_shared<LogFormatCatalog>() );
+    WindowSession windowSession{ appSession, "Main", 0 };
+    const auto plugins = std::make_shared<logsquirl::plugins::ApplicationPlugins>();
+
+    QTemporaryFile files[ 2 ]
+        = { QTemporaryFile{ QDir::temp().filePath( "mainwindow_expansion_a_XXXXXX" ) },
+            QTemporaryFile{ QDir::temp().filePath( "mainwindow_expansion_b_XXXXXX" ) } };
+    for ( auto& file : files ) {
+        REQUIRE( file.open() );
+        file.write( "alpha Log Line\nbeta Log Line\n" );
+        file.flush();
+    }
+
+    std::unique_ptr<MainWindow> mainWindow;
+    QTimer::singleShot( 0,
+                        [ & ] { mainWindow.reset( new MainWindow( windowSession, plugins ) ); } );
+    QTest::qWait( 100 );
+    REQUIRE( mainWindow != nullptr );
+    showUntilExposed( *mainWindow );
+
+    auto* tabArea = mainWindow->findChild<TabbedCrawlerWidget*>();
+    REQUIRE( tabArea != nullptr );
+    auto* filtersPanel = mainWindow->findChild<FiltersPanel*>();
+    REQUIRE( filtersPanel != nullptr );
+
+    const auto open = [ & ]( QTemporaryFile& file ) {
+        const auto* before = tabArea->currentWidget();
+        mainWindow->loadFileNonInteractive( file.fileName() );
+        CrawlerWidget* crawler = nullptr;
+        REQUIRE( waitUiState(
+            [ & ] {
+                crawler = qobject_cast<CrawlerWidget*>( tabArea->currentWidget() );
+                return crawler != nullptr && crawler != before
+                       && crawler->state().lineCount.get() == 2;
+            },
+            10000 ) );
+        return crawler;
+    };
+    const auto group = [ & ]( const QString& name ) {
+        auto* tree = filtersPanel->findChild<QTreeWidget*>();
+        REQUIRE( tree != nullptr );
+        const auto found = tree->findItems( name, Qt::MatchExactly | Qt::MatchRecursive );
+        REQUIRE( found.size() == 1 );
+        return found.first();
+    };
+    const auto bringToFront = [ & ]( CrawlerWidget* crawler ) {
+        tabArea->setCurrentWidget( crawler );
+        QTest::qWait( 200 );
+    };
+
+    auto* tabA = open( files[ 0 ] );
+
+    THEN( "a Log File opened with nothing checked shows every group collapsed" )
+    {
+        REQUIRE_FALSE( group( "GroupG" )->isExpanded() );
+        REQUIRE_FALSE( group( "GroupH" )->isExpanded() );
+    }
+
+    WHEN( "a filter of GroupG is checked" )
+    {
+        group( "GroupG" )->child( 0 )->setCheckState( 0, Qt::Checked );
+        QTest::qWait( 200 );
+
+        THEN( "GroupG is expanded, GroupH stays collapsed" )
+        {
+            REQUIRE( group( "GroupG" )->isExpanded() );
+            REQUIRE_FALSE( group( "GroupH" )->isExpanded() );
+        }
+
+        AND_WHEN( "GroupG is collapsed by hand, and another tab comes to the front and goes" )
+        {
+            group( "GroupG" )->setExpanded( false );
+            auto* tabB = open( files[ 1 ] );
+            bringToFront( tabA );
+            REQUIRE( tabB != tabA );
+
+            THEN( "GroupG stays collapsed" )
+            {
+                REQUIRE_FALSE( group( "GroupG" )->isExpanded() );
+            }
+        }
+    }
+
+    WHEN( "GroupH is expanded by hand, and another tab comes to the front" )
+    {
+        group( "GroupH" )->setExpanded( true );
+        auto* tabB = open( files[ 1 ] );
+
+        THEN( "that tab follows its own state: every group collapsed" )
+        {
+            REQUIRE_FALSE( group( "GroupG" )->isExpanded() );
+            REQUIRE_FALSE( group( "GroupH" )->isExpanded() );
+        }
+
+        AND_WHEN( "the first tab comes back to the front" )
+        {
+            bringToFront( tabA );
+
+            THEN( "GroupH is still expanded in it" )
+            {
+                REQUIRE( group( "GroupH" )->isExpanded() );
+                REQUIRE_FALSE( group( "GroupG" )->isExpanded() );
+            }
+
+            AND_WHEN( "the other comes back again" )
+            {
+                bringToFront( tabB );
+
+                THEN( "GroupH is collapsed in it" )
+                {
+                    REQUIRE_FALSE( group( "GroupH" )->isExpanded() );
+                }
+            }
+        }
+
+        AND_WHEN( "back in the first tab, a filter is added to GroupG, as by the Edit dialog" )
+        {
+            bringToFront( tabA );
+            auto changed = groupG;
+            changed.setFilters( { { "X", "alpha", false }, { "Z", "gamma", false } } );
+            auto& collection = PredefinedFiltersCollection::getSynced();
+            collection.setFilterSets( { changed, groupH } );
+            collection.save();
+            appSession->applyChange( Changed::PredefinedFilters );
+            QTest::qWait( 200 );
+
+            THEN( "the groups of the tab in front stay as they were" )
+            {
+                REQUIRE( group( "GroupG" )->childCount() == 2 );
+                REQUIRE( group( "GroupH" )->isExpanded() );
+                REQUIRE_FALSE( group( "GroupG" )->isExpanded() );
+            }
+        }
+    }
+
+    mainWindow.reset();
+}
+
 // The checks of the Filters panel are saved with their tab in the Session and
 // come back with it: the panel shows them once the tab is in front, without
 // a Search of their own, as the restored Search already is what they built.
@@ -679,6 +834,15 @@ SCENARIO( "A restored window shows each tab's own filter checks without a Search
         appSession->applyChange( Changed::PredefinedFilters );
         QTest::qWait( 300 );
 
+        THEN( "its group comes expanded, as it holds a check (#999)" )
+        {
+            auto* tree = filtersPanel->findChild<QTreeWidget*>();
+            const auto found = tree->findItems( QStringLiteral( "Shipped" ),
+                                                Qt::MatchContains | Qt::MatchRecursive );
+            REQUIRE( found.size() == 1 );
+            REQUIRE( found.first()->isExpanded() );
+        }
+
         THEN( "its filter is checked too, and no Search runs" )
         {
             REQUIRE( sorted( filtersPanel->checkedKeys() ) == sorted( { keyX, keyP } ) );
@@ -692,12 +856,32 @@ SCENARIO( "A restored window shows each tab's own filter checks without a Search
         }
     }
 
+    // Whether the Filter Group Restored is expanded in the tab in front.
+    const auto restoredExpanded = [ & ] {
+        auto* tree = filtersPanel->findChild<QTreeWidget*>();
+        REQUIRE( tree != nullptr );
+        const auto found = tree->findItems( QStringLiteral( "Restored" ),
+                                            Qt::MatchExactly | Qt::MatchRecursive );
+        REQUIRE( found.size() == 1 );
+        return found.first()->isExpanded();
+    };
+
     WHEN( "the other tabs come to the front" )
     {
+        const auto firstExpanded = restoredExpanded();
         bringToFront( crawlers[ 1 ] );
         const auto checksOfSecond = filtersPanel->checkedKeys();
+        const auto secondExpanded = restoredExpanded();
         bringToFront( crawlers[ 2 ] );
         const auto checksOfThird = filtersPanel->checkedKeys();
+        const auto thirdExpanded = restoredExpanded();
+
+        THEN( "in each, exactly the groups with a checked filter are expanded (#999)" )
+        {
+            REQUIRE( firstExpanded );
+            REQUIRE( secondExpanded );
+            REQUIRE_FALSE( thirdExpanded );
+        }
 
         THEN( "each shows its own checks, the older one none, and no Search runs" )
         {

@@ -82,9 +82,12 @@ QHash<QString, PredefinedFilter> FiltersPanel::checkedFilters() const
     return checked;
 }
 
-void FiltersPanel::showChecks( const QStringList& keys )
+void FiltersPanel::showChecks( const QStringList& keys, const Expansion& expansion )
 {
     checkedFilterKeys_ = QSet<QString>( keys.cbegin(), keys.cend() );
+    // Before the sections: the groups new to the tab's Expansion follow the
+    // rule with the tab's checks, not with those of the tab shown before.
+    setExpansion( expansion );
     setSections( shownSections() );
     // What Restore previous selection brought back was of the tab shown before.
     forgetPreviousSelection();
@@ -145,6 +148,7 @@ SidebarTab::Group FiltersPanel::shownGroup( const PredefinedFilterSet& set ) con
 {
     SidebarTab::Group group;
     group.name = set.name();
+    group.id = set.id();
     // A Filter Group without filters is no check of its own: no key.
     for ( const auto& filter : set.filters() ) {
         const auto key = checkKey( set.id(), filter.name );

@@ -52,6 +52,7 @@
 #include <QComboBox>
 #include <QDateTime>
 #include <QHBoxLayout>
+#include <QHash>
 #include <QHeaderView>
 #include <QLabel>
 #include <QMenu>
@@ -334,6 +335,19 @@ public Q_SLOTS:
     void setFilterChecks( const QStringList& keys )
     {
         filterChecks_ = keys;
+    }
+
+    // Which Filter Groups and sections of the Filters panel are expanded in
+    // this tab, as the panel's expansion() gave it: the panel shows it while
+    // the tab is in front. Empty in a new tab and after a restart, where the
+    // panel's rule decides; never saved (#999).
+    const QHash<QString, bool>& filterExpansion() const
+    {
+        return filterExpansion_;
+    }
+    void setFilterExpansion( const QHash<QString, bool>& expansion )
+    {
+        filterExpansion_ = expansion;
     }
 
     // QuickFind is being entered: remember which view had the focus, the
@@ -721,6 +735,8 @@ private:
     QAction* addSearchAsPredefinedFilterAction_ = nullptr;
     // See filterChecks().
     QStringList filterChecks_;
+    // See filterExpansion().
+    QHash<QString, bool> filterExpansion_;
     // The Regex Lab the Search Line's pattern is open in, if any.
     QPointer<RegexLabWindow> searchRegexLab_;
     // The pattern the Lab was last given from the Search Line: while the Lab

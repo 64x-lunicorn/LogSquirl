@@ -1,3 +1,18 @@
+# Unreleased
+
+## Changes
+
+- **The Filters tab expands only the Filter Groups with a checked filter, and
+  keeps what you expand per tab**: a newly opened Log File, and every tab
+  after a restart, shows the groups without a checked filter collapsed.
+  Checking a filter in a collapsed group expands it. What you expand or
+  collapse in a tab stays so while LogSquirl runs, across tab switches and
+  changes to the filter list; while the tab's search has text, every group
+  it lists is expanded, and clearing it brings back what was expanded
+  before. A *My*, *Team* or *Plugin Filter Groups* heading collapsed by hand
+  stays so in its tab only. Before, every group was expanded again on every
+  tab switch and every change to the filter list. (#999)
+
 # v26.12.0 (2026-12-01)
 
 The stable release of 26.12, and the first since 26.10.0: there was no stable

@@ -37,11 +37,13 @@ namespace {
 
 // What an item keeps of the group or entry it shows. The name of an entry is
 // at Qt::UserRole, that of a group as given, without its Source. A section's
-// item is marked at IsSectionRole.
+// item is marked at IsSectionRole. What the Expansion knows a section or group
+// by is at ExpansionKeyRole.
 constexpr int NameRole = Qt::UserRole;
 constexpr int KeyRole = Qt::UserRole + 1;
 constexpr int PatternRole = Qt::UserRole + 2;
 constexpr int IsSectionRole = Qt::UserRole + 3;
+constexpr int ExpansionKeyRole = Qt::UserRole + 4;
 
 QString entryText( const SidebarTab::Entry& entry )
 {
@@ -60,6 +62,26 @@ bool isCheck( const QTreeWidgetItem* item )
 bool isSection( const QTreeWidgetItem* item )
 {
     return item->data( 0, IsSectionRole ).toBool();
+}
+
+QString expansionKey( const QTreeWidgetItem* item )
+{
+    return item->data( 0, ExpansionKeyRole ).toString();
+}
+
+// What the rule says of a section or group the Expansion does not know
+// (#999): a section is expanded, a group when one of its entries is checked.
+bool expandedByRule( const QTreeWidgetItem* item )
+{
+    if ( isSection( item ) ) {
+        return true;
+    }
+    for ( int e = 0; e < item->childCount(); ++e ) {
+        if ( item->child( e )->checkState( 0 ) == Qt::Checked ) {
+            return true;
+        }
+    }
+    return false;
 }
 
 } // namespace
@@ -113,6 +135,10 @@ SidebarTab::SidebarTab( const QString& searchPlaceholder, QWidget* parent )
     connect( searchBox_, &QLineEdit::textChanged, this, &SidebarTab::onSearchTextChanged );
     connect( tree_, &QTreeWidget::itemChanged, this, &SidebarTab::onItemChanged );
     connect( tree_, &QTreeWidget::itemDoubleClicked, this, &SidebarTab::onItemDoubleClicked );
+    connect( tree_, &QTreeWidget::itemExpanded, this,
+             [ this ]( QTreeWidgetItem* item ) { rememberExpanded( item, true ); } );
+    connect( tree_, &QTreeWidget::itemCollapsed, this,
+             [ this ]( QTreeWidgetItem* item ) { rememberExpanded( item, false ); } );
     connect( selectAllButton_, &QPushButton::clicked, this, &SidebarTab::selectAll );
     connect( deselectAllButton_, &QPushButton::clicked, this, &SidebarTab::deselectAll );
     connect( editButton_, &QPushButton::clicked, this, &SidebarTab::editRequested );
@@ -128,15 +154,8 @@ void SidebarTab::setSections( const QList<Section>& sections )
     checksTimer_->stop();
     updatingTree_ = true;
 
-    // A section the user collapsed stays so: the tree is built again on every
-    // tab brought to the front (#998).
-    QSet<QString> collapsed;
-    for ( int s = 0; s < tree_->topLevelItemCount(); ++s ) {
-        const auto* sectionItem = tree_->topLevelItem( s );
-        if ( !sectionItem->isExpanded() ) {
-            collapsed.insert( sectionItem->text( 0 ) );
-        }
-    }
+    // What is expanded is kept in the Expansion, not in the items: the tree
+    // is built again on every tab brought to the front (#998, #999).
     tree_->clear();
 
     bool anyGroup = false;
@@ -152,6 +171,7 @@ void SidebarTab::setSections( const QList<Section>& sections )
         auto* sectionItem = new QTreeWidgetItem( tree_ );
         sectionItem->setText( 0, section.title );
         sectionItem->setData( 0, IsSectionRole, true );
+        sectionItem->setData( 0, ExpansionKeyRole, section.title );
         sectionItem->setFlags( Qt::ItemIsEnabled );
         auto font = sectionItem->font( 0 );
         font.setBold( true );
@@ -181,6 +201,9 @@ void SidebarTab::setSections( const QList<Section>& sections )
                                  | Qt::ItemIsUserCheckable );
             groupItem->setData( 0, NameRole, group.name );
             groupItem->setData( 0, KeyRole, group.key );
+            groupItem->setData( 0, ExpansionKeyRole,
+                                section.title + QChar( u'\x1f' )
+                                    + ( group.id.isEmpty() ? group.name : group.id ) );
             if ( group.entries.isEmpty() && !group.key.isEmpty() ) {
                 groupItem->setCheckState( 0, group.checked ? Qt::Checked : Qt::Unchecked );
             }
@@ -195,15 +218,128 @@ void SidebarTab::setSections( const QList<Section>& sections )
                 entryItem->setData( 0, PatternRole, entry.pattern );
                 entryItem->setCheckState( 0, entry.checked ? Qt::Checked : Qt::Unchecked );
             }
-            groupItem->setExpanded( true );
         }
-        sectionItem->setExpanded( !collapsed.contains( section.title ) );
     }
 
+    // The checks handed over are not checked by the user: they expand
+    // nothing that is collapsed.
+    checkedSeen_ = checkedEntryKeys();
+    const auto learned = learnNewItems();
     applySearch();
     updatingTree_ = false;
 
     emptyHint_->setVisible( !anyGroup && !emptyHint_->text().isEmpty() );
+
+    if ( learned ) {
+        Q_EMIT expansionChanged();
+    }
+}
+
+void SidebarTab::setExpansion( const Expansion& expansion )
+{
+    expansion_ = expansion;
+    updatingTree_ = true;
+    applyExpansion();
+    updatingTree_ = false;
+}
+
+SidebarTab::Expansion SidebarTab::expansion() const
+{
+    return expansion_;
+}
+
+bool SidebarTab::isSearching() const
+{
+    return !searchBox_->text().trimmed().isEmpty();
+}
+
+bool SidebarTab::learnNewItems()
+{
+    bool learned = false;
+    const auto learn = [ this, &learned ]( const QTreeWidgetItem* item ) {
+        if ( !expansion_.contains( expansionKey( item ) ) ) {
+            expansion_.insert( expansionKey( item ), expandedByRule( item ) );
+            learned = true;
+        }
+    };
+    for ( int s = 0; s < tree_->topLevelItemCount(); ++s ) {
+        const auto* sectionItem = tree_->topLevelItem( s );
+        learn( sectionItem );
+        for ( int g = 0; g < sectionItem->childCount(); ++g ) {
+            learn( sectionItem->child( g ) );
+        }
+    }
+    return learned;
+}
+
+void SidebarTab::applyExpansion()
+{
+    // While the search has text, what it shows is expanded; clearing it
+    // brings back the Expansion, which it left alone (#999).
+    const auto searching = isSearching();
+    const auto expanded = [ this, searching ]( const QTreeWidgetItem* item ) {
+        return searching || expansion_.value( expansionKey( item ), expandedByRule( item ) );
+    };
+    for ( int s = 0; s < tree_->topLevelItemCount(); ++s ) {
+        auto* sectionItem = tree_->topLevelItem( s );
+        sectionItem->setExpanded( expanded( sectionItem ) );
+        for ( int g = 0; g < sectionItem->childCount(); ++g ) {
+            auto* groupItem = sectionItem->child( g );
+            groupItem->setExpanded( expanded( groupItem ) );
+        }
+    }
+}
+
+void SidebarTab::rememberExpanded( QTreeWidgetItem* item, bool expanded )
+{
+    // What the user expands or collapses while searching is the search's.
+    if ( updatingTree_ || isSearching() ) {
+        return;
+    }
+    expansion_.insert( expansionKey( item ), expanded );
+    Q_EMIT expansionChanged();
+}
+
+QSet<QString> SidebarTab::checkedEntryKeys() const
+{
+    QSet<QString> keys;
+    for ( const auto* groupItem : groupItems() ) {
+        for ( int e = 0; e < groupItem->childCount(); ++e ) {
+            const auto* entryItem = groupItem->child( e );
+            if ( entryItem->checkState( 0 ) == Qt::Checked ) {
+                keys.insert( entryItem->data( 0, KeyRole ).toString() );
+            }
+        }
+    }
+    return keys;
+}
+
+bool SidebarTab::expandNewlyChecked()
+{
+    const auto searching = isSearching();
+    bool expanded = false;
+    updatingTree_ = true;
+    for ( auto* groupItem : groupItems() ) {
+        for ( int e = 0; e < groupItem->childCount(); ++e ) {
+            const auto* entryItem = groupItem->child( e );
+            if ( entryItem->checkState( 0 ) != Qt::Checked
+                 || checkedSeen_.contains( entryItem->data( 0, KeyRole ).toString() ) ) {
+                continue;
+            }
+            if ( !expansion_.value( expansionKey( groupItem ) ) ) {
+                expansion_.insert( expansionKey( groupItem ), true );
+                expanded = true;
+            }
+            // While searching, the group is expanded already.
+            if ( !searching ) {
+                groupItem->setExpanded( true );
+            }
+            break;
+        }
+    }
+    updatingTree_ = false;
+    checkedSeen_ = checkedEntryKeys();
+    return expanded;
 }
 
 QList<QTreeWidgetItem*> SidebarTab::groupItems() const
@@ -267,6 +403,8 @@ void SidebarTab::applySearch()
         }
         sectionItem->setHidden( !anyGroupShown );
     }
+
+    applyExpansion();
 }
 
 void SidebarTab::onItemChanged( QTreeWidgetItem* item, int column )
@@ -365,5 +503,10 @@ QStringList SidebarTab::keysWithCheck( bool checked ) const
 void SidebarTab::tellChecksChanged()
 {
     checksTimer_->stop();
+    // A check expands its collapsed group; an uncheck collapses nothing
+    // (#999).
+    if ( expandNewlyChecked() ) {
+        Q_EMIT expansionChanged();
+    }
     Q_EMIT checksChanged();
 }

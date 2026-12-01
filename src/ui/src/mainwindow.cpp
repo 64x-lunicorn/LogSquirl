@@ -347,6 +347,14 @@ MainWindow::MainWindow( WindowSession session,
                  }
              } );
 
+    // The tab in front keeps what is expanded in the Filters panel, beside its
+    // checks (#999).
+    connect( &filtersPanel_, &SidebarTab::expansionChanged, this, [ this ] {
+        if ( auto* crawler = currentCrawlerWidget() ) {
+            crawler->setFilterExpansion( filtersPanel_.expansion() );
+        }
+    } );
+
     // Open the predefined filters dialog when the sidebar "Edit..." button is clicked.
     connect( &filtersPanel_, &FiltersPanel::editFiltersRequested, this,
              [ this ]() { editPredefinedFilters(); } );
@@ -3080,8 +3088,10 @@ void MainWindow::currentTabChanged( int index )
         // The Filters panel shows the checks made in this tab, and runs no
         // Search for them: the tab's Search already is what they built (#984).
         // The checks of filters gone meanwhile are dropped from the tab once
-        // the window knows every filter (#985).
-        filtersPanel_.showChecks( crawler_widget->filterChecks() );
+        // the window knows every filter (#985). What is expanded is as the
+        // tab left it (#999).
+        filtersPanel_.showChecks( crawler_widget->filterChecks(),
+                                  crawler_widget->filterExpansion() );
         storeShownFilterChecks();
 
         // The window heard nothing of this Log File while its tab was not in
@@ -3118,7 +3128,8 @@ void MainWindow::currentTabChanged( int index )
         // No tab, or one that holds no Log File, such as the dashboard -- clear
         // the document state
         frontTab_.bind( nullptr );
-        filtersPanel_.showChecks( {} );
+        // No state of its own: nothing checked, every group collapsed (#999).
+        filtersPanel_.showChecks( {}, {} );
 
         infoLine->hideGauge();
         infoLine->clear();
