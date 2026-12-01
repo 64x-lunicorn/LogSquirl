@@ -1,192 +1,156 @@
 ---
-title: Version 26.12.0-beta3
-description: The Plugins menu back in the menu bar, Help menu links, a Dashboard footer, Team and new groups when adding from a selection, Name this value for text, a narrow Group List again, a Scratchpad splitter, versioned portable packages, 14 bug fixes.
+title: Version 26.12.0
+description: Value Names, the Regex Lab, Sort Order and Column Layout in the Table View, Field Terms in a Search, rules made from a selection, a menu bar ordered by task, File Associations, Open Command Output, Session files, Qt 6.12.1, 17 security fixes, 61 bug fixes.
 release:
-  version: 26.12.0-beta3
-  date: 2026-11-13
-  channel: beta
+  version: 26.12.0
+  date: 2026-12-01
+  channel: stable
 ---
 
-The third beta of 26.12 refines what beta2 started: the Plugins menu is back in the menu bar, adding a value
-or a selection to a group chooses Team groups and new groups, Name this value works on text too, and the
-group dialogs, the sidebar and the Scratchpad give their space back. The Help menu and the Welcome Dashboard
-link to the project, and 14 bug fixes.
+The first stable release since 26.10.0. LogSquirl now shows the values of a Log Line by name, tests a
+pattern live in the Regex Lab, sorts and arranges the Table View, and searches a single field of a Log
+Line. A value or a selection becomes a Named Value, a Highlighter, a Predefined Filter or a chart series in
+one compact dialog, and the menus are ordered by task. LogSquirl becomes the app for your log files on
+Windows, macOS and Linux, follows the output of any command, and saves Sessions to files that bring their
+Searches back. Plugins can do much more, a security review brought 17 fixes, and 61 bug fixes.
 
-This is a beta. Install it next to a stable version only if you want to try these changes early.
+There was no stable 26.11. These changes were tried out in 26.11.0-beta1 and in 26.12.0-beta1 to beta3
+first; 26.12.0 contains everything from all four betas.
 
-### Menus and the Welcome Dashboard
+### Value Names
 
-- **The Plugins menu is back in the menu bar**: Between *Favorites* and *Help*, it holds the *Data Sources*
-  submenu (formerly the *Sources* menu), the items plugins add and *Plugin Management...*. A plugin's
-  `menu_path` works as before.
-- **Help links to the project**: *LogSquirl on GitHub* opens the project's page, and *What's New in 26.12...*
-  opens this page; both can get keys in the Shortcuts list.
-- **A footer on the Welcome Dashboard**: A quiet line links to LogSquirl on GitHub, to reporting an issue and
-  to the documentation. After two weeks and 20 starts, a line above it asks once for a star on GitHub;
-  following the link or closing it hides it for good. Nothing about it leaves your computer.
-- **The Welcome Dashboard follows your language and keys**: It switches language at once, and its shortcut
-  line names your own keys for *Open*, *Close*, *Find* and *Reload* in the platform's notation.
+- **Values shown by name**: A Naming Rule picks values out of a Log Line by the capture groups of its regex
+  and looks each one up in a Name Table, so `BAP << ECU 0x15` shows as `BAP << ECU Beispiel(0x15)`. The Log
+  File is never changed, and Search, filters, QuickFind and Highlighters still match the raw text.
+- **Turned on per tab**: *View → Show Value Names* (`Ctrl+Shift+N`). *Copy* copies the raw text, *Copy as
+  Shown* what you see, and *Save to file* can save *With Value Names*.
+- **Switched by Naming Group**: The *Value Names* submenu of the context menu and of the *Tools* menu holds
+  *Show Value Names*, one check per Naming Group, the Team groups last, and *Edit Value Names...*. A check
+  reaches every open tab at once and is kept across restarts.
+- **Edited in one place**: *Edit Value Names...* lists the Name Tables before the Naming Rules. Tables
+  import from and export to CSV, and can be pasted from a spreadsheet. Naming Groups export and import like
+  Filter Groups, and the Team Folder shares them.
 
 ### From a selection
 
-- **Team and new groups**: *Add as Predefined Filter...* and *Name this value...* list your own groups and,
-  with the Team Folder on, the Team groups, plus *New Filter Group...* or *New Naming Group...* and their
-  Team variants. What you add to a Team group is shared with the team, and the group chosen last is
-  proposed next time.
-- **Name this value on text**: Besides numbers, a word, an id such as a UUID or any selection can be named.
-- **One layout**: Both dialogs show what is added, where it goes, a one-line preview and the buttons in the
-  same order. Add as Predefined Filter previews how many Log Lines the filter finds.
-
-### Dialogs and the sidebar
-
-- **The Group List is narrow again**: Its buttons wrap onto short rows, so the selected group gets the rest
-  of the Predefined Filters, Highlighters and Value Names dialogs, and the splitter no longer hides it.
-- **The Value Names tab looks like the Filters tab**: Same row height, search field and buttons; its search
-  matches a Naming Rule's name and regex.
-- **The Scratchpad has a splitter**: Between the text and the conversion fields, kept per tab until
-  LogSquirl closes. The empty bar below is gone, and the Scratchpad is translated.
-
-### Downloads
-
-- **Portable packages name their version**: The Windows portable zip and the macOS app archive are called,
-  for example, `logsquirl-26.12.0-beta3-win-x64-portable.zip`, so several of them can be told apart. The
-  installer and the DMG keep their names.
-
-### Bug fixes
-
-14 fixes, among them: typing in the Filters tab's search no longer restarts the Search, a Highlighter Set or
-Predefined Filter changed in one window shows in every window, a truncated Log File restarts each Search
-with its own pattern and auto-refresh, Stop and Reload are no longer offered on the Welcome Dashboard, the
-Command Palette names its entries without mnemonic leftovers, and on macOS the crash handler ends with
-LogSquirl.
-
-Under the hood, an architecture review gave the Searches of a Log File one Search Set, every read of Log
-Lines one Log Line Reader, and the window's actions one table.
-
-The complete list is in the release notes on GitHub.
-
-### Already in 26.12.0-beta2
-
-A menu bar ordered by task, a shorter context menu of the Log Lines, and a value or a selection in a Log
-Line becomes a Named Value, a Highlighter, a Predefined Filter or a chart series in one compact dialog.
-Preferences gathers every Search setting on one tab, and the group dialogs share one Group List. 8 bug fixes.
-
-#### Menus
-
-- **The menu bar is ordered by task**: Seven menus instead of ten. The file actions are in *File*, the
-  Search Limits in *Edit*, the panels, the sidebar and *Encoding* in *View*, and *Highlighters*, the plugins'
-  items, *Plugin Management* and *Preferences* in *Tools*. Every action keeps its shortcut.
-- **In the menu bar too**: *File → Merge Log Files...*, *File → Export as CSV...* and *View → Sidebar*, all
-  three ready for keys of your own in the Shortcuts list.
-- **The context menu of the Log Lines is shorter**: In the Text View, the Filtered View and the Table View
-  it shows Copy, the Search entries and Mark first, then Highlighters and Color Labels; the rarely used
-  entries are under *More*.
-- **Named one way**: Entries that open a dialog end in three dots, menus use title case, and each command
-  in the Shortcuts list is named as in its menu.
-- **Translated throughout**: The context menu of the Log Lines and every menu follow the chosen language,
-  also right after a change of language.
-
-#### From a selection
-
-- **Name this value...**: Select or right-click a value in the Text View or a Filtered View. A compact dialog
-  proposes a Naming Rule that captures it, a Name Table with the value as a key, a template and a Naming
-  Group, and previews the Log Line. On a value an existing Naming Rule captures, the menu offers to name or
-  rename it in that rule's Name Table instead.
+- **Name this value...**: Select or right-click a value, a number, a word, an id such as a UUID, in the Text
+  View or a Filtered View. A compact dialog proposes a Naming Rule that captures it, a Name Table with the
+  value as a key, a template and a Naming Group, and previews the Log Line. On a value an existing Naming
+  Rule captures, the menu offers to name or rename it in that rule's Name Table instead.
 - **Highlight this...**: Turns a selection into a Highlighter, with its colors, the whole line or only the
   Match, and the Highlighter Set to add it to; the views recolor at once.
-- **Add as Predefined Filter...**: Turns a selection into a Predefined Filter of the Filter Group you choose,
-  and can search with it right away.
+- **Add as Predefined Filter...**: Turns a selection, or the Search Line's pattern, into a Predefined Filter
+  of the Filter Group you choose, previews how many Log Lines it finds, and can search with it right away.
+  Opened from the Search Line, it says what the filter does not keep, such as *Match case*. *Also highlight
+  it* adds a Highlighter with the same pattern.
 - **Chart this value...**: Under *More*, turns a selected number into a chart series that captures the
   number in Log Lines like this one, and shows the Chart Panel.
+- **Your groups and the Team's**: Each of these dialogs lists your own groups and, with the Team Folder on,
+  the Team groups, plus a new group of either kind. What you add to a Team group is shared with the team,
+  and the group chosen last is proposed next time.
 
-#### Dialogs
+### Menus and the Welcome Dashboard
 
-- **One Search tab in Preferences**: Every Search and indexing setting is on the new *Search* tab, and the
-  dialog fits a 1366 x 768 screen, each tab scrolling when it needs to.
-- **One Group List**: The Predefined Filters, Highlighters and Value Names dialogs list your own groups, the
-  Team groups and the Plugin groups as sections of one list, with the same buttons.
-- **Value Names in the order you fill them in**: Name Tables come before Naming Rules, and a capture group's
-  Name Table choice ends with *New Name Table...*.
-- **Highlighters side by side**: A set's Highlighters are listed beside the selected Highlighter's fields.
-- **Show only this** in the Filters and Value Names tabs of the sidebar is in the context menu, with *Restore
-  previous selection* to undo it.
+- **The menu bar is ordered by task**: The file actions are in *File*, the Search Limits in *Edit*, the
+  panels, the sidebar and *Encoding* in *View*, *Highlighters*, *Value Names* and *Preferences* in *Tools*,
+  and the Data Sources, the plugins' items and *Plugin Management...* in *Plugins*. Every action keeps its
+  shortcut. *File → Merge Log Files...*, *File → Export as CSV...* and *View → Sidebar* are new in the menu
+  bar.
+- **The context menu of the Log Lines is grouped by what you want to do**: Copying and the Scratchpad, the
+  Search entries, *Mark* and Color Labels, the rules made from a selection, *Highlighters* and *Value
+  Names*, then *More* for the rarely used entries. *Exclude from search* is offered only with a selection.
+- **Named one way, translated throughout**: Entries that open a dialog end in three dots, menus use title
+  case, each command in the Shortcuts list is named as in its menu, and every menu follows the chosen
+  language at once.
+- **Help links to the project**: *LogSquirl on GitHub* and *What's New in 26.12...*, which opens this page.
+- **The Welcome Dashboard** follows your language and your own keys, and a quiet footer links to the
+  project, to reporting an issue and to the documentation.
 
-#### Bug fixes
+### Filters and dialogs
 
-8 fixes, among them: OK in Preferences keeps the default shortcuts, searching the Filters tab keeps the
-filters checked, a Highlighter added to a set colors at once, refreshing the Filters panel keeps the Search
-pattern, and closing the Value Names dialog with a name field in focus no longer reads freed memory.
+- **Each tab keeps its own filter checks**: The Predefined Filters checked in the sidebar's Filters tab
+  belong to the tab they were checked in, are saved with it in the Session, and come back after a restart.
+  Switching tabs runs no Search.
+- **My, Team and Plugin groups**: The Filters tab lists its Filter Groups under *My Filter Groups*, *Team
+  Filter Groups* and *Plugin Filter Groups*, as the Predefined Filters, Highlighters and Value Names dialogs
+  do with their one Group List.
+- **Show only this** in the Filters tab's context menu, with *Restore previous selection* to undo it.
+- **One Search tab in Preferences**: Every Search and indexing setting is on the *Search* tab, and the
+  dialog fits a 1366 x 768 screen.
+- **The Scratchpad has a splitter** between the text and the conversion fields, and is translated.
 
-LogSquirl also builds with Qt 6.12.
-
-The complete list is in the release notes of 26.12.0-beta2 on GitHub.
-
-### Already in 26.12.0-beta1
-
-Sort Order and Column Layout in the Table View, Field Terms in a Search, Matches Only, next and previous
-Match, plugins in the context menu and reading Log Lines, fields and Marks, 17 security fixes and 18 bug
-fixes.
-
-#### Table View
+### Table View and Search
 
 - **Sort Order**: A click on a column header sorts the Rows by that column, a second click the other way
-  round, a third restores Log Line order. Numbers sort as numbers, the timestamp by its Timestamp, the Δt
-  column by its duration, everything else by its text ignoring case. The sort runs off the UI thread with
-  its progress in the header; a second click or Esc stops it.
-- **A Row stays its Log Line**: The selection, Marks, Matches, Go to line, Go to timestamp and QuickFind
-  land on the same Log Lines in a sorted table, and *Copy* and the CSV export follow the order shown. A
-  followed Log File keeps its Sort Order, with appended Log Lines merged in at their place.
-- **Column Layout**: The header's context menu hides and shows columns, a header dragged to another place
-  moves its column, and *Reset columns* restores the Log Format's order. Which columns are shown, in which
-  order and how wide is kept per Log Format, also after a restart.
+  round, a third restores Log Line order. Numbers sort as numbers, the timestamp by its Timestamp. The sort
+  runs off the UI thread; Esc stops it. Selection, Marks, Matches, Go to line and QuickFind stay on their
+  Log Lines, and a followed Log File keeps its Sort Order.
+- **Column Layout**: Hide, show, move and reset columns from the header. The layout is kept per Log Format,
+  also after a restart.
+- **Field Terms**: `Protocol:"DNS"` matches that field of the tab's Log Format alone, combines with plain
+  sub-patterns and `not(...)`, and works in Predefined Filters and the Regex Lab. The Table View's cell menu
+  searches a value in its column.
+- **Matches Only**: *View → Matches Only* narrows the Table View to the Rows of the current Search.
+- **Next and previous Match**: `}` and `{` jump between matching Log Lines in every view.
+- **Recognized as it grows**: A Log File too short to be recognized is tried again as more Log Lines
+  arrive.
 
-#### Search
+### Regex Lab
 
-- **Field terms**: In the logical combination, `Protocol:"DNS"` matches the text of that field of the tab's
-  Log Format alone, not the whole line. Field terms combine with plain sub-patterns and `not(...)`, work in
-  Predefined Filters and in the Regex Lab, and a field the Log Format lacks is a pattern error naming it.
-- **Search this value in a column**: The Table View's cell menu appends the field term and runs the Search.
-- **Matches Only**: *View → Matches Only* narrows the Table View to the Rows of the current Search's
-  Matches. It follows the Search, composes with the Sort Order and turns off when the Search is cleared.
-- **Next and previous Match**: `}` jumps to the next matching line and `{` to the previous one, in the text
-  view, the Filtered View and the Table View, skipping Marks and context lines.
-- **As fast as before**: A Search without field terms runs at its old speed, and the benchmarks now time
-  field term Searches and sorting too.
+- **A pattern tested on your Log Lines**: *Tools → Regex Lab…* matches a pattern live against the selected
+  Log Lines, the lines around the current one, or pasted text. It marks the Matches, lists the capture
+  groups, counts the matching lines exactly as a Search would, and warns of a slow pattern.
+- **From where the pattern is**: *Test…* next to a Highlighter or a Filter Group, and *Open in Regex
+  Lab...* in the Search Line's context menu, open the Lab with the pattern; *Apply* writes it back.
 
-#### Log Formats
+### Opening and saving
 
-- **Recognized as it grows**: A Log File too short to be recognized is tried again with each load that
-  brings more lines, up to 50 lines, so a file opened with only a header line shows its Table View once its
-  first Log Lines arrive.
-- **Shipped by plugins**: A plugin can name Log Format files in its manifest; they are part of the Log
-  Format Catalog while the plugin is enabled. The Log Formats page in the options shows each format's
-  *Source*: *Built-in*, *User* or the plugin's name.
+- **File Associations**: A page in the options makes LogSquirl the default for `.log`, Android Logcat traces
+  and other file types on Windows, macOS and Linux, asked once on the first start and restored when another
+  application takes a type over. On Windows, any file offers *Open with LogSquirl*.
+- **Open Command Output**: *File → Open Command Output…* runs a command such as `ssh host tail -f
+  /var/log/syslog`, `docker logs -f web` or `kubectl logs -f deploy/api` and follows its output in a new
+  tab. `… | logsquirl -` opens a tab in the window already running.
+- **Session files**: *File → Save Session As…* and *File → Open Session…* save and open a window's files,
+  tabs, view states and filter checks. A restored tab gets back every Search it kept, without slowing the
+  restore.
+- **CSV export** of the Table View and the Filtered View, and one *Merge…* dialog that picks and orders the
+  files.
+- **ANSI colors**: Color sequences can be shown as colors, with Highlighters, Search and the selection
+  painted over them.
+- **Portable packages name their version**, for example `logsquirl-26.12.0-win-x64-portable.zip`.
 
-#### Plugins
+### Team Folder
 
-- **Context menu items**: A plugin adds items to the context menu of the Text View, the Table View and the
-  Filtered View, optionally in submenus, and learns the Log File, the selected lines and any selected word
-  when one is chosen. Plugins menu items can now be removed again too.
-- **Log Lines, fields and Marks**: A plugin reads the Log Lines of any open Log File, on a thread of its
-  own, numbered and decoded as the views show them, and hears when Log Lines are appended or the Log File
-  is replaced. It reads the field values of Log Lines as the Table View shows them, and sets, removes and
-  reads Marks, which behave like any other Mark.
-- **The encoding of a Log File**: A plugin learns which text encoding LogSquirl reads a Log File in and
-  hears when it changes, so a plugin that reads the file itself sees the same lines as the views.
-- **Converters run in the background**: Opening a file a converter plugin handles no longer freezes the
-  window. A long conversion shows a progress dialog with *Cancel*, and a failed one says which plugin could
-  not convert which file. A converter can also claim a file by its first bytes, so a `.log`, `.bin` or
-  extensionless capture is converted too.
-- **Data sources**: A data source plugin is told when its stream starts and stops, and one that ended its
-  own stream can be started again from the Sources menu.
-- **Shipped with a plugin**: Besides Log Formats, a plugin's manifest can name Predefined Filters and
-  Highlighter Sets; they are listed next to your own with the plugin as Source, read-only.
-- **Built for the right Qt**: A plugin can name the Qt it was built against, and one built against a Qt
-  LogSquirl cannot serve is not loaded; its card in Plugin Management says why.
-- **Compatible**: The plugin API grows compatibly; plugins built for an earlier API load unchanged. The
-  plugin SDK guide and its example plugin show the new functions.
+- **A status you can read**: The Team Folder tab names the step that failed, says what to do about common
+  failures, shows when it last synced and opens its folder. *Sync Now* tests the connection before the
+  first *Apply*.
+- **Naming Groups** are shared like Filter Groups and Highlighter Sets.
 
-#### Security
+### Plugins
+
+- **Context menu items** in the Text View, the Table View and the Filtered View, which learn the Log File,
+  the selected lines and any selected word.
+- **Log Lines, fields and Marks**: A plugin reads the Log Lines and field values of any open Log File on a
+  thread of its own, hears when Log Lines are appended, and sets and reads Marks. It learns a Log File's
+  text encoding and can open the Regex Lab.
+- **Converters run in the background** with a progress dialog and *Cancel*, and can claim a file by its
+  first bytes.
+- **Shipped with a plugin**: Log Formats, Predefined Filters and Highlighter Sets, listed with the plugin as
+  Source.
+- **Built for the right Qt**: A plugin built against a Qt LogSquirl cannot serve is not loaded, and Plugin
+  Management says why.
+- **Compatible**: The plugin API grows compatibly; plugins built for 26.10 load unchanged.
+
+### Performance
+
+- **Measured in every pull request and every night**: A pull request that costs more instructions than
+  master fails CI, and master is measured nightly against its Budgets. The trend is on the
+  [Performance](/performance/) page.
+- **Faster indexing**: A Log File that starts with ASCII is read once instead of twice while it is indexed.
+- **As fast as before**: A Search without Field Terms runs at its old speed.
+
+### Security
 
 A security review of LogSquirl brought 17 fixes:
 
@@ -194,22 +158,23 @@ A security review of LogSquirl brought 17 fixes:
   skips symbolic links, and decompression stops at a limit, 16 GiB by default, set under *Preferences >
   File > Archives*.
 - **Plugins**: A plugin download is installed only when it matches the SHA-256 of its catalog entry, every
-  catalog URL must be https, a plugin id can never be a path, and disabling every plugin stays disabled.
-- **Untrusted text and files**: File names, Log Lines and update notices show as plain text everywhere,
-  the CSV export neutralises formula characters, programs start by their absolute path, *Open containing
-  folder* is safe for any file name, and the debug log and merged Log Files are private.
-- **Robustness**: Overlong and pathological Log Lines are bounded and no longer stall the views, a
-  corrupted Index Cache entry is dropped, and a Search never outlives its Log File.
+  catalog URL must be https, and a plugin id can never be a path.
+- **Untrusted text and files**: File names, Log Lines and update notices show as plain text, the CSV export
+  neutralises formula characters, programs start by their absolute path, and the debug log and merged Log
+  Files are private.
+- **Robustness**: Overlong and pathological Log Lines are bounded, a corrupted Index Cache entry is dropped,
+  and a Search never outlives its Log File.
 
-#### Bug fixes
+LogSquirl is built with Qt 6.12.1, which fixes CVE-2026-116337 in Qt Network and CVE-2026-15037 in Qt XML.
+The crash reporter is sentry-native 0.17.4 and archives are read by KArchive 6.31.0.
 
-18 fixes, among them: `open_file` called from a plugin's worker thread opens the file on the UI thread, a
-UTF-16 Log File no longer breaks a line inside two characters, a tar.zst or tar.lz4 archive extracts its
-members whole, every read of a Log File checks its seek, a Log Line whose tab expansion is cut says so,
-Quick Find's notices are translated, and the Highlighters and Predefined Filters dialogs no longer crash
-when they close.
+### Bug fixes
 
-The crash reporter is sentry-native 0.17.4 and archives are read by KArchive 6.31.0. The build images
-stop trusting a compromised emSign certificate when they download Qt.
+61 fixes, among them: a Search says when the regex engine gave up on Log Lines, a UTF-16 Log File no longer
+breaks a line inside two characters, a growing Log File that starts with ASCII shows later UTF-8 correctly,
+a truncated Log File restarts each Search with its own pattern, typing in the Filters tab's search no longer
+restarts the Search, a Highlighter Set or Predefined Filter changed in one window shows in every window, OK
+in Preferences keeps the default shortcuts, scrolling up by one line works again on Windows, and the
+Highlighters and Predefined Filters dialogs no longer crash when they close.
 
-The complete list is in the release notes of 26.12.0-beta1 on GitHub.
+The complete lists are in the release notes of 26.12.0 and its betas on GitHub.

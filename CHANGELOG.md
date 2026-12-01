@@ -1,4 +1,14 @@
-# Unreleased
+# v26.12.0 (2026-12-01)
+
+The stable release of 26.12, and the first since 26.10.0: there was no stable
+26.11. It contains everything from
+[26.11.0-beta1](https://github.com/64x-lunicorn/LogSquirl/releases/tag/v26.11.0-beta1),
+[26.12.0-beta1](https://github.com/64x-lunicorn/LogSquirl/releases/tag/v26.12.0-beta1),
+[26.12.0-beta2](https://github.com/64x-lunicorn/LogSquirl/releases/tag/v26.12.0-beta2)
+and [26.12.0-beta3](https://github.com/64x-lunicorn/LogSquirl/releases/tag/v26.12.0-beta3),
+whose release notes list those changes, and the changes below, made since
+beta3. What 26.12 brings compared to 26.10.0 is summarized at
+https://logsquirl.lunicorn-lab.de/news/release-26-12/.
 
 ## Changes
 
