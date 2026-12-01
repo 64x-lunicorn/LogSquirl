@@ -1,8 +1,8 @@
 {
-  "ci": "26.10.0",
+  "ci": "26.12.0",
   "ci_url": "https://github.com/64x-lunicorn/LogSquirl/releases/latest#",
-  "stable": "26.10.0",
-  "stable_url": "https://github.com/64x-lunicorn/LogSquirl/releases/tag/v26.10.0",
+  "stable": "26.12.0",
+  "stable_url": "https://github.com/64x-lunicorn/LogSquirl/releases/tag/v26.12.0",
   "beta": "26.12.0-beta3",
   "beta_url": "https://github.com/64x-lunicorn/LogSquirl/releases/tag/v26.12.0-beta3",
   "releases": [
@@ -32,7 +32,8 @@
     "26.11.0-beta1",
     "26.12.0-beta1",
     "26.12.0-beta2",
-    "26.12.0-beta3"
+    "26.12.0-beta3",
+    "26.12.0"
   ],
   "changelog": [
     {
@@ -112,8 +113,8 @@
       "description": "Filter checks per tab and after a restart, Filter Groups under My, Team and Plugin, Value Names in the context menu, Add as Predefined Filter from the Search Line, context menu grouped by task, Qt 6.12.1, 3 bug fixes"
     }
   ],
-  "stable_version": "26.10.0",
+  "stable_version": "26.12.0",
   "beta_version": "26.12.0-beta3",
-  "stable_build": "26.10.0.1364",
+  "stable_build": "26.12.0.1738",
   "beta_build": "26.12.0.1689"
 }
