@@ -38,7 +38,8 @@
 // comes to the front (#984). Selected filters are emitted via signal.
 // A double-click on a filter or group, or "Show only this" of its context
 // menu, checks only it; "Restore previous selection" brings back the checks
-// from before (#889). A Filter Group is expanded when one of its filters is
+// from before that or Uncheck All, which unchecks every filter of the tab
+// in front (#889, #1001). A Filter Group is expanded when one of its filters is
 // checked; what the user expands is kept per tab beside its checks, which the
 // window hands over with them (#999).
 class FiltersPanel : public SidebarTab {

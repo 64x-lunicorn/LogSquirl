@@ -39,7 +39,8 @@ class QTreeWidgetItem;
 // items under it. showOnly() checks the units of an item, a unit or a whole
 // group, and unchecks every other unit across all groups, shown by the
 // search or not; it remembers the checks from before, which restore() then
-// brings back. A double-click and the context menu's "Show only this" both
+// brings back. uncheckAll() unchecks every unit and remembers them as well
+// (#1001). A double-click and the context menu's "Show only this" both
 // end in showOnly().
 //
 // The groups may be held under headings, such as the Filters tab's sections
@@ -68,14 +69,22 @@ public:
     // heading.
     void showOnly( QTreeWidgetItem* item );
 
-    // Whether showOnly() left checks restore() can bring back.
+    // Unchecks every unit, shown by the search or not and in collapsed
+    // groups too (#1001); remembers the checks from before, as showOnly()
+    // does.
+    void uncheckAll();
+
+    // Whether showOnly() or uncheckAll() left checks restore() can bring
+    // back.
     bool canRestore() const;
 
-    // Brings back the checks from before the last showOnly(), once.
+    // Brings back the checks from before the last showOnly() or uncheckAll(),
+    // once.
     void restore();
 
-    // Forgets the checks from before the last showOnly(): the tree shows
-    // checks of something else now, such as another tab (#984).
+    // Forgets the checks from before the last showOnly() or uncheckAll():
+    // the tree shows checks of something else now, such as another tab
+    // (#984).
     void forget();
 
     // The context menu for `item`, which is nullptr off the items: "Show only
@@ -97,12 +106,16 @@ private:
     // Calls `visit` with every unit of the tree and its key, at any depth.
     void forEachUnit( const std::function<void( QTreeWidgetItem*, const QString& )>& visit ) const;
     bool isHeading( const QTreeWidgetItem* item ) const;
+    // Checks the units `checked` says, remembering the checks from before
+    // for restore(), and tells checksChanged().
+    void checkOnly( const std::function<bool( const QTreeWidgetItem* )>& checked );
     void showContextMenu( const QPoint& position );
 
     QTreeWidget* tree_;
     UnitKey unitKey_;
     IsHeading isHeading_;
-    // Unit key to whether it was checked, before the last showOnly().
+    // Unit key to whether it was checked, before the last showOnly() or
+    // uncheckAll().
     QHash<QString, bool> checksBefore_;
     bool canRestore_ = false;
 };

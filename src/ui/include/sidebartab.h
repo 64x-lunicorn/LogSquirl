@@ -37,7 +37,7 @@ class SoloSelection;
 
 // A tab of the sidebar that shows groups of checks (#923): the Filters tab.
 // It lays out and styles the search field, the tree of sections, groups and
-// their checks and the buttons Select All, Deselect All and Edit...; a tab
+// their checks and the buttons Uncheck All and Edit...; a tab
 // built on it hands it the sections with their groups and checks
 // (setSections()), reads the checks back (checkedKeys(), uncheckedKeys())
 // when checksChanged() says the user changed them, and does Edit... when
@@ -49,11 +49,12 @@ class SoloSelection;
 //
 // The search hides the entries whose group name, name and pattern do not
 // contain it, and leaves their checks alone (#901); it hides a section whose
-// groups it all hides. Select All and Deselect All check what the search
-// shows, in every section. A double-click on an entry or a group, or "Show
-// only this" of its context menu, checks only it; "Restore previous
-// selection" brings back the checks from before (#889). On a section both do
-// nothing.
+// groups it all hides. Uncheck All unchecks every check, those the search
+// hides and those of collapsed groups too, and is enabled only while one is
+// checked (#1001). A double-click on an entry or a group, or "Show only this"
+// of its context menu, checks only it; "Restore previous selection" brings
+// back the checks from before that or Uncheck All, once (#889). On a section
+// both do nothing.
 //
 // A group is expanded when one of its entries is checked, and collapsed when
 // none is; a section starts expanded (#999). What the user expands or
@@ -141,8 +142,8 @@ public:
 
 Q_SIGNALS:
     // The user changed checks: by a click (one signal for all the entries a
-    // group's check changes), Select All, Deselect All, Show only this or
-    // Restore previous selection. Not for setSections().
+    // group's check changes), Uncheck All, Show only this or Restore previous
+    // selection. Not for setSections().
     void checksChanged();
 
     // The search changed which entries are shown; their checks are as they
@@ -168,8 +169,7 @@ private Q_SLOTS:
     void onItemChanged( QTreeWidgetItem* item, int column );
     void onItemDoubleClicked( QTreeWidgetItem* item, int column );
     void onSearchTextChanged( const QString& text );
-    void selectAll();
-    void deselectAll();
+    void uncheckAll();
 
 private:
     // The items of the groups, of every section, in tree order.
@@ -190,8 +190,8 @@ private:
     // The user expanded or collapsed the item: outside a search, the
     // Expansion keeps it.
     void rememberExpanded( QTreeWidgetItem* item, bool expanded );
-    // Checks or unchecks what the search shows.
-    void setShownChecked( Qt::CheckState state );
+    // Uncheck All is enabled while something is checked.
+    void updateUncheckAllEnabled();
     QStringList keysWithCheck( bool checked ) const;
     void tellChecksChanged();
 
@@ -200,8 +200,7 @@ private:
     // "Show only this" and the way back.
     SoloSelection* solo_ = nullptr;
     QLabel* emptyHint_ = nullptr;
-    QPushButton* selectAllButton_ = nullptr;
-    QPushButton* deselectAllButton_ = nullptr;
+    QPushButton* uncheckAllButton_ = nullptr;
     QPushButton* editButton_ = nullptr;
 
     // Gathers the itemChanged() a group's check gives for every entry into

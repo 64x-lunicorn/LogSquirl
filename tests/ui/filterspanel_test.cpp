@@ -119,6 +119,18 @@ static qsizetype groupIndex( const QList<PredefinedFilterSet>& sets, const QStri
     return -1;
 }
 
+// The Uncheck All button of the panel (#1001).
+static QPushButton* uncheckAllButton( FiltersPanel& panel )
+{
+    for ( auto* button : panel.findChildren<QPushButton*>() ) {
+        if ( button->text() == QStringLiteral( "Uncheck All" ) ) {
+            return button;
+        }
+    }
+    FAIL( "no button Uncheck All" );
+    return nullptr;
+}
+
 class FiltersPanelTestStateGuard {
 public:
     FiltersPanelTestStateGuard()
@@ -304,10 +316,12 @@ SCENARIO( "The Filters tab shows the checks of the tab in front without telling 
         panel.showChecks( {} );
         QCoreApplication::processEvents();
 
-        THEN( "no filter is checked, and the Search is not told" )
+        THEN( "no filter is checked, the Search is not told, and Uncheck All is disabled" )
         {
+            // As on the dashboard, which shows no checks (#1001).
             REQUIRE( countChecked( tree ) == 0 );
             REQUIRE( spy.isEmpty() );
+            REQUIRE_FALSE( uncheckAllButton( panel )->isEnabled() );
         }
 
         AND_WHEN( "the checks of the first tab are shown again" )
@@ -315,12 +329,13 @@ SCENARIO( "The Filters tab shows the checks of the tab in front without telling 
             panel.showChecks( errorChecked );
             QCoreApplication::processEvents();
 
-            THEN( "Error is checked again, and the Search is not told" )
+            THEN( "Error is checked again, the Search is not told, and Uncheck All is enabled" )
             {
                 tree = findTree( &panel );
                 REQUIRE( countChecked( tree ) == 1 );
                 REQUIRE( findGroup( tree, "GroupA" )->child( 0 )->checkState( 0 ) == Qt::Checked );
                 REQUIRE( spy.isEmpty() );
+                REQUIRE( uncheckAllButton( panel )->isEnabled() );
             }
         }
 
@@ -505,20 +520,42 @@ SCENARIO( "The search of the Filters tab keeps the checks of the filters it hide
                 }
             }
 
-            AND_WHEN( "Deselect All is clicked and the search is cleared" )
+            AND_WHEN( "Uncheck All is clicked" )
             {
-                for ( auto* button : panel.findChildren<QPushButton*>() ) {
-                    if ( button->text() == QStringLiteral( "Deselect All" ) ) {
-                        button->click();
-                    }
-                }
-                searchBox->clear();
+                // #1001: Error, which the search hides, is unchecked too.
+                auto* uncheckAll = uncheckAllButton( panel );
+                REQUIRE( uncheckAll->isEnabled() );
+                uncheckAll->click();
+                QCoreApplication::processEvents();
 
-                THEN( "only the filter shown was unchecked: Error is checked again" )
+                THEN( "no filter is checked, and the Search is told once, of no filter" )
                 {
-                    REQUIRE( countChecked( tree ) == 1 );
-                    REQUIRE( findGroup( tree, "GroupA" )->child( 0 )->checkState( 0 )
-                             == Qt::Checked );
+                    REQUIRE( countChecked( tree ) == 0 );
+                    REQUIRE( panel.keptChecks().isEmpty() );
+                    REQUIRE( spy.count() == 1 );
+                    REQUIRE( spy.last().at( 0 ).value<QList<PredefinedFilter>>().isEmpty() );
+                    REQUIRE_FALSE( uncheckAll->isEnabled() );
+                }
+
+                AND_WHEN( "Restore previous selection is chosen and the search cleared" )
+                {
+                    auto* solo = panel.findChild<SoloSelection*>();
+                    REQUIRE( solo != nullptr );
+                    REQUIRE( solo->canRestore() );
+                    solo->restore();
+                    searchBox->clear();
+                    QCoreApplication::processEvents();
+
+                    THEN( "Error and Debug are checked again, and the Search is told of both" )
+                    {
+                        REQUIRE( countChecked( tree ) == 2 );
+                        REQUIRE( findGroup( tree, "GroupA" )->child( 0 )->checkState( 0 )
+                                 == Qt::Checked );
+                        REQUIRE( findGroup( tree, "GroupB" )->child( 0 )->checkState( 0 )
+                                 == Qt::Checked );
+                        REQUIRE( spy.count() == 2 );
+                        REQUIRE( spy.last().at( 0 ).value<QList<PredefinedFilter>>().size() == 2 );
+                    }
                 }
             }
         }

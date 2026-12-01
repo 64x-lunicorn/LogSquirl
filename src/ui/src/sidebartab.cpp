@@ -118,11 +118,10 @@ SidebarTab::SidebarTab( const QString& searchPlaceholder, QWidget* parent )
     mainLayout->addWidget( emptyHint_ );
 
     auto* buttonsLayout = new QHBoxLayout;
-    selectAllButton_ = new QPushButton( tr( "Select All" ), this );
-    deselectAllButton_ = new QPushButton( tr( "Deselect All" ), this );
+    uncheckAllButton_ = new QPushButton( tr( "Uncheck All" ), this );
+    uncheckAllButton_->setEnabled( false );
     editButton_ = new QPushButton( tr( "Edit..." ), this );
-    buttonsLayout->addWidget( selectAllButton_ );
-    buttonsLayout->addWidget( deselectAllButton_ );
+    buttonsLayout->addWidget( uncheckAllButton_ );
     buttonsLayout->addStretch();
     buttonsLayout->addWidget( editButton_ );
     mainLayout->addLayout( buttonsLayout );
@@ -139,8 +138,7 @@ SidebarTab::SidebarTab( const QString& searchPlaceholder, QWidget* parent )
              [ this ]( QTreeWidgetItem* item ) { rememberExpanded( item, true ); } );
     connect( tree_, &QTreeWidget::itemCollapsed, this,
              [ this ]( QTreeWidgetItem* item ) { rememberExpanded( item, false ); } );
-    connect( selectAllButton_, &QPushButton::clicked, this, &SidebarTab::selectAll );
-    connect( deselectAllButton_, &QPushButton::clicked, this, &SidebarTab::deselectAll );
+    connect( uncheckAllButton_, &QPushButton::clicked, this, &SidebarTab::uncheckAll );
     connect( editButton_, &QPushButton::clicked, this, &SidebarTab::editRequested );
 }
 
@@ -229,6 +227,7 @@ void SidebarTab::setSections( const QList<Section>& sections )
     updatingTree_ = false;
 
     emptyHint_->setVisible( !anyGroup && !emptyHint_->text().isEmpty() );
+    updateUncheckAllEnabled();
 
     if ( learned ) {
         Q_EMIT expansionChanged();
@@ -438,35 +437,17 @@ void SidebarTab::onSearchTextChanged( const QString& text )
     Q_EMIT searchChanged();
 }
 
-void SidebarTab::selectAll()
+void SidebarTab::uncheckAll()
 {
-    setShownChecked( Qt::Checked );
+    // Every check of the tree, whatever the search shows and whether its
+    // group is collapsed or not, and remembered for "Restore previous
+    // selection" (#1001). SoloSelection tells checksChanged() once.
+    solo_->uncheckAll();
 }
 
-void SidebarTab::deselectAll()
+void SidebarTab::updateUncheckAllEnabled()
 {
-    setShownChecked( Qt::Unchecked );
-}
-
-void SidebarTab::setShownChecked( Qt::CheckState state )
-{
-    // What the search hides keeps its check (#901).
-    updatingTree_ = true;
-    for ( auto* groupItem : groupItems() ) {
-        if ( groupItem->isHidden() ) {
-            continue;
-        }
-        if ( isCheck( groupItem ) ) {
-            groupItem->setCheckState( 0, state );
-        }
-        for ( int e = 0; e < groupItem->childCount(); ++e ) {
-            if ( !groupItem->child( e )->isHidden() ) {
-                groupItem->child( e )->setCheckState( 0, state );
-            }
-        }
-    }
-    updatingTree_ = false;
-    tellChecksChanged();
+    uncheckAllButton_->setEnabled( !checkedKeys().isEmpty() );
 }
 
 QStringList SidebarTab::checkedKeys() const
@@ -508,5 +489,6 @@ void SidebarTab::tellChecksChanged()
     if ( expandNewlyChecked() ) {
         Q_EMIT expansionChanged();
     }
+    updateUncheckAllEnabled();
     Q_EMIT checksChanged();
 }
