@@ -55,6 +55,10 @@ public:
 
     explicit GroupList( logsquirl::groupexchange::GroupKind kind, QWidget* parent = nullptr );
 
+    // The title of a section of the groups of kind, such as "My Filter
+    // Groups": also the sidebar's Filters tab's (#998).
+    static QString sectionTitle( logsquirl::groupexchange::GroupKind kind, Section section );
+
     // The user's own groups, by name. Those at the rows in undeletable cannot
     // be deleted (the Default Filter Group).
     void setOwnGroups( const QStringList& names, const QSet<int>& undeletable = {} );

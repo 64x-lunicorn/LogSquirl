@@ -23,6 +23,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
+#include <QSet>
 #include <QShowEvent>
 #include <QTimer>
 #include <QTreeWidget>
@@ -35,10 +36,12 @@
 namespace {
 
 // What an item keeps of the group or entry it shows. The name of an entry is
-// at Qt::UserRole, that of a group as given, without its Source or "(Team)".
+// at Qt::UserRole, that of a group as given, without its Source. A section's
+// item is marked at IsSectionRole.
 constexpr int NameRole = Qt::UserRole;
 constexpr int KeyRole = Qt::UserRole + 1;
 constexpr int PatternRole = Qt::UserRole + 2;
+constexpr int IsSectionRole = Qt::UserRole + 3;
 
 QString entryText( const SidebarTab::Entry& entry )
 {
@@ -52,6 +55,11 @@ QString entryText( const SidebarTab::Entry& entry )
 bool isCheck( const QTreeWidgetItem* item )
 {
     return item->childCount() == 0 && !item->data( 0, KeyRole ).toString().isEmpty();
+}
+
+bool isSection( const QTreeWidgetItem* item )
+{
+    return item->data( 0, IsSectionRole ).toBool();
 }
 
 } // namespace
@@ -73,10 +81,13 @@ SidebarTab::SidebarTab( const QString& searchPlaceholder, QWidget* parent )
     mainLayout->addWidget( tree_ );
 
     // The units are the entries, and a group without entries that is a check
-    // of its own (#889).
-    solo_ = new SoloSelection( tree_, []( const QTreeWidgetItem* item ) {
-        return item->childCount() > 0 ? QString{} : item->data( 0, KeyRole ).toString();
-    } );
+    // of its own (#889); the sections are headings (#998).
+    solo_ = new SoloSelection(
+        tree_,
+        []( const QTreeWidgetItem* item ) {
+            return item->childCount() > 0 ? QString{} : item->data( 0, KeyRole ).toString();
+        },
+        isSection );
     connect( solo_, &SoloSelection::checksChanged, this, &SidebarTab::tellChecksChanged );
 
     emptyHint_ = new QLabel( this );
@@ -112,56 +123,99 @@ void SidebarTab::forgetPreviousSelection()
     solo_->forget();
 }
 
-void SidebarTab::setGroups( const QList<Group>& groups )
+void SidebarTab::setSections( const QList<Section>& sections )
 {
     checksTimer_->stop();
     updatingTree_ = true;
+
+    // A section the user collapsed stays so: the tree is built again on every
+    // tab brought to the front (#998).
+    QSet<QString> collapsed;
+    for ( int s = 0; s < tree_->topLevelItemCount(); ++s ) {
+        const auto* sectionItem = tree_->topLevelItem( s );
+        if ( !sectionItem->isExpanded() ) {
+            collapsed.insert( sectionItem->text( 0 ) );
+        }
+    }
     tree_->clear();
 
-    for ( const auto& group : groups ) {
-        auto* groupItem = new QTreeWidgetItem( tree_ );
-        switch ( group.kind ) {
-        case Group::Kind::Own:
-            groupItem->setText( 0, group.name );
-            groupItem->setToolTip( 0, SoloSelection::doubleClickHint() );
-            break;
-        case Group::Kind::Plugin:
-            groupItem->setText( 0, pluginGroupShownName( group.name, group.pluginName ) );
-            groupItem->setToolTip( 0,
-                                   SoloSelection::toolTipWithHint(
-                                       tr( "Shipped by the plugin %1" ).arg( group.pluginName ) ) );
-            break;
-        case Group::Kind::Team:
-            groupItem->setText( 0, tr( "%1 (Team)" ).arg( group.name ) );
-            groupItem->setToolTip( 0, SoloSelection::toolTipWithHint(
-                                          tr( "A Team group, shared through the Team Folder" ) ) );
-            break;
+    bool anyGroup = false;
+    for ( const auto& section : sections ) {
+        if ( section.groups.isEmpty() ) {
+            continue;
         }
-        groupItem->setFlags( groupItem->flags() | Qt::ItemIsAutoTristate
-                             | Qt::ItemIsUserCheckable );
-        groupItem->setData( 0, NameRole, group.name );
-        groupItem->setData( 0, KeyRole, group.key );
-        if ( group.entries.isEmpty() && !group.key.isEmpty() ) {
-            groupItem->setCheckState( 0, group.checked ? Qt::Checked : Qt::Unchecked );
-        }
+        anyGroup = true;
 
-        for ( const auto& entry : group.entries ) {
-            auto* entryItem = new QTreeWidgetItem( groupItem );
-            entryItem->setText( 0, entryText( entry ) );
-            entryItem->setToolTip( 0, SoloSelection::toolTipWithHint( entry.pattern ) );
-            entryItem->setFlags( entryItem->flags() | Qt::ItemIsUserCheckable );
-            entryItem->setData( 0, NameRole, entry.name );
-            entryItem->setData( 0, KeyRole, entry.key );
-            entryItem->setData( 0, PatternRole, entry.pattern );
-            entryItem->setCheckState( 0, entry.checked ? Qt::Checked : Qt::Unchecked );
+        // A heading, as in the dialog's GroupList: no check, and not part of
+        // its groups' tristate. Enabled, as a disabled item disables its
+        // children too.
+        auto* sectionItem = new QTreeWidgetItem( tree_ );
+        sectionItem->setText( 0, section.title );
+        sectionItem->setData( 0, IsSectionRole, true );
+        sectionItem->setFlags( Qt::ItemIsEnabled );
+        auto font = sectionItem->font( 0 );
+        font.setBold( true );
+        sectionItem->setFont( 0, font );
+
+        for ( const auto& group : section.groups ) {
+            auto* groupItem = new QTreeWidgetItem( sectionItem );
+            switch ( group.kind ) {
+            case Group::Kind::Own:
+                groupItem->setText( 0, group.name );
+                groupItem->setToolTip( 0, SoloSelection::doubleClickHint() );
+                break;
+            case Group::Kind::Plugin:
+                groupItem->setText( 0, pluginGroupShownName( group.name, group.pluginName ) );
+                groupItem->setToolTip(
+                    0, SoloSelection::toolTipWithHint(
+                           tr( "Shipped by the plugin %1" ).arg( group.pluginName ) ) );
+                break;
+            case Group::Kind::Team:
+                // The section says it is a Team group (#998).
+                groupItem->setText( 0, group.name );
+                groupItem->setToolTip( 0, SoloSelection::toolTipWithHint( tr(
+                                              "A Team group, shared through the Team Folder" ) ) );
+                break;
+            }
+            groupItem->setFlags( groupItem->flags() | Qt::ItemIsAutoTristate
+                                 | Qt::ItemIsUserCheckable );
+            groupItem->setData( 0, NameRole, group.name );
+            groupItem->setData( 0, KeyRole, group.key );
+            if ( group.entries.isEmpty() && !group.key.isEmpty() ) {
+                groupItem->setCheckState( 0, group.checked ? Qt::Checked : Qt::Unchecked );
+            }
+
+            for ( const auto& entry : group.entries ) {
+                auto* entryItem = new QTreeWidgetItem( groupItem );
+                entryItem->setText( 0, entryText( entry ) );
+                entryItem->setToolTip( 0, SoloSelection::toolTipWithHint( entry.pattern ) );
+                entryItem->setFlags( entryItem->flags() | Qt::ItemIsUserCheckable );
+                entryItem->setData( 0, NameRole, entry.name );
+                entryItem->setData( 0, KeyRole, entry.key );
+                entryItem->setData( 0, PatternRole, entry.pattern );
+                entryItem->setCheckState( 0, entry.checked ? Qt::Checked : Qt::Unchecked );
+            }
+            groupItem->setExpanded( true );
         }
-        groupItem->setExpanded( true );
+        sectionItem->setExpanded( !collapsed.contains( section.title ) );
     }
 
     applySearch();
     updatingTree_ = false;
 
-    emptyHint_->setVisible( groups.isEmpty() && !emptyHint_->text().isEmpty() );
+    emptyHint_->setVisible( !anyGroup && !emptyHint_->text().isEmpty() );
+}
+
+QList<QTreeWidgetItem*> SidebarTab::groupItems() const
+{
+    QList<QTreeWidgetItem*> groups;
+    for ( int s = 0; s < tree_->topLevelItemCount(); ++s ) {
+        const auto* sectionItem = tree_->topLevelItem( s );
+        for ( int g = 0; g < sectionItem->childCount(); ++g ) {
+            groups.append( sectionItem->child( g ) );
+        }
+    }
+    return groups;
 }
 
 void SidebarTab::showEvent( QShowEvent* event )
@@ -185,8 +239,7 @@ void SidebarTab::applySearch()
         return item->data( 0, role ).toString().contains( searchText, Qt::CaseInsensitive );
     };
 
-    for ( int g = 0; g < tree_->topLevelItemCount(); ++g ) {
-        auto* groupItem = tree_->topLevelItem( g );
+    for ( auto* groupItem : groupItems() ) {
         // A group whose name matches shows all its entries.
         const bool groupMatches = searchText.isEmpty() || matches( groupItem, NameRole );
         bool anyEntryShown = false;
@@ -203,6 +256,16 @@ void SidebarTab::applySearch()
         const bool groupShown
             = searchText.isEmpty() || anyEntryShown || ( groupMatches && isCheck( groupItem ) );
         groupItem->setHidden( !groupShown );
+    }
+
+    // A section shows while the search shows one of its groups (#998).
+    for ( int s = 0; s < tree_->topLevelItemCount(); ++s ) {
+        auto* sectionItem = tree_->topLevelItem( s );
+        bool anyGroupShown = false;
+        for ( int g = 0; g < sectionItem->childCount() && !anyGroupShown; ++g ) {
+            anyGroupShown = !sectionItem->child( g )->isHidden();
+        }
+        sectionItem->setHidden( !anyGroupShown );
     }
 }
 
@@ -223,7 +286,8 @@ void SidebarTab::onItemDoubleClicked( QTreeWidgetItem* item, int column )
         return;
     }
     // Solo: only the entry double-clicked, or the entries of the group, stay
-    // checked across all groups, whatever the search shows.
+    // checked across all groups, whatever the search shows. A section is no
+    // check: SoloSelection leaves it alone (#998).
     solo_->showOnly( item );
 }
 
@@ -250,8 +314,7 @@ void SidebarTab::setShownChecked( Qt::CheckState state )
 {
     // What the search hides keeps its check (#901).
     updatingTree_ = true;
-    for ( int g = 0; g < tree_->topLevelItemCount(); ++g ) {
-        auto* groupItem = tree_->topLevelItem( g );
+    for ( auto* groupItem : groupItems() ) {
         if ( groupItem->isHidden() ) {
             continue;
         }
@@ -285,8 +348,7 @@ QStringList SidebarTab::keysWithCheck( bool checked ) const
     };
 
     QStringList keys;
-    for ( int g = 0; g < tree_->topLevelItemCount(); ++g ) {
-        const auto* groupItem = tree_->topLevelItem( g );
+    for ( const auto* groupItem : groupItems() ) {
         if ( isCheck( groupItem ) && hasCheck( groupItem ) ) {
             keys.append( groupItem->data( 0, KeyRole ).toString() );
         }

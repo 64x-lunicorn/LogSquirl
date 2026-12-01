@@ -33,19 +33,25 @@ class QTreeWidget;
 class QTreeWidgetItem;
 class SoloSelection;
 
-// A tab of the sidebar that shows groups of checks (#923): the Filters tab
-// and the Value Names tab. It lays out and styles the search field, the tree
-// of groups with their checks and the buttons Select All, Deselect All and
-// Edit...; a tab built on it hands it the groups with their checks
-// (setGroups()), reads the checks back (checkedKeys(), uncheckedKeys())
+// A tab of the sidebar that shows groups of checks (#923): the Filters tab.
+// It lays out and styles the search field, the tree of sections, groups and
+// their checks and the buttons Select All, Deselect All and Edit...; a tab
+// built on it hands it the sections with their groups and checks
+// (setSections()), reads the checks back (checkedKeys(), uncheckedKeys())
 // when checksChanged() says the user changed them, and does Edit... when
 // editRequested() asks.
 //
+// A section is a heading over groups, as in the dialog that edits them
+// (#998): it has no check, is not part of its groups' tristate, and can be
+// collapsed like a group.
+//
 // The search hides the entries whose group name, name and pattern do not
-// contain it, and leaves their checks alone (#901). Select All and Deselect
-// All check what the search shows. A double-click on an entry or a group,
-// or "Show only this" of its context menu, checks only it; "Restore previous
-// selection" brings back the checks from before (#889).
+// contain it, and leaves their checks alone (#901); it hides a section whose
+// groups it all hides. Select All and Deselect All check what the search
+// shows, in every section. A double-click on an entry or a group, or "Show
+// only this" of its context menu, checks only it; "Restore previous
+// selection" brings back the checks from before (#889). On a section both do
+// nothing.
 class SidebarTab : public QWidget {
     Q_OBJECT
 
@@ -80,12 +86,20 @@ public:
         bool checked = false;
     };
 
+    // A heading over groups of a sidebar tab, such as "My Filter Groups".
+    struct Section {
+        QString title{};
+        QList<Group> groups{};
+    };
+
     explicit SidebarTab( const QString& searchPlaceholder, QWidget* parent = nullptr );
 
-    // Shows these groups, in this order, with their checks, and keeps the
-    // search. A check changed and not yet told with checksChanged() is
-    // overtaken by them.
-    void setGroups( const QList<Group>& groups );
+    // Shows these sections and their groups, in this order, with their
+    // checks, and keeps the search and the sections collapsed. A section
+    // without groups is not shown. A
+    // check changed and not yet told with checksChanged() is overtaken by
+    // them.
+    void setSections( const QList<Section>& sections );
 
     // The line shown below the tree while it has no groups; none when empty,
     // as by default.
@@ -100,7 +114,7 @@ public:
 Q_SIGNALS:
     // The user changed checks: by a click (one signal for all the entries a
     // group's check changes), Select All, Deselect All, Show only this or
-    // Restore previous selection. Not for setGroups().
+    // Restore previous selection. Not for setSections().
     void checksChanged();
 
     // The search changed which entries are shown; their checks are as they
@@ -125,6 +139,8 @@ private Q_SLOTS:
     void deselectAll();
 
 private:
+    // The items of the groups, of every section, in tree order.
+    QList<QTreeWidgetItem*> groupItems() const;
     void applySearch();
     // Checks or unchecks what the search shows.
     void setShownChecked( Qt::CheckState state );

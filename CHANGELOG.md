@@ -2,6 +2,14 @@
 
 ## Changes
 
+- **The Filters tab groups its Filter Groups as the Edit dialog does**: under
+  *My Filter Groups*, *Team Filter Groups* and *Plugin Filter Groups*, in that
+  order, as in the *Predefined Filters* dialog. A heading has no check, can be
+  collapsed like a group, stays collapsed when another tab comes to the front,
+  and is left out while it has no groups, or while the
+  tab's search hides all of them. Team groups lose their *(Team)* suffix: the
+  heading says it. Before, all groups were listed at one level, the plugins'
+  before the Team's. (#998)
 - **Value Names moved from the sidebar to the context menu and the Tools
   menu**: a *Value Names* submenu, right after *Highlighters* in the context
   menu of the main view, the filtered view and the table view, and next to

@@ -1615,7 +1615,7 @@ Voulez-vous le remplacer ?</translation>
 <context>
     <name>FiltersPanel</name>
     <message>
-        <location filename="../../ui/src/filterspanel.cpp" line="31"/>
+        <location filename="../../ui/src/filterspanel.cpp" line="32"/>
         <source>Search filters...</source>
         <translation>Rechercher des filtres...</translation>
     </message>
@@ -1918,17 +1918,17 @@ Voulez-vous le remplacer ?</translation>
         <translation>Importer...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="276"/>
+        <location filename="../../ui/src/grouplist.cpp" line="274"/>
         <source>Shared through the Team Folder: they change when the team changes them.</source>
         <translation>Partagés via le dossier d&apos;équipe : ils changent quand l&apos;équipe les modifie.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="280"/>
+        <location filename="../../ui/src/grouplist.cpp" line="277"/>
         <source>Shipped by the enabled plugins: read-only, and gone when the plugin is disabled.</source>
         <translation>Fournis par les plugins activés : en lecture seule, et retirés quand le plugin est désactivé.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="466"/>
+        <location filename="../../ui/src/grouplist.cpp" line="477"/>
         <source>This deletes the group for the whole team.</source>
         <translation>Cela supprime le groupe pour toute l&apos;équipe.</translation>
     </message>
@@ -2421,28 +2421,28 @@ Voulez-vous le remplacer ?</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1871"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1872"/>
         <source>Open URL as log file</source>
         <translation>Ouvrir une URL comme fichier journal</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1561"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1562"/>
         <source>Open window</source>
         <translation>Ouvrir la fenêtre</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1562"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1563"/>
         <source>Quit</source>
         <translation>Quitter</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1623"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1624"/>
         <source>Open file</source>
         <translation>Ouvrir un fichier</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1618"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3429"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1619"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3430"/>
         <source>All files (*)</source>
         <translation>Tous les fichiers (*)</translation>
     </message>
@@ -2474,7 +2474,7 @@ Voulez-vous le remplacer ?</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="410"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3129"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3130"/>
         <source>Dashboard</source>
         <translation>Tableau de bord</translation>
     </message>
@@ -2526,259 +2526,259 @@ Dossier de travail : %2
         <translation>Entrée standard fermée</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1646"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1647"/>
         <source>Downloading %1</source>
         <translation>Téléchargement de %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1667"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="1672"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1668"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1673"/>
         <source>LogSquirl - File download</source>
         <translation>LogSquirl - Téléchargement de fichier</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1673"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1674"/>
         <source>Failed to create temp file</source>
         <translation>Échec de la création du fichier temporaire</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1698"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1699"/>
         <source>logsquirl - remove from recent</source>
         <translation>logsquirl - retirer des fichiers récents</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1699"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1700"/>
         <source>Could not read file %1. Remove it from recent files?</source>
         <translation>Impossible de lire le fichier %1. Le retirer des fichiers récents ?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1720"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1721"/>
         <source>logsquirl - remove from favorites</source>
         <translation>logsquirl - retirer des favoris</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1721"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1722"/>
         <source>Could not read file %1. Remove it from favorites?</source>
         <translation>Impossible de lire le fichier %1. Le retirer des favoris ?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1812"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1813"/>
         <source>logsquirl - clear file</source>
         <translation>logsquirl - effacer le fichier</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1813"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1814"/>
         <source>Clear file %1? File content will be removed from disk, this is irreversible</source>
         <translation>Effacer le fichier %1 ? Le contenu du fichier sera supprimé du disque, cette opération est irréversible</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1871"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1872"/>
         <source>URL to download:</source>
         <translation>URL à télécharger :</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2348"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2349"/>
         <source>Team group changed</source>
         <translation>Groupe d&apos;équipe modifié</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2349"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2350"/>
         <source>Somebody else changed the Team group &quot;%1&quot; since you started editing it.</source>
         <translation>Quelqu&apos;un d&apos;autre a modifié le groupe d&apos;équipe &quot;%1&quot; depuis que vous avez commencé à le modifier.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2356"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2357"/>
         <source>Keep your version and replace theirs, take theirs and drop your change, or save yours as a copy next to theirs?</source>
         <translation>Conserver votre version et remplacer la leur, prendre la leur et abandonner votre modification, ou enregistrer la vôtre comme copie à côté de la leur ?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2358"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2359"/>
         <source>Somebody deleted it. Keep your version to publish it again, or take the deletion and drop your change?</source>
         <translation>Quelqu&apos;un l&apos;a supprimé. Conserver votre version pour la publier à nouveau, ou accepter la suppression et abandonner votre modification ?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2360"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2361"/>
         <source>Keep mine</source>
         <translation>Garder la mienne</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2361"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2362"/>
         <source>Take theirs</source>
         <translation>Prendre la leur</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2362"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2363"/>
         <source>Save mine as a copy</source>
         <translation>Enregistrer la mienne comme copie</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2391"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2392"/>
         <source>Click to sync now.</source>
         <translation>Cliquez pour synchroniser maintenant.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2419"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2420"/>
         <source>Start %1 data source</source>
         <translation>Démarrer la source de données %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2427"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2428"/>
         <source>(no data source plugins)</source>
         <translation>(aucun plugin de source de données)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2470"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2471"/>
         <source>Plugin Error</source>
         <translation>Erreur de plugin</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2471"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2472"/>
         <source>Failed to load plugin:
 %1</source>
         <translation>Échec du chargement du plugin :
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2483"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2484"/>
         <source>DataSource Error</source>
         <translation>Erreur de source de données</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2498"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2499"/>
         <source>DataSource: %1
 %2</source>
         <translation>Source de données : %1
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2505"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2506"/>
         <source>About LogSquirl</source>
         <translation>À propos de LogSquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2506"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2507"/>
         <source>&lt;h2&gt;LogSquirl %1&lt;/h2&gt;&lt;p&gt;A fast, advanced log explorer.&lt;/p&gt;&lt;p&gt;Built %2 from %3&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/64x-lunicorn/LogSquirl&quot;&gt;https://github.com/64x-lunicorn/LogSquirl&lt;/a&gt;&lt;/p&gt;&lt;p&gt;This is a fork of &lt;a href=&quot;https://github.com/variar/klogg&quot;&gt;klogg&lt;/a&gt; by Anton Filimonov, which is a fork of &lt;a href=&quot;https://github.com/nickbnf/glogg&quot;&gt;glogg&lt;/a&gt; by Nicolas Bonnefon.&lt;/p&gt;&lt;p&gt;Using icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt; project&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2020 Nicolas Bonnefon, Anton Filimonov and other contributors&lt;/p&gt;&lt;p&gt;You may modify and redistribute the program under the terms of the GPL (version 3 or later).&lt;/p&gt;</source>
         <translation>&lt;h2&gt;LogSquirl %1&lt;/h2&gt;&lt;p&gt;Un explorateur de journaux rapide et avancé.&lt;/p&gt;&lt;p&gt;Compilé le %2 à partir de %3&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/64x-lunicorn/LogSquirl&quot;&gt;https://github.com/64x-lunicorn/LogSquirl&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Ceci est un fork de &lt;a href=&quot;https://github.com/variar/klogg&quot;&gt;klogg&lt;/a&gt; par Anton Filimonov, lui-même un fork de &lt;a href=&quot;https://github.com/nickbnf/glogg&quot;&gt;glogg&lt;/a&gt; par Nicolas Bonnefon.&lt;/p&gt;&lt;p&gt;Utilise des icônes du projet &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2020 Nicolas Bonnefon, Anton Filimonov et autres contributeurs&lt;/p&gt;&lt;p&gt;Vous pouvez modifier et redistribuer ce programme selon les termes de la GPL (version 3 ou ultérieure).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2525"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2526"/>
         <source>About Qt</source>
         <translation>À propos de Qt</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2538"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2539"/>
         <source>logsquirl documentation</source>
         <translation>Documentation logsquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2583"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2584"/>
         <source>Index cache cleared (%1 MB freed)</source>
         <translation>Cache d&apos;index vidé (%1 Mo libérés)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2652"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2653"/>
         <source>Merged (dedup)</source>
         <translation>Fusionné (sans doublons)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2652"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2653"/>
         <source>Merged</source>
         <translation>Fusionné</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2690"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2691"/>
         <source>Import Chipmunk filters</source>
         <translation>Importer des filtres Chipmunk</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2691"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2692"/>
         <source>Chipmunk filters (*.json);;All files (*)</source>
         <translation>Filtres Chipmunk (*.json);;Tous les fichiers (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2699"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2700"/>
         <source>Import error</source>
         <translation>Erreur d&apos;importation</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2700"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2701"/>
         <source>Could not open file: %1</source>
         <translation>Impossible d&apos;ouvrir le fichier : %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2708"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="2720"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="2754"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2709"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2721"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2755"/>
         <source>Import result</source>
         <translation>Résultat de l&apos;importation</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2709"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2710"/>
         <source>No filters found in the selected file.</source>
         <translation>Aucun filtre trouvé dans le fichier sélectionné.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2721"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2722"/>
         <source>A filter group named &apos;%1&apos; already exists. Skipping filter import.</source>
         <translation>Un groupe de filtres nommé « %1 » existe déjà. Importation des filtres ignorée.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2755"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2756"/>
         <source>Imported %1 filter(s) and %2 highlighter set.</source>
         <translation>%1 filtre(s) et %2 jeu de surligneurs importés.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2838"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2839"/>
         <source>Ln:%1/%2</source>
         <translation>Ln:%1/%2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2843"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2844"/>
         <source>Ln:%1/%2 Col:%3 Sel:%4|%5</source>
         <translation>Ln:%1/%2 Col:%3 Sél:%4|%5</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2852"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2853"/>
         <source>Ln:%1/%2 Sel:%4|%5</source>
         <translation>Ln:%1/%2 Sél:%4|%5</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2887"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2888"/>
         <source> - Indexing lines... (%1 %)</source>
         <translation> - Indexation des lignes... (%1 %)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2932"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2933"/>
         <source>Not enough memory.</source>
         <translation>Mémoire insuffisante.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2934"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2935"/>
         <source>The system does not have enough memory to hold the index for this file. The file will now be closed.</source>
         <translation>Le système ne dispose pas de suffisamment de mémoire pour conserver l&apos;index de ce fichier. Le fichier va maintenant être fermé.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3006"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3007"/>
         <source>Close Tab</source>
         <translation>Fermer l&apos;onglet</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3007"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3008"/>
         <source>Close tab &quot;%1&quot;?</source>
         <translation>Fermer l&apos;onglet « %1 » ?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3016"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3017"/>
         <source>Don&apos;t ask again</source>
         <translation>Ne plus demander</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3010"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3011"/>
         <source>Close Tabs</source>
         <translation>Fermer les onglets</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../ui/src/mainwindow.cpp" line="3011"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3012"/>
         <source>Close %n tab(s)?</source>
         <translation>
             <numerusform>Fermer %n onglet ?</numerusform>
@@ -2786,135 +2786,135 @@ Dossier de travail : %2
         </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3344"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3410"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3456"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3776"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4000"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3345"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3411"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3457"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3777"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4001"/>
         <source>logsquirl</source>
         <translation>logsquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3345"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3346"/>
         <source>Extract archive to temp folder?</source>
         <translation>Extraire l&apos;archive dans le dossier temporaire ?</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="662"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3379"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3380"/>
         <source>Extracting %1</source>
         <translation>Extraction de %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3369"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3370"/>
         <source>%1 expands past the %2 MB LogSquirl decompresses at most, so it was not opened. Raise the limit on the File page of the Preferences, under Archives.</source>
         <translation>%1 dépasse une fois décompressé les %2 Mo que LogSquirl décompresse au maximum ; il n’a donc pas été ouvert. Augmentez la limite dans la page Fichier des Préférences, sous Archives.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3411"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3412"/>
         <source>Failed to decompress %1</source>
         <translation>Échec de la décompression de %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3428"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3429"/>
         <source>Open file from archive</source>
         <translation>Ouvrir un fichier depuis l&apos;archive</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3457"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3458"/>
         <source>Failed to extract %1</source>
         <translation>Échec de l&apos;extraction de %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3777"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3778"/>
         <source>Failed to convert %1 with %2</source>
         <translation>Échec de la conversion de %1 avec %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3813"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3814"/>
         <source>Converting %1 with %2</source>
         <translation>Conversion de %1 avec %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3990"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3991"/>
         <source>Untitled</source>
         <translation>Sans titre</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4000"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4001"/>
         <source>%1 - %2%3</source>
         <translation>%1 - %2%3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4001"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4002"/>
         <source> (build </source>
         <translation> (version </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4027"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4028"/>
         <source>&amp;%1 %2</source>
         <translation>&amp;%1 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4082"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4083"/>
         <source>modified on %1</source>
         <translation>modifié le %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4208"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4209"/>
         <source>Remove from favorites</source>
         <translation>Retirer des favoris</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4209"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4210"/>
         <source>Select item to remove from favorites</source>
         <translation>Sélectionner l&apos;élément à retirer des favoris</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4254"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4255"/>
         <source>logsquirl -- switch to file</source>
         <translation>logsquirl -- basculer vers le fichier</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4370"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4394"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4371"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4395"/>
         <source>Save Session As</source>
         <translation>Enregistrer la session sous</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4371"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4406"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4372"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4407"/>
         <source>LogSquirl sessions (*.%1)</source>
         <translation>Sessions LogSquirl (*.%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4395"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4396"/>
         <source>The session could not be saved to %1:
 %2</source>
         <translation>Impossible d&apos;enregistrer la session dans %1 :
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4405"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4415"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4468"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4406"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4416"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4469"/>
         <source>Open Session</source>
         <translation>Ouvrir une session</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4421"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4422"/>
         <source>The session file %1 could not be read:
 %2</source>
         <translation>Impossible de lire le fichier de session %1 :
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4442"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4443"/>
         <source>The session holds no log files.</source>
         <translation>La session ne contient aucun fichier journal.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4443"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4444"/>
         <source>None of the log files of this session could be opened. They are missing or already open:
 
 %1</source>
@@ -2923,7 +2923,7 @@ Dossier de travail : %2
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4469"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4470"/>
         <source>These log files of the session were left out. They are missing or already open in another window:
 
 %1</source>
@@ -2932,12 +2932,12 @@ Dossier de travail : %2
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4534"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4535"/>
         <source>logsquirl - generate crash dump</source>
         <translation>logsquirl - générer un rapport de plantage</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4535"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4536"/>
         <source>This will shutdown logsquirl and generate diagnostic crash dump. Continue?</source>
         <translation>Ceci arrêtera logsquirl et générera un rapport de plantage diagnostique. Continuer ?</translation>
     </message>
@@ -4378,282 +4378,282 @@ Redémarrez LogSquirl pour réessayer.</translation>
 <context>
     <name>PresentationMenu</name>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="77"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="86"/>
         <source>None</source>
         <translation>Aucun</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="107"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="116"/>
         <source>Clear all</source>
         <translation>Tout effacer</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="167"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="176"/>
         <source>&amp;Copy this line</source>
         <translation>&amp;Copier cette ligne</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="168"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="177"/>
         <source>&amp;Copy</source>
         <translation>&amp;Copier</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="172"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="181"/>
         <source>Copy the selection</source>
         <translation>Copier la sélection</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="176"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="185"/>
         <source>Copy as shown</source>
         <translation>Copier tel qu&apos;affiché</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="178"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="187"/>
         <source>Copy the selection as shown, with its Value Names</source>
         <translation>Copier la sélection telle qu’affichée, avec ses noms de valeurs</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="197"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="206"/>
         <source>&amp;Replace search</source>
         <translation>&amp;Remplacer la recherche</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="199"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="208"/>
         <source>Replace the search expression with the selection</source>
         <translation>Remplacer l&apos;expression de recherche par la sélection</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="202"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="211"/>
         <source>&amp;Add to search</source>
         <translation>&amp;Ajouter à la recherche</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="203"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="212"/>
         <source>Add the selection to the current search</source>
         <translation>Ajouter la sélection à la recherche actuelle</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="205"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="214"/>
         <source>&amp;Exclude from search</source>
         <translation>&amp;Exclure de la recherche</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="207"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="216"/>
         <source>Excludes the selection from search</source>
         <translation>Exclut la sélection de la recherche</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="213"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="222"/>
         <source>Search this value in %1</source>
         <translation>Rechercher cette valeur dans %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="215"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="224"/>
         <source>Narrows the search to the lines whose %1 field has the value of this cell, as a logical combination</source>
         <translation>Restreint la recherche aux lignes dont le champ %1 a la valeur de cette cellule, en combinaison logique</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="308"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="317"/>
         <source>Add as Predefined Filter...</source>
         <translation>Ajouter comme filtre prédéfini...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="311"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="320"/>
         <source>Save the selection as a Predefined Filter</source>
         <translation>Enregistrer la sélection comme filtre prédéfini</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="228"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="237"/>
         <source>&amp;Mark</source>
         <translation>&amp;Marquer</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="229"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="238"/>
         <source>Unmark</source>
         <translation>Démarquer</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="262"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="271"/>
         <source>Rename %1 %2 (Team group, read-only)</source>
         <translation>Renommer %1 %2 (groupe d&apos;équipe, lecture seule)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="264"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="273"/>
         <source>Name %1 in %2 (Team group, read-only)</source>
         <translation>Nommer %1 dans %2 (groupe d&apos;équipe, lecture seule)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="268"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="277"/>
         <source>Rename %1 %2...</source>
         <translation>Renommer %1 %2...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="269"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="278"/>
         <source>Name %1 in %2...</source>
         <translation>Nommer %1 dans %2...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="275"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="284"/>
         <source>The Naming Rule is a Team group&apos;s: change its Name Table in the Value Names dialog</source>
         <translation>La règle de nommage appartient à un groupe d&apos;équipe : modifiez sa table de noms dans la boîte de dialogue Noms de valeurs</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="279"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="288"/>
         <source>Change the name the Name Table gives this value</source>
         <translation>Changer le nom que la table de noms donne à cette valeur</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="280"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="289"/>
         <source>Add the value to the Name Table its Naming Rule uses</source>
         <translation>Ajouter la valeur à la table de noms qu&apos;utilise sa règle de nommage</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="284"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="293"/>
         <source>Name this value...</source>
         <translation>Nommer cette valeur...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="286"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="295"/>
         <source>Show this value of the Log Line as a name</source>
         <translation>Afficher cette valeur de la ligne de journal sous forme de nom</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="317"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="326"/>
         <source>Highlight this...</source>
         <translation>Surligner ceci...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="319"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="328"/>
         <source>Color the selected text with a new Highlighter</source>
         <translation>Colorer le texte sélectionné avec un nouveau surligneur</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="367"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="365"/>
         <source>Highlighters</source>
         <translation>Surligneurs</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="233"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="242"/>
         <source>Color labels</source>
         <translation>Étiquettes de couleur</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="384"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="382"/>
         <source>More</source>
         <translation>Plus</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="388"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="386"/>
         <source>Chart this value...</source>
         <translation>Représenter cette valeur...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="391"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="389"/>
         <source>Chart the selected number in the Log Lines like this one</source>
         <translation>Représenter le nombre sélectionné dans les lignes de journal semblables à celle-ci</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="397"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="395"/>
         <source>Copy this line with line number</source>
         <translation>Copier cette ligne avec son numéro</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="398"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="396"/>
         <source>Copy with line numbers</source>
         <translation>Copier avec les numéros de ligne</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="181"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="190"/>
         <source>Send to scratchpad</source>
         <translation>Envoyer au bloc-notes</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="183"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="192"/>
         <source>Replace scratchpad</source>
         <translation>Remplacer le bloc-notes</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="333"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="342"/>
         <source>Show Value Names</source>
         <translation>Afficher les noms de valeurs</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="335"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="344"/>
         <source>Show the values of the Log Lines by their names</source>
         <translation>Afficher les valeurs des lignes de log par leurs noms</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="346"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="352"/>
         <source>Value Names</source>
         <translation>Noms de valeurs</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="405"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="403"/>
         <source>Find &amp;next</source>
         <translation>Rechercher le &amp;suivant</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="409"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="407"/>
         <source>Find the next occurrence</source>
         <translation>Rechercher l&apos;occurrence suivante</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="412"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="410"/>
         <source>Find &amp;previous</source>
         <translation>Rechercher le &amp;précédent</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="414"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="412"/>
         <source>/</source>
         <translation>/</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="416"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="414"/>
         <source>Find the previous occurrence</source>
         <translation>Rechercher l&apos;occurrence précédente</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="428"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="426"/>
         <source>Set search start</source>
         <translation>Définir le début de la recherche</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="435"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="433"/>
         <source>Set search end</source>
         <translation>Définir la fin de la recherche</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="442"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="440"/>
         <source>Clear search limits</source>
         <translation>Effacer les limites de recherche</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="446"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="444"/>
         <source>Set selection start</source>
         <translation>Définir le début de la sélection</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="448"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="446"/>
         <source>Set selection end</source>
         <translation>Définir la fin de la sélection</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="453"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="451"/>
         <source>Save selected to file</source>
         <translation>Enregistrer la sélection dans un fichier</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="455"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="453"/>
         <source>Save to file</source>
         <translation>Enregistrer dans un fichier</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="457"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="455"/>
         <source>Export as CSV...</source>
         <translation>Exporter en CSV...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="461"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="459"/>
         <source>Save splitter position</source>
         <translation>Enregistrer la position du séparateur</translation>
     </message>
@@ -5560,32 +5560,27 @@ Redémarrez LogSquirl pour réessayer.</translation>
 <context>
     <name>SidebarTab</name>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="88"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="99"/>
         <source>Select All</source>
         <translation>Tout sélectionner</translation>
     </message>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="89"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="100"/>
         <source>Deselect All</source>
         <translation>Tout désélectionner</translation>
     </message>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="90"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="101"/>
         <source>Edit...</source>
         <translation>Modifier...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="132"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="171"/>
         <source>Shipped by the plugin %1</source>
         <translation>Fourni par le plugin %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="135"/>
-        <source>%1 (Team)</source>
-        <translation>%1 (équipe)</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="137"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="176"/>
         <source>A Team group, shared through the Team Folder</source>
         <translation>Un groupe d&apos;équipe, partagé via le dossier d&apos;équipe</translation>
     </message>
@@ -5593,17 +5588,17 @@ Redémarrez LogSquirl pour réessayer.</translation>
 <context>
     <name>SoloSelection</name>
     <message>
-        <location filename="../../ui/src/soloselection.cpp" line="119"/>
+        <location filename="../../ui/src/soloselection.cpp" line="127"/>
         <source>Show only this</source>
         <translation>Afficher uniquement ceci</translation>
     </message>
     <message>
-        <location filename="../../ui/src/soloselection.cpp" line="129"/>
+        <location filename="../../ui/src/soloselection.cpp" line="139"/>
         <source>Restore previous selection</source>
         <translation>Restaurer la sélection précédente</translation>
     </message>
     <message>
-        <location filename="../../ui/src/soloselection.cpp" line="143"/>
+        <location filename="../../ui/src/soloselection.cpp" line="153"/>
         <source>Double-click: show only this</source>
         <translation>Double-clic : afficher uniquement ceci</translation>
     </message>
@@ -6558,12 +6553,12 @@ Sans date, %1 est utilisé.</translation>
         <translation>%1 (équipe)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesmenu.cpp" line="71"/>
+        <location filename="../../ui/src/valuenamesmenu.cpp" line="73"/>
         <source>Edit Value Names...</source>
         <translation>Modifier les noms de valeurs...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesmenu.cpp" line="72"/>
+        <location filename="../../ui/src/valuenamesmenu.cpp" line="74"/>
         <source>Edit the Naming Groups and their Name Tables</source>
         <translation>Modifier les groupes de nommage et leurs tables de noms</translation>
     </message>

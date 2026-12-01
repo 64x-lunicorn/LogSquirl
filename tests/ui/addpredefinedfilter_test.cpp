@@ -229,11 +229,16 @@ void clickOk( QDialog& dialog )
 
 bool listsFilter( QTreeWidget& tree, const QString& name )
 {
+    // The filters are under their groups, under the sections of the tab
+    // (#998).
     for ( int top = 0; top < tree.topLevelItemCount(); ++top ) {
-        const auto* group = tree.topLevelItem( top );
-        for ( int child = 0; child < group->childCount(); ++child ) {
-            if ( group->child( child )->data( 0, Qt::UserRole ).toString() == name ) {
-                return true;
+        const auto* section = tree.topLevelItem( top );
+        for ( int g = 0; g < section->childCount(); ++g ) {
+            const auto* group = section->child( g );
+            for ( int child = 0; child < group->childCount(); ++child ) {
+                if ( group->child( child )->data( 0, Qt::UserRole ).toString() == name ) {
+                    return true;
+                }
             }
         }
     }

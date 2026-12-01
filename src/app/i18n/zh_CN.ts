@@ -1613,7 +1613,7 @@ Do you want to replace it?</source>
 <context>
     <name>FiltersPanel</name>
     <message>
-        <location filename="../../ui/src/filterspanel.cpp" line="31"/>
+        <location filename="../../ui/src/filterspanel.cpp" line="32"/>
         <source>Search filters...</source>
         <translation>搜索过滤器...</translation>
     </message>
@@ -1916,17 +1916,17 @@ Do you want to replace it?</source>
         <translation>导入...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="276"/>
+        <location filename="../../ui/src/grouplist.cpp" line="274"/>
         <source>Shared through the Team Folder: they change when the team changes them.</source>
         <translation>通过团队文件夹共享：团队修改后它们会随之变化。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="280"/>
+        <location filename="../../ui/src/grouplist.cpp" line="277"/>
         <source>Shipped by the enabled plugins: read-only, and gone when the plugin is disabled.</source>
         <translation>由已启用的插件提供：只读，插件禁用后即消失。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="466"/>
+        <location filename="../../ui/src/grouplist.cpp" line="477"/>
         <source>This deletes the group for the whole team.</source>
         <translation>这将为整个团队删除该分组。</translation>
     </message>
@@ -2419,60 +2419,60 @@ Do you want to replace it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1871"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1872"/>
         <source>Open URL as log file</source>
         <translation>打开URL作为日志文件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4209"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4210"/>
         <source>Select item to remove from favorites</source>
         <translation>选择要从收藏中移除的项目</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4254"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4255"/>
         <source>logsquirl -- switch to file</source>
         <translation>logsquirl -- 切换到已打开的文件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4370"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4394"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4371"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4395"/>
         <source>Save Session As</source>
         <translation>会话另存为</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4371"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4406"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4372"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4407"/>
         <source>LogSquirl sessions (*.%1)</source>
         <translation>LogSquirl 会话 (*.%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4395"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4396"/>
         <source>The session could not be saved to %1:
 %2</source>
         <translation>无法将会话保存到 %1：
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4405"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4415"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4468"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4406"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4416"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4469"/>
         <source>Open Session</source>
         <translation>打开会话</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4421"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4422"/>
         <source>The session file %1 could not be read:
 %2</source>
         <translation>无法读取会话文件 %1：
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4442"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4443"/>
         <source>The session holds no log files.</source>
         <translation>该会话不包含日志文件。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4443"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4444"/>
         <source>None of the log files of this session could be opened. They are missing or already open:
 
 %1</source>
@@ -2481,7 +2481,7 @@ Do you want to replace it?</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4469"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4470"/>
         <source>These log files of the session were left out. They are missing or already open in another window:
 
 %1</source>
@@ -2490,138 +2490,138 @@ Do you want to replace it?</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4534"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4535"/>
         <source>logsquirl - generate crash dump</source>
         <translation>logsquirl - 生成崩溃记录</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4535"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4536"/>
         <source>This will shutdown logsquirl and generate diagnostic crash dump. Continue?</source>
         <translation>关闭logsquirl并产生诊断性的崩溃信息。是否继续？</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1561"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1562"/>
         <source>Open window</source>
         <translation>打开窗口</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1562"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1563"/>
         <source>Quit</source>
         <translation>退出</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1623"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1624"/>
         <source>Open file</source>
         <translation>打开文件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1618"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3429"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1619"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3430"/>
         <source>All files (*)</source>
         <translation>全部文件 (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1646"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1647"/>
         <source>Downloading %1</source>
         <translation>正在下载 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1667"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="1672"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1668"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1673"/>
         <source>LogSquirl - File download</source>
         <translation>LogSquirl -- 文件下载</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1673"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1674"/>
         <source>Failed to create temp file</source>
         <translation>创建临时文件失败</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1698"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1699"/>
         <source>logsquirl - remove from recent</source>
         <translation>logsquirl - 从最近文件中移除</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1699"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1700"/>
         <source>Could not read file %1. Remove it from recent files?</source>
         <translation>无法读取文件%1, 是否从最近的文件中移除？</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1720"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1721"/>
         <source>logsquirl - remove from favorites</source>
         <translation>logsquirl - 从收藏中移除</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1721"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1722"/>
         <source>Could not read file %1. Remove it from favorites?</source>
         <translation>无法读取文件%1, 从收藏夹中删除它?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1812"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1813"/>
         <source>logsquirl - clear file</source>
         <translation>logsquirl - 清除文件内容</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1871"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1872"/>
         <source>URL to download:</source>
         <translation>下载文件的URL:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2505"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2506"/>
         <source>About LogSquirl</source>
         <translation>关于LogSquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2506"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2507"/>
         <source>&lt;h2&gt;LogSquirl %1&lt;/h2&gt;&lt;p&gt;A fast, advanced log explorer.&lt;/p&gt;&lt;p&gt;Built %2 from %3&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/64x-lunicorn/LogSquirl&quot;&gt;https://github.com/64x-lunicorn/LogSquirl&lt;/a&gt;&lt;/p&gt;&lt;p&gt;This is a fork of &lt;a href=&quot;https://github.com/variar/klogg&quot;&gt;klogg&lt;/a&gt; by Anton Filimonov, which is a fork of &lt;a href=&quot;https://github.com/nickbnf/glogg&quot;&gt;glogg&lt;/a&gt; by Nicolas Bonnefon.&lt;/p&gt;&lt;p&gt;Using icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt; project&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2020 Nicolas Bonnefon, Anton Filimonov and other contributors&lt;/p&gt;&lt;p&gt;You may modify and redistribute the program under the terms of the GPL (version 3 or later).&lt;/p&gt;</source>
         <translation>&lt;h2&gt;LogSquirl %1&lt;/h2&gt;&lt;p&gt;一款快速、先进的日志浏览器。&lt;/p&gt;&lt;p&gt;构建于 %2，源自 %3&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/64x-lunicorn/LogSquirl&quot;&gt;https://github.com/64x-lunicorn/LogSquirl&lt;/a&gt;&lt;/p&gt;&lt;p&gt;本程序是 Anton Filimonov 的 &lt;a href=&quot;https://github.com/variar/klogg&quot;&gt;klogg&lt;/a&gt; 的分支，而 klogg 是 Nicolas Bonnefon 的 &lt;a href=&quot;https://github.com/nickbnf/glogg&quot;&gt;glogg&lt;/a&gt; 的分支。&lt;/p&gt;&lt;p&gt;使用了 &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt; 项目的图标&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2020 Nicolas Bonnefon、Anton Filimonov 及其他贡献者&lt;/p&gt;&lt;p&gt;您可以依据 GPL（第 3 版或更高版本）的条款修改和再发布本程序。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2525"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2526"/>
         <source>About Qt</source>
         <translation>关于QT</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2538"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2539"/>
         <source>logsquirl documentation</source>
         <translation>logsquirl文档</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3369"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3370"/>
         <source>%1 expands past the %2 MB LogSquirl decompresses at most, so it was not opened. Raise the limit on the File page of the Preferences, under Archives.</source>
         <translation>%1 解压后超过了 LogSquirl 最多解压的 %2 MB，因此未打开。请在首选项的“文件”页面的“压缩包”下提高该限制。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3428"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3429"/>
         <source>Open file from archive</source>
         <translation>从压缩包中打开文件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3777"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3778"/>
         <source>Failed to convert %1 with %2</source>
         <translation>使用 %2 转换 %1 失败</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3813"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3814"/>
         <source>Converting %1 with %2</source>
         <translation>正在使用 %2 转换 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3990"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3991"/>
         <source>Untitled</source>
         <translation>未命名</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4000"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4001"/>
         <source>%1 - %2%3</source>
         <translation>%1 - %2%3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3344"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3410"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3456"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3776"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4000"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3345"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3411"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3457"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3777"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4001"/>
         <source>logsquirl</source>
         <translation>logsquirl</translation>
     </message>
@@ -2653,7 +2653,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="410"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3129"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3130"/>
         <source>Dashboard</source>
         <translation>仪表板</translation>
     </message>
@@ -2705,236 +2705,236 @@ Working folder: %2
         <translation>标准输入已关闭</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1813"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1814"/>
         <source>Clear file %1? File content will be removed from disk, this is irreversible</source>
         <translation>要清除文件 %1 吗？文件内容将从磁盘中删除，此操作不可撤销</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2348"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2349"/>
         <source>Team group changed</source>
         <translation>团队分组已更改</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2349"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2350"/>
         <source>Somebody else changed the Team group &quot;%1&quot; since you started editing it.</source>
         <translation>自您开始编辑以来，其他人更改了团队分组“%1”。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2356"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2357"/>
         <source>Keep your version and replace theirs, take theirs and drop your change, or save yours as a copy next to theirs?</source>
         <translation>保留您的版本并替换对方的版本、采用对方的版本并放弃您的更改，还是将您的版本另存为副本放在对方的版本旁边？</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2358"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2359"/>
         <source>Somebody deleted it. Keep your version to publish it again, or take the deletion and drop your change?</source>
         <translation>有人已将其删除。保留您的版本以重新发布，还是接受删除并放弃您的更改？</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2360"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2361"/>
         <source>Keep mine</source>
         <translation>保留我的</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2361"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2362"/>
         <source>Take theirs</source>
         <translation>采用对方的</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2362"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2363"/>
         <source>Save mine as a copy</source>
         <translation>将我的另存为副本</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2391"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2392"/>
         <source>Click to sync now.</source>
         <translation>点击立即同步。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2419"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2420"/>
         <source>Start %1 data source</source>
         <translation>启动 %1 数据源</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2427"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2428"/>
         <source>(no data source plugins)</source>
         <translation>（没有数据源插件）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2470"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2471"/>
         <source>Plugin Error</source>
         <translation>插件错误</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2471"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2472"/>
         <source>Failed to load plugin:
 %1</source>
         <translation>加载插件失败：
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2483"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2484"/>
         <source>DataSource Error</source>
         <translation>数据源错误</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2498"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2499"/>
         <source>DataSource: %1
 %2</source>
         <translation>数据源：%1
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2583"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2584"/>
         <source>Index cache cleared (%1 MB freed)</source>
         <translation>索引缓存已清除（释放了 %1 MB）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2652"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2653"/>
         <source>Merged (dedup)</source>
         <translation>已合并（去重）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2652"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2653"/>
         <source>Merged</source>
         <translation>已合并</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2690"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2691"/>
         <source>Import Chipmunk filters</source>
         <translation>导入 Chipmunk 过滤器</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2691"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2692"/>
         <source>Chipmunk filters (*.json);;All files (*)</source>
         <translation>Chipmunk 过滤器 (*.json);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2699"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2700"/>
         <source>Import error</source>
         <translation>导入错误</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2700"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2701"/>
         <source>Could not open file: %1</source>
         <translation>无法打开文件：%1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2708"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="2720"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="2754"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2709"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2721"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2755"/>
         <source>Import result</source>
         <translation>导入结果</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2709"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2710"/>
         <source>No filters found in the selected file.</source>
         <translation>所选文件中未找到过滤器。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2721"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2722"/>
         <source>A filter group named &apos;%1&apos; already exists. Skipping filter import.</source>
         <translation>名为“%1”的过滤器分组已存在。跳过过滤器导入。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2755"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2756"/>
         <source>Imported %1 filter(s) and %2 highlighter set.</source>
         <translation>已导入 %1 个过滤器和 %2 个高亮规则集。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2838"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2839"/>
         <source>Ln:%1/%2</source>
         <translation>行:%1/%2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2843"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2844"/>
         <source>Ln:%1/%2 Col:%3 Sel:%4|%5</source>
         <translation>行:%1/%2 列:%3 选:%4|%5</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2852"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2853"/>
         <source>Ln:%1/%2 Sel:%4|%5</source>
         <translation>行:%1/%2 选:%4|%5</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2887"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2888"/>
         <source> - Indexing lines... (%1 %)</source>
         <translation> - 正在索引行... (%1 %)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2932"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2933"/>
         <source>Not enough memory.</source>
         <translation>内存不足。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2934"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2935"/>
         <source>The system does not have enough memory to hold the index for this file. The file will now be closed.</source>
         <translation>系统内存不足，无法保存此文件的索引。文件将被关闭。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3006"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3007"/>
         <source>Close Tab</source>
         <translation>关闭标签页</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3007"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3008"/>
         <source>Close tab &quot;%1&quot;?</source>
         <translation>要关闭标签页“%1”吗？</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3016"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3017"/>
         <source>Don&apos;t ask again</source>
         <translation>不再询问</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3010"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3011"/>
         <source>Close Tabs</source>
         <translation>关闭标签页</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../ui/src/mainwindow.cpp" line="3011"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3012"/>
         <source>Close %n tab(s)?</source>
         <translation>
             <numerusform>要关闭 %n 个标签页吗？</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3345"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3346"/>
         <source>Extract archive to temp folder?</source>
         <translation>将存档解压缩到临时文件夹？</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="662"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3379"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3380"/>
         <source>Extracting %1</source>
         <translation>正在解压 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3411"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3412"/>
         <source>Failed to decompress %1</source>
         <translation>解压 %1 失败</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3457"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3458"/>
         <source>Failed to extract %1</source>
         <translation>提取 %1 失败</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4001"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4002"/>
         <source> (build </source>
         <translation> （构建 </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4027"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4028"/>
         <source>&amp;%1 %2</source>
         <translation>&amp;%1 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4082"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4083"/>
         <source>modified on %1</source>
         <translation>修改于 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4208"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4209"/>
         <source>Remove from favorites</source>
         <translation>从收藏中移除</translation>
     </message>
@@ -4375,282 +4375,282 @@ Restart LogSquirl to try again.</source>
 <context>
     <name>PresentationMenu</name>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="77"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="86"/>
         <source>None</source>
         <translation>无</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="107"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="116"/>
         <source>Clear all</source>
         <translation>全部清除</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="167"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="176"/>
         <source>&amp;Copy this line</source>
         <translation>拷贝此行(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="168"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="177"/>
         <source>&amp;Copy</source>
         <translation>拷贝(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="172"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="181"/>
         <source>Copy the selection</source>
         <translation>拷贝选中内容</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="176"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="185"/>
         <source>Copy as shown</source>
         <translation>按显示内容拷贝</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="178"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="187"/>
         <source>Copy the selection as shown, with its Value Names</source>
         <translation>按显示内容复制所选内容，包括其值名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="197"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="206"/>
         <source>&amp;Replace search</source>
         <translation>替换搜索(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="199"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="208"/>
         <source>Replace the search expression with the selection</source>
         <translation>用所选内容替换搜索表达式</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="202"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="211"/>
         <source>&amp;Add to search</source>
         <translation>添加到搜索(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="203"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="212"/>
         <source>Add the selection to the current search</source>
         <translation>将所选内容添加到当前搜索</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="205"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="214"/>
         <source>&amp;Exclude from search</source>
         <translation>从搜索中排除(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="207"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="216"/>
         <source>Excludes the selection from search</source>
         <translation>从搜索中排除所选内容</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="213"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="222"/>
         <source>Search this value in %1</source>
         <translation>在 %1 中搜索此值</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="215"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="224"/>
         <source>Narrows the search to the lines whose %1 field has the value of this cell, as a logical combination</source>
         <translation>将搜索范围缩小到 %1 字段值等于此单元格值的行，作为逻辑组合</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="308"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="317"/>
         <source>Add as Predefined Filter...</source>
         <translation>添加为预定义过滤器...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="311"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="320"/>
         <source>Save the selection as a Predefined Filter</source>
         <translation>将所选内容保存为预定义过滤器</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="228"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="237"/>
         <source>&amp;Mark</source>
         <translation>标记(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="229"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="238"/>
         <source>Unmark</source>
         <translation>取消标记</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="262"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="271"/>
         <source>Rename %1 %2 (Team group, read-only)</source>
         <translation>重命名 %1 %2（团队分组，只读）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="264"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="273"/>
         <source>Name %1 in %2 (Team group, read-only)</source>
         <translation>在 %2 中命名 %1（团队分组，只读）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="268"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="277"/>
         <source>Rename %1 %2...</source>
         <translation>重命名 %1 %2...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="269"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="278"/>
         <source>Name %1 in %2...</source>
         <translation>在 %2 中命名 %1...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="275"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="284"/>
         <source>The Naming Rule is a Team group&apos;s: change its Name Table in the Value Names dialog</source>
         <translation>该命名规则属于团队分组：请在值名称对话框中修改其名称表</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="279"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="288"/>
         <source>Change the name the Name Table gives this value</source>
         <translation>修改名称表为此值给出的名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="280"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="289"/>
         <source>Add the value to the Name Table its Naming Rule uses</source>
         <translation>将此值添加到其命名规则使用的名称表</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="284"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="293"/>
         <source>Name this value...</source>
         <translation>命名此值...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="286"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="295"/>
         <source>Show this value of the Log Line as a name</source>
         <translation>将日志行中的此值显示为名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="317"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="326"/>
         <source>Highlight this...</source>
         <translation>高亮此内容...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="319"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="328"/>
         <source>Color the selected text with a new Highlighter</source>
         <translation>用新的高亮规则为所选文本着色</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="367"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="365"/>
         <source>Highlighters</source>
         <translation>高亮规则</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="233"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="242"/>
         <source>Color labels</source>
         <translation>颜色标签</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="384"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="382"/>
         <source>More</source>
         <translation>更多</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="388"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="386"/>
         <source>Chart this value...</source>
         <translation>绘制此值的图表...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="391"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="389"/>
         <source>Chart the selected number in the Log Lines like this one</source>
         <translation>绘制与此行类似的日志行中所选数字的图表</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="397"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="395"/>
         <source>Copy this line with line number</source>
         <translation>拷贝此行及行号</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="398"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="396"/>
         <source>Copy with line numbers</source>
         <translation>带行号拷贝</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="181"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="190"/>
         <source>Send to scratchpad</source>
         <translation>发送到暂存器</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="183"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="192"/>
         <source>Replace scratchpad</source>
         <translation>替换暂存器</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="333"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="342"/>
         <source>Show Value Names</source>
         <translation>显示值名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="335"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="344"/>
         <source>Show the values of the Log Lines by their names</source>
         <translation>以名称显示日志行中的值</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="346"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="352"/>
         <source>Value Names</source>
         <translation>值名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="405"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="403"/>
         <source>Find &amp;next</source>
         <translation>查找下一个(&amp;N)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="409"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="407"/>
         <source>Find the next occurrence</source>
         <translation>查找下一处</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="412"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="410"/>
         <source>Find &amp;previous</source>
         <translation>查找上一个(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="414"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="412"/>
         <source>/</source>
         <translation>/</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="416"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="414"/>
         <source>Find the previous occurrence</source>
         <translation>查找上一处</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="428"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="426"/>
         <source>Set search start</source>
         <translation>设置搜索起点</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="435"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="433"/>
         <source>Set search end</source>
         <translation>设置搜索终点</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="442"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="440"/>
         <source>Clear search limits</source>
         <translation>清除搜索范围</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="446"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="444"/>
         <source>Set selection start</source>
         <translation>设置选择起点</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="448"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="446"/>
         <source>Set selection end</source>
         <translation>设置选择终点</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="453"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="451"/>
         <source>Save selected to file</source>
         <translation>将所选内容保存到文件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="455"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="453"/>
         <source>Save to file</source>
         <translation>保存到文件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="457"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="455"/>
         <source>Export as CSV...</source>
         <translation>导出为 CSV...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/presentationmenu.cpp" line="461"/>
+        <location filename="../../ui/src/presentationmenu.cpp" line="459"/>
         <source>Save splitter position</source>
         <translation>保存分隔条位置</translation>
     </message>
@@ -5557,32 +5557,27 @@ Restart LogSquirl to try again.</source>
 <context>
     <name>SidebarTab</name>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="88"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="99"/>
         <source>Select All</source>
         <translation>全选</translation>
     </message>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="89"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="100"/>
         <source>Deselect All</source>
         <translation>取消全选</translation>
     </message>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="90"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="101"/>
         <source>Edit...</source>
         <translation>编辑...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="132"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="171"/>
         <source>Shipped by the plugin %1</source>
         <translation>由插件 %1 提供</translation>
     </message>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="135"/>
-        <source>%1 (Team)</source>
-        <translation>%1（团队）</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="137"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="176"/>
         <source>A Team group, shared through the Team Folder</source>
         <translation>团队分组，通过团队文件夹共享</translation>
     </message>
@@ -5590,17 +5585,17 @@ Restart LogSquirl to try again.</source>
 <context>
     <name>SoloSelection</name>
     <message>
-        <location filename="../../ui/src/soloselection.cpp" line="119"/>
+        <location filename="../../ui/src/soloselection.cpp" line="127"/>
         <source>Show only this</source>
         <translation>仅显示此项</translation>
     </message>
     <message>
-        <location filename="../../ui/src/soloselection.cpp" line="129"/>
+        <location filename="../../ui/src/soloselection.cpp" line="139"/>
         <source>Restore previous selection</source>
         <translation>恢复之前的选择</translation>
     </message>
     <message>
-        <location filename="../../ui/src/soloselection.cpp" line="143"/>
+        <location filename="../../ui/src/soloselection.cpp" line="153"/>
         <source>Double-click: show only this</source>
         <translation>双击：仅显示此项</translation>
     </message>
@@ -6554,12 +6549,12 @@ Without a date, %1 is used.</source>
         <translation>%1（团队）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesmenu.cpp" line="71"/>
+        <location filename="../../ui/src/valuenamesmenu.cpp" line="73"/>
         <source>Edit Value Names...</source>
         <translation>编辑值名称...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesmenu.cpp" line="72"/>
+        <location filename="../../ui/src/valuenamesmenu.cpp" line="74"/>
         <source>Edit the Naming Groups and their Name Tables</source>
         <translation>编辑命名组及其名称表</translation>
     </message>

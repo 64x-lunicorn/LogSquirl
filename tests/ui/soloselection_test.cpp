@@ -266,3 +266,113 @@ SCENARIO( "The context menu of a sidebar tree offers Show only this and Restore"
         }
     }
 }
+
+SCENARIO( "Show only this reaches the groups under headings and leaves the headings alone",
+          "[ui][soloselection]" )
+{
+    // #998: the Filters tab holds its groups under the headings of their
+    // sections.
+    GIVEN( "a tree whose heading H holds the group A with a1 and a2 and the group C without "
+           "items, and whose heading K holds the group B with b1; a1 and b1 checked" )
+    {
+        QTreeWidget tree;
+        const auto addHeading = [ &tree ]( const QString& name ) {
+            auto* heading = new QTreeWidgetItem( &tree, { name } );
+            heading->setFlags( Qt::ItemIsEnabled );
+            return heading;
+        };
+        const auto addGroup = []( QTreeWidgetItem* heading, const QString& name,
+                                  const QStringList& items ) {
+            auto* group = new QTreeWidgetItem( heading, { name } );
+            group->setFlags( group->flags() | Qt::ItemIsAutoTristate | Qt::ItemIsUserCheckable );
+            group->setCheckState( 0, Qt::Unchecked );
+            for ( const auto& text : items ) {
+                auto* item = new QTreeWidgetItem( group, { text } );
+                item->setFlags( item->flags() | Qt::ItemIsUserCheckable );
+                item->setCheckState( 0, Qt::Unchecked );
+            }
+        };
+        auto* h = addHeading( QStringLiteral( "H" ) );
+        addGroup( h, QStringLiteral( "A" ), { QStringLiteral( "a1" ), QStringLiteral( "a2" ) } );
+        addGroup( h, QStringLiteral( "C" ), {} );
+        auto* k = addHeading( QStringLiteral( "K" ) );
+        addGroup( k, QStringLiteral( "B" ), { QStringLiteral( "b1" ) } );
+
+        const auto isHeading
+            = []( const QTreeWidgetItem* item ) { return item->parent() == nullptr; };
+        // A heading is no unit: the key of a group with items under it.
+        const auto key = []( const QTreeWidgetItem* item ) {
+            return item->parent() == nullptr ? QString{} : textKey( item );
+        };
+        SoloSelection solo( &tree, key, isHeading );
+        QSignalSpy changed( &solo, &SoloSelection::checksChanged );
+        itemNamed( tree, QStringLiteral( "a1" ) )->setCheckState( 0, Qt::Checked );
+        itemNamed( tree, QStringLiteral( "b1" ) )->setCheckState( 0, Qt::Checked );
+
+        const auto checkedUnits = [ &tree ] {
+            QStringList texts;
+            const auto all
+                = tree.findItems( QStringLiteral( "*" ), Qt::MatchWildcard | Qt::MatchRecursive );
+            for ( const auto* item : all ) {
+                if ( item->parent() != nullptr && item->childCount() == 0
+                     && item->checkState( 0 ) == Qt::Checked ) {
+                    texts.append( item->text( 0 ) );
+                }
+            }
+            return texts;
+        };
+
+        WHEN( "a group under a heading is shown alone" )
+        {
+            solo.showOnly( itemNamed( tree, QStringLiteral( "B" ) ) );
+
+            THEN( "only its items are checked, under every heading" )
+            {
+                REQUIRE( checkedUnits() == QStringList{ "b1" } );
+            }
+
+            AND_WHEN( "the checks are restored" )
+            {
+                solo.restore();
+
+                THEN( "those of every heading are back" )
+                {
+                    REQUIRE( checkedUnits() == QStringList{ "a1", "b1" } );
+                }
+            }
+        }
+
+        WHEN( "the group without items is shown alone" )
+        {
+            solo.showOnly( itemNamed( tree, QStringLiteral( "C" ) ) );
+
+            THEN( "only it is checked" )
+            {
+                REQUIRE( checkedUnits() == QStringList{ "C" } );
+            }
+        }
+
+        WHEN( "a heading is shown alone" )
+        {
+            solo.showOnly( h );
+
+            THEN( "nothing changes and there is nothing to restore" )
+            {
+                REQUIRE( checkedUnits() == QStringList{ "a1", "b1" } );
+                REQUIRE( changed.isEmpty() );
+                REQUIRE_FALSE( solo.canRestore() );
+            }
+        }
+
+        WHEN( "the context menu of a heading is opened" )
+        {
+            const auto menu = solo.contextMenu( k );
+
+            THEN( "Show only this is disabled" )
+            {
+                REQUIRE( actionOf( *menu, ShowOnlyThis ) != nullptr );
+                REQUIRE_FALSE( actionOf( *menu, ShowOnlyThis )->isEnabled() );
+            }
+        }
+    }
+}

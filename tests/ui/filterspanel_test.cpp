@@ -32,7 +32,10 @@
 #include <QVariant>
 
 #include "filterspanel.h"
+#include "groupexchange.h"
+#include "grouplist.h"
 #include "persistentinfo.h"
+#include "plugingroup.h"
 #include "predefinedfilters.h"
 #include "soloselection.h"
 
@@ -42,12 +45,25 @@ static QTreeWidget* findTree( FiltersPanel* panel )
     return panel->findChild<QTreeWidget*>();
 }
 
-// Helper: find a top-level group item by display name.
+// Helper: the group items of every section, in tree order (#998).
+static QList<QTreeWidgetItem*> groupItems( QTreeWidget* tree )
+{
+    QList<QTreeWidgetItem*> groups;
+    for ( int s = 0; s < tree->topLevelItemCount(); ++s ) {
+        auto* section = tree->topLevelItem( s );
+        for ( int g = 0; g < section->childCount(); ++g ) {
+            groups.append( section->child( g ) );
+        }
+    }
+    return groups;
+}
+
+// Helper: find a group item by display name, in whichever section.
 static QTreeWidgetItem* findGroup( QTreeWidget* tree, const QString& name )
 {
-    for ( int g = 0; g < tree->topLevelItemCount(); ++g ) {
-        if ( tree->topLevelItem( g )->text( 0 ) == name ) {
-            return tree->topLevelItem( g );
+    for ( auto* group : groupItems( tree ) ) {
+        if ( group->text( 0 ) == name ) {
+            return group;
         }
     }
     return nullptr;
@@ -57,8 +73,7 @@ static QTreeWidgetItem* findGroup( QTreeWidget* tree, const QString& name )
 static int countChecked( QTreeWidget* tree )
 {
     int count = 0;
-    for ( int g = 0; g < tree->topLevelItemCount(); ++g ) {
-        const auto* group = tree->topLevelItem( g );
+    for ( const auto* group : groupItems( tree ) ) {
         for ( int c = 0; c < group->childCount(); ++c ) {
             if ( group->child( c )->checkState( 0 ) == Qt::Checked ) {
                 ++count;
@@ -728,6 +743,165 @@ SCENARIO( "Checks of a group that comes after them are checked when it comes, wi
             auto expected = QStringList{ errorKey, lateKey };
             expected.sort();
             REQUIRE( checked == expected );
+        }
+    }
+}
+
+SCENARIO( "The Filters tab groups its Filter Groups as the Edit dialog does",
+          "[filterspanel][sections]" )
+{
+    // #998: under My, Team and Plugin Filter Groups, in that order, with the
+    // titles of the dialog's GroupList.
+    using logsquirl::groupexchange::GroupKind;
+    FiltersPanelTestStateGuard stateGuard;
+    setupTestFilters();
+    auto& collection = PredefinedFiltersCollection::getSynced();
+    collection.setPluginFilterGroups( {} );
+    // The plugin groups go again, whatever the test ends with.
+    struct NoPluginGroupsAfter {
+        ~NoPluginGroupsAfter()
+        {
+            PredefinedFiltersCollection::getSynced().setPluginFilterGroups( {} );
+        }
+    } noPluginGroupsAfter;
+
+    const auto title = []( GroupList::Section section ) {
+        return GroupList::sectionTitle( GroupKind::Filter, section );
+    };
+    const auto sectionTitles = []( QTreeWidget* tree ) {
+        QStringList titles;
+        for ( int s = 0; s < tree->topLevelItemCount(); ++s ) {
+            if ( !tree->topLevelItem( s )->isHidden() ) {
+                titles.append( tree->topLevelItem( s )->text( 0 ) );
+            }
+        }
+        return titles;
+    };
+    const auto groupsOf = []( QTreeWidgetItem* section ) {
+        QStringList names;
+        for ( int g = 0; g < section->childCount(); ++g ) {
+            names.append( section->child( g )->text( 0 ) );
+        }
+        return names;
+    };
+
+    GIVEN( "no Team Folder and no plugin groups" )
+    {
+        FiltersPanel panel;
+        auto* tree = findTree( &panel );
+
+        THEN( "only My Filter Groups is shown, with the user's own groups" )
+        {
+            REQUIRE( sectionTitles( tree ) == QStringList{ title( GroupList::Section::Own ) } );
+            const auto own = groupsOf( tree->topLevelItem( 0 ) );
+            // The Default Filter Group may come first.
+            REQUIRE( own.mid( own.size() - 2 ) == QStringList{ "GroupA", "GroupB" } );
+        }
+    }
+
+    GIVEN( "own, Team and plugin groups" )
+    {
+        auto shipped = PredefinedFilterSet::createNewSet( "Crashes" );
+        shipped.setFilters( { { "Fatal", "FATAL", true } } );
+        auto other = PredefinedFilterSet::createNewSet( "Network" );
+        other.setFilters( { { "Timeout", "TIMEOUT", true } } );
+        collection.setPluginFilterGroups(
+            { { shipped, QStringLiteral( "Android" ) }, { other, QStringLiteral( "Net" ) } } );
+
+        auto alpha = PredefinedFilterSet::createNewSet( "Alpha" );
+        alpha.setFilters( { { "Shared", "SHARED", true } } );
+        auto beta = PredefinedFilterSet::createNewSet( "Beta" );
+        beta.setFilters( { { "Common", "COMMON", true } } );
+
+        FiltersPanel panel;
+        panel.setTeamGroups( { alpha, beta } );
+        auto* tree = findTree( &panel );
+
+        THEN( "three sections show, My, Team and Plugin, each with its groups in their order" )
+        {
+            REQUIRE( sectionTitles( tree )
+                     == QStringList{ title( GroupList::Section::Own ),
+                                     title( GroupList::Section::Team ),
+                                     title( GroupList::Section::Plugin ) } );
+            const auto own = groupsOf( tree->topLevelItem( 0 ) );
+            REQUIRE( own.mid( own.size() - 2 ) == QStringList{ "GroupA", "GroupB" } );
+            REQUIRE( groupsOf( tree->topLevelItem( 1 ) ) == QStringList{ "Alpha", "Beta" } );
+            REQUIRE( groupsOf( tree->topLevelItem( 2 ) )
+                     == QStringList{ pluginGroupShownName( "Crashes", "Android" ),
+                                     pluginGroupShownName( "Network", "Net" ) } );
+        }
+
+        THEN( "a Team group has no (Team) suffix but keeps its tool tip" )
+        {
+            auto* alphaItem = findGroup( tree, QStringLiteral( "Alpha" ) );
+            REQUIRE( alphaItem != nullptr );
+            REQUIRE( alphaItem->toolTip( 0 ).contains( "Team Folder" ) );
+            REQUIRE( findGroup( tree, QStringLiteral( "Alpha (Team)" ) ) == nullptr );
+        }
+
+        THEN( "no section has a check" )
+        {
+            for ( int s = 0; s < tree->topLevelItemCount(); ++s ) {
+                REQUIRE( tree->topLevelItem( s )->data( 0, Qt::CheckStateRole ).isNull() );
+            }
+        }
+
+        WHEN( "every group of the Team section is checked" )
+        {
+            QSignalSpy changed( &panel, &FiltersPanel::filtersChanged );
+            findGroup( tree, QStringLiteral( "Alpha" ) )->setCheckState( 0, Qt::Checked );
+            findGroup( tree, QStringLiteral( "Beta" ) )->setCheckState( 0, Qt::Checked );
+            QApplication::processEvents();
+
+            THEN( "the filters apply and the section still has no check" )
+            {
+                REQUIRE( changed.count() == 1 );
+                REQUIRE( changed.first().first().value<QList<PredefinedFilter>>().size() == 2 );
+                REQUIRE( tree->topLevelItem( 1 )->data( 0, Qt::CheckStateRole ).isNull() );
+            }
+        }
+
+        WHEN( "the search matches a filter of the Plugin section only" )
+        {
+            panel.findChild<QLineEdit*>()->setText( QStringLiteral( "fatal" ) );
+
+            THEN( "the other sections are hidden" )
+            {
+                REQUIRE( sectionTitles( tree )
+                         == QStringList{ title( GroupList::Section::Plugin ) } );
+            }
+        }
+
+        WHEN( "a section heading is double-clicked" )
+        {
+            QSignalSpy changed( &panel, &FiltersPanel::filtersChanged );
+            invokeDoubleClick( &panel, tree->topLevelItem( 1 ) );
+            QApplication::processEvents();
+
+            THEN( "no check changes and no Search starts" )
+            {
+                REQUIRE( changed.isEmpty() );
+                REQUIRE( countChecked( tree ) == 0 );
+            }
+        }
+
+        WHEN( "a group of the Plugin section is shown alone, then the checks restored" )
+        {
+            findGroup( tree, QStringLiteral( "Alpha" ) )->setCheckState( 0, Qt::Checked );
+            QApplication::processEvents();
+            auto* solo = panel.findChild<SoloSelection*>();
+            invokeDoubleClick( &panel,
+                               findGroup( tree, pluginGroupShownName( "Crashes", "Android" ) ) );
+
+            THEN( "only its filter is checked across all sections, and the restore brings "
+                  "back the Team's" )
+            {
+                REQUIRE( panel.checkedKeys().size() == 1 );
+                REQUIRE( panel.checkedKeys().first().endsWith( "/Fatal" ) );
+                solo->restore();
+                REQUIRE( panel.checkedKeys().size() == 1 );
+                REQUIRE( panel.checkedKeys().first().endsWith( "/Shared" ) );
+            }
         }
     }
 }
