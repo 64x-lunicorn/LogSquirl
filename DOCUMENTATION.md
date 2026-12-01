@@ -1578,6 +1578,19 @@ the same context menu, brings back the checks as they were before the last
 disabled when there is nothing to restore.
 Bringing another tab to the front forgets what could be restored.
 
+*Hide from sidebar*, in the context menu of a Filter Group, moves the whole
+group to a heading *Hidden (n)* at the bottom of the Filters tab, collapsed;
+the heading is there only while a group is hidden. *Show in sidebar*, in the
+context menu of a hidden group, puts it back in its usual place. Your own,
+Team and plugin groups can all be hidden. Hiding is a setting of yours on
+this computer: it changes neither the group nor its Team Folder file nor the
+plugin, and nobody else of the Team sees it; a hidden group that is gone is
+forgotten. A hidden group keeps its checks in every tab and runs no search;
+when one of its filters is checked in the tab in front, the *Hidden*
+heading is expanded. *Uncheck All* and the search box take in the hidden
+groups too, which the search lists under *Hidden*. The *Predefined Filters*
+dialog lists every group, hidden or not.
+
 The Filters Panel can be toggled using the filter icon in the toolbar.
 
 ### Scratchpad

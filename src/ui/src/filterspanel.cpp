@@ -21,6 +21,7 @@
 
 #include "containers.h"
 #include "grouplist.h"
+#include "hiddenfiltergroups.h"
 
 // The key of a filter's check: "groupId/filterName".
 static QString checkKey( const QString& groupId, const QString& filterName )
@@ -37,6 +38,8 @@ FiltersPanel::FiltersPanel( QWidget* parent )
     // (#928).
     connect( this, &SidebarTab::checksChanged, this, &FiltersPanel::emitCurrentSelection );
     connect( this, &SidebarTab::editRequested, this, &FiltersPanel::editFiltersRequested );
+    connect( this, &SidebarTab::hideGroupRequested, this, &FiltersPanel::hideGroup );
+    connect( this, &SidebarTab::showGroupRequested, this, &FiltersPanel::showGroup );
 
     refreshFilters();
 }
@@ -54,6 +57,8 @@ void FiltersPanel::refreshFilters()
     }
     allFilterSets_.append( teamFilterSets_ );
     rebuildFilterIndex();
+    // Another window may have hidden or shown a group since (#1000).
+    HiddenFilterGroups::getSynced();
     setSections( shownSections() );
 
     // The Search of the tab in front hears of its checked filters only when
@@ -121,16 +126,29 @@ QList<SidebarTab::Section> FiltersPanel::shownSections() const
                                     = GroupList::sectionTitle( GroupKind::Filter, section ) };
     };
 
+    // A hidden group goes to the Hidden section at the bottom, in the order
+    // of its usual place, and keeps its checks: they are in the tree, for
+    // Uncheck All and the search to find (#1000).
+    const auto& hiddenGroups = HiddenFilterGroups::get();
+    SidebarTab::Section hidden;
+    hidden.id = QStringLiteral( "hidden" );
+    hidden.hidden = true;
+    const auto place
+        = [ &hiddenGroups, &hidden ]( SidebarTab::Section& section, SidebarTab::Group group ) {
+              auto& in = hiddenGroups.isHidden( group.id ) ? hidden : section;
+              in.groups.append( std::move( group ) );
+          };
+
     auto own = titled( GroupList::Section::Own );
     for ( qsizetype index = 0; index < ownCount; ++index ) {
-        own.groups.append( shownGroup( allFilterSets_[ index ] ) );
+        place( own, shownGroup( allFilterSets_[ index ] ) );
     }
 
     auto team = titled( GroupList::Section::Team );
     for ( const auto& set : teamFilterSets_ ) {
         auto group = shownGroup( set );
         group.kind = Kind::Team;
-        team.groups.append( std::move( group ) );
+        place( team, std::move( group ) );
     }
 
     auto plugin = titled( GroupList::Section::Plugin );
@@ -138,10 +156,11 @@ QList<SidebarTab::Section> FiltersPanel::shownSections() const
         auto group = shownGroup( pluginGroup.group );
         group.kind = Kind::Plugin;
         group.pluginName = pluginGroup.pluginName;
-        plugin.groups.append( std::move( group ) );
+        place( plugin, std::move( group ) );
     }
 
-    return { std::move( own ), std::move( team ), std::move( plugin ) };
+    hidden.title = tr( "Hidden (%1)" ).arg( hidden.groups.size() );
+    return { std::move( own ), std::move( team ), std::move( plugin ), std::move( hidden ) };
 }
 
 SidebarTab::Group FiltersPanel::shownGroup( const PredefinedFilterSet& set ) const
@@ -158,6 +177,28 @@ SidebarTab::Group FiltersPanel::shownGroup( const PredefinedFilterSet& set ) con
                                 .checked = checkedFilterKeys_.contains( key ) } );
     }
     return group;
+}
+
+void FiltersPanel::hideGroup( const QString& groupId )
+{
+    HiddenFilterGroups::hide( groupId );
+    // The checks stay those of the tab in front: the Search is not told.
+    setSections( shownSections() );
+}
+
+void FiltersPanel::showGroup( const QString& groupId )
+{
+    HiddenFilterGroups::show( groupId );
+    setSections( shownSections() );
+}
+
+void FiltersPanel::dropHiddenGroupsGone()
+{
+    QSet<QString> ids;
+    for ( const auto& set : logsquirl::as_const( allFilterSets_ ) ) {
+        ids.insert( set.id() );
+    }
+    HiddenFilterGroups::keepOnly( ids );
 }
 
 void FiltersPanel::rebuildFilterIndex()

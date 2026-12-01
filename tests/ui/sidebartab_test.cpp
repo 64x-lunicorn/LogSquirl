@@ -23,6 +23,8 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <memory>
+
 #include <QAction>
 #include <QCoreApplication>
 #include <QLabel>
@@ -1023,4 +1025,154 @@ SCENARIO( "A sidebar tab's rows are as tall whenever its groups were set",
     };
 
     REQUIRE( rowHeights( true ) == rowHeights( false ) );
+}
+
+namespace {
+
+// The action of the context menu of item with this text, nullptr when there
+// is none.
+QAction* contextAction( SidebarTab& tab, QTreeWidgetItem* item, const QString& text,
+                        std::unique_ptr<QMenu>& menu )
+{
+    auto* solo = tab.findChild<SoloSelection*>();
+    REQUIRE( solo != nullptr );
+    menu = solo->contextMenu( item );
+    for ( auto* action : menu->actions() ) {
+        if ( action->text() == text ) {
+            return action;
+        }
+    }
+    return nullptr;
+}
+
+const QString HideFromSidebar = QStringLiteral( "Hide from sidebar" );
+const QString ShowInSidebar = QStringLiteral( "Show in sidebar" );
+
+} // namespace
+
+SCENARIO( "A sidebar tab asks to hide a group and to show a hidden one again",
+          "[ui][sidebartab][hidden]" )
+{
+    // #1000: the tab built on it decides which groups are hidden; the tab
+    // only asks, by the group's id.
+    SidebarTab tab( QStringLiteral( "Search..." ) );
+    auto sections = someSections();
+    sections[ 0 ].groups[ 0 ].id = QStringLiteral( "own-id" );
+    QSignalSpy hide( &tab, &SidebarTab::hideGroupRequested );
+    QSignalSpy show( &tab, &SidebarTab::showGroupRequested );
+
+    GIVEN( "no hidden section" )
+    {
+        tab.setSections( sections );
+        std::unique_ptr<QMenu> menu;
+
+        THEN( "a group offers Hide from sidebar, a filter and a section do not" )
+        {
+            REQUIRE( contextAction( tab, groupItem( tab, 0, 0 ), HideFromSidebar, menu )
+                     != nullptr );
+            REQUIRE( contextAction( tab, groupItem( tab, 0, 0 ), ShowInSidebar, menu ) == nullptr );
+            REQUIRE( contextAction( tab, groupItem( tab, 0, 0 )->child( 0 ), HideFromSidebar, menu )
+                     == nullptr );
+            REQUIRE( contextAction( tab, sectionItem( tab, 0 ), HideFromSidebar, menu )
+                     == nullptr );
+        }
+
+        WHEN( "Hide from sidebar of a group is triggered" )
+        {
+            contextAction( tab, groupItem( tab, 0, 0 ), HideFromSidebar, menu )->trigger();
+            contextAction( tab, groupItem( tab, 1, 0 ), HideFromSidebar, menu )->trigger();
+
+            THEN( "the tab is asked by the group's id, or its name without one, and no "
+                  "check changes" )
+            {
+                REQUIRE( hide.count() == 2 );
+                REQUIRE( hide.at( 0 ).at( 0 ).toString() == "own-id" );
+                REQUIRE( hide.at( 1 ).at( 0 ).toString() == "Shared" );
+                REQUIRE( show.isEmpty() );
+                REQUIRE( tab.checkedKeys() == QStringList{ "own/Error", "shared/Debug" } );
+            }
+        }
+    }
+
+    GIVEN( "a hidden section after the others, holding the plugin's group" )
+    {
+        auto hidden = Section{ .title = QStringLiteral( "Hidden (1)" ),
+                               .groups = { sections[ 2 ].groups[ 0 ] } };
+        hidden.id = QStringLiteral( "hidden" );
+        hidden.hidden = true;
+        sections[ 2 ].groups.clear();
+        sections.append( hidden );
+        tab.setSections( sections );
+        auto* hiddenSection = sectionItem( tab, 2 );
+        REQUIRE( hiddenSection->text( 0 ) == "Hidden (1)" );
+        std::unique_ptr<QMenu> menu;
+
+        THEN( "it is collapsed while none of its filters is checked" )
+        {
+            REQUIRE_FALSE( hiddenSection->isExpanded() );
+            REQUIRE( sectionItem( tab, 0 )->isExpanded() );
+        }
+
+        THEN( "its group offers Show in sidebar, not Hide from sidebar" )
+        {
+            REQUIRE( contextAction( tab, hiddenSection->child( 0 ), ShowInSidebar, menu )
+                     != nullptr );
+            REQUIRE( contextAction( tab, hiddenSection->child( 0 ), HideFromSidebar, menu )
+                     == nullptr );
+        }
+
+        WHEN( "Show in sidebar is triggered" )
+        {
+            contextAction( tab, hiddenSection->child( 0 ), ShowInSidebar, menu )->trigger();
+
+            THEN( "the tab is asked to show the group" )
+            {
+                REQUIRE( show.count() == 1 );
+                REQUIRE( show.at( 0 ).at( 0 ).toString() == "Crashes" );
+                REQUIRE( hide.isEmpty() );
+            }
+        }
+
+        WHEN( "Own, with its checked filter, is hidden too" )
+        {
+            sections[ 3 ].groups.prepend( sections[ 0 ].groups.takeFirst() );
+            sections[ 3 ].title = QStringLiteral( "Hidden (2)" );
+            tab.setSections( sections );
+            hiddenSection = sectionItem( tab, 2 );
+
+            THEN( "the hidden section and Own in it are expanded: no check is out of sight" )
+            {
+                REQUIRE( hiddenSection->text( 0 ) == "Hidden (2)" );
+                REQUIRE( hiddenSection->isExpanded() );
+                REQUIRE( hiddenSection->child( 0 )->isExpanded() );
+                REQUIRE_FALSE( hiddenSection->child( 1 )->isExpanded() );
+            }
+        }
+    }
+}
+
+SCENARIO( "A sidebar tab expands a hidden section shown first with a checked filter",
+          "[ui][sidebartab][hidden][expansion]" )
+{
+    SidebarTab tab( QStringLiteral( "Search..." ) );
+    auto sections = someSections();
+    auto hidden = Section{ .title = QStringLiteral( "Hidden (1)" ),
+                           .groups = { sections[ 0 ].groups.takeFirst() } };
+    hidden.id = QStringLiteral( "hidden" );
+    hidden.hidden = true;
+    sections.append( hidden );
+    tab.setSections( sections );
+
+    THEN( "it is expanded, as its group with the checked filter" )
+    {
+        REQUIRE( sectionItem( tab, 3 )->text( 0 ) == "Hidden (1)" );
+        REQUIRE( sectionItem( tab, 3 )->isExpanded() );
+        REQUIRE( groupItem( tab, 3, 0 )->isExpanded() );
+    }
+
+    THEN( "the Expansion knows it by its id, not by its title with the count" )
+    {
+        REQUIRE( tab.expansion().contains( QStringLiteral( "hidden" ) ) );
+        REQUIRE_FALSE( tab.expansion().contains( QStringLiteral( "Hidden (1)" ) ) );
+    }
 }

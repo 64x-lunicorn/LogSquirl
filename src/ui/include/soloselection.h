@@ -61,6 +61,9 @@ public:
     using UnitKey = std::function<QString( const QTreeWidgetItem* )>;
     // Whether an item is a heading over groups; none is when not given.
     using IsHeading = std::function<bool( const QTreeWidgetItem* )>;
+    // Adds what else the context menu of an item offers, after the actions of
+    // its own; `item` is nullptr off the items.
+    using MenuExtension = std::function<void( QMenu& menu, QTreeWidgetItem* item )>;
 
     SoloSelection( QTreeWidget* tree, UnitKey unitKey, IsHeading isHeading = {} );
 
@@ -89,8 +92,13 @@ public:
 
     // The context menu for `item`, which is nullptr off the items: "Show only
     // this" for an item, disabled for a heading, and "Restore previous
-    // selection", enabled while canRestore().
+    // selection", enabled while canRestore(); then what the MenuExtension
+    // adds.
     std::unique_ptr<QMenu> contextMenu( QTreeWidgetItem* item );
+
+    // What the context menu offers after its own actions, such as the
+    // Filters tab's "Hide from sidebar" (#1000).
+    void setMenuExtension( MenuExtension extension );
 
     // The tool tip line that names the double-click.
     static QString doubleClickHint();
@@ -114,6 +122,7 @@ private:
     QTreeWidget* tree_;
     UnitKey unitKey_;
     IsHeading isHeading_;
+    MenuExtension menuExtension_;
     // Unit key to whether it was checked, before the last showOnly() or
     // uncheckAll().
     QHash<QString, bool> checksBefore_;

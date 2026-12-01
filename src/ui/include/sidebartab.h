@@ -28,6 +28,7 @@
 
 class QLabel;
 class QLineEdit;
+class QMenu;
 class QPushButton;
 class QShowEvent;
 class QTimer;
@@ -63,6 +64,14 @@ class SoloSelection;
 // of a collapsed group expands it; unchecking collapses nothing. While the
 // search has text, every group and section it shows is expanded; clearing it
 // brings back the Expansion from before.
+//
+// A group's context menu offers "Hide from sidebar", and that of a group in
+// the hidden section "Show in sidebar" instead: the tab built on this one is
+// asked (hideGroupRequested(), showGroupRequested()) and decides which
+// groups it hands over in the hidden section (#1000). The hidden section
+// starts collapsed, unless one of its groups has a checked entry; a group
+// with a checked entry that comes into a collapsed section expands it, so no
+// check is out of sight.
 class SidebarTab : public QWidget {
     Q_OBJECT
 
@@ -104,12 +113,19 @@ public:
     struct Section {
         QString title{};
         QList<Group> groups{};
+        // What the Expansion knows the section by; the title when empty.
+        QString id{};
+        // The section of the groups hidden from the sidebar (#1000): it
+        // starts collapsed unless one of its groups has a checked entry, and
+        // its groups offer "Show in sidebar" instead of "Hide from sidebar".
+        bool hidden = false;
     };
 
     // Which groups and sections are expanded, by their place in the tree
     // (#999): kept while the app runs, never written. A group or section it
     // does not know follows the rule: a group is expanded when one of its
-    // entries is checked, a section always.
+    // entries is checked, a section always, the hidden section when one of
+    // its groups is (#1000).
     using Expansion = QHash<QString, bool>;
 
     explicit SidebarTab( const QString& searchPlaceholder, QWidget* parent = nullptr );
@@ -158,6 +174,13 @@ Q_SIGNALS:
     // section new to it came with setSections(). Not for setExpansion().
     void expansionChanged();
 
+    // "Hide from sidebar" of a group outside the hidden section was chosen:
+    // the group's id, or its name when it has none (#1000).
+    void hideGroupRequested( const QString& groupId );
+
+    // "Show in sidebar" of a group in the hidden section was chosen.
+    void showGroupRequested( const QString& groupId );
+
 protected:
     void showEvent( QShowEvent* event ) override;
 
@@ -190,6 +213,9 @@ private:
     // The user expanded or collapsed the item: outside a search, the
     // Expansion keeps it.
     void rememberExpanded( QTreeWidgetItem* item, bool expanded );
+    // Adds "Hide from sidebar" or "Show in sidebar" to the context menu of a
+    // group.
+    void addHideAction( QMenu& menu, const QTreeWidgetItem* item );
     // Uncheck All is enabled while something is checked.
     void updateUncheckAllEnabled();
     QStringList keysWithCheck( bool checked ) const;

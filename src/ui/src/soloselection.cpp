@@ -149,7 +149,15 @@ std::unique_ptr<QMenu> SoloSelection::contextMenu( QTreeWidgetItem* item )
     auto* restoreAction = menu->addAction( tr( "Restore previous selection" ) );
     restoreAction->setEnabled( canRestore() );
     connect( restoreAction, &QAction::triggered, this, &SoloSelection::restore );
+    if ( menuExtension_ ) {
+        menuExtension_( *menu, item );
+    }
     return menu;
+}
+
+void SoloSelection::setMenuExtension( MenuExtension extension )
+{
+    menuExtension_ = std::move( extension );
 }
 
 void SoloSelection::showContextMenu( const QPoint& position )
