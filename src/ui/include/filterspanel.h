@@ -95,6 +95,12 @@ Q_SIGNALS:
     // Emitted when the user clicks the "Edit Filters" button.
     void editFiltersRequested();
 
+protected:
+    // Uncheck All unchecks the checks of filters the panel has not too, and
+    // Restore previous selection brings them back (#1001).
+    void uncheckAllKept() override;
+    void restoreKept() override;
+
 private:
     // The groups of allFilterSets_ in the sections the SidebarTab shows, with
     // the checks of the tab in front.
@@ -116,6 +122,9 @@ private:
     QList<PluginGroup<PredefinedFilterSet>> pluginFilterGroups_;
     // See keptChecks(): they are checked once their filter comes (#985).
     QSet<QString> checkedFilterKeys_;
+    // The checks of filters the panel has not that Uncheck All unchecked,
+    // for Restore previous selection.
+    QSet<QString> uncheckedKeptKeys_;
 
     // Fast lookup: checkKey(groupId, filterName) → PredefinedFilter.
     QHash<QString, PredefinedFilter> filterIndex_;

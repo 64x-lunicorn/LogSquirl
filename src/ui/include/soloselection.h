@@ -110,6 +110,11 @@ Q_SIGNALS:
     // showOnly() or restore() changed the checks of the tree.
     void checksChanged();
 
+    // restore() is about to bring back the checks from before uncheckAll(),
+    // for the panel to bring back those it keeps outside the tree too
+    // (#1001). Before the checks of the tree change and checksChanged().
+    void uncheckAllUndone();
+
 private:
     // Calls `visit` with every unit of the tree and its key, at any depth.
     void forEachUnit( const std::function<void( QTreeWidgetItem*, const QString& )>& visit ) const;
@@ -127,4 +132,6 @@ private:
     // uncheckAll().
     QHash<QString, bool> checksBefore_;
     bool canRestore_ = false;
+    // Whether checksBefore_ are from before uncheckAll().
+    bool restoresUncheckAll_ = false;
 };

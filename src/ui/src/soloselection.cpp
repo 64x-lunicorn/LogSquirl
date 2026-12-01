@@ -72,6 +72,7 @@ void SoloSelection::showOnly( QTreeWidgetItem* item )
     if ( item == nullptr || isHeading( item ) ) {
         return;
     }
+    restoresUncheckAll_ = false;
     // A unit of the item: the item itself, or one of its group's.
     checkOnly( [ item ]( const QTreeWidgetItem* unit ) {
         return unit == item || unit->parent() == item;
@@ -80,6 +81,7 @@ void SoloSelection::showOnly( QTreeWidgetItem* item )
 
 void SoloSelection::uncheckAll()
 {
+    restoresUncheckAll_ = true;
     checkOnly( []( const QTreeWidgetItem* ) { return false; } );
 }
 
@@ -103,6 +105,7 @@ void SoloSelection::forget()
 {
     checksBefore_.clear();
     canRestore_ = false;
+    restoresUncheckAll_ = false;
 }
 
 bool SoloSelection::canRestore() const
@@ -114,6 +117,9 @@ void SoloSelection::restore()
 {
     if ( !canRestore_ ) {
         return;
+    }
+    if ( std::exchange( restoresUncheckAll_, false ) ) {
+        Q_EMIT uncheckAllUndone();
     }
     {
         const QSignalBlocker blocker( tree_ );

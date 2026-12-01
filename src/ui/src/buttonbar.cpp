@@ -28,7 +28,10 @@
 
 namespace {
 
-// Around the bar buttons: room for a hover fill to show inside the bar.
+// Fixed sizes of the bar, not layout spacing, so not on the Spacing scale
+// (ADR 0030).
+// Above and below the bar buttons: room for a hover fill to show inside the
+// bar.
 constexpr int VerticalMargin = 2;
 
 // The height of a separator, a little shorter than a bar button.

@@ -1176,3 +1176,47 @@ SCENARIO( "A sidebar tab expands a hidden section shown first with a checked fil
         REQUIRE_FALSE( tab.expansion().contains( QStringLiteral( "Hidden (1)" ) ) );
     }
 }
+
+// A section heading the user collapsed stays so: a check expands its group,
+// never its section, but for the hidden section (#999, #1000).
+SCENARIO( "A sidebar tab keeps a section collapsed by hand when a check comes into it",
+          "[ui][sidebartab][expansion]" )
+{
+    SidebarTab tab( QStringLiteral( "Search..." ) );
+    tab.setSections( someSections() );
+    QCoreApplication::processEvents();
+    sectionItem( tab, 0 )->setExpanded( false );
+    REQUIRE_FALSE( sectionItem( tab, 0 )->isExpanded() );
+
+    WHEN( "Uncheck All is clicked and Restore previous selection chosen" )
+    {
+        button( tab, QStringLiteral( "Uncheck All" ) )->click();
+        tab.findChild<SoloSelection*>()->restore();
+        QCoreApplication::processEvents();
+
+        THEN( "Mine stays collapsed, and its group with the checked entry is expanded" )
+        {
+            REQUIRE( tab.checkedKeys().contains( QStringLiteral( "own/Error" ) ) );
+            REQUIRE_FALSE( sectionItem( tab, 0 )->isExpanded() );
+            REQUIRE( tab.expansion().value( QStringLiteral( "Mine" ) ) == false );
+            REQUIRE( groupItem( tab, 0, 0 )->isExpanded() );
+        }
+    }
+
+    WHEN( "a refresh brings a new group with a checked entry into Mine" )
+    {
+        auto sections = someSections();
+        Group fresh{ .name = QStringLiteral( "Fresh" ) };
+        fresh.entries = { { .key = QStringLiteral( "fresh/A" ),
+                            .pattern = QStringLiteral( "A" ),
+                            .checked = true } };
+        sections[ 0 ].groups.append( fresh );
+        tab.setSections( sections );
+
+        THEN( "Mine stays collapsed" )
+        {
+            REQUIRE_FALSE( sectionItem( tab, 0 )->isExpanded() );
+            REQUIRE( tab.expansion().value( QStringLiteral( "Mine" ) ) == false );
+        }
+    }
+}

@@ -29,6 +29,14 @@ static QString checkKey( const QString& groupId, const QString& filterName )
     return groupId + QStringLiteral( "/" ) + filterName;
 }
 
+// What the HiddenFilterGroups setting and the tab know a Filter Group by: its
+// id, or its name when it has none, as one read from a hand-edited settings
+// file may (#1000).
+static QString groupKey( const PredefinedFilterSet& set )
+{
+    return set.id().isEmpty() ? set.name() : set.id();
+}
+
 FiltersPanel::FiltersPanel( QWidget* parent )
     : SidebarTab( tr( "Search filters..." ), parent )
 {
@@ -96,6 +104,7 @@ void FiltersPanel::showChecks( const QStringList& keys, const Expansion& expansi
     setSections( shownSections() );
     // What Restore previous selection brought back was of the tab shown before.
     forgetPreviousSelection();
+    uncheckedKeptKeys_.clear();
 }
 
 QStringList FiltersPanel::keptChecks() const
@@ -103,6 +112,26 @@ QStringList FiltersPanel::keptChecks() const
     QStringList keys( checkedFilterKeys_.cbegin(), checkedFilterKeys_.cend() );
     keys.sort();
     return keys;
+}
+
+void FiltersPanel::uncheckAllKept()
+{
+    uncheckedKeptKeys_.clear();
+    for ( auto it = checkedFilterKeys_.begin(); it != checkedFilterKeys_.end(); ) {
+        if ( filterIndex_.contains( *it ) ) {
+            ++it;
+        }
+        else {
+            uncheckedKeptKeys_.insert( *it );
+            it = checkedFilterKeys_.erase( it );
+        }
+    }
+}
+
+void FiltersPanel::restoreKept()
+{
+    checkedFilterKeys_.unite( uncheckedKeptKeys_ );
+    uncheckedKeptKeys_.clear();
 }
 
 void FiltersPanel::setTeamGroups( const QList<PredefinedFilterSet>& groups )
@@ -167,7 +196,7 @@ SidebarTab::Group FiltersPanel::shownGroup( const PredefinedFilterSet& set ) con
 {
     SidebarTab::Group group;
     group.name = set.name();
-    group.id = set.id();
+    group.id = groupKey( set );
     // A Filter Group without filters is no check of its own: no key.
     for ( const auto& filter : set.filters() ) {
         const auto key = checkKey( set.id(), filter.name );
@@ -196,7 +225,7 @@ void FiltersPanel::dropHiddenGroupsGone()
 {
     QSet<QString> ids;
     for ( const auto& set : logsquirl::as_const( allFilterSets_ ) ) {
-        ids.insert( set.id() );
+        ids.insert( groupKey( set ) );
     }
     HiddenFilterGroups::keepOnly( ids );
 }

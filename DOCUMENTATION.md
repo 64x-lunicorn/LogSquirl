@@ -1563,7 +1563,8 @@ hides keep their checks and come back checked when the search is cleared.
 While searching, every group listed is expanded; clearing the search brings
 back what was expanded before.
 *Uncheck All*, below the list, unchecks every filter checked in the tab in
-front: those the search hides and those in collapsed groups too. It runs one
+front: those the search hides, those in collapsed groups, and those of
+plugin and Team groups that have not loaded yet. It runs one
 search of the tab in front, with no filters, and changes no other tab; it is
 disabled while nothing is checked, and on the Dashboard. To check every
 filter of a group, use the group's own check. *Edit...*, at the right, opens

@@ -786,6 +786,66 @@ SCENARIO( "Checks of a group that comes after them are checked when it comes, wi
     }
 }
 
+// Uncheck All unchecks every check of the tab in front, those of a group that
+// has not come yet too; Restore previous selection brings them back (#1001).
+SCENARIO( "Uncheck All unchecks the checks of a group that comes after them",
+          "[filterspanel][refresh][session][uncheckall]" )
+{
+    FiltersPanelTestStateGuard stateGuard;
+    setupTestFilters();
+
+    auto lateGroup = PredefinedFilterSet::createNewSet( "Late" );
+    lateGroup.setFilters( { { "Late", "LATE", false } } );
+    const auto lateKey = lateGroup.id() + QStringLiteral( "/Late" );
+
+    FiltersPanel panel;
+    const auto sets = PredefinedFiltersCollection::getSynced().filterSets();
+    const auto errorKey = sets[ groupIndex( sets, "GroupA" ) ].id() + QStringLiteral( "/Error" );
+    auto both = QStringList{ errorKey, lateKey };
+    both.sort();
+    panel.showChecks( both );
+    QCoreApplication::processEvents();
+    REQUIRE( panel.keptChecks() == both );
+
+    WHEN( "Uncheck All is clicked" )
+    {
+        uncheckAllButton( panel )->click();
+        QCoreApplication::processEvents();
+
+        THEN( "the tab keeps no check" )
+        {
+            REQUIRE( panel.keptChecks().isEmpty() );
+        }
+
+        AND_WHEN( "the group comes" )
+        {
+            panel.setTeamGroups( { lateGroup } );
+            QCoreApplication::processEvents();
+
+            THEN( "its filter is not checked" )
+            {
+                REQUIRE( panel.checkedKeys().isEmpty() );
+            }
+        }
+
+        AND_WHEN( "Restore previous selection is chosen and then the group comes" )
+        {
+            panel.findChild<SoloSelection*>()->restore();
+            QCoreApplication::processEvents();
+            REQUIRE( panel.keptChecks() == both );
+            panel.setTeamGroups( { lateGroup } );
+            QCoreApplication::processEvents();
+
+            THEN( "both are checked" )
+            {
+                auto checked = panel.checkedKeys();
+                checked.sort();
+                REQUIRE( checked == both );
+            }
+        }
+    }
+}
+
 SCENARIO( "The Filters tab groups its Filter Groups as the Edit dialog does",
           "[filterspanel][sections]" )
 {
@@ -1275,6 +1335,52 @@ SCENARIO( "A hidden Filter Group that is gone is dropped from the setting silent
         {
             REQUIRE( HiddenFilterGroups::getSynced().ids().isEmpty() );
             REQUIRE_FALSE( shownSectionTitles( findTree( &panel ) ).last().startsWith( "Hidden" ) );
+        }
+    }
+}
+
+// A Filter Group read from settings without an id, as by a hand-edited
+// file, is hidden and kept by its name (#1000).
+SCENARIO( "A Filter Group without an id is hidden by its name and stays hidden",
+          "[filterspanel][hidden]" )
+{
+    FiltersPanelTestStateGuard stateGuard;
+    const NoHiddenFilterGroups noHidden;
+    setupTestFilters();
+    {
+        auto& collection = PredefinedFiltersCollection::getSynced();
+        auto sets = collection.filterSets();
+        auto nameless = PredefinedFilterSet::createNewSet( "NoId" ).withId( QString{} );
+        nameless.setFilters( { { "Fatal", "FATAL", true } } );
+        sets.append( nameless );
+        collection.setFilterSets( sets );
+        collection.save();
+    }
+
+    FiltersPanel panel;
+    auto* tree = findTree( &panel );
+
+    WHEN( "Hide from sidebar of it is triggered" )
+    {
+        triggerMenuAction( panel, findGroup( tree, "NoId" ), HideFromSidebar );
+        tree = findTree( &panel );
+
+        THEN( "it is listed in the Hidden section" )
+        {
+            REQUIRE( shownSectionTitles( tree ).last() == "Hidden (1)" );
+            REQUIRE( groupNamesOf( tree->topLevelItem( 1 ) ) == QStringList{ "NoId" } );
+        }
+
+        AND_WHEN( "the window says every Filter Group is known" )
+        {
+            panel.dropHiddenGroupsGone();
+            panel.refreshFilters();
+
+            THEN( "it stays hidden" )
+            {
+                REQUIRE( HiddenFilterGroups::getSynced().ids() == QStringList{ "NoId" } );
+                REQUIRE( shownSectionTitles( findTree( &panel ) ).last() == "Hidden (1)" );
+            }
         }
     }
 }

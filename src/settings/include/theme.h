@@ -242,6 +242,13 @@ public:
     // token.
     QString value( StyleToken token ) const;
 
+    // A control controlHeight high inside a border borderWidth wide: the
+    // stylesheet template's @ControlContentHeight@, as a min-height counts
+    // inside the border and a stylesheet cannot calculate. Not a Token: it
+    // follows from ControlHeight and BorderWidth. A controlHeight that is
+    // no length in px counts as 26px, and the result is never negative.
+    static QString controlContentHeight( const QString& controlHeight, const QString& borderWidth );
+
     // The colors this Theme gives the Color Labels, in slot order. Unlike a
     // Token, these color Log Lines: a Color Label follows the Theme unless
     // the user chose its colors (ADR-0006).
@@ -324,11 +331,6 @@ private:
     void setColors( std::initializer_list<std::pair<ColorToken, const char*>> colors );
     void setValues( std::initializer_list<std::pair<StyleToken, const char*>> values );
     void applyOverrides( const std::map<QString, QString>& overrides );
-
-    // ControlHeight inside the border: the stylesheet template's
-    // @ControlContentHeight@, as a min-height counts inside the border and a
-    // stylesheet cannot calculate. Not a Token: it follows from two.
-    QString controlContentHeight() const;
 
     QString name_;
     bool isDark_ = false;

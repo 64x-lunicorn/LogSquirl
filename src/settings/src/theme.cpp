@@ -34,6 +34,7 @@
 #include <QTextStream>
 
 #include <algorithm>
+#include <optional>
 #include <vector>
 
 // The stylesheet template is compiled into this static library. Nothing else
@@ -1226,7 +1227,8 @@ QString Theme::styleSheet() const
     const auto& text = styleSheetTemplate();
     const auto tokenValue = [ this ]( const QString& name ) -> std::optional<QString> {
         if ( name == QLatin1String( "ControlContentHeight" ) ) {
-            return controlContentHeight();
+            return controlContentHeight( value( StyleToken::ControlHeight ),
+                                         value( StyleToken::BorderWidth ) );
         }
         const auto& colorNames = colorTokenNames();
         if ( const auto it = std::find( colorNames.begin(), colorNames.end(), name );
@@ -1261,15 +1263,21 @@ QString Theme::styleSheet() const
     return result;
 }
 
-QString Theme::controlContentHeight() const
+QString Theme::controlContentHeight( const QString& controlHeight, const QString& borderWidth )
 {
-    const auto pixels = []( QString length ) {
-        length.remove( QStringLiteral( "px" ) );
-        return length.toInt();
+    // A length in px, such as "26px"; nullopt for any other.
+    const auto pixels = []( const QString& length ) -> std::optional<int> {
+        if ( !length.endsWith( QStringLiteral( "px" ) ) ) {
+            return std::nullopt;
+        }
+        bool ok = false;
+        const auto value = length.chopped( 2 ).trimmed().toInt( &ok );
+        return ok && value >= 0 ? std::optional{ value } : std::nullopt;
     };
-    const auto height = pixels( value( StyleToken::ControlHeight ) )
-                        - 2 * pixels( value( StyleToken::BorderWidth ) );
-    return QStringLiteral( "%1px" ).arg( height );
+    constexpr int DefaultControlHeight = 26;
+    const auto height = pixels( controlHeight ).value_or( DefaultControlHeight );
+    const auto border = pixels( borderWidth ).value_or( 0 );
+    return QStringLiteral( "%1px" ).arg( std::max( 0, height - 2 * border ) );
 }
 
 QString Theme::userThemesDirectory()

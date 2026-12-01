@@ -826,6 +826,35 @@ SCENARIO( "Buttons and inputs are one height in every Theme", "[theme]" )
     }
 }
 
+SCENARIO( "A control's content height falls back to 26px without a ControlHeight in px", "[theme]" )
+{
+    GIVEN( "a ControlHeight in px" )
+    {
+        THEN( "the content height is it inside the border" )
+        {
+            REQUIRE(
+                Theme::controlContentHeight( QStringLiteral( "26px" ), QStringLiteral( "1px" ) )
+                == QStringLiteral( "24px" ) );
+            REQUIRE(
+                Theme::controlContentHeight( QStringLiteral( "30px" ), QStringLiteral( "2px" ) )
+                == QStringLiteral( "26px" ) );
+        }
+    }
+
+    GIVEN( "no ControlHeight, or one not in px" )
+    {
+        THEN( "the content height is that of a 26px control, never negative" )
+        {
+            for ( const auto& height : { QString{}, QStringLiteral( "auto" ),
+                                         QStringLiteral( "2em" ), QStringLiteral( "-4px" ) } ) {
+                INFO( height.toStdString() );
+                REQUIRE( Theme::controlContentHeight( height, QStringLiteral( "1px" ) )
+                         == QStringLiteral( "24px" ) );
+            }
+        }
+    }
+}
+
 SCENARIO( "A disabled button keeps the frame of an enabled one but in High Contrast", "[theme]" )
 {
     GIVEN( "every Theme but High Contrast" )

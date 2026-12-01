@@ -70,8 +70,9 @@ class SoloSelection;
 // asked (hideGroupRequested(), showGroupRequested()) and decides which
 // groups it hands over in the hidden section (#1000). The hidden section
 // starts collapsed, unless one of its groups has a checked entry; a group
-// with a checked entry that comes into a collapsed section expands it, so no
-// check is out of sight.
+// with a checked entry that comes into it while collapsed, or a check of one
+// of its groups, expands it, so no check is out of sight. Another section
+// expands for nothing but the user (#999).
 class SidebarTab : public QWidget {
     Q_OBJECT
 
@@ -187,6 +188,15 @@ protected:
     // Forgets what "Restore previous selection" would bring back: the checks
     // shown are of something else now (#984).
     void forgetPreviousSelection();
+
+    // Uncheck All is about to uncheck every check of the tree: a tab built on
+    // this one unchecks those it keeps outside it too, and remembers them
+    // (#1001). Before checksChanged().
+    virtual void uncheckAllKept() {}
+    // "Restore previous selection" undoes Uncheck All: a tab built on this
+    // one brings back what uncheckAllKept() unchecked. Before
+    // checksChanged().
+    virtual void restoreKept() {}
 
 private Q_SLOTS:
     void onItemChanged( QTreeWidgetItem* item, int column );

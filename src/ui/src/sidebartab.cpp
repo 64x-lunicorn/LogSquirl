@@ -108,12 +108,7 @@ bool expandedByRule( const QTreeWidgetItem* item )
     if ( isSection( item ) ) {
         return true;
     }
-    for ( int e = 0; e < item->childCount(); ++e ) {
-        if ( item->child( e )->checkState( 0 ) == Qt::Checked ) {
-            return true;
-        }
-    }
-    return false;
+    return hasCheckedEntry( item );
 }
 
 } // namespace
@@ -143,6 +138,7 @@ SidebarTab::SidebarTab( const QString& searchPlaceholder, QWidget* parent )
         },
         isSection );
     connect( solo_, &SoloSelection::checksChanged, this, &SidebarTab::tellChecksChanged );
+    connect( solo_, &SoloSelection::uncheckAllUndone, this, [ this ] { restoreKept(); } );
     solo_->setMenuExtension(
         [ this ]( QMenu& menu, QTreeWidgetItem* item ) { addHideAction( menu, item ); } );
 
@@ -304,10 +300,11 @@ bool SidebarTab::learnNewItems()
             const auto* groupItem = sectionItem->child( g );
             const auto isNew = !expansion_.contains( expansionKey( groupItem ) );
             learn( groupItem );
-            // A group new with a checked entry, such as one just hidden
-            // (#1000), expands its collapsed section: no check is out of
-            // sight.
-            if ( isNew && expansion_.value( expansionKey( groupItem ) )
+            // A group new with a checked entry, such as one just hidden,
+            // expands the collapsed hidden section: no check is out of sight
+            // (#1000). Another section the user collapsed stays so (#999).
+            if ( isNew && isHiddenSection( sectionItem )
+                 && expansion_.value( expansionKey( groupItem ) )
                  && !expansion_.value( expansionKey( sectionItem ) ) ) {
                 expansion_.insert( expansionKey( sectionItem ), true );
             }
@@ -370,9 +367,13 @@ bool SidebarTab::expandNewlyChecked()
                  || checkedSeen_.contains( entryItem->data( 0, KeyRole ).toString() ) ) {
                 continue;
             }
-            // Its section too, such as the hidden section after a restore
-            // (#1000).
-            for ( auto* item : { groupItem->parent(), groupItem } ) {
+            // The hidden section too, such as after a restore (#1000); another
+            // section the user collapsed stays so (#999).
+            QList<QTreeWidgetItem*> toExpand{ groupItem };
+            if ( isHiddenSection( groupItem->parent() ) ) {
+                toExpand.prepend( groupItem->parent() );
+            }
+            for ( auto* item : toExpand ) {
                 if ( !expansion_.value( expansionKey( item ) ) ) {
                     expansion_.insert( expansionKey( item ), true );
                     expanded = true;
@@ -490,7 +491,9 @@ void SidebarTab::uncheckAll()
 {
     // Every check of the tree, whatever the search shows and whether its
     // group is collapsed or not, and remembered for "Restore previous
-    // selection" (#1001). SoloSelection tells checksChanged() once.
+    // selection" (#1001), and those the tab built on this one keeps outside
+    // the tree. SoloSelection tells checksChanged() once.
+    uncheckAllKept();
     solo_->uncheckAll();
 }
 
