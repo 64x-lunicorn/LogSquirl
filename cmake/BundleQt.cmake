@@ -1,0 +1,84 @@
+# The deb and the rpm bring the build's Qt along (#1034), so they install
+# whatever Qt the distribution has, as the AppImage, the Windows installer and
+# the macOS app do. Before, they declared the distribution's Qt with the build's
+# version as the minimum (#226), which Ubuntu 24.04 (Qt 6.4) never met and
+# Fedora 44 stopped meeting with Qt 6.12.
+#
+# The layout below CMAKE_INSTALL_PREFIX (/usr in the packages):
+#
+#   lib/logsquirl/logsquirl, logsquirl_grep, logsquirl_crashpad_handler
+#   lib/logsquirl/qt.conf        Qt's plugins are in qtplugins/
+#   lib/logsquirl/lib/           the Qt libraries and the ICU they were built with
+#   lib/logsquirl/qtplugins/     Qt's plugins; LogSquirl's own plugins/ stays apart
+#   bin/logsquirl, bin/logsquirl_grep   symlinks into lib/logsquirl
+#
+# The executables find the libraries through their RUNPATH $ORIGIN/lib, and
+# the application its platform plugin through qt.conf beside its real path,
+# which Qt reads from /proc/self/exe. No qt.conf goes into /usr/bin, where every
+# Qt application of the system would read it.
+
+include_guard(GLOBAL)
+
+function(logsquirl_bundle_qt app)
+  set(_appdir "${LOGSQUIRL_INSTALL_APPDIR}")
+  set(_executables ${app} ${ARGN})
+
+  set_target_properties(${_executables} PROPERTIES INSTALL_RPATH "$ORIGIN/lib")
+
+  set(_additional "")
+  foreach(_exe IN LISTS ARGN)
+    string(APPEND _additional " \"${_appdir}/$<TARGET_FILE_NAME:${_exe}>\"")
+  endforeach()
+
+  # Of the platform plugins only xcb (and wayland, should the Qt have it) is
+  # kept: LogSquirl needs no other, and the VNC one had an authentication
+  # bypass (CVE-2026-79680, #514). The input device plugins and the EGL device
+  # integrations serve only the platforms removed, and the GTK platform theme
+  # would make the packages depend on GTK.
+  qt_generate_deploy_script(
+    TARGET ${app}
+    OUTPUT_SCRIPT _deploy_script
+    CONTENT
+      "
+qt_deploy_runtime_dependencies(
+  EXECUTABLE \"${_appdir}/$<TARGET_FILE_NAME:${app}>\"
+  ADDITIONAL_EXECUTABLES${_additional}
+  BIN_DIR \"${_appdir}\"
+  LIB_DIR \"${_appdir}/lib\"
+  PLUGINS_DIR \"${_appdir}/qtplugins\"
+  GENERATE_QT_CONF
+  NO_TRANSLATIONS
+  NO_COMPILER_RUNTIME
+)
+set(_plugins \"\${QT_DEPLOY_PREFIX}/${_appdir}/qtplugins\")
+file(GLOB _platforms \"\${_plugins}/platforms/*\")
+foreach(_plugin IN LISTS _platforms)
+  get_filename_component(_name \"\${_plugin}\" NAME)
+  if(NOT _name STREQUAL \"libqxcb.so\" AND NOT _name MATCHES \"^libqwayland\")
+    file(REMOVE \"\${_plugin}\")
+  endif()
+endforeach()
+file(REMOVE_RECURSE \"\${_plugins}/generic\" \"\${_plugins}/egldeviceintegrations\")
+file(REMOVE \"\${_plugins}/platformthemes/libqgtk3.so\")
+if(NOT EXISTS \"\${_plugins}/platforms/libqxcb.so\")
+  message(FATAL_ERROR \"The Qt deployment brought no xcb platform plugin to \${_plugins}/platforms (#1034)\")
+endif()
+if(NOT EXISTS \"\${QT_DEPLOY_PREFIX}/${_appdir}/qt.conf\")
+  message(FATAL_ERROR \"The Qt deployment wrote no qt.conf to \${QT_DEPLOY_PREFIX}/${_appdir} (#1034)\")
+endif()
+"
+  )
+  install(SCRIPT "${_deploy_script}")
+
+  # The commands on the PATH are symlinks to the executables.
+  file(RELATIVE_PATH _target "/${CMAKE_INSTALL_BINDIR}" "/${_appdir}")
+  foreach(_exe IN LISTS _executables)
+    install(
+      CODE "
+set(_bindir \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_BINDIR}\")
+file(MAKE_DIRECTORY \"\${_bindir}\")
+file(CREATE_LINK \"${_target}/$<TARGET_FILE_NAME:${_exe}>\" \"\${_bindir}/$<TARGET_FILE_NAME:${_exe}>\" SYMBOLIC)
+"
+    )
+  endforeach()
+endfunction()

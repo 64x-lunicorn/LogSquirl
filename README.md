@@ -62,8 +62,8 @@ and choose the package for your platform, or add a package source and let your s
 | Fedora 44, Oracle Linux 10 | RPM or AppImage | DNF repository |
 | Other Linux | AppImage | – |
 
-The DEB and RPM packages use your distribution's Qt and install only when it is at least the Qt
-version LogSquirl was built with; on other distributions, use the AppImage, which brings its own Qt.
+From 26.12.1 on, the DEB and RPM packages bring their own Qt, like the AppImage, so they install whatever Qt
+your distribution has. On other distributions, use the AppImage.
 There is no build for Intel Macs. The release notes have the package details and platform requirements.
 
 <details>
@@ -113,8 +113,7 @@ sudo dnf install logsquirl
 On Oracle Linux 10 (and EL10 clones), fetch `logsquirl-el10.repo` instead of `logsquirl-fedora.repo`.
 Later releases arrive with `sudo dnf upgrade`.
 
-The Fedora package is built against Fedora 44 and supported there only; a newer Fedora that changes its
-Qt may need a newer LogSquirl build, so use the AppImage until then. The repositories hold the last three
+The Fedora package is built on Fedora 44 and supported there. The repositories hold the last three
 stable releases and no betas. The repository metadata is signed with the key
 `51ABA6432D0407ED62E8EC403169E5DF85C9A3A3` (`repo_gpgcheck=1`); the RPMs themselves are unsigned,
 exactly the release assets, and dnf verifies them through the signed metadata.

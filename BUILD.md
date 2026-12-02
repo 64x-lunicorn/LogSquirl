@@ -886,18 +886,21 @@ running it on master without that publishes any hash tag still missing.
 > base unless you intend to drop support for older distros. (The `.deb` is still
 > produced on Ubuntu 24.04 and targets that release and newer.)
 
-> **deb and rpm packages need the distribution's Qt:** unlike the AppImage, the
-> `.deb` and `.rpm` packages do not bundle Qt. They are linked against the Qt of
-> the build image (aqtinstall, `QT_VERSION` in `docker/*/Dockerfile`) and declare
-> the distribution's Qt packages with that version as the minimum
-> (`CPACK_DEBIAN_PACKAGE_DEPENDS` / `CPACK_RPM_PACKAGE_REQUIRES` in
-> `CMakeLists.txt`, taken from the Qt CMake found). On a distribution whose Qt is
-> older, the package manager refuses to install the package; use the AppImage
-> there. CI Build's package check (`packaging/linux/check-package.sh`) verifies in
-> a plain container of each target distribution that the package ships no static
-> libraries, headers (except the Plugin SDK header) or CMake files of its
-> dependencies, that it declares the Qt dependency, and that it installs exactly
-> when the distribution's Qt is new enough; otherwise the job logs a warning.
+> **deb and rpm packages bring their own Qt (#1034):** like the AppImage, the
+> `.deb` and `.rpm` packages bundle the Qt of the build image (aqtinstall,
+> `QT_VERSION` in `docker/*/Dockerfile`), so they install whatever Qt the
+> distribution has. CI Build configures them with `-DLOGSQUIRL_BUNDLE_QT=ON`
+> (`cmake/BundleQt.cmake`): the executables go to `/usr/lib/logsquirl` with the
+> Qt libraries in `lib/`, Qt's plugins in `qtplugins/` (only the xcb platform
+> plugin, #514) and a `qt.conf`, and `/usr/bin` gets symlinks to them. The
+> packages declare the system libraries the ELF files link (dpkg-shlibdeps, rpm's
+> dependency generator), never a Qt package. CI Build's package check
+> (`packaging/linux/check-package.sh`) verifies in a plain container of each
+> target distribution that the package ships no static libraries, headers
+> (except the Plugin SDK header) or CMake files of its dependencies, that it
+> brings the build's Qt and requires none of the distribution's, and that it
+> installs, its command line tool runs and the application loads the bundled
+> xcb platform plugin.
 
 ### Release Process
 
