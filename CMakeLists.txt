@@ -177,6 +177,21 @@ option(LOGSQUIRL_FILE_TYPES
        "Register the file types LogSquirl opens on Linux: in the packages and from the application" ON
 )
 include(FileTypes)
+
+# The deb and the rpm bring the build's Qt along, as the AppImage, the Windows
+# installer and the macOS app do, so they install whatever Qt the distribution
+# has (#1034). The executables then live in /usr/lib/logsquirl beside the
+# bundled Qt, and /usr/bin holds symlinks to them (cmake/BundleQt.cmake).
+option(LOGSQUIRL_BUNDLE_QT "Linux packages: install the executables with the build's Qt in lib/logsquirl" OFF)
+if(LOGSQUIRL_BUNDLE_QT AND (APPLE OR WIN32))
+  message(FATAL_ERROR "LOGSQUIRL_BUNDLE_QT is for the Linux deb and rpm packages only")
+endif()
+if(LOGSQUIRL_BUNDLE_QT)
+  set(LOGSQUIRL_INSTALL_APPDIR "lib/logsquirl")
+else()
+  set(LOGSQUIRL_INSTALL_APPDIR "${CMAKE_INSTALL_BINDIR}")
+endif()
+
 set(LOGSQUIRL_FILE_TYPES_DIR "${CMAKE_BINARY_DIR}/generated/file_types")
 logsquirl_generate_file_types(
   "${LOGSQUIRL_FILE_TYPES_DIR}" DESKTOP_TEMPLATE "${CMAKE_CURRENT_SOURCE_DIR}/packaging/linux/logsquirl.desktop.in"
@@ -434,7 +449,7 @@ if(UNIX)
 
   # The command line tool ships in the packages beside the application
   # (src/app/CMakeLists.txt), and is stripped there the way it is (#430).
-  set(CPACK_STRIP_FILES "bin/logsquirl" "bin/logsquirl_grep")
+  set(CPACK_STRIP_FILES "${LOGSQUIRL_INSTALL_APPDIR}/logsquirl" "${LOGSQUIRL_INSTALL_APPDIR}/logsquirl_grep")
 
   if(APPLE)
     set(CPACK_GENERATOR "DragNDrop")
@@ -506,38 +521,55 @@ if(UNIX)
     set(CPACK_DEBIAN_PACKAGE_SECTION "utils")
     set(CPACK_DEBIAN_PACKAGE_HOMEPAGE "https://github.com/64x-lunicorn/LogSquirl")
     set(CPACK_DEBIAN_PACKAGE_MAINTAINER "LogSquirl Contributors <${CPACK_PACKAGE_CONTACT}>")
-    # Qt is installed via aqtinstall (not distro packages), so auto-dependency
-    # detection would find no package owning libQt6Core.so.6 and fail.
-    set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS NO)
-
-    # The packages do not bundle Qt, but the binary needs at least the Qt it was
-    # built against (it references the Qt_6.<minor> symbol versions). So they
-    # declare the distribution's Qt packages with that version as the minimum:
-    # on a distribution with an older Qt the install fails, instead of the
-    # start. Users of such a distribution take the AppImage (#226).
-    # Core, Network, Concurrent, Xml; Gui, Widgets; the xcb platform plugin;
-    # the SVG image format and icon engine plugins.
-    set(LOGSQUIRL_QT_MIN "${LOGSQUIRL_QT_VERSION}")
-    set(_deb_qt_depends)
-    foreach(_lib core gui widgets network concurrent xml)
-      # Ubuntu 24.04 and Debian 13 renamed the libraries for the 64-bit time_t transition.
-      list(APPEND _deb_qt_depends "libqt6${_lib}6t64 (>= ${LOGSQUIRL_QT_MIN}) | libqt6${_lib}6 (>= ${LOGSQUIRL_QT_MIN})")
-    endforeach()
-    foreach(_pkg libqt6svg6 qt6-qpa-plugins)
-      list(APPEND _deb_qt_depends "${_pkg} (>= ${LOGSQUIRL_QT_MIN})")
-    endforeach()
-    list(JOIN _deb_qt_depends ", " CPACK_DEBIAN_PACKAGE_DEPENDS)
 
     #RPM
     set(CPACK_RPM_PACKAGE_ARCHITECTURE "x86_64")
     set(CPACK_RPM_PACKAGE_LICENSE "GPLv3")
-    set(CPACK_RPM_PACKAGE_AUTOREQ NO)
-    # Fedora and Oracle Linux package names; see the deb dependencies above (#226).
-    set(_rpm_qt_requires)
-    foreach(_pkg qt6-qtbase qt6-qtbase-gui qt6-qt5compat qt6-qtsvg)
-      list(APPEND _rpm_qt_requires "${_pkg} >= ${LOGSQUIRL_QT_MIN}")
-    endforeach()
-    list(JOIN _rpm_qt_requires ", " CPACK_RPM_PACKAGE_REQUIRES)
+
+    if(LOGSQUIRL_BUNDLE_QT)
+      # The packages bring the build's Qt along (#1034, cmake/BundleQt.cmake),
+      # so they need no Qt of the distribution, only the system libraries the
+      # executables, Qt and its plugins link: the xcb libraries, fontconfig,
+      # OpenGL and the like. dpkg-shlibdeps and rpm's dependency generator read
+      # them off the ELF files of the package; CPack hands dpkg-shlibdeps the
+      # RUNPATH directories, so the bundled libraries count as the package's own.
+      set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS YES)
+      set(CPACK_RPM_PACKAGE_AUTOREQ YES)
+      set(CPACK_RPM_PACKAGE_AUTOPROV NO)
+      # The bundled libraries are the package's own: rpm must not require
+      # them from the distribution (nor, with AUTOPROV off, offer them to
+      # other packages).
+      set(CPACK_RPM_SPEC_MORE_DEFINE "%global __requires_exclude ^lib(Qt6|icu)[^ ]*[.]so")
+    else()
+      # Qt is installed via aqtinstall (not distro packages), so auto-dependency
+      # detection would find no package owning libQt6Core.so.6 and fail.
+      set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS NO)
+
+      # The packages do not bundle Qt, but the binary needs at least the Qt it was
+      # built against (it references the Qt_6.<minor> symbol versions). So they
+      # declare the distribution's Qt packages with that version as the minimum:
+      # on a distribution with an older Qt the install fails, instead of the
+      # start (#226). Core, Network, Concurrent, Xml; Gui, Widgets; the xcb
+      # platform plugin; the SVG image format and icon engine plugins.
+      set(LOGSQUIRL_QT_MIN "${LOGSQUIRL_QT_VERSION}")
+      set(_deb_qt_depends)
+      foreach(_lib core gui widgets network concurrent xml)
+        # Ubuntu 24.04 and Debian 13 renamed the libraries for the 64-bit time_t transition.
+        list(APPEND _deb_qt_depends "libqt6${_lib}6t64 (>= ${LOGSQUIRL_QT_MIN}) | libqt6${_lib}6 (>= ${LOGSQUIRL_QT_MIN})")
+      endforeach()
+      foreach(_pkg libqt6svg6 qt6-qpa-plugins)
+        list(APPEND _deb_qt_depends "${_pkg} (>= ${LOGSQUIRL_QT_MIN})")
+      endforeach()
+      list(JOIN _deb_qt_depends ", " CPACK_DEBIAN_PACKAGE_DEPENDS)
+
+      set(CPACK_RPM_PACKAGE_AUTOREQ NO)
+      # Fedora and Oracle Linux package names; see the deb dependencies above.
+      set(_rpm_qt_requires)
+      foreach(_pkg qt6-qtbase qt6-qtbase-gui qt6-qt5compat qt6-qtsvg)
+        list(APPEND _rpm_qt_requires "${_pkg} >= ${LOGSQUIRL_QT_MIN}")
+      endforeach()
+      list(JOIN _rpm_qt_requires ", " CPACK_RPM_PACKAGE_REQUIRES)
+    endif()
     set(CPACK_RPM_PACKAGE_URL "https://github.com/64x-lunicorn/LogSquirl")
     set(CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST_ADDITION
         /usr/share/applications

@@ -298,7 +298,8 @@ jobs:
   # Completes the source SBOM that CI Build generated from the commit it built
   # (sbom-base: CPM packages and pinned platform components) with what the
   # built packages bundle: the Qt, OpenSSL and ICU versions found in the
-  # AppImage, the Windows portable zip and the macOS app, the Ubuntu packages
+  # AppImage, the deb and the rpm packages, the Windows portable zip and the
+  # macOS app, the Ubuntu packages
   # of the system libraries the AppImage bundles, and whatever syft finds in
   # them. The source part comes from the released build run, which
   # built the tagged commit (#221).
@@ -306,7 +307,7 @@ jobs:
   # permission (#212).
   sbom:
     runs-on: ubuntu-24.04
-    # Unpacking three packages and a syft scan; no run history yet (#218).
+    # Unpacking six packages and a syft scan; no run history yet (#218).
     timeout-minutes: 20
     needs: [prepare, sign-mac]
     permissions:
@@ -336,7 +337,7 @@ jobs:
         run: |
           pip install --require-hashes -r scripts/sbom/requirements.txt
           sudo apt-get update -qq
-          sudo apt-get install -y -qq squashfs-tools
+          sudo apt-get install -y -qq squashfs-tools rpm2cpio cpio
 
       - name: Unpack the packages that bundle libraries
         run: |
@@ -346,14 +347,21 @@ jobs:
           appimage=(./packages-appimage/*.AppImage)
           portable=(./packages-windows-x64/*-portable.zip)
           macapp=(./packages-mac-arm64/*.app.tar.gz)
-          for n in "${#appimage[@]}" "${#portable[@]}" "${#macapp[@]}"; do
+          deb=(./packages-noble/*.deb)
+          fedora=(./packages-fedora/*.rpm)
+          oracle=(./packages-oracle/*.rpm)
+          for n in "${#appimage[@]}" "${#portable[@]}" "${#macapp[@]}" "${#deb[@]}" "${#fedora[@]}" "${#oracle[@]}"; do
             if [ "$n" -ne 1 ]; then
-              echo "::error::Expected one AppImage, portable zip and macOS app archive: ${appimage[*]} ${portable[*]} ${macapp[*]}"
+              echo "::error::Expected one AppImage, portable zip, macOS app archive, deb and Fedora and Oracle Linux rpm: ${appimage[*]} ${portable[*]} ${macapp[*]} ${deb[*]} ${fedora[*]} ${oracle[*]}"
               exit 1
             fi
           done
           scan="$RUNNER_TEMP/sbom-scan"
-          mkdir -p "$scan/windows" "$scan/macos"
+          mkdir -p "$scan/windows" "$scan/macos" "$scan/rpm-fedora" "$scan/rpm-oracle"
+          # The deb and the rpm bring Qt along (#1034).
+          dpkg-deb -x "${deb[0]}" "$scan/deb"
+          (cd "$scan/rpm-fedora" && rpm2cpio "$OLDPWD/${fedora[0]}" | cpio -idm --quiet)
+          (cd "$scan/rpm-oracle" && rpm2cpio "$OLDPWD/${oracle[0]}" | cpio -idm --quiet)
           # The SquashFS payload is read at its offset instead of running the
           # AppImage with --appimage-extract.
           offset=$(python scripts/sbom/logsquirl_sbom.py appimage-offset "${appimage[0]}")
@@ -381,6 +389,7 @@ jobs:
           sbom="sbom/logsquirl-${LOGSQUIRL_VERSION}-sbom.cdx.json"
           python scripts/sbom/logsquirl_sbom.py merge --base sbom-base/logsquirl-sbom-base.cdx.json \
             --scan "appimage=$scan/appimage" --scan "windows=$scan/windows" --scan "macos=$scan/macos" \
+            --scan "deb=$scan/deb" --scan "rpm=$scan/rpm-fedora" --scan "rpm=$scan/rpm-oracle" \
             --deb-manifest appimage=packages-appimage/logsquirl_appimage_debs.json \
             --syft "$RUNNER_TEMP/syft.cdx.json" --require-detected qt,openssl,icu --output "$sbom"
           python scripts/sbom/logsquirl_sbom.py validate "$sbom"

@@ -35,6 +35,17 @@
 
 ## Build and packaging
 
+- **The deb and rpm packages bring their own Qt**: like the AppImage, the
+  Windows installer and the macOS app, they bundle the Qt LogSquirl is built
+  with, so they install on Ubuntu 24.04, Fedora 44 and Oracle Linux 10 whatever
+  Qt the distribution has. LogSquirl and its Qt live in `/usr/lib/logsquirl`,
+  with `logsquirl` and `logsquirl_grep` linked into `/usr/bin`; the packages
+  depend on the system libraries Qt needs instead of the distribution's Qt.
+  Before, they required the distribution's Qt in at least the version they were
+  built with: Ubuntu 24.04, with Qt 6.4, could not install them from the APT
+  repository, and since Qt 6.12.1 neither could Fedora 44, so the APT and DNF
+  repositories did not get 26.12.0. The release SBOM lists the Qt of the deb and
+  the rpm. (#1034)
 - **The Homebrew cask follows the releases again**: CI Release trusts the
   cask before it audits it, which Homebrew 7 requires. With 26.12.0 the
   cask update stopped there, so the cask still offered 26.10.0.

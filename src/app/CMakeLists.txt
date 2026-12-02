@@ -177,7 +177,7 @@ endif()
 
 install(
   TARGETS logsquirl
-  DESTINATION ${CMAKE_INSTALL_BINDIR}
+  DESTINATION ${LOGSQUIRL_INSTALL_APPDIR}
   BUNDLE DESTINATION .
 )
 
@@ -211,7 +211,12 @@ if(APPLE)
     COMMENT "Copy logsquirl_grep into the app bundle"
   )
 else()
-  install(TARGETS logsquirl_grep DESTINATION ${CMAKE_INSTALL_BINDIR})
+  install(TARGETS logsquirl_grep DESTINATION ${LOGSQUIRL_INSTALL_APPDIR})
+endif()
+
+if(LOGSQUIRL_BUNDLE_QT)
+  include(BundleQt)
+  logsquirl_bundle_qt(logsquirl logsquirl_grep)
 endif()
 
 if(WIN32)
@@ -362,8 +367,9 @@ if(LOGSQUIRL_USE_SENTRY)
             DESTINATION $<TARGET_BUNDLE_CONTENT_DIR:logsquirl>/MacOS
     )
   elseif(NOT WIN32)
+    # Beside the application, which looks for them in its own directory.
     install(PROGRAMS ${_minidump_tool_install} $<TARGET_FILE_DIR:logsquirl>/logsquirl_crashpad_handler
-            DESTINATION ${CMAKE_INSTALL_BINDIR}
+            DESTINATION ${LOGSQUIRL_INSTALL_APPDIR}
     )
   endif()
 endif(LOGSQUIRL_USE_SENTRY)
