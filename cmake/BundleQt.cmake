@@ -41,9 +41,12 @@ qt_deploy_runtime_dependencies(
   BIN_DIR \"${_appdir}\"
   LIB_DIR \"${_appdir}/lib\"
   PLUGINS_DIR \"${_appdir}/qtplugins\"
+  INCLUDE_PLUGINS qxcb
+  EXCLUDE_PLUGINS qvnc qoffscreen qminimal qminimalegl qlinuxfb qeglfs qvkkhrdisplay qgtk3
   GENERATE_QT_CONF
   NO_TRANSLATIONS
   NO_COMPILER_RUNTIME
+  VERBOSE
 )
 "
   )
@@ -69,6 +72,11 @@ foreach(_plugin IN LISTS _platforms)
 endforeach()
 file(REMOVE_RECURSE \"\${_plugins}/generic\" \"\${_plugins}/egldeviceintegrations\")
 file(REMOVE \"\${_plugins}/platformthemes/libqgtk3.so\")
+if(NOT EXISTS \"\${_plugins}/platforms/libqxcb.so\" OR NOT EXISTS \"\${_root}/qt.conf\")
+  file(GLOB_RECURSE _deployed RELATIVE \"\${_root}\" \"\${_root}/*\")
+  string(REPLACE \";\" \"\\n  \" _deployed \"\${_deployed}\")
+  message(STATUS \"What the Qt deployment left in \${_root}:\\n  \${_deployed}\")
+endif()
 if(NOT EXISTS \"\${_plugins}/platforms/libqxcb.so\")
   message(FATAL_ERROR \"The Qt deployment brought no xcb platform plugin to \${_plugins}/platforms (#1034)\")
 endif()
