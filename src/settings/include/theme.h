@@ -123,7 +123,8 @@ class QObject;
     X( DefaultButtonText )                                                                         \
     X( DefaultButtonBorder )                                                                       \
     X( DefaultButtonHover )                                                                        \
-    X( DefaultButtonFocusBorder )
+    X( DefaultButtonFocusBorder )                                                                  \
+    X( DisabledButtonBorder )
 
 // Non-color Tokens: sizes, paddings, border styles and icon images, as
 // stylesheet values.
@@ -156,7 +157,8 @@ class QObject;
     X( DisabledIndeterminateIcon )                                                                 \
     X( ControlRadius )                                                                             \
     X( PopupRadius )                                                                               \
-    X( BoxBorderWidth )
+    X( BoxBorderWidth )                                                                            \
+    X( ControlHeight )
 
 #define LOGSQUIRL_TOKEN_ENUMERATOR( name ) name,
 // A sum term, not a value: parenthesised it would not add up.
@@ -239,6 +241,13 @@ public:
     // The stylesheet value (a size, padding or icon image) this Theme gives
     // token.
     QString value( StyleToken token ) const;
+
+    // A control controlHeight high inside a border borderWidth wide: the
+    // stylesheet template's @ControlContentHeight@, as a min-height counts
+    // inside the border and a stylesheet cannot calculate. Not a Token: it
+    // follows from ControlHeight and BorderWidth. A controlHeight that is
+    // no length in px counts as 26px, and the result is never negative.
+    static QString controlContentHeight( const QString& controlHeight, const QString& borderWidth );
 
     // The colors this Theme gives the Color Labels, in slot order. Unlike a
     // Token, these color Log Lines: a Color Label follows the Theme unless
