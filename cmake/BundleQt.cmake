@@ -44,7 +44,7 @@ qt_deploy_runtime_dependencies(
   LIB_DIR \"${_appdir}/lib\"
   PLUGINS_DIR \"${_appdir}/qtplugins\"
   INCLUDE_PLUGINS qxcb
-  EXCLUDE_PLUGIN_TYPES egldeviceintegrations generic
+  EXCLUDE_PLUGIN_TYPES egldeviceintegrations generic wayland-decoration-client wayland-graphics-integration-client wayland-shell-integration
   EXCLUDE_PLUGINS qvnc qoffscreen qminimal qminimalegl qlinuxfb qeglfs qvkkhrdisplay qgtk3
   GENERATE_QT_CONF
   NO_TRANSLATIONS
@@ -59,7 +59,9 @@ qt_deploy_runtime_dependencies(
   # kept: LogSquirl needs no other, and the VNC one had an authentication
   # bypass (CVE-2026-79680, #514). The input device plugins and the EGL device
   # integrations serve only the platforms removed, and the GTK platform theme
-  # would make the packages depend on GTK.
+  # would make the packages depend on GTK. The Wayland helper plugins serve
+  # only a Wayland platform plugin the deployment does not bring; on a Wayland
+  # desktop LogSquirl runs through XWayland.
   # The deploy script's CONTENT is evaluated once more on its way into the
   # script, so the pruning is a step of its own.
   install(
@@ -74,6 +76,10 @@ foreach(_plugin IN LISTS _platforms)
   endif()
 endforeach()
 file(REMOVE_RECURSE \"\${_plugins}/generic\" \"\${_plugins}/egldeviceintegrations\")
+if(NOT EXISTS \"\${_plugins}/platforms/libqwayland.so\")
+  file(GLOB _wayland_helpers \"\${_plugins}/wayland-*\")
+  file(REMOVE_RECURSE \${_wayland_helpers})
+endif()
 file(REMOVE \"\${_plugins}/platformthemes/libqgtk3.so\")
 if(NOT EXISTS \"\${_plugins}/platforms/libqxcb.so\" OR NOT EXISTS \"\${_root}/qt.conf\")
   file(GLOB_RECURSE _deployed RELATIVE \"\${_root}\" \"\${_root}/*\")
