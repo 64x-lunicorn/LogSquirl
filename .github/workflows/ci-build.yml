@@ -295,7 +295,8 @@ jobs:
             check_container: oraclelinux:10@sha256:1628d6e6586862766a2d5925f0fab6c6e1a468bc33874ae68046c7ca57406baf
             container_root: docker/oracle10
             image: ghcr.io/64x-lunicorn/logsquirl-oracle10
-            cmake_opts: -DCMAKE_BUILD_WITH_INSTALL_RPATH=on
+            # LOGSQUIRL_BUNDLE_QT: the deb and the rpm bring the build's Qt along (#1034).
+            cmake_opts: -DCMAKE_BUILD_WITH_INSTALL_RPATH=on -DLOGSQUIRL_BUNDLE_QT=ON
             pgo: false
             bolt: false
 
@@ -308,7 +309,7 @@ jobs:
             check_container: ubuntu:24.04@sha256:69cecf4bbf72d2d44a9eef1b71fb98c7fb973d78af11399deccef19beb008ad9
             container_root: docker/ubuntu24.04
             image: ghcr.io/64x-lunicorn/logsquirl-ubuntu-noble
-            cmake_opts:
+            cmake_opts: -DLOGSQUIRL_BUNDLE_QT=ON
             pgo: false
             bolt: false
 
@@ -335,7 +336,7 @@ jobs:
             check_container: fedora:44@sha256:43b29f65a41eb9c35e1cd5323e3bdf3b655c2357a9f4f1ff2f9c2798e5045d80
             container_root: docker/fedora44
             image: ghcr.io/64x-lunicorn/logsquirl-fedora44
-            cmake_opts:
+            cmake_opts: -DLOGSQUIRL_BUNDLE_QT=ON
             pgo: false
             bolt: false
 

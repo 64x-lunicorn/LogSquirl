@@ -61,6 +61,11 @@ sudo apt install logsquirl
 The repository holds the last three stable releases, signed with the key
 `51ABA6432D0407ED62E8EC403169E5DF85C9A3A3`. It has no betas.
 
+From 26.12.1 on, the deb and the rpm packages bring their own Qt, so they install whatever Qt your distribution has.
+They put LogSquirl and that Qt into `/usr/lib/logsquirl` and link `logsquirl` and `logsquirl_grep` into `/usr/bin`.
+Earlier releases needed the distribution's Qt in the version LogSquirl was built with, which Ubuntu 24.04 does not
+have.
+
 ### Fedora and Oracle Linux (dnf)
 
 On Fedora 44, add the LogSquirl DNF repository once; `dnf upgrade` updates LogSquirl from then on:
@@ -72,8 +77,7 @@ sudo dnf install logsquirl
 
 On Oracle Linux 10 and other EL10 distributions, fetch `logsquirl-el10.repo` instead of `logsquirl-fedora.repo`.
 
-The Fedora package is built against Fedora 44 and supported there only; a newer Fedora that changes its Qt may need
-a newer LogSquirl build, so use the AppImage until then. The repositories hold the last three stable releases and no
+The Fedora package is built on Fedora 44 and supported there. The repositories hold the last three stable releases and no
 betas. Their metadata is signed with the key `51ABA6432D0407ED62E8EC403169E5DF85C9A3A3` (`repo_gpgcheck=1`); the
 RPMs themselves are the unsigned release assets, which dnf verifies through the signed metadata.
 
