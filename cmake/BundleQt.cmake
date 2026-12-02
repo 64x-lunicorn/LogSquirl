@@ -30,6 +30,25 @@ function(logsquirl_bundle_qt app)
     string(APPEND _additional " \"${_appdir}/$<TARGET_FILE_NAME:${_exe}>\"")
   endforeach()
 
+  # The deployment looks for the executables' libraries through their RUNPATH
+  # $ORIGIN/lib alone, which holds no Qt yet: it found only what the plugins
+  # need, and no Qt Widgets. So the Qt libraries they link to go there first,
+  # and the deployment adds what those need, ICU among it, and the plugins.
+  set(_qt_libraries "")
+  foreach(_module IN ITEMS Core Gui Widgets Network Xml Concurrent DBus)
+    if(TARGET Qt6::${_module})
+      string(APPEND _qt_libraries " \"$<TARGET_FILE_DIR:Qt6::${_module}>/libQt6${_module}.so.6\"")
+    endif()
+  endforeach()
+  install(
+    CODE "
+file(INSTALL${_qt_libraries}
+  DESTINATION \"\${CMAKE_INSTALL_PREFIX}/${_appdir}/lib\"
+  FOLLOW_SYMLINK_CHAIN
+)
+"
+  )
+
   qt_generate_deploy_script(
     TARGET ${app}
     OUTPUT_SCRIPT _deploy_script
@@ -37,9 +56,6 @@ function(logsquirl_bundle_qt app)
       "
 # GENERATE_QT_CONF writes qt.conf into QT_DEPLOY_BIN_DIR, not into BIN_DIR.
 set(QT_DEPLOY_BIN_DIR \"${_appdir}\")
-# The executables' RUNPATH $ORIGIN/lib points at the staging directory, which
-# holds no Qt yet, so without this only what the plugins need was found.
-set(ENV{LD_LIBRARY_PATH} \"$<TARGET_FILE_DIR:Qt6::Core>\")
 qt_deploy_runtime_dependencies(
   EXECUTABLE \"${_appdir}/$<TARGET_FILE_NAME:${app}>\"
   ADDITIONAL_EXECUTABLES${_additional}
