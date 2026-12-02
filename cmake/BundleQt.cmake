@@ -30,11 +30,6 @@ function(logsquirl_bundle_qt app)
     string(APPEND _additional " \"${_appdir}/$<TARGET_FILE_NAME:${_exe}>\"")
   endforeach()
 
-  # Of the platform plugins only xcb (and wayland, should the Qt have it) is
-  # kept: LogSquirl needs no other, and the VNC one had an authentication
-  # bypass (CVE-2026-79680, #514). The input device plugins and the EGL device
-  # integrations serve only the platforms removed, and the GTK platform theme
-  # would make the packages depend on GTK.
   qt_generate_deploy_script(
     TARGET ${app}
     OUTPUT_SCRIPT _deploy_script
@@ -50,7 +45,21 @@ qt_deploy_runtime_dependencies(
   NO_TRANSLATIONS
   NO_COMPILER_RUNTIME
 )
-set(_plugins \"\${QT_DEPLOY_PREFIX}/${_appdir}/qtplugins\")
+"
+  )
+  install(SCRIPT "${_deploy_script}")
+
+  # Of the platform plugins only xcb (and wayland, should the Qt have it) is
+  # kept: LogSquirl needs no other, and the VNC one had an authentication
+  # bypass (CVE-2026-79680, #514). The input device plugins and the EGL device
+  # integrations serve only the platforms removed, and the GTK platform theme
+  # would make the packages depend on GTK.
+  # The deploy script's CONTENT is evaluated once more on its way into the
+  # script, so the pruning is a step of its own.
+  install(
+    CODE "
+set(_root \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${_appdir}\")
+set(_plugins \"\${_root}/qtplugins\")
 file(GLOB _platforms \"\${_plugins}/platforms/*\")
 foreach(_plugin IN LISTS _platforms)
   get_filename_component(_name \"\${_plugin}\" NAME)
@@ -63,12 +72,11 @@ file(REMOVE \"\${_plugins}/platformthemes/libqgtk3.so\")
 if(NOT EXISTS \"\${_plugins}/platforms/libqxcb.so\")
   message(FATAL_ERROR \"The Qt deployment brought no xcb platform plugin to \${_plugins}/platforms (#1034)\")
 endif()
-if(NOT EXISTS \"\${QT_DEPLOY_PREFIX}/${_appdir}/qt.conf\")
-  message(FATAL_ERROR \"The Qt deployment wrote no qt.conf to \${QT_DEPLOY_PREFIX}/${_appdir} (#1034)\")
+if(NOT EXISTS \"\${_root}/qt.conf\")
+  message(FATAL_ERROR \"The Qt deployment wrote no qt.conf to \${_root} (#1034)\")
 endif()
 "
   )
-  install(SCRIPT "${_deploy_script}")
 
   # The commands on the PATH are symlinks to the executables.
   file(RELATIVE_PATH _target "/${CMAKE_INSTALL_BINDIR}" "/${_appdir}")
