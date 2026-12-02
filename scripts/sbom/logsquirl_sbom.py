@@ -26,7 +26,7 @@ knows it:
 
 ``merge`` (CI Release, before the checksum file is written)
     * detects the versions of Qt, OpenSSL and ICU inside the unpacked packages
-      that bundle them (AppImage, Windows portable zip, macOS app) and fills
+      that bundle them (AppImage, deb, rpm, Windows portable zip, macOS app) and fills
       them in, one component per detected version;
     * adds what syft found in the packages that is not already described.
 
@@ -637,9 +637,9 @@ class Detection:
 
 
 # The unpacked packages that bundle third-party libraries, and their platform.
-# deb and rpm packages ship only LogSquirl's own executables, which link the
-# system's Qt and OpenSSL, so there is nothing bundled to detect in them.
-PACKAGE_KINDS = {"appimage": "linux", "windows": "windows", "macos": "macos"}
+# The deb and the rpm bring the build's Qt and ICU along in /usr/lib/logsquirl
+# (#1034); they use the system's OpenSSL.
+PACKAGE_KINDS = {"appimage": "linux", "deb": "linux", "rpm": "linux", "windows": "windows", "macos": "macos"}
 # generate_appimage.sh copies libssl/libcrypto from the Ubuntu 22.04 build image:
 # a distribution build whose security fixes do not show in the upstream version.
 DISTRIBUTION_BUILDS = {("appimage", "openssl")}

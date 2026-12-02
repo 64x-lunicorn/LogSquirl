@@ -12,9 +12,9 @@ runs:
         docker run --env LOGSQUIRL_VERSION=$LOGSQUIRL_VERSION -v "$LOGSQUIRL_WORKSPACE":/usr/local "$LOGSQUIRL_CONTAINER" /bin/bash -c "cd /usr/local/build_root && mv ./packages/logsquirl-$LOGSQUIRL_VERSION-Linux.${{ matrix.config.package_suffix }} ./packages/logsquirl-$LOGSQUIRL_VERSION-${{ matrix.config.artifacts_id }}.${{ matrix.config.package_suffix }}"
 
     # In a plain container of the target distribution: the package holds no
-    # static libraries or headers, declares the distribution's Qt with the
-    # build image's Qt version as the minimum, and installs exactly when the
-    # distribution has that Qt (packaging/linux/check-package.sh, #226).
+    # static libraries or headers, brings the build image's Qt along instead
+    # of requiring the distribution's, installs, and starts with it
+    # (packaging/linux/check-package.sh, #226, #1034).
     - name: Check package
       if: ${{ matrix.config.check_container }}
       shell: sh

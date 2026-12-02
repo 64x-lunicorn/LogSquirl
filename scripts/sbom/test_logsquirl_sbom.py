@@ -280,7 +280,23 @@ def test_a_required_library_that_is_not_found_fails(packages):
 
 def test_unknown_package_kind_fails(tmp_path):
     with pytest.raises(sb.SbomError, match="unknown package kind"):
-        sb.detect_bundled("deb", tmp_path)
+        sb.detect_bundled("snap", tmp_path)
+
+
+def test_the_deb_and_rpm_bundle_qt_and_icu(tmp_path, packages):
+    # The unpacked packages: the real files beside their soname symlinks (#1034).
+    for kind in ("deb", "rpm"):
+        lib = tmp_path / kind / "usr/lib/logsquirl/lib"
+        write(lib / "libQt6Core.so.6.12.1", b"Qt 6.12.1 (x86_64-little_endian-lp64 shared")
+        (lib / "libQt6Core.so.6").symlink_to("libQt6Core.so.6.12.1")
+        write(lib / "libicuuc.so.73.2", b"\x0073.2\x00")
+        (lib / "libicuuc.so.73").symlink_to("libicuuc.so.73.2")
+        packages[kind] = tmp_path / kind
+    found = {(d.package, d.key, d.version) for d in detections(packages) if d.package in ("deb", "rpm")}
+    assert found == {("deb", "qt", "6.12.1"), ("deb", "icu", "73.2"), ("rpm", "qt", "6.12.1"), ("rpm", "icu", "73.2")}
+    bom = base_bom()
+    sb.merge_detections(bom, detections(packages), {"qt", "openssl", "icu"})
+    assert prop(by_ref(bom)["platform:qt"], "bundled-in") == "appimage,deb,macos,rpm,windows"
 
 
 # ── syft ────────────────────────────────────────────────────────────────────
@@ -534,6 +550,6 @@ def test_cli_generate_merge_validate(tmp_path, packages, capsys):
     assert "deb:ubuntu-22.04/libssl3@3.0.2-0ubuntu1.18" in by_ref(json.loads(final.read_text()))
     assert json.loads(base.read_text())["serialNumber"] != json.loads(final.read_text())["serialNumber"]
 
-    assert sb.main(["merge", "--base", str(base), "--scan", f"deb={tmp_path}", "--output", str(final)]) == 1
+    assert sb.main(["merge", "--base", str(base), "--scan", f"snap={tmp_path}", "--output", str(final)]) == 1
     assert sb.main(["generate", "--version", "1", "--commit", "main", "--output", str(base)]) == 1
     assert "not a full commit SHA" in capsys.readouterr().err
