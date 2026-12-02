@@ -2165,14 +2165,18 @@ void MainWindow::applyTeamFilterGroupsChange()
 
 void MainWindow::storeShownFilterChecks()
 {
+    // The plugins load after the window restored its Session, and the Team
+    // groups come with the first sync of the Team Folder: until both are
+    // there, a check of a filter not shown may be of one of their groups,
+    // and a hidden group not shown may be one of them (#1000).
+    const auto everyFilterKnown = plugins_->isLoaded() && teamGroupsKnown_;
+    if ( everyFilterKnown ) {
+        filtersPanel_.dropHiddenGroupsGone();
+    }
     auto* crawler = currentCrawlerWidget();
     if ( crawler == nullptr ) {
         return;
     }
-    // The plugins load after the window restored its Session, and the Team
-    // groups come with the first sync of the Team Folder: until both are
-    // there, a check of a filter not shown may be of one of their groups.
-    const auto everyFilterKnown = plugins_->isLoaded() && teamGroupsKnown_;
     crawler->setFilterChecks( everyFilterKnown ? filtersPanel_.checkedKeys()
                                                : filtersPanel_.keptChecks() );
 }

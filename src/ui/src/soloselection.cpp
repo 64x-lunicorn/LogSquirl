@@ -72,15 +72,27 @@ void SoloSelection::showOnly( QTreeWidgetItem* item )
     if ( item == nullptr || isHeading( item ) ) {
         return;
     }
+    restoresUncheckAll_ = false;
+    // A unit of the item: the item itself, or one of its group's.
+    checkOnly( [ item ]( const QTreeWidgetItem* unit ) {
+        return unit == item || unit->parent() == item;
+    } );
+}
 
+void SoloSelection::uncheckAll()
+{
+    restoresUncheckAll_ = true;
+    checkOnly( []( const QTreeWidgetItem* ) { return false; } );
+}
+
+void SoloSelection::checkOnly( const std::function<bool( const QTreeWidgetItem* )>& checked )
+{
     QHash<QString, bool> before;
     {
         const QSignalBlocker blocker( tree_ );
-        forEachUnit( [ &before, item ]( QTreeWidgetItem* unit, const QString& key ) {
+        forEachUnit( [ &before, &checked ]( QTreeWidgetItem* unit, const QString& key ) {
             before.insert( key, unit->checkState( 0 ) == Qt::Checked );
-            // A unit of the item: the item itself, or one of its group's.
-            const bool solo = unit == item || unit->parent() == item;
-            unit->setCheckState( 0, solo ? Qt::Checked : Qt::Unchecked );
+            unit->setCheckState( 0, checked( unit ) ? Qt::Checked : Qt::Unchecked );
         } );
     }
     checksBefore_ = std::move( before );
@@ -93,6 +105,7 @@ void SoloSelection::forget()
 {
     checksBefore_.clear();
     canRestore_ = false;
+    restoresUncheckAll_ = false;
 }
 
 bool SoloSelection::canRestore() const
@@ -104,6 +117,9 @@ void SoloSelection::restore()
 {
     if ( !canRestore_ ) {
         return;
+    }
+    if ( std::exchange( restoresUncheckAll_, false ) ) {
+        Q_EMIT uncheckAllUndone();
     }
     {
         const QSignalBlocker blocker( tree_ );
@@ -139,7 +155,15 @@ std::unique_ptr<QMenu> SoloSelection::contextMenu( QTreeWidgetItem* item )
     auto* restoreAction = menu->addAction( tr( "Restore previous selection" ) );
     restoreAction->setEnabled( canRestore() );
     connect( restoreAction, &QAction::triggered, this, &SoloSelection::restore );
+    if ( menuExtension_ ) {
+        menuExtension_( *menu, item );
+    }
     return menu;
+}
+
+void SoloSelection::setMenuExtension( MenuExtension extension )
+{
+    menuExtension_ = std::move( extension );
 }
 
 void SoloSelection::showContextMenu( const QPoint& position )

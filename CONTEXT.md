@@ -430,6 +430,15 @@ no user colors them, and the Row's text reaches 4.5:1 on each. A user can overri
 name in the settings, and add a stylesheet of their own on top.
 _Avoid_: variable, constant, design value
 
+**Button Bar**:
+The bar attached to the bottom of a list that holds the list's icon actions (new, delete, up,
+down, more) as bar buttons: icon only, no frame, the action as tooltip and accessible name, in
+groups parted by thin separators. The list's border continues around it, it is filled with the
+Panel color and rounded only at the bottom, so list and bar read as one box. A bar button is one
+of the four kinds of button, beside the push button, the default button and the split button;
+every button is one of them (ADR 0030). `ButtonBar` builds every one alike.
+_Avoid_: toolbar, button row, action strip
+
 ### Structure
 
 **Log Format**:

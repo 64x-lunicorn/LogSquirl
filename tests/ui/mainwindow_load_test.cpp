@@ -36,6 +36,7 @@
 #include <QFileInfo>
 #include <QLabel>
 #include <QMessageBox>
+#include <QPushButton>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTemporaryFile>
@@ -497,6 +498,45 @@ SCENARIO( "Each tab keeps its own checks of the Filters panel", "[ui][search][fi
                     REQUIRE( filterItem( 1 )->checkState( 0 ) == Qt::Checked );
                     REQUIRE( searchesOfA == 0 );
                     REQUIRE( LoadAccess::searchLine( *tabA ).currentText() == "alpha" );
+                }
+            }
+
+            AND_WHEN( "the first tab comes to the front and Uncheck All is clicked" )
+            {
+                // #1001: one Search of the tab in front, and no other tab
+                // changes.
+                bringToFront( tabA );
+                searchesStarted = 0;
+                QPushButton* uncheckAll = nullptr;
+                for ( auto* button : filtersPanel->findChildren<QPushButton*>() ) {
+                    if ( button->text() == QStringLiteral( "Uncheck All" ) ) {
+                        uncheckAll = button;
+                    }
+                }
+                REQUIRE( uncheckAll != nullptr );
+                REQUIRE( uncheckAll->isEnabled() );
+                uncheckAll->click();
+                QTest::qWait( 300 );
+
+                THEN( "its checks and its filters are gone, with one Search, and the other tab "
+                      "keeps Y" )
+                {
+                    REQUIRE( checkedCount() == 0 );
+                    REQUIRE( LoadAccess::searchLine( *tabA ).currentText().isEmpty() );
+                    REQUIRE( searchesStarted == 1 );
+                    REQUIRE( LoadAccess::searchLine( *tabB ).currentText() == "beta" );
+                }
+
+                AND_WHEN( "the other tab comes to the front" )
+                {
+                    bringToFront( tabB );
+
+                    THEN( "Y is still checked in it" )
+                    {
+                        REQUIRE( checkedCount() == 1 );
+                        REQUIRE( filterItem( 1 )->checkState( 0 ) == Qt::Checked );
+                        REQUIRE( LoadAccess::searchLine( *tabB ).currentText() == "beta" );
+                    }
                 }
             }
         }

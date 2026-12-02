@@ -811,6 +811,86 @@ SCENARIO( "High Contrast shows hovered and disabled push buttons differently", "
     }
 }
 
+SCENARIO( "Buttons and inputs are one height in every Theme", "[theme]" )
+{
+    GIVEN( "each built-in Theme" )
+    {
+        THEN( "its ControlHeight is 26px" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                INFO( name.toStdString() );
+                REQUIRE( theme.value( StyleToken::ControlHeight ) == QStringLiteral( "26px" ) );
+            }
+        }
+    }
+}
+
+SCENARIO( "A control's content height falls back to 26px without a ControlHeight in px", "[theme]" )
+{
+    GIVEN( "a ControlHeight in px" )
+    {
+        THEN( "the content height is it inside the border" )
+        {
+            REQUIRE(
+                Theme::controlContentHeight( QStringLiteral( "26px" ), QStringLiteral( "1px" ) )
+                == QStringLiteral( "24px" ) );
+            REQUIRE(
+                Theme::controlContentHeight( QStringLiteral( "30px" ), QStringLiteral( "2px" ) )
+                == QStringLiteral( "26px" ) );
+        }
+    }
+
+    GIVEN( "no ControlHeight, or one not in px" )
+    {
+        THEN( "the content height is that of a 26px control, never negative" )
+        {
+            for ( const auto& height : { QString{}, QStringLiteral( "auto" ),
+                                         QStringLiteral( "2em" ), QStringLiteral( "-4px" ) } ) {
+                INFO( height.toStdString() );
+                REQUIRE( Theme::controlContentHeight( height, QStringLiteral( "1px" ) )
+                         == QStringLiteral( "24px" ) );
+            }
+        }
+    }
+}
+
+SCENARIO( "A disabled button keeps the frame of an enabled one but in High Contrast", "[theme]" )
+{
+    GIVEN( "every Theme but High Contrast" )
+    {
+        THEN( "a disabled button's border is an enabled one's, solid, and only its text is dimmed" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                if ( name == Theme::HighContrastKey ) {
+                    continue;
+                }
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                INFO( name.toStdString() );
+                REQUIRE( theme.color( ColorToken::DisabledButtonBorder )
+                         == theme.color( ColorToken::InputBorder ) );
+                REQUIRE( theme.value( StyleToken::DisabledBorderStyle )
+                         == QStringLiteral( "solid" ) );
+                REQUIRE( theme.color( ColorToken::DisabledButtonText )
+                         != theme.color( ColorToken::ButtonText ) );
+            }
+        }
+    }
+
+    GIVEN( "the High Contrast Theme" )
+    {
+        const auto theme = Theme::fromName( Theme::HighContrastKey, Qt::ColorScheme::Light );
+
+        THEN( "a disabled button's border is gray and dashed" )
+        {
+            REQUIRE( theme.value( StyleToken::DisabledBorderStyle ) == QStringLiteral( "dashed" ) );
+            REQUIRE( theme.color( ColorToken::DisabledButtonBorder ).saturation() == 0 );
+            REQUIRE( theme.color( ColorToken::DisabledButtonBorder ).lightness()
+                     < theme.color( ColorToken::InputBorder ).lightness() );
+        }
+    }
+}
+
 SCENARIO( "Every Theme's line numbers read against its Viewport margin", "[theme]" )
 {
     GIVEN( "each built-in Theme" )
