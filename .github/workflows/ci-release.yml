@@ -1002,6 +1002,9 @@ jobs:
           git -C tap commit --quiet -m "logsquirl ${VERSION}" -- Casks/logsquirl.rb
 
           brew tap 64x-lunicorn/tap "$GITHUB_WORKSPACE/tap"
+          # Homebrew 7 loads nothing from a tap it was not told to trust;
+          # brew install trusts the cask it is given, brew audit does not.
+          brew trust --cask 64x-lunicorn/tap/logsquirl
           brew audit --cask --strict --online 64x-lunicorn/tap/logsquirl
           brew install --cask 64x-lunicorn/tap/logsquirl
           installed=$(defaults read /Applications/logsquirl.app/Contents/Info.plist CFBundleVersion)

@@ -33,6 +33,12 @@
   border). A split button such as *New* shows one frame with a thin line
   before its arrow. (#1002)
 
+## Build and packaging
+
+- **The Homebrew cask follows the releases again**: CI Release trusts the
+  cask before it audits it, which Homebrew 7 requires. With 26.12.0 the
+  cask update stopped there, so the cask still offered 26.10.0.
+
 # v26.12.0 (2026-12-01)
 
 The stable release of 26.12, and the first since 26.10.0: there was no stable
