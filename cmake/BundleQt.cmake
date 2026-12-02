@@ -35,6 +35,8 @@ function(logsquirl_bundle_qt app)
     OUTPUT_SCRIPT _deploy_script
     CONTENT
       "
+# GENERATE_QT_CONF writes qt.conf into QT_DEPLOY_BIN_DIR, not into BIN_DIR.
+set(QT_DEPLOY_BIN_DIR \"${_appdir}\")
 qt_deploy_runtime_dependencies(
   EXECUTABLE \"${_appdir}/$<TARGET_FILE_NAME:${app}>\"
   ADDITIONAL_EXECUTABLES${_additional}
@@ -42,6 +44,7 @@ qt_deploy_runtime_dependencies(
   LIB_DIR \"${_appdir}/lib\"
   PLUGINS_DIR \"${_appdir}/qtplugins\"
   INCLUDE_PLUGINS qxcb
+  EXCLUDE_PLUGIN_TYPES egldeviceintegrations generic
   EXCLUDE_PLUGINS qvnc qoffscreen qminimal qminimalegl qlinuxfb qeglfs qvkkhrdisplay qgtk3
   GENERATE_QT_CONF
   NO_TRANSLATIONS
@@ -82,6 +85,9 @@ if(NOT EXISTS \"\${_plugins}/platforms/libqxcb.so\")
 endif()
 if(NOT EXISTS \"\${_root}/qt.conf\")
   message(FATAL_ERROR \"The Qt deployment wrote no qt.conf to \${_root} (#1034)\")
+endif()
+if(EXISTS \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_BINDIR}/qt.conf\")
+  message(FATAL_ERROR \"The Qt deployment wrote a qt.conf into ${CMAKE_INSTALL_BINDIR}, which every Qt application there would read (#1034)\")
 endif()
 "
   )
