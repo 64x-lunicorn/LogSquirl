@@ -37,6 +37,9 @@ function(logsquirl_bundle_qt app)
       "
 # GENERATE_QT_CONF writes qt.conf into QT_DEPLOY_BIN_DIR, not into BIN_DIR.
 set(QT_DEPLOY_BIN_DIR \"${_appdir}\")
+# The executables' RUNPATH $ORIGIN/lib points at the staging directory, which
+# holds no Qt yet; without this only what the plugins need was found.
+set(ENV{LD_LIBRARY_PATH} \"$<TARGET_FILE_DIR:Qt6::Core>\")
 qt_deploy_runtime_dependencies(
   EXECUTABLE \"${_appdir}/$<TARGET_FILE_NAME:${app}>\"
   ADDITIONAL_EXECUTABLES${_additional}
@@ -88,6 +91,9 @@ if(NOT EXISTS \"\${_plugins}/platforms/libqxcb.so\" OR NOT EXISTS \"\${_root}/qt
 endif()
 if(NOT EXISTS \"\${_plugins}/platforms/libqxcb.so\")
   message(FATAL_ERROR \"The Qt deployment brought no xcb platform plugin to \${_plugins}/platforms (#1034)\")
+endif()
+if(NOT EXISTS \"\${_root}/lib/libQt6Widgets.so.6\")
+  message(FATAL_ERROR \"The Qt deployment brought no libQt6Widgets.so.6 to \${_root}/lib (#1034)\")
 endif()
 if(NOT EXISTS \"\${_root}/qt.conf\")
   message(FATAL_ERROR \"The Qt deployment wrote no qt.conf to \${_root} (#1034)\")
