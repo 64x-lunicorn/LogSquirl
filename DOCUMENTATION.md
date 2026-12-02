@@ -1562,16 +1562,35 @@ whose groups it all hides; it only changes what is listed, so the filters it
 hides keep their checks and come back checked when the search is cleared.
 While searching, every group listed is expanded; clearing the search brings
 back what was expanded before.
-*Select All* and *Deselect All* check or uncheck what is listed, and *Edit...*
-opens the *Predefined Filters* dialog.
+*Uncheck All*, below the list, unchecks every filter checked in the tab in
+front: those the search hides, those in collapsed groups, and those of
+plugin and Team groups that have not loaded yet. It runs one
+search of the tab in front, with no filters, and changes no other tab; it is
+disabled while nothing is checked, and on the Dashboard. To check every
+filter of a group, use the group's own check. *Edit...*, at the right, opens
+the *Predefined Filters* dialog.
 
 *Show only this*, in the context menu of a filter, checks only that one and unchecks every other, in every group, the ones the search
 hides included; on a Filter Group, it checks only that group's filters. A
 double-click on a filter or a group does the same, and their tool tips
 say so; on a heading, neither does anything. *Restore previous selection*, in
 the same context menu, brings back the checks as they were before the last
-*Show only this*, once; it is disabled when there is nothing to restore.
+*Show only this* or *Uncheck All*, once, and searches with them; it is
+disabled when there is nothing to restore.
 Bringing another tab to the front forgets what could be restored.
+
+*Hide from sidebar*, in the context menu of a Filter Group, moves the whole
+group to a heading *Hidden (n)* at the bottom of the Filters tab, collapsed;
+the heading is there only while a group is hidden. *Show in sidebar*, in the
+context menu of a hidden group, puts it back in its usual place. Your own,
+Team and plugin groups can all be hidden. Hiding is a setting of yours on
+this computer: it changes neither the group nor its Team Folder file nor the
+plugin, and nobody else of the Team sees it; a hidden group that is gone is
+forgotten. A hidden group keeps its checks in every tab and runs no search;
+when one of its filters is checked in the tab in front, the *Hidden*
+heading is expanded. *Uncheck All* and the search box take in the hidden
+groups too, which the search lists under *Hidden*. The *Predefined Filters*
+dialog lists every group, hidden or not.
 
 The Filters Panel can be toggled using the filter icon in the toolbar.
 

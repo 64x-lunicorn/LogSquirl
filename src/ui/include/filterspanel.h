@@ -38,9 +38,15 @@
 // comes to the front (#984). Selected filters are emitted via signal.
 // A double-click on a filter or group, or "Show only this" of its context
 // menu, checks only it; "Restore previous selection" brings back the checks
-// from before (#889). A Filter Group is expanded when one of its filters is
+// from before that or Uncheck All, which unchecks every filter of the tab
+// in front (#889, #1001). A Filter Group is expanded when one of its filters is
 // checked; what the user expands is kept per tab beside its checks, which the
 // window hands over with them (#999).
+// A Filter Group can be hidden from the tab and shown again from its context
+// menu: hidden groups are listed in a section "Hidden (n)" at the bottom,
+// which is there only while one is hidden. They keep their checks and are
+// found by the search; which groups are hidden is the HiddenFilterGroups
+// setting of this user (#1000).
 class FiltersPanel : public SidebarTab {
     Q_OBJECT
 
@@ -76,6 +82,12 @@ public:
     // later (#985). Those of a filter gone in a refresh are among them too.
     QStringList keptChecks() const;
 
+    // Drops from the HiddenFilterGroups setting the ids of the groups the
+    // panel has not (#1000). Called by the window once every Filter Group
+    // is there: the plugins' groups and the Team groups come after the panel
+    // is built.
+    void dropHiddenGroupsGone();
+
 Q_SIGNALS:
     // Emitted when the set of checked (active) filters changes.
     void filtersChanged( const QList<PredefinedFilter>& selectedFilters );
@@ -83,11 +95,21 @@ Q_SIGNALS:
     // Emitted when the user clicks the "Edit Filters" button.
     void editFiltersRequested();
 
+protected:
+    // Uncheck All unchecks the checks of filters the panel has not too, and
+    // Restore previous selection brings them back (#1001).
+    void uncheckAllKept() override;
+    void restoreKept() override;
+
 private:
     // The groups of allFilterSets_ in the sections the SidebarTab shows, with
     // the checks of the tab in front.
     QList<SidebarTab::Section> shownSections() const;
     SidebarTab::Group shownGroup( const PredefinedFilterSet& set ) const;
+    // Hides the group from the tab or shows it again, keeping every check
+    // and telling no Search (#1000).
+    void hideGroup( const QString& groupId );
+    void showGroup( const QString& groupId );
     void rebuildFilterIndex();
     // The checks of the tab in front whose filters the panel has, by key.
     QHash<QString, PredefinedFilter> checkedFilters() const;
@@ -100,6 +122,9 @@ private:
     QList<PluginGroup<PredefinedFilterSet>> pluginFilterGroups_;
     // See keptChecks(): they are checked once their filter comes (#985).
     QSet<QString> checkedFilterKeys_;
+    // The checks of filters the panel has not that Uncheck All unchecked,
+    // for Restore previous selection.
+    QSet<QString> uncheckedKeptKeys_;
 
     // Fast lookup: checkKey(groupId, filterName) → PredefinedFilter.
     QHash<QString, PredefinedFilter> filterIndex_;

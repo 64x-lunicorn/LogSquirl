@@ -12,6 +12,26 @@
   before. A *My*, *Team* or *Plugin Filter Groups* heading collapsed by hand
   stays so in its tab only. Before, every group was expanded again on every
   tab switch and every change to the filter list. (#999)
+- **Filter Groups can be hidden from the sidebar and shown again**: *Hide
+  from sidebar* in a group's context menu in the Filters tab moves it to a
+  collapsed *Hidden* section at the bottom, and *Show in sidebar* there puts
+  it back. My, Team and plugin groups can all be hidden; it is a setting of
+  this user on this machine and changes neither the group nor its Team
+  Folder file. Hiding keeps the checks of the group, the search of the tab
+  also finds filters of hidden groups, and the Edit dialog still lists
+  them. (#1000)
+- **Select All is gone from the Filters tab, and Deselect All is now Uncheck
+  All**: it clears every check of the tab in front, including filters the
+  search hides and those in collapsed or hidden groups, and starts one
+  Search. It is enabled only while a filter is checked, and *Restore
+  previous selection* in the context menu undoes it. (#1001)
+- **Every button is one of four kinds, at one height**: bar buttons, push
+  buttons, the default button and split buttons are each styled one way in
+  every Theme. Push, default and split buttons, line edits and combo boxes
+  are now all 26 px high, so a row of them lines up. A disabled button keeps
+  its frame and fill and only dims its text (High Contrast keeps its dashed
+  border). A split button such as *New* shows one frame with a thin line
+  before its arrow. (#1002)
 
 # v26.12.0 (2026-12-01)
 

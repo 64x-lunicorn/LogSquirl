@@ -22,6 +22,7 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMenu>
 #include <QPushButton>
 #include <QSet>
 #include <QShowEvent>
@@ -38,12 +39,15 @@ namespace {
 // What an item keeps of the group or entry it shows. The name of an entry is
 // at Qt::UserRole, that of a group as given, without its Source. A section's
 // item is marked at IsSectionRole. What the Expansion knows a section or group
-// by is at ExpansionKeyRole.
+// by is at ExpansionKeyRole. A group's id, or its name without one, is at
+// GroupIdRole; the hidden section is marked at IsHiddenSectionRole (#1000).
 constexpr int NameRole = Qt::UserRole;
 constexpr int KeyRole = Qt::UserRole + 1;
 constexpr int PatternRole = Qt::UserRole + 2;
 constexpr int IsSectionRole = Qt::UserRole + 3;
 constexpr int ExpansionKeyRole = Qt::UserRole + 4;
+constexpr int GroupIdRole = Qt::UserRole + 5;
+constexpr int IsHiddenSectionRole = Qt::UserRole + 6;
 
 QString entryText( const SidebarTab::Entry& entry )
 {
@@ -69,19 +73,42 @@ QString expansionKey( const QTreeWidgetItem* item )
     return item->data( 0, ExpansionKeyRole ).toString();
 }
 
-// What the rule says of a section or group the Expansion does not know
-// (#999): a section is expanded, a group when one of its entries is checked.
-bool expandedByRule( const QTreeWidgetItem* item )
+bool isHiddenSection( const QTreeWidgetItem* item )
 {
-    if ( isSection( item ) ) {
-        return true;
+    return item->data( 0, IsHiddenSectionRole ).toBool();
+}
+
+// Whether the group has a checked entry, or is a checked check of its own.
+bool hasCheckedEntry( const QTreeWidgetItem* group )
+{
+    if ( isCheck( group ) ) {
+        return group->checkState( 0 ) == Qt::Checked;
     }
-    for ( int e = 0; e < item->childCount(); ++e ) {
-        if ( item->child( e )->checkState( 0 ) == Qt::Checked ) {
+    for ( int e = 0; e < group->childCount(); ++e ) {
+        if ( group->child( e )->checkState( 0 ) == Qt::Checked ) {
             return true;
         }
     }
     return false;
+}
+
+// What the rule says of a section or group the Expansion does not know
+// (#999): a section is expanded, a group when one of its entries is checked.
+// The hidden section is expanded when one of its groups is (#1000).
+bool expandedByRule( const QTreeWidgetItem* item )
+{
+    if ( isHiddenSection( item ) ) {
+        for ( int g = 0; g < item->childCount(); ++g ) {
+            if ( hasCheckedEntry( item->child( g ) ) ) {
+                return true;
+            }
+        }
+        return false;
+    }
+    if ( isSection( item ) ) {
+        return true;
+    }
+    return hasCheckedEntry( item );
 }
 
 } // namespace
@@ -111,6 +138,9 @@ SidebarTab::SidebarTab( const QString& searchPlaceholder, QWidget* parent )
         },
         isSection );
     connect( solo_, &SoloSelection::checksChanged, this, &SidebarTab::tellChecksChanged );
+    connect( solo_, &SoloSelection::uncheckAllUndone, this, [ this ] { restoreKept(); } );
+    solo_->setMenuExtension(
+        [ this ]( QMenu& menu, QTreeWidgetItem* item ) { addHideAction( menu, item ); } );
 
     emptyHint_ = new QLabel( this );
     emptyHint_->setWordWrap( true );
@@ -118,11 +148,10 @@ SidebarTab::SidebarTab( const QString& searchPlaceholder, QWidget* parent )
     mainLayout->addWidget( emptyHint_ );
 
     auto* buttonsLayout = new QHBoxLayout;
-    selectAllButton_ = new QPushButton( tr( "Select All" ), this );
-    deselectAllButton_ = new QPushButton( tr( "Deselect All" ), this );
+    uncheckAllButton_ = new QPushButton( tr( "Uncheck All" ), this );
+    uncheckAllButton_->setEnabled( false );
     editButton_ = new QPushButton( tr( "Edit..." ), this );
-    buttonsLayout->addWidget( selectAllButton_ );
-    buttonsLayout->addWidget( deselectAllButton_ );
+    buttonsLayout->addWidget( uncheckAllButton_ );
     buttonsLayout->addStretch();
     buttonsLayout->addWidget( editButton_ );
     mainLayout->addLayout( buttonsLayout );
@@ -139,8 +168,7 @@ SidebarTab::SidebarTab( const QString& searchPlaceholder, QWidget* parent )
              [ this ]( QTreeWidgetItem* item ) { rememberExpanded( item, true ); } );
     connect( tree_, &QTreeWidget::itemCollapsed, this,
              [ this ]( QTreeWidgetItem* item ) { rememberExpanded( item, false ); } );
-    connect( selectAllButton_, &QPushButton::clicked, this, &SidebarTab::selectAll );
-    connect( deselectAllButton_, &QPushButton::clicked, this, &SidebarTab::deselectAll );
+    connect( uncheckAllButton_, &QPushButton::clicked, this, &SidebarTab::uncheckAll );
     connect( editButton_, &QPushButton::clicked, this, &SidebarTab::editRequested );
 }
 
@@ -171,7 +199,9 @@ void SidebarTab::setSections( const QList<Section>& sections )
         auto* sectionItem = new QTreeWidgetItem( tree_ );
         sectionItem->setText( 0, section.title );
         sectionItem->setData( 0, IsSectionRole, true );
-        sectionItem->setData( 0, ExpansionKeyRole, section.title );
+        const auto sectionKey = section.id.isEmpty() ? section.title : section.id;
+        sectionItem->setData( 0, ExpansionKeyRole, sectionKey );
+        sectionItem->setData( 0, IsHiddenSectionRole, section.hidden );
         sectionItem->setFlags( Qt::ItemIsEnabled );
         auto font = sectionItem->font( 0 );
         font.setBold( true );
@@ -201,9 +231,9 @@ void SidebarTab::setSections( const QList<Section>& sections )
                                  | Qt::ItemIsUserCheckable );
             groupItem->setData( 0, NameRole, group.name );
             groupItem->setData( 0, KeyRole, group.key );
-            groupItem->setData( 0, ExpansionKeyRole,
-                                section.title + QChar( u'\x1f' )
-                                    + ( group.id.isEmpty() ? group.name : group.id ) );
+            const auto groupId = group.id.isEmpty() ? group.name : group.id;
+            groupItem->setData( 0, GroupIdRole, groupId );
+            groupItem->setData( 0, ExpansionKeyRole, sectionKey + QChar( u'\x1f' ) + groupId );
             if ( group.entries.isEmpty() && !group.key.isEmpty() ) {
                 groupItem->setCheckState( 0, group.checked ? Qt::Checked : Qt::Unchecked );
             }
@@ -229,6 +259,7 @@ void SidebarTab::setSections( const QList<Section>& sections )
     updatingTree_ = false;
 
     emptyHint_->setVisible( !anyGroup && !emptyHint_->text().isEmpty() );
+    updateUncheckAllEnabled();
 
     if ( learned ) {
         Q_EMIT expansionChanged();
@@ -266,7 +297,17 @@ bool SidebarTab::learnNewItems()
         const auto* sectionItem = tree_->topLevelItem( s );
         learn( sectionItem );
         for ( int g = 0; g < sectionItem->childCount(); ++g ) {
-            learn( sectionItem->child( g ) );
+            const auto* groupItem = sectionItem->child( g );
+            const auto isNew = !expansion_.contains( expansionKey( groupItem ) );
+            learn( groupItem );
+            // A group new with a checked entry, such as one just hidden,
+            // expands the collapsed hidden section: no check is out of sight
+            // (#1000). Another section the user collapsed stays so (#999).
+            if ( isNew && isHiddenSection( sectionItem )
+                 && expansion_.value( expansionKey( groupItem ) )
+                 && !expansion_.value( expansionKey( sectionItem ) ) ) {
+                expansion_.insert( expansionKey( sectionItem ), true );
+            }
         }
     }
     return learned;
@@ -326,13 +367,21 @@ bool SidebarTab::expandNewlyChecked()
                  || checkedSeen_.contains( entryItem->data( 0, KeyRole ).toString() ) ) {
                 continue;
             }
-            if ( !expansion_.value( expansionKey( groupItem ) ) ) {
-                expansion_.insert( expansionKey( groupItem ), true );
-                expanded = true;
+            // The hidden section too, such as after a restore (#1000); another
+            // section the user collapsed stays so (#999).
+            QList<QTreeWidgetItem*> toExpand{ groupItem };
+            if ( isHiddenSection( groupItem->parent() ) ) {
+                toExpand.prepend( groupItem->parent() );
             }
-            // While searching, the group is expanded already.
-            if ( !searching ) {
-                groupItem->setExpanded( true );
+            for ( auto* item : toExpand ) {
+                if ( !expansion_.value( expansionKey( item ) ) ) {
+                    expansion_.insert( expansionKey( item ), true );
+                    expanded = true;
+                }
+                // While searching, the group is expanded already.
+                if ( !searching ) {
+                    item->setExpanded( true );
+                }
             }
             break;
         }
@@ -438,35 +487,40 @@ void SidebarTab::onSearchTextChanged( const QString& text )
     Q_EMIT searchChanged();
 }
 
-void SidebarTab::selectAll()
+void SidebarTab::uncheckAll()
 {
-    setShownChecked( Qt::Checked );
+    // Every check of the tree, whatever the search shows and whether its
+    // group is collapsed or not, and remembered for "Restore previous
+    // selection" (#1001), and those the tab built on this one keeps outside
+    // the tree. SoloSelection tells checksChanged() once.
+    uncheckAllKept();
+    solo_->uncheckAll();
 }
 
-void SidebarTab::deselectAll()
+void SidebarTab::addHideAction( QMenu& menu, const QTreeWidgetItem* item )
 {
-    setShownChecked( Qt::Unchecked );
-}
-
-void SidebarTab::setShownChecked( Qt::CheckState state )
-{
-    // What the search hides keeps its check (#901).
-    updatingTree_ = true;
-    for ( auto* groupItem : groupItems() ) {
-        if ( groupItem->isHidden() ) {
-            continue;
-        }
-        if ( isCheck( groupItem ) ) {
-            groupItem->setCheckState( 0, state );
-        }
-        for ( int e = 0; e < groupItem->childCount(); ++e ) {
-            if ( !groupItem->child( e )->isHidden() ) {
-                groupItem->child( e )->setCheckState( 0, state );
-            }
-        }
+    if ( item == nullptr || isSection( item ) || item->parent() == nullptr
+         || !isSection( item->parent() ) ) {
+        return;
     }
-    updatingTree_ = false;
-    tellChecksChanged();
+    const auto groupId = item->data( 0, GroupIdRole ).toString();
+    menu.addSeparator();
+    // Whole groups only, never a single entry (#1000). The tab built on this
+    // one decides; the tree may be built again while the menu is open, so
+    // the action keeps the group's id, not the item.
+    if ( isHiddenSection( item->parent() ) ) {
+        connect( menu.addAction( tr( "Show in sidebar" ) ), &QAction::triggered, this,
+                 [ this, groupId ] { Q_EMIT showGroupRequested( groupId ); } );
+    }
+    else {
+        connect( menu.addAction( tr( "Hide from sidebar" ) ), &QAction::triggered, this,
+                 [ this, groupId ] { Q_EMIT hideGroupRequested( groupId ); } );
+    }
+}
+
+void SidebarTab::updateUncheckAllEnabled()
+{
+    uncheckAllButton_->setEnabled( !checkedKeys().isEmpty() );
 }
 
 QStringList SidebarTab::checkedKeys() const
@@ -508,5 +562,6 @@ void SidebarTab::tellChecksChanged()
     if ( expandNewlyChecked() ) {
         Q_EMIT expansionChanged();
     }
+    updateUncheckAllEnabled();
     Q_EMIT checksChanged();
 }

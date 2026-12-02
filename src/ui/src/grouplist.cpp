@@ -25,6 +25,7 @@
 #include <QMenu>
 #include <QMessageBox>
 #include <QPushButton>
+#include <QStyle>
 #include <QToolButton>
 #include <QTreeWidget>
 
@@ -448,6 +449,10 @@ void GroupList::updateButtons()
         newButton_->setMenu( teamChangeable ? newMenu_ : nullptr );
         newButton_->setPopupMode( teamChangeable ? QToolButton::MenuButtonPopup
                                                  : QToolButton::DelayedPopup );
+        // The stylesheet frames a split button by its popup mode, which it
+        // reads only when it polishes the button.
+        newButton_->style()->unpolish( newButton_ );
+        newButton_->style()->polish( newButton_ );
     }
 
     deleteButton_->setEnabled( ( ownSelected && !undeletable_.contains( row_ ) )

@@ -36,6 +36,7 @@ add_executable(logsquirl_tests
     fileholder_test.cpp
     fontutils_test.cpp
     fronttabactions_test.cpp
+    spacing_test.cpp
     groupexchange_test.cpp
     hsregularexpression_test.cpp
     teamfolder_test.cpp

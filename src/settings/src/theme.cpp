@@ -34,6 +34,7 @@
 #include <QTextStream>
 
 #include <algorithm>
+#include <optional>
 #include <vector>
 
 // The stylesheet template is compiled into this static library. Nothing else
@@ -331,6 +332,8 @@ Theme Theme::light()
         { DefaultButtonBorder, "#0056B3" },
         { DefaultButtonHover, "#004494" },
         { DefaultButtonFocusBorder, "#212529" },
+        // A disabled button keeps an enabled one's frame: only its text dims.
+        { DisabledButtonBorder, "#CED4DA" },
     } );
 
     using enum StyleToken;
@@ -367,6 +370,9 @@ Theme Theme::light()
         // Panes, header cells and group boxes have no box: surface colors
         // separate them.
         { BoxBorderWidth, "0px" },
+        // The outer height of push, default and split buttons, line edits
+        // and combo boxes, so that a row of them lines up (#1002).
+        { ControlHeight, "26px" },
     } );
     return theme;
 }
@@ -476,6 +482,7 @@ Theme Theme::dark()
         { DefaultButtonBorder, "#2F6FDB" },
         { DefaultButtonHover, "#2A66C9" },
         { DefaultButtonFocusBorder, "#E0E0E0" },
+        { DisabledButtonBorder, "#505050" },
     } );
 
     using enum StyleToken;
@@ -509,6 +516,7 @@ Theme Theme::dark()
         { ControlRadius, "4px" },
         { PopupRadius, "6px" },
         { BoxBorderWidth, "0px" },
+        { ControlHeight, "26px" },
     } );
     return theme;
 }
@@ -622,6 +630,9 @@ Theme Theme::highContrast()
         { DefaultButtonBorder, "#FFFFFF" },
         { DefaultButtonHover, "#1F1F1F" },
         { DefaultButtonFocusBorder, "#FFFF00" },
+        // Gray, and dashed (DisabledBorderStyle): a disabled button differs
+        // from an enabled one by more than its text.
+        { DisabledButtonBorder, "#808080" },
     } );
 
     using enum StyleToken;
@@ -659,6 +670,8 @@ Theme Theme::highContrast()
         { ControlRadius, "0px" },
         { PopupRadius, "0px" },
         { BoxBorderWidth, "2px" },
+        // Dark's: the thicker border is taken off the padding inside it.
+        { ControlHeight, "26px" },
     } );
     return theme;
 }
@@ -780,6 +793,7 @@ Theme Theme::smyck()
         // Darker rather than lighter on hover: light text stays above 4.5:1.
         { DefaultButtonHover, "#1A5E6B" },
         { DefaultButtonFocusBorder, "#F7F7F7" },
+        { DisabledButtonBorder, "#5D5D5D" },
     } );
 
     using enum StyleToken;
@@ -814,6 +828,7 @@ Theme Theme::smyck()
         { ControlRadius, "4px" },
         { PopupRadius, "6px" },
         { BoxBorderWidth, "0px" },
+        { ControlHeight, "26px" },
     } );
     return theme;
 }
@@ -950,6 +965,7 @@ Theme Theme::smyckLight()
         // Darker on hover: light text stays above 4.5:1.
         { DefaultButtonHover, "#1A5E6B" },
         { DefaultButtonFocusBorder, "#1B1B1B" },
+        { DisabledButtonBorder, "#C4C4C4" },
     } );
 
     using enum StyleToken;
@@ -985,6 +1001,7 @@ Theme Theme::smyckLight()
         { ControlRadius, "4px" },
         { PopupRadius, "6px" },
         { BoxBorderWidth, "0px" },
+        { ControlHeight, "26px" },
     } );
     return theme;
 }
@@ -1209,6 +1226,10 @@ QString Theme::styleSheet() const
 
     const auto& text = styleSheetTemplate();
     const auto tokenValue = [ this ]( const QString& name ) -> std::optional<QString> {
+        if ( name == QLatin1String( "ControlContentHeight" ) ) {
+            return controlContentHeight( value( StyleToken::ControlHeight ),
+                                         value( StyleToken::BorderWidth ) );
+        }
         const auto& colorNames = colorTokenNames();
         if ( const auto it = std::find( colorNames.begin(), colorNames.end(), name );
              it != colorNames.end() ) {
@@ -1240,6 +1261,23 @@ QString Theme::styleSheet() const
     }
     result += QStringView( text ).mid( copiedUpTo );
     return result;
+}
+
+QString Theme::controlContentHeight( const QString& controlHeight, const QString& borderWidth )
+{
+    // A length in px, such as "26px"; nullopt for any other.
+    const auto pixels = []( const QString& length ) -> std::optional<int> {
+        if ( !length.endsWith( QStringLiteral( "px" ) ) ) {
+            return std::nullopt;
+        }
+        bool ok = false;
+        const auto value = length.chopped( 2 ).trimmed().toInt( &ok );
+        return ok && value >= 0 ? std::optional{ value } : std::nullopt;
+    };
+    constexpr int DefaultControlHeight = 26;
+    const auto height = pixels( controlHeight ).value_or( DefaultControlHeight );
+    const auto border = pixels( borderWidth ).value_or( 0 );
+    return QStringLiteral( "%1px" ).arg( std::max( 0, height - 2 * border ) );
 }
 
 QString Theme::userThemesDirectory()
