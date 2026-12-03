@@ -438,7 +438,9 @@ down, more) as bar buttons: icon only, no frame, the action as tooltip and acces
 groups parted by thin separators. The list's border continues around it, it is filled with the
 Panel color and rounded only at the bottom, so list and bar read as one box. A bar button is one
 of the four kinds of button, beside the push button, the default button and the split button;
-every button is one of them (ADR 0030). `ButtonBar` builds every one alike.
+every button is one of them (ADR 0030). `ButtonBar` builds every one alike. The Group List has
+one, and so has the list of the selected group's entries beside it (its filters, Highlighters or
+Naming Rules): New, Delete, Move Up, Move Down.
 _Avoid_: toolbar, button row, action strip
 
 ### Structure

@@ -20,6 +20,7 @@
 #include "valuenamesdialog.h"
 
 #include <QAbstractButton>
+#include <QAction>
 #include <QCheckBox>
 #include <QClipboard>
 #include <QComboBox>
@@ -56,6 +57,7 @@
 #include <qt_windows.h>
 #endif
 
+#include "buttonbar.h"
 #include "groupedits.h"
 #include "groupexchange.h"
 #include "groupimportprompt.h"
@@ -480,17 +482,24 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     // A click on the selected rule edits it, as a double-click does.
     editTriggers_ = rulesTable_->editTriggers() | QAbstractItemView::SelectedClicked;
     rulesTable_->setEditTriggers( editTriggers_ );
-    rulesLayout->addWidget( rulesTable_, 1 );
-    auto* ruleButtons = new QHBoxLayout;
-    addRuleButton_ = toolButton( tr( "Add a Naming Rule" ), rulesBox );
-    removeRuleButton_ = toolButton( tr( "Remove the Naming Rule" ), rulesBox );
-    upRuleButton_ = toolButton( tr( "Move up" ), rulesBox );
-    downRuleButton_ = toolButton( tr( "Move down" ), rulesBox );
-    for ( auto* button : { addRuleButton_, removeRuleButton_, upRuleButton_, downRuleButton_ } ) {
-        ruleButtons->addWidget( button );
-    }
-    ruleButtons->addStretch();
-    rulesLayout->addLayout( ruleButtons );
+    // The Button Bar under the rules, the same as under the Group List
+    // (#1004).
+    addRuleAction_ = new QAction( tr( "New Naming Rule" ), this );
+    removeRuleAction_ = new QAction( tr( "Delete Naming Rule" ), this );
+    upRuleAction_ = new QAction( tr( "Move Naming Rule Up" ), this );
+    downRuleAction_ = new QAction( tr( "Move Naming Rule Down" ), this );
+    auto* ruleBar = new ButtonBar;
+    const auto ruleButtons = ruleBar->addEntryButtons( addRuleAction_, removeRuleAction_,
+                                                       upRuleAction_, downRuleAction_ );
+    addRuleButton_ = ruleButtons[ 0 ];
+    addRuleButton_->setObjectName( QStringLiteral( "addRuleButton" ) );
+    removeRuleButton_ = ruleButtons[ 1 ];
+    removeRuleButton_->setObjectName( QStringLiteral( "removeRuleButton" ) );
+    upRuleButton_ = ruleButtons[ 2 ];
+    upRuleButton_->setObjectName( QStringLiteral( "upRuleButton" ) );
+    downRuleButton_ = ruleButtons[ 3 ];
+    downRuleButton_->setObjectName( QStringLiteral( "downRuleButton" ) );
+    rulesLayout->addWidget( ButtonBar::attach( rulesTable_, ruleBar, rulesBox ), 1 );
 
     // The selected rule: name and template in a row, the regex, longer, in a
     // row of its own.
@@ -577,10 +586,10 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     connect( groupName_, &QLineEdit::textEdited, this, &ValueNamesDialog::groupRenamed );
     connect( groupName_, &QLineEdit::editingFinished, this, &ValueNamesDialog::groupNameFinished );
 
-    connect( addRuleButton_, &QToolButton::clicked, this, &ValueNamesDialog::addRule );
-    connect( removeRuleButton_, &QToolButton::clicked, this, &ValueNamesDialog::removeRule );
-    connect( upRuleButton_, &QToolButton::clicked, this, &ValueNamesDialog::moveRuleUp );
-    connect( downRuleButton_, &QToolButton::clicked, this, &ValueNamesDialog::moveRuleDown );
+    connect( addRuleAction_, &QAction::triggered, this, &ValueNamesDialog::addRule );
+    connect( removeRuleAction_, &QAction::triggered, this, &ValueNamesDialog::removeRule );
+    connect( upRuleAction_, &QAction::triggered, this, &ValueNamesDialog::moveRuleUp );
+    connect( downRuleAction_, &QAction::triggered, this, &ValueNamesDialog::moveRuleDown );
     connect( rulesTable_, &QTableWidget::itemSelectionChanged, this,
              &ValueNamesDialog::ruleSelected );
     connect( rulesTable_, &QTableWidget::itemChanged, this, &ValueNamesDialog::ruleEdited );
@@ -631,7 +640,7 @@ ValueNamesDialog::~ValueNamesDialog()
 
 void ValueNamesDialog::loadIcons()
 {
-    loadListEditIcons( addRuleButton_, removeRuleButton_, upRuleButton_, downRuleButton_ );
+    loadListEditIcons( addRuleAction_, removeRuleAction_, upRuleAction_, downRuleAction_ );
     // The tables and rows are only added and removed.
     QToolButton unusedUp;
     QToolButton unusedDown;
@@ -1611,10 +1620,10 @@ void ValueNamesDialog::updateButtons()
     const bool canChange = group != nullptr && editable();
     const auto ruleCount = group != nullptr ? static_cast<int>( group->rules().size() ) : 0;
     const bool ruleSelected = canChange && ruleRow_ >= 0 && ruleRow_ < ruleCount;
-    addRuleButton_->setEnabled( canChange );
-    removeRuleButton_->setEnabled( ruleSelected );
-    upRuleButton_->setEnabled( ruleSelected && ruleRow_ > 0 );
-    downRuleButton_->setEnabled( ruleSelected && ruleRow_ < ruleCount - 1 );
+    addRuleAction_->setEnabled( canChange );
+    removeRuleAction_->setEnabled( ruleSelected );
+    upRuleAction_->setEnabled( ruleSelected && ruleRow_ > 0 );
+    downRuleAction_->setEnabled( ruleSelected && ruleRow_ < ruleCount - 1 );
 
     const bool tableSelected = currentTable() != nullptr;
     addTableButton_->setEnabled( canChange );

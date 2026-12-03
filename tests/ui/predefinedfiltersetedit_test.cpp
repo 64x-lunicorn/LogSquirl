@@ -17,7 +17,8 @@
  * along with LogSquirl.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-// The editor of a Predefined Filter group keeps what is changed in its table.
+// The editor of a Predefined Filter group keeps what is changed in its table,
+// and edits it with the Button Bar under it (#1004).
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -25,9 +26,12 @@
 #include <QCheckBox>
 #include <QGroupBox>
 #include <QLabel>
+#include <QPushButton>
 #include <QRegularExpression>
 #include <QSignalSpy>
+#include <QToolButton>
 
+#include "entry_button_bar.h"
 #include "predefinedfilters.h"
 #include "predefinedfiltersdialog.h"
 #include "predefinedfiltersetedit.h"
@@ -93,6 +97,92 @@ SCENARIO( "The Predefined Filters dialog calls a group a Filter Group", "[ui][pr
                 INFO( text.toStdString() );
                 CHECK_FALSE( set.match( text ).hasMatch() );
             }
+        }
+    }
+}
+
+// The filters of a Filter Group have the same Button Bar as the Group List;
+// Test... is a push button below them, beside the bar, not in it (#1004).
+SCENARIO( "The filters of a Filter Group have a Button Bar under them",
+          "[ui][predefinedfilters][entrybar]" )
+{
+    auto group = PredefinedFilterSet::createNewSet( QStringLiteral( "Group" ) );
+    group.addFilter( { QStringLiteral( "One" ), QStringLiteral( "one" ), false } );
+    group.addFilter( { QStringLiteral( "Two" ), QStringLiteral( "two" ), false } );
+    group.addFilter( { QStringLiteral( "Three" ), QStringLiteral( "three" ), false } );
+
+    PredefinedFilterSetEdit edit;
+    edit.setFilterSet( group );
+    showUntilExposed( edit );
+    auto* table = edit.filtersTableWidget;
+    const QList<QToolButton*> buttons{ edit.addFilterButton, edit.removeFilterButton,
+                                       edit.upFilterButton, edit.downFilterButton };
+
+    THEN( "Add | Remove | Move Up and Move Down sit in the bar below the filters" )
+    {
+        entrybuttonbar::checkEntryButtonBar(
+            *table, buttons,
+            { "New Filter", "Delete Filter", "Move Filter Up", "Move Filter Down" } );
+        CHECK( edit.addFilterButton->objectName() == "addFilterButton" );
+        CHECK( edit.removeFilterButton->objectName() == "removeFilterButton" );
+        CHECK( edit.upFilterButton->objectName() == "upFilterButton" );
+        CHECK( edit.downFilterButton->objectName() == "downFilterButton" );
+    }
+
+    THEN( "Test... is a standard push button below the bar and outside it" )
+    {
+        auto* test = edit.findChild<QPushButton*>( "testFilterButton" );
+        REQUIRE( test != nullptr );
+        auto* bar = entrybuttonbar::barUnder( *table );
+        REQUIRE( bar != nullptr );
+        CHECK_FALSE( bar->isAncestorOf( test ) );
+        CHECK( test->mapTo( &edit, QPoint( 0, 0 ) ).y()
+               > bar->mapTo( &edit, QPoint( 0, bar->height() - 1 ) ).y() );
+        entrybuttonbar::checkStandardPushButton( *test );
+    }
+
+    THEN( "the buttons are enabled by the selected filter" )
+    {
+        CHECK( edit.addFilterButton->isEnabled() );
+        table->setCurrentCell( 0, 0 );
+        CHECK( edit.removeFilterButton->isEnabled() );
+        CHECK_FALSE( edit.upFilterButton->isEnabled() );
+        CHECK( edit.downFilterButton->isEnabled() );
+        table->setCurrentCell( 2, 0 );
+        CHECK( edit.upFilterButton->isEnabled() );
+        CHECK_FALSE( edit.downFilterButton->isEnabled() );
+
+        edit.reset();
+        for ( const auto* button : buttons ) {
+            CHECK_FALSE( button->isEnabled() );
+        }
+    }
+
+    THEN( "a Team group that cannot be changed enables none of them" )
+    {
+        edit.setReadOnly( true );
+        edit.setFilterSet( group );
+        table->setCurrentCell( 1, 0 );
+        for ( const auto* button : buttons ) {
+            CHECK_FALSE( button->isEnabled() );
+        }
+    }
+
+    WHEN( "the buttons are clicked" )
+    {
+        table->setCurrentCell( 0, 0 );
+        edit.downFilterButton->click();
+        CHECK( edit.filterSet().filters()[ 1 ].name == "One" );
+        edit.upFilterButton->click();
+        CHECK( edit.filterSet().filters()[ 0 ].name == "One" );
+        edit.removeFilterButton->click();
+        CHECK( edit.filterSet().filters().size() == 2 );
+        edit.addFilterButton->click();
+
+        THEN( "they move, remove and add filters" )
+        {
+            CHECK( edit.filterSet().filters().size() == 3 );
+            CHECK( edit.filterSet().filters()[ 0 ].name == "Two" );
         }
     }
 }

@@ -74,6 +74,20 @@ QToolButton* ButtonBar::addButton( QAction* action )
     return button;
 }
 
+std::array<QToolButton*, 4> ButtonBar::addEntryButtons( QAction* add, QAction* remove, QAction* up,
+                                                        QAction* down )
+{
+    auto* addingButton = addButton( add );
+    addSeparator();
+    auto* removingButton = addButton( remove );
+    addSeparator();
+    auto* upButton = addButton( up );
+    auto* downButton = addButton( down );
+    // Packed at the left end, as under the Group List.
+    addStretch();
+    return { addingButton, removingButton, upButton, downButton };
+}
+
 QToolButton* ButtonBar::addMenuButton( const QIcon& icon, const QString& text, QMenu* menu )
 {
     auto* button = addButton( icon, text );

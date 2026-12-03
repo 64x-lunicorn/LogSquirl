@@ -633,6 +633,10 @@ into your own, and *Export...* and *Import...* exchange groups as files. A
 right-click on a group offers all of these; off the groups, only *New* and
 *Import...*.
 
+The list of what the selected group holds, its filters (its highlighters, its
+Naming Rules), has the same bar below it: *New Filter* (+), *Delete Filter*
+(-), *Move Filter Up* and *Move Filter Down*, each named when you point at it.
+
 Groups are exchanged
 the same way as highlighter sets: *Export...* writes the selected group only, to a
 file named `<name>_filter.conf` by default, and *Import...* reads every group of
@@ -641,7 +645,7 @@ same id or name exists (see [Using highlighters](#using-highlighters)). A group
 that carries the id of the Default group never replaces your Default group; it
 arrives as a group of its own.
 
-*Test...* next to the filter buttons opens the [Regex Lab](#regex-lab) with the
+*Test...* below the filters opens the [Regex Lab](#regex-lab) with the
 pattern of the selected filter, on the Log Lines of the tab in front (or on
 pasted text while no file is open). The Lab reads the pattern exactly as the search
 line of the tab in front reads it once the filter is used there: with the

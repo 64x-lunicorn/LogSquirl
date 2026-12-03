@@ -36,8 +36,10 @@
  * along with logsquirl.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <QAction>
 #include <QColorDialog>
 #include <QTimer>
+#include <QToolButton>
 
 #include <utility>
 
@@ -45,6 +47,7 @@
 #include "highlighterset.h"
 #include "highlightersetedit.h"
 
+#include "buttonbar.h"
 #include "containers.h"
 #include "iconloader.h"
 #include "log.h"
@@ -79,16 +82,36 @@ HighlighterSetEdit::HighlighterSetEdit( QWidget* parent )
     highlighterEdit_->setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Expanding );
     highlighterLayout->addWidget( highlighterEdit_ );
 
+    // The Button Bar under the Highlighters, the same as under the Group List
+    // (#1004).
+    addHighlighterAction_ = new QAction( tr( "New Highlighter" ), this );
+    removeHighlighterAction_ = new QAction( tr( "Delete Highlighter" ), this );
+    upHighlighterAction_ = new QAction( tr( "Move Highlighter Up" ), this );
+    downHighlighterAction_ = new QAction( tr( "Move Highlighter Down" ), this );
+    auto* bar = new ButtonBar;
+    const auto buttons = bar->addEntryButtons( addHighlighterAction_, removeHighlighterAction_,
+                                               upHighlighterAction_, downHighlighterAction_ );
+    addHighlighterButton = buttons[ 0 ];
+    addHighlighterButton->setObjectName( QStringLiteral( "addHighlighterButton" ) );
+    removeHighlighterButton = buttons[ 1 ];
+    removeHighlighterButton->setObjectName( QStringLiteral( "removeHighlighterButton" ) );
+    upHighlighterButton = buttons[ 2 ];
+    upHighlighterButton->setObjectName( QStringLiteral( "upHighlighterButton" ) );
+    downHighlighterButton = buttons[ 3 ];
+    downHighlighterButton->setObjectName( QStringLiteral( "downHighlighterButton" ) );
+    verticalLayout->removeWidget( highlighterListWidget );
+    verticalLayout->addWidget( ButtonBar::attach( highlighterListWidget, bar, this ) );
+
     connect( nameEdit, &QLineEdit::textEdited, this, &HighlighterSetEdit::setName );
 
-    connect( addHighlighterButton, &QToolButton::clicked, this,
+    connect( addHighlighterAction_, &QAction::triggered, this,
              &HighlighterSetEdit::addHighlighter );
-    connect( removeHighlighterButton, &QToolButton::clicked, this,
+    connect( removeHighlighterAction_, &QAction::triggered, this,
              &HighlighterSetEdit::removeHighlighter );
 
-    connect( upHighlighterButton, &QToolButton::clicked, this,
+    connect( upHighlighterAction_, &QAction::triggered, this,
              &HighlighterSetEdit::moveHighlighterUp );
-    connect( downHighlighterButton, &QToolButton::clicked, this,
+    connect( downHighlighterAction_, &QAction::triggered, this,
              &HighlighterSetEdit::moveHighlighterDown );
 
     // No highlighter selected by default
@@ -108,16 +131,16 @@ HighlighterSetEdit::HighlighterSetEdit( QWidget* parent )
 
 void HighlighterSetEdit::loadIcons()
 {
-    loadListEditIcons( addHighlighterButton, removeHighlighterButton, upHighlighterButton,
-                       downHighlighterButton );
+    loadListEditIcons( addHighlighterAction_, removeHighlighterAction_, upHighlighterAction_,
+                       downHighlighterAction_ );
 }
 
 void HighlighterSetEdit::reset()
 {
-    addHighlighterButton->setEnabled( false );
-    removeHighlighterButton->setEnabled( false );
-    upHighlighterButton->setEnabled( false );
-    downHighlighterButton->setEnabled( false );
+    addHighlighterAction_->setEnabled( false );
+    removeHighlighterAction_->setEnabled( false );
+    upHighlighterAction_->setEnabled( false );
+    downHighlighterAction_->setEnabled( false );
 
     nameEdit->clear();
     nameEdit->setEnabled( false );
@@ -147,7 +170,7 @@ void HighlighterSetEdit::setHighlighters( HighlighterSet set )
 
     nameEdit->setEnabled( true );
     nameEdit->setText( highlighterSet_.name() );
-    addHighlighterButton->setEnabled( true );
+    addHighlighterAction_->setEnabled( true );
 }
 
 void HighlighterSetEdit::setName( const QString& name )
@@ -258,16 +281,16 @@ void HighlighterSetEdit::updatePropertyFields()
         highlighterEdit_->setHighlighter( currentHighlighter );
 
         // Enable the buttons if needed
-        removeHighlighterButton->setEnabled( true );
-        upHighlighterButton->setEnabled( selectedRow_ > 0 );
-        downHighlighterButton->setEnabled( selectedRow_ < ( highlighterListWidget->count() - 1 ) );
+        removeHighlighterAction_->setEnabled( true );
+        upHighlighterAction_->setEnabled( selectedRow_ > 0 );
+        downHighlighterAction_->setEnabled( selectedRow_ < ( highlighterListWidget->count() - 1 ) );
     }
     else {
         highlighterEdit_->reset();
 
-        removeHighlighterButton->setEnabled( false );
-        upHighlighterButton->setEnabled( false );
-        downHighlighterButton->setEnabled( false );
+        removeHighlighterAction_->setEnabled( false );
+        upHighlighterAction_->setEnabled( false );
+        downHighlighterAction_->setEnabled( false );
     }
 }
 

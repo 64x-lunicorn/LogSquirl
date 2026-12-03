@@ -20,6 +20,8 @@
 #ifndef LOGSQUIRL_BUTTONBAR_H
 #define LOGSQUIRL_BUTTONBAR_H
 
+#include <array>
+
 #include <QFrame>
 #include <QSize>
 
@@ -52,6 +54,13 @@ public:
     // accessible name, also when the text changes. The same action can be in
     // a menu too, such as the list's context menu.
     QToolButton* addButton( QAction* action );
+
+    // Adds the bar buttons of a list of a group's entries (the filters of a
+    // Filter Group, the Highlighters of a Highlighter Set, the Naming Rules of
+    // a Naming Group) for their actions: Add, separator, Remove, separator,
+    // Move Up, Move Down, the same as under the Group List (#1004).
+    std::array<QToolButton*, 4> addEntryButtons( QAction* add, QAction* remove, QAction* up,
+                                                 QAction* down );
 
     // Adds the More button at the end of a bar: a bar button that opens menu,
     // with no arrow of its own, for the list's actions that have no bar

@@ -954,7 +954,8 @@ SCENARIO( "The dialogs that add from the Log Line to a group are rendered to scr
 
 // The Group List's Button Bar and More menu in the Predefined Filters,
 // Highlighters and Value Names dialogs, in the Light and the Dark Theme
-// (#1003). Hidden as the runs above are; run it on its own by its tag
+// (#1003), and the Button Bar under the selected group's entries, one entry
+// added (#1004). Hidden as the runs above are; run it on its own by its tag
 // [group-list-screenshots].
 SCENARIO( "The dialogs with a Group List are rendered to screenshots",
           "[.screenshots][group-list-screenshots]" )
@@ -972,10 +973,16 @@ SCENARIO( "The dialogs with a Group List are rendered to screenshots",
         screenshots.setTheme( theme );
         settle();
 
-        const auto render = [ & ]( QDialog& dialog, GroupList& list, const QString& name ) {
+        const auto render = [ & ]( QDialog& dialog, GroupList& list, const QString& name,
+                                   const QString& addEntryButton ) {
             list.setCurrent( GroupList::Section::Own, 0 );
             showUntilExposed( dialog );
             settle();
+            if ( auto* add = dialog.findChild<QToolButton*>( addEntryButton );
+                 add != nullptr && add->isEnabled() ) {
+                add->click();
+                settle();
+            }
             screenshots.save( &dialog, "dialog-" + name );
             auto* menu = list.moreButton()->menu();
             menu->popup(
@@ -988,16 +995,19 @@ SCENARIO( "The dialogs with a Group List are rendered to screenshots",
         {
             PredefinedFiltersDialog dialog;
             dialog.showTeamGroups( { PredefinedFilterSet::createNewSet( "Backend" ) }, true );
-            render( dialog, *dialog.groupList(), QStringLiteral( "predefined-filters" ) );
+            render( dialog, *dialog.groupList(), QStringLiteral( "predefined-filters" ),
+                    QStringLiteral( "addFilterButton" ) );
         }
         {
             HighlightersDialog dialog;
             dialog.showTeamGroups( { HighlighterSet::createNewSet( "Backend" ) }, true );
-            render( dialog, *dialog.groupList(), QStringLiteral( "highlighters" ) );
+            render( dialog, *dialog.groupList(), QStringLiteral( "highlighters" ),
+                    QStringLiteral( "addHighlighterButton" ) );
         }
         {
             ValueNamesDialog dialog;
-            render( dialog, *dialog.groupList(), QStringLiteral( "value-names" ) );
+            render( dialog, *dialog.groupList(), QStringLiteral( "value-names" ),
+                    QStringLiteral( "addRuleButton" ) );
         }
     }
 

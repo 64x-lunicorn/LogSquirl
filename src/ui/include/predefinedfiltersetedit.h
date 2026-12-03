@@ -26,10 +26,14 @@
 #include "regexlabwindow.h"
 #include "ui_predefinedfiltersetedit.h"
 
+class QAction;
 class QCheckBox;
+class QToolButton;
 
 // Widget for editing a single PredefinedFilterSet (group name + filter table).
-// Mirrors HighlighterSetEdit but uses a table for filter editing.
+// Mirrors HighlighterSetEdit but uses a table for filter editing. A Button Bar
+// under the table adds, removes and moves filters; Test... below it tests the
+// selected filter's pattern.
 class PredefinedFilterSetEdit : public QWidget, public Ui::PredefinedFilterSetEdit {
     Q_OBJECT
 
@@ -52,6 +56,13 @@ public:
     // What Test... opens the Regex Lab with: the Search's engine, how the
     // Search Line reads a pattern, and the tab's sample (#660).
     void setRegexLabAccess( RegexLabAccess access );
+
+    // The bar buttons under the filters (#1004): New, Delete, Move Up and
+    // Move Down, each following its action.
+    QToolButton* addFilterButton = nullptr;
+    QToolButton* removeFilterButton = nullptr;
+    QToolButton* upFilterButton = nullptr;
+    QToolButton* downFilterButton = nullptr;
 
 Q_SIGNALS:
     // Emitted whenever the set name or any filter changes.
@@ -80,6 +91,12 @@ private:
     // Writes the Lab's pattern into the filter, and whether it is a regular
     // expression when the Lab offered that.
     void applyTestedFilter( int row, const RegularExpressionPattern& pattern, bool isRegexpKept );
+
+    // What the bar buttons trigger.
+    QAction* addFilterAction_ = nullptr;
+    QAction* removeFilterAction_ = nullptr;
+    QAction* upFilterAction_ = nullptr;
+    QAction* downFilterAction_ = nullptr;
 
     PredefinedFilterSet filterSet_;
     bool updatingTable_{ false };

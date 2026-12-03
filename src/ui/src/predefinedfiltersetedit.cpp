@@ -19,9 +19,12 @@
 
 #include "predefinedfiltersetedit.h"
 
+#include <QAction>
 #include <QCheckBox>
 #include <QHBoxLayout>
+#include <QToolButton>
 
+#include "buttonbar.h"
 #include "iconloader.h"
 #include "log.h"
 #include "theme.h"
@@ -79,13 +82,35 @@ PredefinedFilterSetEdit::PredefinedFilterSetEdit( QWidget* parent )
     setupUi( this );
     editTriggers_ = filtersTableWidget->editTriggers();
 
+    // The Button Bar under the filters, the same as under the Group List
+    // (#1004).
+    addFilterAction_ = new QAction( tr( "New Filter" ), this );
+    removeFilterAction_ = new QAction( tr( "Delete Filter" ), this );
+    upFilterAction_ = new QAction( tr( "Move Filter Up" ), this );
+    downFilterAction_ = new QAction( tr( "Move Filter Down" ), this );
+    auto* bar = new ButtonBar;
+    const auto buttons = bar->addEntryButtons( addFilterAction_, removeFilterAction_,
+                                               upFilterAction_, downFilterAction_ );
+    addFilterButton = buttons[ 0 ];
+    addFilterButton->setObjectName( QStringLiteral( "addFilterButton" ) );
+    removeFilterButton = buttons[ 1 ];
+    removeFilterButton->setObjectName( QStringLiteral( "removeFilterButton" ) );
+    upFilterButton = buttons[ 2 ];
+    upFilterButton->setObjectName( QStringLiteral( "upFilterButton" ) );
+    downFilterButton = buttons[ 3 ];
+    downFilterButton->setObjectName( QStringLiteral( "downFilterButton" ) );
+    const auto tableIndex = verticalLayout_2->indexOf( filtersTableWidget );
+    verticalLayout_2->removeWidget( filtersTableWidget );
+    verticalLayout_2->insertWidget( tableIndex, ButtonBar::attach( filtersTableWidget, bar, this ),
+                                    1 );
+
     connect( nameEdit, &QLineEdit::textEdited, this, &PredefinedFilterSetEdit::setName );
 
-    connect( addFilterButton, &QToolButton::clicked, this, &PredefinedFilterSetEdit::addFilter );
-    connect( removeFilterButton, &QToolButton::clicked, this,
+    connect( addFilterAction_, &QAction::triggered, this, &PredefinedFilterSetEdit::addFilter );
+    connect( removeFilterAction_, &QAction::triggered, this,
              &PredefinedFilterSetEdit::removeFilter );
-    connect( upFilterButton, &QToolButton::clicked, this, &PredefinedFilterSetEdit::moveFilterUp );
-    connect( downFilterButton, &QToolButton::clicked, this,
+    connect( upFilterAction_, &QAction::triggered, this, &PredefinedFilterSetEdit::moveFilterUp );
+    connect( downFilterAction_, &QAction::triggered, this,
              &PredefinedFilterSetEdit::moveFilterDown );
 
     connect( filtersTableWidget, &QTableWidget::currentCellChanged, this,
@@ -102,15 +127,15 @@ PredefinedFilterSetEdit::PredefinedFilterSetEdit( QWidget* parent )
 
 void PredefinedFilterSetEdit::loadIcons()
 {
-    loadListEditIcons( addFilterButton, removeFilterButton, upFilterButton, downFilterButton );
+    loadListEditIcons( addFilterAction_, removeFilterAction_, upFilterAction_, downFilterAction_ );
 }
 
 void PredefinedFilterSetEdit::reset()
 {
-    addFilterButton->setEnabled( false );
-    removeFilterButton->setEnabled( false );
-    upFilterButton->setEnabled( false );
-    downFilterButton->setEnabled( false );
+    addFilterAction_->setEnabled( false );
+    removeFilterAction_->setEnabled( false );
+    upFilterAction_->setEnabled( false );
+    downFilterAction_->setEnabled( false );
 
     testFilterButton->setEnabled( false );
 
@@ -151,7 +176,7 @@ void PredefinedFilterSetEdit::setFilterSet( PredefinedFilterSet set )
         nameEdit->setEnabled( false );
     }
 
-    addFilterButton->setEnabled( !readOnly_ );
+    addFilterAction_->setEnabled( !readOnly_ );
 }
 
 void PredefinedFilterSetEdit::setName( const QString& name )
@@ -224,11 +249,11 @@ void PredefinedFilterSetEdit::keepRegexChoice( QCheckBox* regex )
 void PredefinedFilterSetEdit::updateButtons( int currentRow )
 {
     const int rowCount = filtersTableWidget->rowCount();
-    removeFilterButton->setEnabled( !readOnly_ && currentRow >= 0 );
+    removeFilterAction_->setEnabled( !readOnly_ && currentRow >= 0 );
     // A Team group that cannot be changed is still tested, without Apply.
     testFilterButton->setEnabled( currentRow >= 0 && currentRow < rowCount );
-    upFilterButton->setEnabled( !readOnly_ && currentRow > 0 );
-    downFilterButton->setEnabled( !readOnly_ && currentRow >= 0 && currentRow < rowCount - 1 );
+    upFilterAction_->setEnabled( !readOnly_ && currentRow > 0 );
+    downFilterAction_->setEnabled( !readOnly_ && currentRow >= 0 && currentRow < rowCount - 1 );
 }
 
 void PredefinedFilterSetEdit::addFilter()

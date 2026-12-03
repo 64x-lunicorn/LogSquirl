@@ -60,6 +60,7 @@
 #include "context_menu_entries.h"
 #include "crawler_children.h"
 #include "crawlerwidget.h"
+#include "entry_button_bar.h"
 #include "groupexchange.h"
 #include "logformatcatalog.h"
 #include "mainwindow.h"
@@ -445,7 +446,7 @@ SCENARIO( "The Value Names dialog edits the Naming Groups", "[ui][valuenames][va
 
         WHEN( "a rule is added, named like another, and given a regex and a Name Table" )
         {
-            toolButtonOf( dialog, QStringLiteral( "Add a Naming Rule" ) )->click();
+            toolButtonOf( dialog, QStringLiteral( "New Naming Rule" ) )->click();
             REQUIRE( rules->rowCount() == 3 );
             rules->item( 2, 0 )->setText( QStringLiteral( "Id" ) );
             rules->item( 2, 1 )->setText( QStringLiteral( "v=(?<ecu>0x\\d+)" ) );
@@ -705,11 +706,11 @@ SCENARIO( "The Value Names dialog edits the Naming Groups", "[ui][valuenames][va
             QList<QToolButton*> down{ nullptr, nullptr };
             for ( auto* button : dialog.findChildren<QToolButton*>() ) {
                 const auto index = rules->parentWidget()->isAncestorOf( button ) ? 1 : 0;
-                if ( button->toolTip() == QStringLiteral( "Move up" )
+                if ( button->toolTip() == QStringLiteral( "Move Naming Rule Up" )
                      || button->toolTip() == QStringLiteral( "Move Naming Group Up" ) ) {
                     up[ index ] = button;
                 }
-                else if ( button->toolTip() == QStringLiteral( "Move down" )
+                else if ( button->toolTip() == QStringLiteral( "Move Naming Rule Down" )
                           || button->toolTip() == QStringLiteral( "Move Naming Group Down" ) ) {
                     down[ index ] = button;
                 }
@@ -1157,6 +1158,66 @@ SCENARIO( "A Name Table is created while choosing it for a capture group",
     }
 }
 
+// The Naming Rules of a group have the same Button Bar as the Group List
+// (#1004).
+SCENARIO( "The Naming Rules of a group have a Button Bar under them",
+          "[ui][valuenames][valuenamesdialog][entrybar]" )
+{
+    const StoredValueNamesGuard guard;
+    storeGroups( twoGroups() );
+
+    ValueNamesDialog dialog;
+    showUntilExposed( dialog );
+    auto* rules = dialog.findChild<QTableWidget*>( QStringLiteral( "rulesTable" ) );
+    REQUIRE( rules != nullptr );
+    REQUIRE( rules->rowCount() == 3 );
+    const auto button = [ &dialog ]( const char* name ) {
+        return dialog.findChild<QToolButton*>( QString::fromLatin1( name ) );
+    };
+    const QList<QToolButton*> buttons{ button( "addRuleButton" ), button( "removeRuleButton" ),
+                                       button( "upRuleButton" ), button( "downRuleButton" ) };
+
+    THEN( "Add | Remove | Move Up and Move Down sit in the bar below the rules" )
+    {
+        entrybuttonbar::checkEntryButtonBar( *rules, buttons,
+                                             { "New Naming Rule", "Delete Naming Rule",
+                                               "Move Naming Rule Up", "Move Naming Rule Down" } );
+    }
+
+    THEN( "the buttons are enabled by the selected rule" )
+    {
+        rules->selectRow( 0 );
+        CHECK( buttons[ 0 ]->isEnabled() );
+        CHECK( buttons[ 1 ]->isEnabled() );
+        CHECK_FALSE( buttons[ 2 ]->isEnabled() );
+        CHECK( buttons[ 3 ]->isEnabled() );
+        rules->selectRow( 2 );
+        CHECK( buttons[ 2 ]->isEnabled() );
+        CHECK_FALSE( buttons[ 3 ]->isEnabled() );
+        rules->clearSelection();
+        CHECK( buttons[ 0 ]->isEnabled() );
+        CHECK_FALSE( buttons[ 1 ]->isEnabled() );
+        CHECK_FALSE( buttons[ 2 ]->isEnabled() );
+        CHECK_FALSE( buttons[ 3 ]->isEnabled() );
+    }
+
+    WHEN( "the buttons are clicked" )
+    {
+        rules->selectRow( 0 );
+        buttons[ 3 ]->click();
+        buttons[ 1 ]->click();
+        buttons[ 0 ]->click();
+
+        THEN( "they move, remove and add rules" )
+        {
+            const auto groupRules = dialog.groups()[ 0 ].rules();
+            REQUIRE( groupRules.size() == 3 );
+            CHECK( groupRules[ 0 ].name == QStringLiteral( "Two" ) );
+            CHECK( groupRules[ 1 ].name == QStringLiteral( "Three" ) );
+        }
+    }
+}
+
 SCENARIO( "The Value Names dialog edits the selected Naming Rule in fields of its own",
           "[ui][valuenames][valuenamesdialog]" )
 {
@@ -1453,7 +1514,7 @@ SCENARIO( "The Value Names dialog shows the Team groups below the user's own",
             REQUIRE( name->isReadOnly() );
             REQUIRE( rules->editTriggers() == QAbstractItemView::NoEditTriggers );
             REQUIRE_FALSE(
-                toolButtonOf( dialog, QStringLiteral( "Add a Naming Rule" ) )->isEnabled() );
+                toolButtonOf( dialog, QStringLiteral( "New Naming Rule" ) )->isEnabled() );
             REQUIRE_FALSE(
                 toolButtonOf( dialog, QStringLiteral( "Add a Name Table" ) )->isEnabled() );
             REQUIRE_FALSE( caseSensitive->isEnabled() );
@@ -1485,8 +1546,7 @@ SCENARIO( "The Value Names dialog shows the Team groups below the user's own",
                 REQUIRE( groups->currentSection() == GroupList::Section::Own );
                 REQUIRE( groups->currentRow() == 1 );
                 REQUIRE_FALSE( name->isReadOnly() );
-                REQUIRE(
-                    toolButtonOf( dialog, QStringLiteral( "Add a Naming Rule" ) )->isEnabled() );
+                REQUIRE( toolButtonOf( dialog, QStringLiteral( "New Naming Rule" ) )->isEnabled() );
             }
         }
     }

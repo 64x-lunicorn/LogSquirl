@@ -223,12 +223,8 @@ GroupList::GroupList( GroupKind kind, QWidget* parent )
 
 void GroupList::loadIcons()
 {
-    IconLoader icons;
-    newOwnAction_->setIcon( icons.load( QStringLiteral( "icons8-plus-16" ) ) );
-    deleteAction_->setIcon( icons.load( QStringLiteral( "icons8-minus-16" ) ) );
-    upAction_->setIcon( icons.load( QStringLiteral( "icons8-up-16" ) ) );
-    downAction_->setIcon( icons.load( QStringLiteral( "icons8-down-arrow-16" ) ) );
-    moreButton_->setIcon( icons.load( QStringLiteral( "more-16" ) ) );
+    loadListEditIcons( newOwnAction_, deleteAction_, upAction_, downAction_ );
+    moreButton_->setIcon( IconLoader().load( QStringLiteral( "more-16" ) ) );
 }
 
 // --- The context menu ---
