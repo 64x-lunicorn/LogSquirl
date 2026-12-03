@@ -1,9 +1,9 @@
 ---
-title: Version 26.12.0
+title: Version 26.12.1
 description: Value Names, the Regex Lab, Sort Order and Column Layout in the Table View, Field Terms in a Search, rules made from a selection, a menu bar ordered by task, File Associations, Open Command Output, Session files, Qt 6.12.1, 17 security fixes, 61 bug fixes.
 release:
-  version: 26.12.0
-  date: 2026-12-01
+  version: 26.12.1
+  date: 2026-12-03
   channel: stable
 ---
 
@@ -16,6 +16,21 @@ Searches back. Plugins can do much more, a security review brought 17 fixes, and
 
 There was no stable 26.11. These changes were tried out in 26.11.0-beta1 and in 26.12.0-beta1 to beta3
 first; 26.12.0 contains everything from all four betas.
+
+### New in 26.12.1
+
+- **The deb and rpm bring their own Qt**: Like the AppImage, the Windows installer and the macOS app, the
+  packages bundle the Qt LogSquirl is built with, in `/usr/lib/logsquirl`. They install on Ubuntu 24.04,
+  Fedora 44 and Oracle Linux 10 whatever Qt the distribution has, and the APT and DNF repositories, which
+  kept 26.10.0 when 26.12.0 came out, offer 26.12 from now on.
+- **Homebrew**: `brew upgrade` offers 26.12 again; with 26.12.0 the cask stopped at 26.10.0.
+- **The Filters tab keeps what you expand per tab**: Filter Groups without a checked filter start collapsed,
+  and what you expand or collapse in a tab stays so across tab switches.
+- **Hidden Filter Groups**: *Hide from sidebar* moves a group you do not need to a collapsed *Hidden*
+  section; *Show in sidebar* brings it back.
+- **Uncheck All** replaces *Select All* and *Deselect All*, and *Restore previous selection* undoes it.
+- **Buttons in four kinds at one height**: bar buttons, push buttons, the default button and split buttons
+  each look one way in every Theme, and line up with line edits and combo boxes.
 
 ### Value Names
 
