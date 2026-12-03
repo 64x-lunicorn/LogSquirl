@@ -50,7 +50,7 @@ jobs:
       # Every finding, any severity, goes to code scanning under the zizmor
       # category. zizmor exits 0 in SARIF mode, so this step never fails.
       - name: Report findings to code scanning
-        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           config: .github/zizmor.yml
 
@@ -58,7 +58,7 @@ jobs:
       # and is annotated on the pull request. Lower severities stay visible in
       # code scanning without blocking.
       - name: Fail on high-severity findings
-        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           config: .github/zizmor.yml
           min-severity: high
