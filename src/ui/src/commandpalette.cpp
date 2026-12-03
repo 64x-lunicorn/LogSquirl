@@ -25,6 +25,7 @@
 
 #include <QApplication>
 #include <QFont>
+#include <QFrame>
 #include <QHBoxLayout>
 #include <QPainter>
 #include <QScreen>
@@ -89,7 +90,8 @@ public:
             shortcutFont.setPointSizeF( shortcutFont.pointSizeF() * 0.9 );
             painter->setFont( shortcutFont );
 
-            // A selected row is drawn in Highlight, an unselected one in Base.
+            // A selected row is drawn in Highlight, an unselected one in the
+            // menu fill of the palette's frame.
             painter->setPen( theme.color( selected ? ColorToken::HighlightedSecondaryText
                                                    : ColorToken::SecondaryText ) );
 
@@ -117,11 +119,28 @@ CommandPalette::CommandPalette( QWidget* parent )
     setMinimumWidth( 560 );
     setMaximumWidth( 800 );
 
-    auto* layout = new QVBoxLayout( this );
+    // The Theme style sheet draws the palette as a popup, by object name
+    // (theme.qss, "Command Palette"): the frame carries the popup border,
+    // radius and menu fill, the input and the list draw no frame of their
+    // own. The window around the frame stays transparent, so the rounded
+    // corners show what is behind it.
+    setObjectName( QStringLiteral( "commandPalette" ) );
+    setAttribute( Qt::WA_TranslucentBackground );
+
+    auto* outer = new QVBoxLayout( this );
+    outer->setContentsMargins( 0, 0, 0, 0 );
+    outer->setSpacing( 0 );
+
+    auto* frame = new QFrame( this );
+    frame->setObjectName( QStringLiteral( "commandPaletteFrame" ) );
+    outer->addWidget( frame );
+
+    auto* layout = new QVBoxLayout( frame );
     layout->setContentsMargins( 0, 0, 0, 0 );
     layout->setSpacing( 0 );
 
-    input_ = new QLineEdit( this );
+    input_ = new QLineEdit( frame );
+    input_->setObjectName( QStringLiteral( "commandPaletteInput" ) );
     input_->setPlaceholderText( tr( "Type a command..." ) );
     input_->setClearButtonEnabled( true );
     input_->setMinimumHeight( 36 );
@@ -130,7 +149,8 @@ CommandPalette::CommandPalette( QWidget* parent )
     inputFont.setPointSizeF( inputFont.pointSizeF() * 1.15 );
     input_->setFont( inputFont );
 
-    list_ = new QListWidget( this );
+    list_ = new QListWidget( frame );
+    list_->setObjectName( QStringLiteral( "commandPaletteList" ) );
     list_->setItemDelegate( new CommandDelegate( list_ ) );
     list_->setHorizontalScrollBarPolicy( Qt::ScrollBarAlwaysOff );
     list_->setMinimumHeight( 200 );
@@ -138,16 +158,6 @@ CommandPalette::CommandPalette( QWidget* parent )
 
     layout->addWidget( input_ );
     layout->addWidget( list_ );
-
-    // Styling
-    setStyleSheet(
-        QStringLiteral( "CommandPalette { border: 1px solid palette(mid); border-radius: 6px; }"
-                        "QLineEdit { border: none; border-bottom: 1px solid palette(mid);"
-                        "  padding: 8px 12px; background: palette(base); }"
-                        "QListWidget { border: none; background: palette(base); }"
-                        "QListWidget::item { padding: 4px 12px; }"
-                        "QListWidget::item:selected { background: palette(highlight);"
-                        "  color: palette(highlighted-text); }" ) );
 
     // Connect filter updates
     connect( input_, &QLineEdit::textChanged, this, &CommandPalette::updateFilter );

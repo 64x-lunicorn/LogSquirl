@@ -643,7 +643,10 @@ SCENARIO( "The Command Palette's badge and shortcut Tokens are readable in every
                                         theme.color( ColorToken::BadgeBackground ) )
                          >= 4.5 );
                 REQUIRE( contrastRatio( theme.color( ColorToken::SecondaryText ),
-                                        theme.color( ColorToken::Base ) )
+                                        theme.color( ColorToken::Menu ) )
+                         >= 4.5 );
+                REQUIRE( contrastRatio( theme.color( ColorToken::WindowText ),
+                                        theme.color( ColorToken::Menu ) )
                          >= 4.5 );
                 REQUIRE( contrastRatio( theme.color( ColorToken::HighlightedSecondaryText ),
                                         theme.color( ColorToken::Highlight ) )

@@ -898,6 +898,50 @@ QFrame#PluginCard QLabel#pluginName {
 
 
 /* ===========================================================
+ *  Command Palette: a popup like a menu. The window is
+ *  transparent, its frame carries the popup border, radius and
+ *  menu fill; the input and the list draw no frame of their own.
+ *  The delegate draws a command's badge and shortcut itself, in
+ *  BadgeBackground / BadgeText and SecondaryText (commandpalette.cpp).
+ * =========================================================== */
+QDialog#commandPalette {
+    background-color: transparent;
+}
+QFrame#commandPaletteFrame {
+    background-color: @Menu@;
+    border: @BorderWidth@ solid @PopupBorder@;
+    border-radius: @PopupRadius@;
+}
+QLineEdit#commandPaletteInput,
+QLineEdit#commandPaletteInput:focus {
+    background-color: transparent;
+    border: none;
+    border-bottom: @BorderWidth@ solid @Border@;
+    border-radius: 0px;
+    padding: 8px 12px;
+    color: @WindowText@;
+}
+QListWidget#commandPaletteList {
+    background-color: transparent;
+    border: none;
+    color: @WindowText@;
+    outline: 0;
+}
+QListWidget#commandPaletteList::item {
+    padding: @MenuItemPadding@;
+    border: none;
+}
+QListWidget#commandPaletteList::item:hover {
+    background-color: transparent;
+    color: @WindowText@;
+}
+QListWidget#commandPaletteList::item:selected {
+    background-color: @Highlight@;
+    color: @HighlightedText@;
+}
+
+
+/* ===========================================================
  *  Toolbar
  * =========================================================== */
 QToolBar {
