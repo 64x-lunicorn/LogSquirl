@@ -111,6 +111,10 @@
     {
       "version": "26.12.0",
       "description": "Filter checks per tab and after a restart, Filter Groups under My, Team and Plugin, Value Names in the context menu, Add as Predefined Filter from the Search Line, context menu grouped by task, Qt 6.12.1, 3 bug fixes"
+    },
+    {
+      "version": "26.12.1",
+      "description": "deb and rpm bring their own Qt and install on Ubuntu 24.04 and Fedora 44, Homebrew cask follows again, Filters tab keeps what you expand per tab, hidden Filter Groups, Uncheck All, buttons in four kinds at one height"
     }
   ],
   "stable_version": "26.12.0",
