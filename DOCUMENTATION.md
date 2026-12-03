@@ -706,8 +706,9 @@ sample*, not continuously, so a followed file does not move under you.
 While you type, the Lab shows after a short pause:
 
 - every line of the sample, the matching ones shaded and the matched text
-  marked; for a logical combination each sub-pattern's matches in a color of
-  their own. At most 100 matches of a line and 10000 in all are marked, and the
+  marked; for a logical combination each sub-pattern's matches in one of the
+  theme's four match colors, a fifth sub-pattern and beyond reusing them in
+  turn. At most 100 matches of a line and 10000 in all are marked, and the
   Lab says so when there are more;
 - for a logical combination, its sub-patterns, numbered in the order written
   and in their colors, and beside each line the numbers of those that match

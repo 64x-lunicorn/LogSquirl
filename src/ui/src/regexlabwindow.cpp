@@ -20,7 +20,6 @@
 #include "regexlabwindow.h"
 
 #include <algorithm>
-#include <array>
 #include <utility>
 
 #include <QAbstractButton>
@@ -50,18 +49,18 @@
 #include <QToolTip>
 #include <QVBoxLayout>
 
+#include "theme.h"
+
 namespace {
 
 // The pause in typing after which the pattern is evaluated.
 constexpr int DebounceMs = 250;
 
 // The colors a match is marked in, one for each sub-pattern of a logical
-// combination in turn; the text on them is black.
-QColor matchColor( int subPattern )
+// combination in turn: the active Theme's (#1008).
+RegexMatchColors matchColors( int subPattern )
 {
-    static const std::array<QColor, 4> Colors{ QColor( 255, 225, 80 ), QColor( 150, 225, 150 ),
-                                               QColor( 150, 200, 255 ), QColor( 255, 175, 210 ) };
-    return Colors[ static_cast<std::size_t>( subPattern ) % Colors.size() ];
+    return Theme::active().regexMatchColors( static_cast<std::size_t>( subPattern ) );
 }
 
 // Where a Search Line option is named, the Lab names it the same, with the
@@ -111,10 +110,10 @@ protected:
                 return;
             }
             QTextCharFormat format;
+            const auto colors = matchColors( marked->subPattern );
             format.setBackground( markColors_.has_value() ? markColors_->background
-                                                          : matchColor( marked->subPattern ) );
-            format.setForeground( markColors_.has_value() ? markColors_->text
-                                                          : QColor( Qt::black ) );
+                                                          : colors.background );
+            format.setForeground( markColors_.has_value() ? markColors_->text : colors.text );
             format.setProperty( Match, true );
             format.setProperty( MatchingLine, isMatch );
             setFormat( static_cast<int>( marked->start ), static_cast<int>( marked->length ),
@@ -236,8 +235,9 @@ protected:
             for ( const auto number : subPatternsShown( block.blockNumber() ) ) {
                 const QRect slot( ( number - 1 ) * slotWidth_ + 1, lineTop, slotWidth_ - 1,
                                   line.height() );
-                painter.fillRect( slot, matchColor( number - 1 ) );
-                painter.setPen( Qt::black );
+                const auto colors = matchColors( number - 1 );
+                painter.fillRect( slot, colors.background );
+                painter.setPen( colors.text );
                 painter.drawText( slot, Qt::AlignCenter, QString::number( number ) );
             }
         }
@@ -256,6 +256,8 @@ RegexLabWindow::RegexLabWindow( RegexpEngine engine, QWidget* parent )
 {
     setObjectName( QStringLiteral( "regexLab" ) );
     buildWidgets();
+    applyTheme();
+    Theme::whenApplied( this, [ this ] { applyTheme(); } );
     updateTitle();
     updateSampleChoices();
     // A pattern starts out read as a regular expression, matching case.
@@ -319,9 +321,6 @@ void RegexLabWindow::buildWidgets()
     error_->setObjectName( QStringLiteral( "error" ) );
     error_->setWordWrap( true );
     error_->setTextInteractionFlags( Qt::TextSelectableByMouse );
-    auto errorPalette = error_->palette();
-    errorPalette.setColor( QPalette::WindowText, QColor( 0xd3, 0x2f, 0x2f ) );
-    error_->setPalette( errorPalette );
     error_->hide();
 
     // Where in the pattern the error is: the pattern, or the part of it
@@ -331,7 +330,6 @@ void RegexLabWindow::buildWidgets()
     errorMarker_->setObjectName( QStringLiteral( "errorMarker" ) );
     errorMarker_->setFont( fixedFont );
     errorMarker_->setTextFormat( Qt::PlainText );
-    errorMarker_->setPalette( errorPalette );
     errorMarker_->hide();
 
     sampleChoice_ = new QComboBox( this );
@@ -751,19 +749,37 @@ void RegexLabWindow::showResult( regexlab::Result result )
 {
     result_ = std::move( result );
 
-    auto shade = palette().color( QPalette::Highlight );
+    showMarks();
+    showError();
+    showStatus();
+    showGroups();
+    showSubPatterns();
+    Q_EMIT evaluated();
+}
+
+void RegexLabWindow::showMarks()
+{
+    auto shade = Theme::active().color( ColorToken::Highlight );
     shade.setAlpha( 50 );
     marks_->setLineShade( shade );
     // Formatting the sample is no edit of it.
     isShowingLogFileSample_ = true;
     marks_->rehighlight();
     isShowingLogFileSample_ = false;
+}
 
-    showError();
-    showStatus();
-    showGroups();
+void RegexLabWindow::applyTheme()
+{
+    // The error text is in the Theme's error color, on the window.
+    for ( auto* label : { error_, errorMarker_ } ) {
+        auto errorPalette = label->palette();
+        errorPalette.setColor( QPalette::WindowText,
+                               Theme::active().color( ColorToken::ErrorText ) );
+        label->setPalette( errorPalette );
+    }
+    showMarks();
+    subPatternColumn_->update();
     showSubPatterns();
-    Q_EMIT evaluated();
 }
 
 void RegexLabWindow::showGroups()
@@ -812,7 +828,7 @@ void RegexLabWindow::showSubPatterns()
 
     QStringList shown;
     for ( qsizetype index = 0; index < result_.subPatterns.size(); ++index ) {
-        const auto color = matchColor( static_cast<int>( index ) ).name();
+        const auto colors = matchColors( static_cast<int>( index ) );
         // A Field Term is shown with the field it reads (#798).
         const auto field = index < result_.subPatternFields.size()
                                ? result_.subPatternFields[ index ]
@@ -822,12 +838,12 @@ void RegexLabWindow::showSubPatterns()
                   ? result_.subPatterns[ index ].toHtmlEscaped()
                   : QStringLiteral( "%1:&quot;%2&quot;" )
                         .arg( field.toHtmlEscaped(), result_.subPatterns[ index ].toHtmlEscaped() );
-        shown.append( QStringLiteral(
-                          "<span style=\"background-color:%1; color:black\">&nbsp;%2&nbsp;</span> "
-                          "<code>%3</code>" )
-                          .arg( color )
-                          .arg( index + 1 )
-                          .arg( text ) );
+        shown.append(
+            QStringLiteral( "<span style=\"background-color:%1; color:%2\">&nbsp;%3&nbsp;</span> "
+                            "<code>%4</code>" )
+                .arg( colors.background.name(), colors.text.name() )
+                .arg( index + 1 )
+                .arg( text ) );
     }
     subPatterns_->setText(
         tr( "Sub-patterns: %1" ).arg( shown.join( QStringLiteral( "&nbsp; " ) ) ) );

@@ -22,6 +22,7 @@
 #include <algorithm>
 #include <cmath>
 #include <map>
+#include <set>
 #include <vector>
 
 #include <QApplication>
@@ -1025,6 +1026,102 @@ SCENARIO( "An error marker's text is readable in every Theme", "[theme]" )
                 REQUIRE( contrastRatio( theme.color( ColorToken::ErrorText ),
                                         theme.color( ColorToken::ErrorBackground ) )
                          >= 4.5 );
+            }
+        }
+
+        // The Regex Lab writes what is wrong with a pattern in ErrorText
+        // straight on its window (#1008).
+        THEN( "its error text reaches 4.5:1 on the window too" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                INFO( name.toStdString() );
+                REQUIRE( contrastRatio( theme.color( ColorToken::ErrorText ),
+                                        theme.color( ColorToken::Window ) )
+                         >= 4.5 );
+            }
+        }
+    }
+}
+
+// The Regex Lab marks the matches of each sub-pattern of a logical
+// combination in a match color of the Theme (#1008).
+SCENARIO( "The Regex Lab's match colors are readable in every Theme", "[theme][regexlab]" )
+{
+    GIVEN( "each built-in Theme" )
+    {
+        THEN( "each of its four match colors has text reaching 4.5:1 on its background" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                for ( std::size_t index = 0; index < RegexMatchColorCount; ++index ) {
+                    INFO( name.toStdString() << " match color " << index + 1 );
+                    const auto colors = theme.regexMatchColors( index );
+                    REQUIRE( colors.text.isValid() );
+                    REQUIRE( colors.background.isValid() );
+                    REQUIRE( colors.background.alpha() == 255 );
+                    REQUIRE( contrastRatio( colors.text, colors.background ) >= 4.5 );
+                }
+            }
+        }
+
+        THEN( "the four match colors differ from each other" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                INFO( name.toStdString() );
+                std::set<QRgb> backgrounds;
+                for ( std::size_t index = 0; index < RegexMatchColorCount; ++index ) {
+                    backgrounds.insert( theme.regexMatchColors( index ).background.rgb() );
+                }
+                REQUIRE( backgrounds.size() == RegexMatchColorCount );
+            }
+        }
+
+        THEN( "a fifth sub-pattern and beyond reuse the four in turn" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                INFO( name.toStdString() );
+                for ( std::size_t index = 0; index < RegexMatchColorCount; ++index ) {
+                    const auto first = theme.regexMatchColors( index );
+                    const auto again = theme.regexMatchColors( index + RegexMatchColorCount );
+                    REQUIRE( again.text == first.text );
+                    REQUIRE( again.background == first.background );
+                }
+            }
+        }
+    }
+
+    GIVEN( "the Light Theme" )
+    {
+        const auto light = Theme::fromName( Theme::LightKey, Qt::ColorScheme::Light );
+
+        THEN( "it keeps the yellow green blue and pink with black text the Lab always had" )
+        {
+            const std::array<QColor, RegexMatchColorCount> backgrounds{ QColor( 255, 225, 80 ),
+                                                                        QColor( 150, 225, 150 ),
+                                                                        QColor( 150, 200, 255 ),
+                                                                        QColor( 255, 175, 210 ) };
+            for ( std::size_t index = 0; index < RegexMatchColorCount; ++index ) {
+                INFO( "match color " << index + 1 );
+                REQUIRE( light.regexMatchColors( index ).background == backgrounds[ index ] );
+                REQUIRE( light.regexMatchColors( index ).text == QColor( Qt::black ) );
+            }
+        }
+    }
+
+    GIVEN( "the Dark Theme" )
+    {
+        const auto dark = Theme::fromName( Theme::DarkKey, Qt::ColorScheme::Light );
+
+        THEN( "it marks matches in dark colors with light text" )
+        {
+            for ( std::size_t index = 0; index < RegexMatchColorCount; ++index ) {
+                INFO( "match color " << index + 1 );
+                const auto colors = dark.regexMatchColors( index );
+                REQUIRE( colors.background.lightnessF() < 0.4f );
+                REQUIRE( colors.text.lightnessF() > 0.8f );
             }
         }
     }

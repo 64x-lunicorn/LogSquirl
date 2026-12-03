@@ -125,7 +125,17 @@ class QObject;
     X( DefaultButtonBorder )                                                                       \
     X( DefaultButtonHover )                                                                        \
     X( DefaultButtonFocusBorder )                                                                  \
-    X( DisabledButtonBorder )
+    X( DisabledButtonBorder )                                                                      \
+    /* The Regex Lab's four match colors, each a background with the text */                       \
+    /* on it, for the sub-patterns of a logical combination in turn (#1008). */                    \
+    X( RegexMatch1 )                                                                               \
+    X( RegexMatch1Text )                                                                           \
+    X( RegexMatch2 )                                                                               \
+    X( RegexMatch2Text )                                                                           \
+    X( RegexMatch3 )                                                                               \
+    X( RegexMatch3Text )                                                                           \
+    X( RegexMatch4 )                                                                               \
+    X( RegexMatch4Text )
 
 // Non-color Tokens: sizes, paddings, border styles and icon images, as
 // stylesheet values.
@@ -184,6 +194,16 @@ inline constexpr std::size_t ColorLabelCount = 9;
 struct ColorLabelColors {
     QColor foreColor;
     QColor backColor;
+};
+
+// The number of match colors a Theme gives the Regex Lab (#1008).
+inline constexpr std::size_t RegexMatchColorCount = 4;
+
+// One match color of the Regex Lab: the background a match is marked in and
+// the text on it.
+struct RegexMatchColors {
+    QColor text;
+    QColor background;
 };
 
 // The number of basic ANSI colors a Theme gives: 8 normal and 8 bright.
@@ -267,6 +287,12 @@ public:
     // color sequences are shown as colors: black, red, green, yellow, blue,
     // magenta, cyan and white, then their bright variants (#573).
     const std::array<QColor, AnsiBasicColorCount>& ansiColors() const;
+
+    // The colors the Regex Lab marks the matches of a logical combination's
+    // sub-pattern in, numbered from 0 as written: the RegexMatch Tokens, the
+    // four in turn, so that a fifth sub-pattern and beyond reuse them
+    // (#1008).
+    RegexMatchColors regexMatchColors( std::size_t subPattern ) const;
 
     // Whether these are the colors a built-in Theme gives the Color Label of
     // slot, and the Color Label may therefore follow the Theme. Colors the

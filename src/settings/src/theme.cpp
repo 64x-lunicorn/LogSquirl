@@ -338,6 +338,16 @@ Theme Theme::light()
         { DefaultButtonFocusBorder, "#212529" },
         // A disabled button keeps an enabled one's frame: only its text dims.
         { DisabledButtonBorder, "#CED4DA" },
+        // The Regex Lab's match colors (#1008): yellow, green, blue and pink
+        // pastels with black text, as the Lab has always marked matches.
+        { RegexMatch1, "#FFE150" },
+        { RegexMatch1Text, "#000000" },
+        { RegexMatch2, "#96E196" },
+        { RegexMatch2Text, "#000000" },
+        { RegexMatch3, "#96C8FF" },
+        { RegexMatch3Text, "#000000" },
+        { RegexMatch4, "#FFAFD2" },
+        { RegexMatch4Text, "#000000" },
     } );
 
     using enum StyleToken;
@@ -490,6 +500,16 @@ Theme Theme::dark()
         { DefaultButtonHover, "#2A66C9" },
         { DefaultButtonFocusBorder, "#E0E0E0" },
         { DisabledButtonBorder, "#505050" },
+        // The Regex Lab's match colors (#1008): dark yellow, green, blue and
+        // pink with light text of the same hue.
+        { RegexMatch1, "#5C4A00" },
+        { RegexMatch1Text, "#FFF1B3" },
+        { RegexMatch2, "#1E5631" },
+        { RegexMatch2Text, "#D4F5DC" },
+        { RegexMatch3, "#1D4A7A" },
+        { RegexMatch3Text, "#D6E9FF" },
+        { RegexMatch4, "#6E2449" },
+        { RegexMatch4Text, "#FFD9EA" },
     } );
 
     using enum StyleToken;
@@ -640,6 +660,16 @@ Theme Theme::highContrast()
         // Gray, and dashed (DisabledBorderStyle): a disabled button differs
         // from an enabled one by more than its text.
         { DisabledButtonBorder, "#808080" },
+        // The Regex Lab's match colors (#1008): full yellow, green, cyan and
+        // magenta with black text, far above 7:1.
+        { RegexMatch1, "#FFFF00" },
+        { RegexMatch1Text, "#000000" },
+        { RegexMatch2, "#00FF00" },
+        { RegexMatch2Text, "#000000" },
+        { RegexMatch3, "#00FFFF" },
+        { RegexMatch3Text, "#000000" },
+        { RegexMatch4, "#FF80FF" },
+        { RegexMatch4Text, "#000000" },
     } );
 
     using enum StyleToken;
@@ -801,6 +831,16 @@ Theme Theme::smyck()
         { DefaultButtonHover, "#1A5E6B" },
         { DefaultButtonFocusBorder, "#F7F7F7" },
         { DisabledButtonBorder, "#5D5D5D" },
+        // The Regex Lab's match colors (#1008): the SMYCK yellow, green, blue
+        // and magenta as text on dark tints of themselves.
+        { RegexMatch1, "#4A3F14" },
+        { RegexMatch1Text, "#E8D27A" },
+        { RegexMatch2, "#2E3D14" },
+        { RegexMatch2Text, "#B7D670" },
+        { RegexMatch3, "#1C3A47" },
+        { RegexMatch3Text, "#9FD0E3" },
+        { RegexMatch4, "#3F2A45" },
+        { RegexMatch4Text, "#DCC0E3" },
     } );
 
     using enum StyleToken;
@@ -971,6 +1011,16 @@ Theme Theme::smyckLight()
         { DefaultButtonHover, "#1A5E6B" },
         { DefaultButtonFocusBorder, "#1B1B1B" },
         { DisabledButtonBorder, "#C4C4C4" },
+        // The Regex Lab's match colors (#1008): pale tints of the SMYCK
+        // yellow, green, blue and magenta with dark text of the same hue.
+        { RegexMatch1, "#F3E7B8" },
+        { RegexMatch1Text, "#4A3C00" },
+        { RegexMatch2, "#E2EDC8" },
+        { RegexMatch2Text, "#2F4010" },
+        { RegexMatch3, "#D3E9F2" },
+        { RegexMatch3Text, "#1B4252" },
+        { RegexMatch4, "#EEDFF2" },
+        { RegexMatch4Text, "#4A2B52" },
     } );
 
     using enum StyleToken;
@@ -1147,6 +1197,19 @@ const std::array<ColorLabelColors, ColorLabelCount>& Theme::colorLabels() const
 const std::array<QColor, AnsiBasicColorCount>& Theme::ansiColors() const
 {
     return ansiColors_;
+}
+
+RegexMatchColors Theme::regexMatchColors( std::size_t subPattern ) const
+{
+    using enum ColorToken;
+    static constexpr std::array<std::pair<ColorToken, ColorToken>, RegexMatchColorCount> Tokens{ {
+        { RegexMatch1Text, RegexMatch1 },
+        { RegexMatch2Text, RegexMatch2 },
+        { RegexMatch3Text, RegexMatch3 },
+        { RegexMatch4Text, RegexMatch4 },
+    } };
+    const auto& [ text, background ] = Tokens[ subPattern % Tokens.size() ];
+    return { color( text ), color( background ) };
 }
 
 bool Theme::sameColorLabelColor( const QColor& lhs, const QColor& rhs )

@@ -229,6 +229,13 @@ private:
     std::shared_ptr<const logsquirl::vector<QString>> pastedLines();
     void evaluate();
     void showResult( regexlab::Result result );
+    // Shades the matching lines of the result shown and marks its matches,
+    // in the colors of the active Theme.
+    void showMarks();
+    // Shows the result again in the colors of the Theme just applied
+    // (ADR-0004): marks, the numbered slots beside the lines, the legend
+    // of the sub-patterns and the error text.
+    void applyTheme();
     void showGroups();
     // The sub-patterns of a logical combination, and beside each line those
     // that match it.

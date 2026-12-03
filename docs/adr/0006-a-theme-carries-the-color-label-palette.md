@@ -30,3 +30,7 @@ Color Labels are no longer the only thing in a Log Line a Theme colors: in the T
 ## Note (2026-09-29, #573): a Theme colors ANSI colors too
 
 Under the setting *ANSI color sequences* = *Show colors* the Text View paints a Log Line in the colors its ANSI color sequences ask for, and the 16 basic ones (codes 30–37, 90–97, 40–47, 100–107 and indices 0–15) are the Theme's: `Theme::ansiColors()`, xterm's defaults for Light, Dark and High Contrast and the SMYCK scheme's for both Smyck Themes. Whoever adds a Theme adds these 16 too. A foreground that falls below 3:1 against what it is drawn on is moved toward the Theme's text color by the Decoration Setup, so a Theme's basic colors need not all read on its own background.
+
+## Note (2026-12-03, #1008): a Theme carries the Regex Lab's match colors too
+
+The Regex Lab marks the matches of each sub-pattern of a logical combination, the numbered slots beside the sample and the legend that names each sub-pattern in four match colors, a fifth sub-pattern and beyond reusing them in turn. They were fixed light pastels with black text under every Theme; they are now the Theme's `RegexMatch1` to `RegexMatch4` Tokens, each with its `RegexMatch1Text` to `RegexMatch4Text`, read through `Theme::regexMatchColors()`. Light keeps the pastels with black text. Whoever adds a Theme adds these four pairs too, each text reaching 4.5:1 on its background. An open Regex Lab repaints its marks, slots and legend from its `Theme::whenApplied()` refresh (ADR-0004).
