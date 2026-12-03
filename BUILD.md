@@ -1050,7 +1050,8 @@ new release. That makes a stale cask a stale install, so CI Release's `update-ho
 1. It takes the hash from the `logsquirl-mac-arm64.dmg` line of the release's checksum file, which lists the signed
    DMG as published (`.github/scripts/release-cask.py`). A cask that already has the release and hash, or a newer
    release, stays as it is: a re-run pushes nothing and an older release never downgrades the cask.
-2. It commits the change in its clone of the tap, taps that clone, runs `brew audit --cask --strict --online`,
+2. It commits the change in its clone of the tap, taps that clone, trusts the cask (`brew trust --cask`, which
+   Homebrew 7 requires before `brew audit` loads it), runs `brew audit --cask --strict --online`,
    installs the cask, checks that the installed app's `CFBundleVersion` is the release's version and uninstalls it
    again, on a macOS runner and without launching the app. The audit checks URL and hash, not that the DMG holds
    the app the cask names; the install does.
