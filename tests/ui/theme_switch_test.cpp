@@ -56,6 +56,7 @@
 #include <QImage>
 #include <QLabel>
 #include <QMessageBox>
+#include <QPainter>
 #include <QProgressBar>
 #include <QPushButton>
 #include <QRegularExpression>
@@ -788,8 +789,19 @@ SCENARIO( "The Command Palette's badges and shortcuts are readable in every Them
                 for ( const auto& name : themeRoundTripFrom( Theme::LightKey ) ) {
                     Theme::apply( name );
                     QCoreApplication::processEvents();
-                    const auto image = list->viewport()->grab().toImage();
                     const auto& theme = Theme::active();
+                    // The list is transparent over the frame's menu fill (#1007);
+                    // a grab of the viewport alone keeps it transparent, and how
+                    // text is blended into transparent pixels differs between
+                    // platforms. Measure what is seen: the grab over the fill.
+                    const auto grabbed = list->viewport()->grab().toImage();
+                    QImage image( grabbed.size(), QImage::Format_RGB32 );
+                    image.setDevicePixelRatio( grabbed.devicePixelRatio() );
+                    image.fill( theme.color( ColorToken::Menu ) );
+                    {
+                        QPainter painter( &image );
+                        painter.drawImage( QPoint( 0, 0 ), grabbed );
+                    }
 
                     for ( int row = 0; row < list->count(); ++row ) {
                         const auto* item = list->item( row );
