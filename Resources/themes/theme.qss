@@ -845,6 +845,59 @@ QFrame#dashboardCard {
 
 
 /* ===========================================================
+ *  Small secondary text (a version, an author, a status line,
+ *  a warning): smaller than the application font, which its
+ *  size follows (Theme::secondaryFontSize) — requires:
+ *  label->setProperty("secondary", "text");  or "warning"
+ * =========================================================== */
+QLabel[secondary="text"] {
+    color: @SecondaryText@;
+    font-size: @SecondaryFontSize@;
+}
+QLabel[secondary="warning"] {
+    color: @StatusWarning@;
+    font-size: @SecondaryFontSize@;
+}
+
+
+/* ===========================================================
+ *  Status badges: a state in StatusText on its status color —
+ *  requires:
+ *  label->setProperty("statusBadge", "ok");
+ *  or "warning", "inactive", "info"; repolish after a change.
+ * =========================================================== */
+QLabel[statusBadge="ok"],
+QLabel[statusBadge="warning"],
+QLabel[statusBadge="inactive"],
+QLabel[statusBadge="info"] {
+    color: @StatusText@;
+    border-radius: @ControlRadius@;
+    padding: 2px 8px;
+    font-size: @SecondaryFontSize@;
+    font-weight: bold;
+}
+QLabel[statusBadge="ok"]       { background-color: @StatusOk@; }
+QLabel[statusBadge="warning"]  { background-color: @StatusWarning@; }
+QLabel[statusBadge="inactive"] { background-color: @StatusInactive@; }
+QLabel[statusBadge="info"]     { background-color: @StatusInfo@; }
+
+
+/* ===========================================================
+ *  Plugin dialog cards — requires:
+ *  frame->setObjectName("PluginCard");
+ *  label->setObjectName("pluginName");  for its bold name
+ * =========================================================== */
+QFrame#PluginCard {
+    background-color: @Panel@;
+    border: @BorderWidth@ solid @Border@;
+    border-radius: @ControlRadius@;
+}
+QFrame#PluginCard QLabel#pluginName {
+    font-weight: bold;
+}
+
+
+/* ===========================================================
  *  Toolbar
  * =========================================================== */
 QToolBar {

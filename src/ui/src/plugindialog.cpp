@@ -23,7 +23,6 @@
 #include "log.h"
 #include "openfilehelper.h"
 #include "plaintext.h"
-#include "theme.h"
 
 #include <QButtonGroup>
 #include <QDialogButtonBox>
@@ -32,6 +31,7 @@
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QMessageBox>
+#include <QStyle>
 
 #include <algorithm>
 #include <utility>
@@ -44,19 +44,21 @@ using logsquirl::plugins::ReleaseEntry;
 
 namespace {
 
-// The height of a card without Log Format warnings.
-constexpr int CardHeight = 135;
+// Makes label small secondary text, its look the Theme's (#1006).
+void markAsSecondary( QLabel* label )
+{
+    label->setProperty( "secondary", QStringLiteral( "text" ) );
+}
 
-// A hidden label of card for one of its warnings, in the warning colour.
+// A hidden label of card for one of its warnings, small secondary text in the
+// Theme's warning color.
 QLabel* addWarningLabel( QWidget* card, QVBoxLayout* layout, const char* objectName )
 {
     auto* label = new QLabel( card );
     label->setTextFormat( Qt::PlainText );
     label->setObjectName( objectName );
     label->setWordWrap( true );
-    label->setStyleSheet(
-        QStringLiteral( "font-size: 11px; color: %1;" )
-            .arg( Theme::active().color( ColorToken::StatusWarning ).name( QColor::HexRgb ) ) );
+    label->setProperty( "secondary", QStringLiteral( "warning" ) );
     label->setVisible( false );
     layout->addWidget( label );
     return label;
@@ -70,13 +72,11 @@ PluginDialog::PluginCard::PluginCard( const MergedPlugin& plugin, PluginDialog* 
     : QFrame( parent )
     , pluginId_( plugin.id )
 {
+    // Frame, fill and corners are the Theme's (QFrame#PluginCard), and the
+    // card is as tall as its content, whatever the font (#1006).
     setFrameShape( QFrame::StyledPanel );
     setLineWidth( 1 );
-    setMinimumHeight( CardHeight );
-    setMaximumHeight( CardHeight );
     setObjectName( "PluginCard" );
-    setStyleSheet( "#PluginCard { background: palette(base); border: 1px solid palette(mid); "
-                   "border-radius: 8px; }" );
 
     auto* mainLayout = new QHBoxLayout( this );
     mainLayout->setContentsMargins( 12, 10, 12, 10 );
@@ -99,19 +99,18 @@ PluginDialog::PluginCard::PluginCard( const MergedPlugin& plugin, PluginDialog* 
     auto* topRow = new QHBoxLayout();
     nameLabel = new QLabel( plugin.name, this );
     nameLabel->setTextFormat( Qt::PlainText );
-    nameLabel->setStyleSheet( "font-weight: bold; font-size: 13px;" );
+    nameLabel->setObjectName( "pluginName" );
     topRow->addWidget( nameLabel );
 
     versionLabel = new QLabel( this );
     versionLabel->setTextFormat( Qt::PlainText );
-    versionLabel->setProperty( "secondaryText", true );
-    versionLabel->setStyleSheet( "font-size: 11px;" );
+    markAsSecondary( versionLabel );
     topRow->addWidget( versionLabel );
 
     statusBadge = new QLabel( this );
+    statusBadge->setObjectName( "statusBadge" );
     statusBadge->setTextFormat( Qt::PlainText );
     statusBadge->setAlignment( Qt::AlignCenter );
-    statusBadge->setFixedHeight( 20 );
     topRow->addWidget( statusBadge );
 
     topRow->addStretch();
@@ -119,21 +118,18 @@ PluginDialog::PluginCard::PluginCard( const MergedPlugin& plugin, PluginDialog* 
 
     authorLabel = new QLabel( this );
     authorLabel->setTextFormat( Qt::PlainText );
-    authorLabel->setProperty( "secondaryText", true );
-    authorLabel->setStyleSheet( "font-size: 11px;" );
+    markAsSecondary( authorLabel );
     centerLayout->addWidget( authorLabel );
 
     licenseLabel = new QLabel( this );
     licenseLabel->setTextFormat( Qt::PlainText );
-    licenseLabel->setProperty( "secondaryText", true );
-    licenseLabel->setStyleSheet( "font-size: 11px;" );
+    markAsSecondary( licenseLabel );
     centerLayout->addWidget( licenseLabel );
 
     descriptionLabel = new QLabel( plugin.description, this );
+    descriptionLabel->setObjectName( "descriptionLabel" );
     descriptionLabel->setTextFormat( Qt::PlainText );
     descriptionLabel->setWordWrap( true );
-    descriptionLabel->setStyleSheet( "font-size: 12px;" );
-    descriptionLabel->setMaximumHeight( 40 );
     centerLayout->addWidget( descriptionLabel );
 
     // What the Log Format Catalog could not read of the plugin's Log Format
@@ -209,14 +205,15 @@ void PluginDialog::PluginCard::updateState( const MergedPlugin& plugin )
     installRefusalLabel->setVisible( !plugin.installRefusal.isEmpty() );
     qtRefusalLabel->setText( plugin.qtRefusal );
     qtRefusalLabel->setVisible( !plugin.qtRefusal.isEmpty() );
-    setMaximumHeight( plugin.formatWarnings.isEmpty() && plugin.installRefusal.isEmpty()
-                              && plugin.qtRefusal.isEmpty()
-                          ? CardHeight
-                          : QWIDGETSIZE_MAX );
 
-    // Status badge
+    // Status badge: the Theme colors it by its state (QLabel[statusBadge]).
     statusBadge->setText( badgeText( plugin.state ) );
-    statusBadge->setStyleSheet( badgeStyleSheet( plugin.state ) );
+    const auto badgeState = badgeStyle( plugin.state );
+    if ( statusBadge->property( "statusBadge" ).toString() != badgeState ) {
+        statusBadge->setProperty( "statusBadge", badgeState );
+        statusBadge->style()->unpolish( statusBadge );
+        statusBadge->style()->polish( statusBadge );
+    }
     statusBadge->setVisible( true );
 
     // Action button: a release that could not be verified is not offered (#818).
@@ -351,9 +348,9 @@ PluginDialog::PluginDialog( ApplicationPlugins& plugins, QNetworkAccessManager* 
 
     // ── Status label ─────────────────────────────────────────────────
     statusLabel_ = new QLabel( tr( "Fetching plugin catalog..." ), this );
+    statusLabel_->setObjectName( "statusLabel" );
     statusLabel_->setTextFormat( Qt::PlainText );
-    statusLabel_->setProperty( "secondaryText", true );
-    statusLabel_->setStyleSheet( "font-size: 11px;" );
+    markAsSecondary( statusLabel_ );
     mainLayout->addWidget( statusLabel_ );
 
     // ── Footer: auto-load + close ────────────────────────────────────
@@ -411,8 +408,8 @@ PluginDialog::PluginDialog( ApplicationPlugins& plugins, QNetworkAccessManager* 
     rebuildMergedList();
     rebuildCards();
 
-    // A card's status badge is styled with Tokens when the card is built.
-    Theme::whenApplied( this, [ this ] { rebuildCards(); } );
+    // Cards, badges and texts take their look from the Theme's stylesheet,
+    // which Qt applies again on a Theme switch: nothing to refresh (#1006).
 }
 
 void PluginDialog::showCatalog( const QByteArray& catalogJson )
@@ -919,27 +916,19 @@ bool PluginDialog::extractAndInstall( const QString& archivePath, const QString&
 
 // ── Badge helpers ─────────────────────────────────────────────────────
 
-QString PluginDialog::badgeStyleSheet( PluginState state )
+QString PluginDialog::badgeStyle( PluginState state )
 {
-    const auto background = [ state ] {
-        switch ( state ) {
-        case PluginState::Installed:
-            return ColorToken::StatusOk;
-        case PluginState::UpdateReady:
-            return ColorToken::StatusWarning;
-        case PluginState::Disabled:
-            return ColorToken::StatusInactive;
-        case PluginState::NotInstalled:
-            return ColorToken::StatusInfo;
-        }
-        return ColorToken::StatusInactive;
-    }();
-
-    const auto& theme = Theme::active();
-    return QStringLiteral( "background-color: %1; color: %2; border-radius: 4px; "
-                           "padding: 2px 8px; font-size: 10px; font-weight: bold;" )
-        .arg( theme.color( background ).name( QColor::HexRgb ),
-              theme.color( ColorToken::StatusText ).name( QColor::HexRgb ) );
+    switch ( state ) {
+    case PluginState::Installed:
+        return QStringLiteral( "ok" );
+    case PluginState::UpdateReady:
+        return QStringLiteral( "warning" );
+    case PluginState::Disabled:
+        return QStringLiteral( "inactive" );
+    case PluginState::NotInstalled:
+        return QStringLiteral( "info" );
+    }
+    return QStringLiteral( "inactive" );
 }
 
 QString PluginDialog::badgeText( PluginState state )

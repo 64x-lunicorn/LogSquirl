@@ -33,6 +33,7 @@
 #include <QString>
 #include <QStringList>
 
+class QFont;
 class QObject;
 
 // The Tokens of a Theme. Each entry is one name: the enumerator, the
@@ -248,6 +249,14 @@ public:
     // follows from ControlHeight and BorderWidth. A controlHeight that is
     // no length in px counts as 26px, and the result is never negative.
     static QString controlContentHeight( const QString& controlHeight, const QString& borderWidth );
+
+    // The size of small secondary text, such as a version or a status line,
+    // next to text in applicationFont: the stylesheet template's
+    // @SecondaryFontSize@, as a stylesheet cannot size one font relative to
+    // another (#1006). Not a Token: it follows from the application font when
+    // the Theme is applied. In pt for a font sized in points, in px for one
+    // sized in pixels.
+    static QString secondaryFontSize( const QFont& applicationFont );
 
     // The colors this Theme gives the Color Labels, in slot order. Unlike a
     // Token, these color Log Lines: a Color Label follows the Theme unless

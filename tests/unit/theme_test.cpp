@@ -24,8 +24,10 @@
 #include <map>
 #include <vector>
 
+#include <QApplication>
 #include <QDir>
 #include <QFile>
+#include <QFont>
 #include <QRegularExpression>
 #include <QTemporaryDir>
 
@@ -647,6 +649,83 @@ SCENARIO( "The Command Palette's badge and shortcut Tokens are readable in every
                                         theme.color( ColorToken::Highlight ) )
                          >= 4.5 );
             }
+        }
+    }
+}
+
+SCENARIO( "The Plugin dialog's status badges and warnings are readable in every Theme", "[theme]" )
+{
+    GIVEN( "each built-in Theme" )
+    {
+        THEN( "StatusText reaches 4.5:1 on each status color" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                for ( const auto token : { ColorToken::StatusOk, ColorToken::StatusWarning,
+                                           ColorToken::StatusInactive, ColorToken::StatusInfo } ) {
+                    INFO( name.toStdString() << " " << Theme::tokenName( token ).toStdString() );
+                    REQUIRE(
+                        contrastRatio( theme.color( ColorToken::StatusText ), theme.color( token ) )
+                        >= 4.5 );
+                }
+            }
+        }
+
+        THEN( "a warning in StatusWarning reaches 4.5:1 on the Panel of a card" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                INFO( name.toStdString() );
+                REQUIRE( contrastRatio( theme.color( ColorToken::StatusWarning ),
+                                        theme.color( ColorToken::Panel ) )
+                         >= 4.5 );
+            }
+        }
+    }
+}
+
+SCENARIO( "Small secondary text is smaller than the application font and grows with it", "[theme]" )
+{
+    GIVEN( "an application font sized in points" )
+    {
+        QFont font;
+        font.setPointSizeF( 13 );
+
+        THEN( "secondary text is 11 of its 13 points" )
+        {
+            REQUIRE( Theme::secondaryFontSize( font ) == QStringLiteral( "11.0pt" ) );
+        }
+
+        WHEN( "the font is twice as large" )
+        {
+            font.setPointSizeF( 26 );
+
+            THEN( "so is secondary text" )
+            {
+                REQUIRE( Theme::secondaryFontSize( font ) == QStringLiteral( "22.0pt" ) );
+            }
+        }
+    }
+
+    GIVEN( "an application font sized in pixels" )
+    {
+        QFont font;
+        font.setPixelSize( 26 );
+
+        THEN( "secondary text is sized in pixels too" )
+        {
+            REQUIRE( Theme::secondaryFontSize( font ) == QStringLiteral( "22px" ) );
+        }
+    }
+
+    GIVEN( "the stylesheet of a Theme" )
+    {
+        THEN( "it sizes secondary text from the application font" )
+        {
+            const auto theme = Theme::fromName( Theme::LightKey, Qt::ColorScheme::Light );
+            REQUIRE( theme.styleSheet().contains(
+                QStringLiteral( "font-size: %1;" )
+                    .arg( Theme::secondaryFontSize( QApplication::font() ) ) ) );
         }
     }
 }

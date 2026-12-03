@@ -26,6 +26,7 @@
 #include <QApplication>
 #include <QDir>
 #include <QFile>
+#include <QFont>
 #include <QPointer>
 #include <QRegularExpression>
 #include <QStyle>
@@ -301,10 +302,13 @@ Theme Theme::light()
         { IndicatorIndeterminate, "#CFE2FF" },
         { IndicatorDisabled, "#F1F3F5" },
         { IndicatorDisabledBorder, "#CED4DA" },
-        { StatusOk, "#2EA043" },
-        { StatusWarning, "#D29922" },
+        // The status colors are the backgrounds of badges with StatusText on
+        // them, 4.5:1 and more; StatusWarning is also the text of a warning
+        // on a Panel, 5.0:1 (#1006).
+        { StatusOk, "#1A7F37" },
+        { StatusWarning, "#8A5A00" },
         { StatusInactive, "#6E7681" },
-        { StatusInfo, "#388BFD" },
+        { StatusInfo, "#0969DA" },
         { StatusText, "#FFFFFF" },
         // Shortcuts in a selected row; SecondaryText is on Base.
         { HighlightedSecondaryText, "#FFFFFF" },
@@ -451,11 +455,14 @@ Theme Theme::dark()
         { IndicatorIndeterminate, "#1E3A5F" },
         { IndicatorDisabled, "#252526" },
         { IndicatorDisabledBorder, "#505050" },
+        // Bright status colors, so that StatusWarning reads as the text of a
+        // warning on a Panel (5.4:1), with the background as the badge text
+        // on all of them, 4.9:1 and more (#1006).
         { StatusOk, "#2EA043" },
         { StatusWarning, "#D29922" },
-        { StatusInactive, "#6E7681" },
+        { StatusInactive, "#8B949E" },
         { StatusInfo, "#388BFD" },
-        { StatusText, "#FFFFFF" },
+        { StatusText, "#1E1E1E" },
         // White on Highlight stays below 4.5:1, so dark text.
         { HighlightedSecondaryText, "#1E1E1E" },
         { BadgeBackground, "#3A3A3E" },
@@ -926,17 +933,15 @@ Theme Theme::smyckLight()
         { IndicatorIndeterminate, "#CFE5EA" },
         { IndicatorDisabled, "#EFEFEF" },
         { IndicatorDisabledBorder, "#C4C4C4" },
-        { StatusOk, "#8EB33B" },
-        { StatusWarning, "#D0B03C" },
-        // A gray dark enough for StatusText, and still a step below the
-        // borders around it.
-        { StatusInactive, "#989898" },
-        // The scheme's blue, not its cyan: StatusText reaches 4.8:1 on it,
-        // and only 4.0:1 on the cyan.
-        { StatusInfo, "#4E90A7" },
-        // The status colors are backgrounds here, and the scheme's background
-        // is the text color that reaches 4.5:1 on all of them.
-        { StatusText, "#1B1B1B" },
+        // The scheme's green, yellow and blue darkened, and its light black:
+        // StatusWarning is also the text of a warning on a Panel (4.9:1), so
+        // the badges are dark with the scheme's light white on them, 4.5:1
+        // and more (#1006).
+        { StatusOk, "#56721C" },
+        { StatusWarning, "#735F12" },
+        { StatusInactive, "#5D5D5D" },
+        { StatusInfo, "#2F6B80" },
+        { StatusText, "#F7F7F7" },
         { HighlightedSecondaryText, "#F7F7F7" },
         { BadgeBackground, "#D8D8D8" },
         { BadgeText, "#1B1B1B" },
@@ -1230,6 +1235,9 @@ QString Theme::styleSheet() const
             return controlContentHeight( value( StyleToken::ControlHeight ),
                                          value( StyleToken::BorderWidth ) );
         }
+        if ( name == QLatin1String( "SecondaryFontSize" ) ) {
+            return secondaryFontSize( QApplication::font() );
+        }
         const auto& colorNames = colorTokenNames();
         if ( const auto it = std::find( colorNames.begin(), colorNames.end(), name );
              it != colorNames.end() ) {
@@ -1278,6 +1286,19 @@ QString Theme::controlContentHeight( const QString& controlHeight, const QString
     const auto height = pixels( controlHeight ).value_or( DefaultControlHeight );
     const auto border = pixels( borderWidth ).value_or( 0 );
     return QStringLiteral( "%1px" ).arg( std::max( 0, height - 2 * border ) );
+}
+
+QString Theme::secondaryFontSize( const QFont& applicationFont )
+{
+    // 11 of the 13 points of the macOS application font, the size secondary
+    // text had in pixels before it followed the font.
+    constexpr double Scale = 11.0 / 13.0;
+    if ( applicationFont.pointSizeF() > 0 ) {
+        const auto points = std::max( 1.0, applicationFont.pointSizeF() * Scale );
+        return QStringLiteral( "%1pt" ).arg( points, 0, 'f', 1 );
+    }
+    const auto pixels = std::max( 1, qRound( applicationFont.pixelSize() * Scale ) );
+    return QStringLiteral( "%1px" ).arg( pixels );
 }
 
 QString Theme::userThemesDirectory()
