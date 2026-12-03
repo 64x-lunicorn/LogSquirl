@@ -46,6 +46,9 @@
   repository, and since Qt 6.12.1 neither could Fedora 44, so the APT and DNF
   repositories did not get 26.12.0. The release SBOM lists the Qt of the deb and
   the rpm. (#1034)
+- **The Homebrew cask follows the releases again**: CI Release trusts the
+  cask before it audits it, which Homebrew 7 requires. With 26.12.0 the
+  cask update stopped there, so the cask still offered 26.10.0.
 
 # v26.12.0 (2026-12-01)
 
