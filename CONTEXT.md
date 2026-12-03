@@ -264,9 +264,11 @@ _Avoid_: shipped filter, bundled set
 **Group List**:
 The one list the Predefined Filters, Highlighters and Value Names dialogs show their groups
 in: the user's own, the Team groups and, for Filter Groups and Highlighter Sets, the Plugin
-groups as sections, short rows of buttons below it
-whose labels name the kind, Export... and Import... last; it needs no more width than its widest
-group name or row. The dialog holds the groups and
+groups as sections, a Button Bar below it: New, with an arrow for New Team ... while the Team
+groups can be changed, Delete, Move Up, Move Down and, at the right end, More, whose menu holds
+Share with team, Copy to my groups, Export... and Import.... The bar buttons' tooltips name the
+kind ("New Filter Group"). A right-click on a group offers the same, off the groups only New and
+Import.... It needs no more width than its widest group name or the bar. The dialog holds the groups and
 hands the list their names; the list says what the user asked for and changes no group itself.
 _Avoid_: set list, group panel
 

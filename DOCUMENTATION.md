@@ -622,13 +622,16 @@ groups the same way, in one list on the left: your own under *My Filter
 Groups* (*My Highlighter Sets*, *My Naming Groups*), the team's under *Team
 Filter Groups* when the Team Folder is on, and those of enabled plugins under
 *Plugin Filter Groups*, read-only, with the plugin as their source; disabling
-the plugin removes them. Below the list, *New Filter Group* adds a group of your
+the plugin removes them. The bar below the list holds icon buttons, each naming
+its action when you point at it: *New Filter Group* (+) adds a group of your
 own; when the Team groups can be changed, the arrow beside it offers *New Team
 Filter Group*. *Delete*, *Move Up* and *Move Down* act on the selected group
-(*Delete* asks first for a Team group: it goes for the whole team), *Share
-with team* publishes a copy of a group of your own, *Copy to my groups* copies
-a Team or plugin group into your own, and *Export...* and *Import...* below
-exchange groups as files.
+(*Delete* asks first for a Team group: it goes for the whole team). *More*
+(...), at the right end of the bar, opens a menu: *Share with team* publishes a
+copy of a group of your own, *Copy to my groups* copies a Team or plugin group
+into your own, and *Export...* and *Import...* exchange groups as files. A
+right-click on a group offers all of these; off the groups, only *New* and
+*Import...*.
 
 Groups are exchanged
 the same way as highlighter sets: *Export...* writes the selected group only, to a
@@ -813,7 +816,7 @@ dark text and 8 strong colors with white text; one click sets both the text
 and the background color.
 
 A highlighter set can be handed to someone else: select it in the
-`Highlighters` dialog and use *Export...*, which writes that one set to a file
+`Highlighters` dialog and use *Export...* in the *More* menu below the list, which writes that one set to a file
 and proposes a file name from the set's name (`<name>_highlighter.conf`). Keep
 the `.conf` extension so that *logsquirl* can import the file. *Import...* reads
 every set in the selected files. Each set is identified by a unique id. When a
@@ -998,7 +1001,7 @@ key first. *Paste* adds the rows copied from a spreadsheet, key then name, to
 the selected table.
 
 **Sharing Naming Groups.** Naming Groups are exchanged the same way as filter
-groups and highlighter sets. *Export...*, below the groups in the dialog,
+groups and highlighter sets. *Export...*, in the *More* menu below the groups,
 writes the selected group with its Name Tables, and without its checks, to a
 file named `<name>_valuenames.conf` by default; *Import...* reads the Naming
 Groups of the selected files, asking *Replace*, *Keep both* or *Skip* when a
@@ -1011,9 +1014,9 @@ Naming Group.
 
 With the Team Folder on, the team's Naming Groups are listed below your own in
 the dialog, under *Team Naming Groups*, and last in the *Value Names* submenu,
-marked *(Team)*; their checks are yours alone. *Share with team* publishes a
-copy of the selected group of your own, *New Team Naming Group* beside *New
-Naming Group* adds one, and changes to a Team group are published on *OK* or
+marked *(Team)*; their checks are yours alone. *Share with team*, in the
+*More* menu, publishes a copy of the selected group of your own, *New Team
+Naming Group*, behind the arrow beside *New Naming Group*, adds one, and changes to a Team group are published on *OK* or
 *Apply*; *Copy to my groups* copies a Team group into your own, and *Delete*
 deletes the selected Team group for everyone, after asking. When the Team Folder cannot
 publish, the Team groups are shown and previewed but not changed. When someone

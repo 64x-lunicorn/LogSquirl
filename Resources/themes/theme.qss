@@ -119,10 +119,11 @@ QToolButton:focus {
  *  Split buttons -- a QToolButton with a menu in MenuButtonPopup
  *  mode: framed like a push button, the arrow inside the same
  *  frame behind a thin divider. A button whose popup mode
- *  changes is polished again (see GroupList::updateButtons).
+ *  changes is polished again (see ButtonBar::setSplitMenu).
+ *  In a Button Bar it is a bar button with its arrow instead
+ *  (see below).
  * =========================================================== */
-QToolButton[popupMode="1"],
-QFrame[buttonBar="true"] QToolButton[popupMode="1"] {
+QToolButton[popupMode="1"] {
     background-color: @Button@;
     border: @BorderWidth@ solid @InputBorder@;
     border-radius: @ControlRadius@;
@@ -130,24 +131,20 @@ QFrame[buttonBar="true"] QToolButton[popupMode="1"] {
     min-height: @ControlContentHeight@;
     color: @ButtonText@;
 }
-QToolButton[popupMode="1"]:hover,
-QFrame[buttonBar="true"] QToolButton[popupMode="1"]:hover {
+QToolButton[popupMode="1"]:hover {
     background-color: @ButtonHover@;
     border-color: @InputHoverBorder@;
     color: @HoverText@;
 }
-QToolButton[popupMode="1"]:pressed,
-QFrame[buttonBar="true"] QToolButton[popupMode="1"]:pressed {
+QToolButton[popupMode="1"]:pressed {
     background-color: @ButtonPressed@;
     border-color: @ButtonPressedBorder@;
     color: @PressedText@;
 }
-QToolButton[popupMode="1"]:focus,
-QFrame[buttonBar="true"] QToolButton[popupMode="1"]:focus {
+QToolButton[popupMode="1"]:focus {
     border-color: @Highlight@;
 }
-QToolButton[popupMode="1"]:disabled,
-QFrame[buttonBar="true"] QToolButton[popupMode="1"]:disabled {
+QToolButton[popupMode="1"]:disabled {
     background-color: @Button@;
     border-color: @DisabledButtonBorder@;
     border-style: @DisabledBorderStyle@;
@@ -209,6 +206,28 @@ QFrame[buttonBar="true"] QToolButton:pressed {
 }
 QFrame[buttonBar="true"] QToolButton:focus {
     border-color: @Highlight@;
+}
+QFrame[buttonBar="true"] QToolButton:disabled {
+    background-color: transparent;
+    border-color: transparent;
+}
+/* A bar button with variants (New / New Team ...): no frame either, its
+ * arrow beside the icon with no divider (ButtonBar::setSplitMenu). */
+QFrame[buttonBar="true"] QToolButton[popupMode="1"] {
+    padding: 0px 14px 0px 0px;
+    min-height: 0px;
+    color: @ButtonText@;
+}
+QFrame[buttonBar="true"] QToolButton::menu-button {
+    width: 14px;
+    border: none;
+    background-color: transparent;
+}
+/* The More button opens its menu with no arrow of its own. */
+QFrame[buttonBar="true"] QToolButton[popupMode="2"]::menu-indicator {
+    image: none;
+    width: 0px;
+    height: 0px;
 }
 QFrame[buttonBarSeparator="true"] {
     background-color: @Border@;

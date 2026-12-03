@@ -255,9 +255,9 @@ bool colorsError()
            != HighlighterMatchType::NoMatch;
 }
 
-QPushButton* pluginCopyButton( QWidget& dialog )
+QAction* pluginCopyAction( QWidget& dialog )
 {
-    return dialog.findChild<QPushButton*>( "groupCopy" );
+    return dialog.findChild<QAction*>( "groupCopy" );
 }
 
 /// The groups of the user's own, as the settings store holds them.
@@ -468,7 +468,7 @@ SCENARIO( "The dialogs show a plugin's groups read-only, and copy one into the u
         PredefinedFiltersDialog dialog;
         auto* list = dialog.groupList();
         REQUIRE( list != nullptr );
-        auto* copy = pluginCopyButton( dialog );
+        auto* copy = pluginCopyAction( dialog );
         REQUIRE( copy != nullptr );
 
         THEN( "it lists the plugin's group with its Source" )
@@ -486,7 +486,7 @@ SCENARIO( "The dialogs show a plugin's groups read-only, and copy one into the u
             CHECK( edit->filterSet().name() == "Crashes" );
             REQUIRE( copy->isEnabled() );
             const auto own = list->count( GroupList::Section::Own );
-            copy->click();
+            copy->trigger();
             QCoreApplication::processEvents();
             CHECK( list->count( GroupList::Section::Own ) == own + 1 );
             dialog.buttonBox->button( QDialogButtonBox::Ok )->click();
@@ -508,7 +508,7 @@ SCENARIO( "The dialogs show a plugin's groups read-only, and copy one into the u
         HighlightersDialog dialog;
         auto* list = dialog.groupList();
         REQUIRE( list != nullptr );
-        auto* copy = pluginCopyButton( dialog );
+        auto* copy = pluginCopyAction( dialog );
         REQUIRE( copy != nullptr );
 
         THEN( "it lists the plugin's set with its Source" )
@@ -533,7 +533,7 @@ SCENARIO( "The dialogs show a plugin's groups read-only, and copy one into the u
             {
                 REQUIRE( copy->isEnabled() );
                 const auto own = list->count( GroupList::Section::Own );
-                copy->click();
+                copy->trigger();
                 QCoreApplication::processEvents();
                 CHECK( list->count( GroupList::Section::Own ) == own + 1 );
                 dialog.buttonBox->button( QDialogButtonBox::Ok )->click();

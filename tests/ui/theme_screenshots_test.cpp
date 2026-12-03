@@ -23,6 +23,8 @@
 #include "chartpanel.h"
 #include "chartseries.h"
 #include "crawlerwidget.h"
+#include "grouplist.h"
+#include "highlightersdialog.h"
 #include "highlighterset.h"
 #include "iconloader.h"
 #include "logdata.h"
@@ -32,6 +34,7 @@
 #include "namevaluedialog.h"
 #include "pathline.h"
 #include "predefinedfilters.h"
+#include "predefinedfiltersdialog.h"
 #include "recentfiles.h"
 #include "session.h"
 #include "shown_widget.h"
@@ -40,6 +43,7 @@
 #include "test_utils.h"
 #include "theme.h"
 #include "valuenamescollection.h"
+#include "valuenamesdialog.h"
 
 #include <QAbstractButton>
 #include <QAbstractItemView>
@@ -946,4 +950,56 @@ SCENARIO( "The dialogs that add from the Log Line to a group are rendered to scr
     filterGroups.save();
     namingGroups.setGroups( storedNamingGroups );
     namingGroups.save();
+}
+
+// The Group List's Button Bar and More menu in the Predefined Filters,
+// Highlighters and Value Names dialogs, in the Light and the Dark Theme
+// (#1003). Hidden as the runs above are; run it on its own by its tag
+// [group-list-screenshots].
+SCENARIO( "The dialogs with a Group List are rendered to screenshots",
+          "[.screenshots][group-list-screenshots]" )
+{
+    const auto directory = qEnvironmentVariable( "LOGSQUIRL_SCREENSHOT_DIR" );
+    if ( directory.isEmpty() ) {
+        FAIL( "Set LOGSQUIRL_SCREENSHOT_DIR to the directory the images are written to" );
+    }
+    REQUIRE( QDir().mkpath( directory ) );
+
+    Screenshots screenshots( directory );
+    for ( const auto& theme : QStringList{ Theme::LightKey, Theme::DarkKey } ) {
+        INFO( theme.toStdString() );
+        Theme::apply( theme );
+        screenshots.setTheme( theme );
+        settle();
+
+        const auto render = [ & ]( QDialog& dialog, GroupList& list, const QString& name ) {
+            list.setCurrent( GroupList::Section::Own, 0 );
+            showUntilExposed( dialog );
+            settle();
+            screenshots.save( &dialog, "dialog-" + name );
+            auto* menu = list.moreButton()->menu();
+            menu->popup(
+                list.moreButton()->mapToGlobal( QPoint( 0, list.moreButton()->height() ) ) );
+            settle();
+            screenshots.save( menu, "menu-" + name + "-more" );
+            menu->hide();
+            dialog.hide();
+        };
+        {
+            PredefinedFiltersDialog dialog;
+            dialog.showTeamGroups( { PredefinedFilterSet::createNewSet( "Backend" ) }, true );
+            render( dialog, *dialog.groupList(), QStringLiteral( "predefined-filters" ) );
+        }
+        {
+            HighlightersDialog dialog;
+            dialog.showTeamGroups( { HighlighterSet::createNewSet( "Backend" ) }, true );
+            render( dialog, *dialog.groupList(), QStringLiteral( "highlighters" ) );
+        }
+        {
+            ValueNamesDialog dialog;
+            render( dialog, *dialog.groupList(), QStringLiteral( "value-names" ) );
+        }
+    }
+
+    Theme::apply( Theme::defaultTheme() );
 }

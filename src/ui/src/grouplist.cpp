@@ -24,11 +24,10 @@
 #include <QHeaderView>
 #include <QMenu>
 #include <QMessageBox>
-#include <QPushButton>
-#include <QStyle>
 #include <QToolButton>
 #include <QTreeWidget>
 
+#include "buttonbar.h"
 #include "iconloader.h"
 #include "theme.h"
 
@@ -103,14 +102,6 @@ KindTexts textsOf( GroupKind kind )
 
 constexpr int SectionRole = Qt::UserRole;
 
-QToolButton* iconButton( const QString& toolTip, QWidget* parent )
-{
-    auto* button = new QToolButton( parent );
-    button->setToolTip( toolTip );
-    button->setAccessibleName( toolTip );
-    return button;
-}
-
 } // namespace
 
 GroupList::GroupList( GroupKind kind, QWidget* parent )
@@ -131,64 +122,65 @@ GroupList::GroupList( GroupKind kind, QWidget* parent )
     tree_->setIndentation( 12 );
     tree_->setSelectionMode( QAbstractItemView::SingleSelection );
     // Narrower than its size hint when the dialog wants it so: the tree never
-    // makes the list wider than its rows of buttons (#922).
+    // makes the list wider than its bar (#922).
     tree_->setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Expanding );
-    layout->addWidget( tree_ );
+    tree_->setContextMenuPolicy( Qt::CustomContextMenu );
     sectionItem( Section::Own, true );
 
-    newButton_ = new QToolButton( this );
+    // What can be done with the groups, each an action that a bar button, the
+    // More menu or the context menu triggers.
+    newOwnAction_ = new QAction( texts.newGroup, this );
+    newTeamAction_ = new QAction( texts.newTeamGroup, this );
+    newTeamAction_->setObjectName( QStringLiteral( "teamAdd" ) );
+    newTeamAction_->setVisible( false );
+    deleteAction_ = new QAction( texts.deleteGroup, this );
+    upAction_ = new QAction( texts.moveUp, this );
+    downAction_ = new QAction( texts.moveDown, this );
+    shareAction_ = new QAction( tr( "Share with team" ), this );
+    shareAction_->setObjectName( QStringLiteral( "teamShare" ) );
+    shareAction_->setStatusTip( tr( "Adds a Team copy of the selected group of your own." ) );
+    copyAction_ = new QAction( tr( "Copy to my groups" ), this );
+    copyAction_->setObjectName( QStringLiteral( "groupCopy" ) );
+    copyAction_->setStatusTip( tr( "Adds a copy of the selected group to your own." ) );
+    exportAction_ = new QAction( tr( "Export..." ), this );
+    exportAction_->setObjectName( QStringLiteral( "exportGroup" ) );
+    exportAction_->setStatusTip( texts.exportTip );
+    importAction_ = new QAction( tr( "Import..." ), this );
+    importAction_->setObjectName( QStringLiteral( "importGroups" ) );
+    importAction_->setStatusTip( texts.importTip );
+
+    // The Button Bar under the list: New, Delete, Move Up and Down, More. It
+    // needs little width, so the list needs no more than its widest group
+    // name or the bar (#922).
+    auto* bar = new ButtonBar;
+    newButton_ = bar->addButton( newOwnAction_ );
     newButton_->setObjectName( QStringLiteral( "groupNew" ) );
-    newButton_->setText( texts.newGroup );
-    newButton_->setToolButtonStyle( Qt::ToolButtonTextBesideIcon );
     // With Team groups that can be changed, the arrow beside it offers a new
     // Team group.
     newMenu_ = new QMenu( newButton_ );
-    newOwnAction_ = newMenu_->addAction( texts.newGroup );
-    newTeamAction_ = newMenu_->addAction( texts.newTeamGroup );
-    newTeamAction_->setObjectName( QStringLiteral( "teamAdd" ) );
-    newTeamAction_->setVisible( false );
-    deleteButton_ = iconButton( texts.deleteGroup, this );
+    newMenu_->addAction( newOwnAction_ );
+    newMenu_->addAction( newTeamAction_ );
+    bar->addSeparator();
+    deleteButton_ = bar->addButton( deleteAction_ );
     deleteButton_->setObjectName( QStringLiteral( "groupDelete" ) );
-    upButton_ = iconButton( texts.moveUp, this );
+    bar->addSeparator();
+    upButton_ = bar->addButton( upAction_ );
     upButton_->setObjectName( QStringLiteral( "groupUp" ) );
-    downButton_ = iconButton( texts.moveDown, this );
+    downButton_ = bar->addButton( downAction_ );
     downButton_->setObjectName( QStringLiteral( "groupDown" ) );
-    shareButton_ = new QPushButton( tr( "Share with team" ), this );
-    shareButton_->setObjectName( QStringLiteral( "teamShare" ) );
-    shareButton_->setToolTip( tr( "Adds a Team copy of the selected group of your own." ) );
-    copyButton_ = new QPushButton( tr( "Copy to my groups" ), this );
-    copyButton_->setObjectName( QStringLiteral( "groupCopy" ) );
-    copyButton_->setToolTip( tr( "Adds a copy of the selected group to your own." ) );
-    // The buttons in short rows, so that the list needs no more width than
-    // its widest row or group name (#922).
-    auto* buttons = new QHBoxLayout;
-    buttons->setSpacing( 6 );
-    for ( auto* button : { newButton_, deleteButton_, upButton_, downButton_ } ) {
-        buttons->addWidget( button );
-    }
-    buttons->addStretch();
-    layout->addLayout( buttons );
-    auto* teamButtons = new QHBoxLayout;
-    teamButtons->addWidget( shareButton_ );
-    teamButtons->addWidget( copyButton_ );
-    teamButtons->addStretch();
-    layout->addLayout( teamButtons );
-
-    exportButton_ = new QPushButton( tr( "Export..." ), this );
-    exportButton_->setObjectName( QStringLiteral( "exportGroup" ) );
-    exportButton_->setToolTip( texts.exportTip );
-    importButton_ = new QPushButton( tr( "Import..." ), this );
-    importButton_->setObjectName( QStringLiteral( "importGroups" ) );
-    importButton_->setToolTip( texts.importTip );
-    auto* exchange = new QHBoxLayout;
-    exchange->addWidget( exportButton_ );
-    exchange->addWidget( importButton_ );
-    exchange->addStretch();
-    layout->addLayout( exchange );
+    bar->addStretch();
+    auto* moreMenu = new QMenu( this );
+    moreMenu->addAction( shareAction_ );
+    moreMenu->addAction( copyAction_ );
+    moreMenu->addSeparator();
+    moreMenu->addAction( exportAction_ );
+    moreMenu->addAction( importAction_ );
+    moreButton_ = bar->addMenuButton( QIcon(), tr( "More" ), moreMenu );
+    moreButton_->setObjectName( QStringLiteral( "groupMore" ) );
+    layout->addWidget( ButtonBar::attach( tree_, bar, this ) );
 
     connect( tree_, &QTreeWidget::itemSelectionChanged, this, &GroupList::selectionChanged );
-    connect( newButton_, &QToolButton::clicked, this,
-             [ this ] { Q_EMIT newRequested( Section::Own ); } );
+    connect( tree_, &QTreeWidget::customContextMenuRequested, this, &GroupList::showContextMenu );
     connect( newOwnAction_, &QAction::triggered, this,
              [ this ] { Q_EMIT newRequested( Section::Own ); } );
     connect( newTeamAction_, &QAction::triggered, this, [ this ] {
@@ -196,33 +188,33 @@ GroupList::GroupList( GroupKind kind, QWidget* parent )
             Q_EMIT newRequested( Section::Team );
         }
     } );
-    connect( deleteButton_, &QToolButton::clicked, this, &GroupList::deleteSelected );
-    connect( upButton_, &QToolButton::clicked, this, [ this ] {
+    connect( deleteAction_, &QAction::triggered, this, &GroupList::deleteSelected );
+    connect( upAction_, &QAction::triggered, this, [ this ] {
         if ( section_ == Section::Own && row_ > 0 ) {
             Q_EMIT moveRequested( row_, -1 );
         }
     } );
-    connect( downButton_, &QToolButton::clicked, this, [ this ] {
+    connect( downAction_, &QAction::triggered, this, [ this ] {
         if ( section_ == Section::Own && row_ >= 0 && row_ < count( Section::Own ) - 1 ) {
             Q_EMIT moveRequested( row_, 1 );
         }
     } );
-    connect( shareButton_, &QPushButton::clicked, this, [ this ] {
+    connect( shareAction_, &QAction::triggered, this, [ this ] {
         if ( teamEditable_ && section_ == Section::Own && row_ >= 0 ) {
             Q_EMIT shareRequested( row_ );
         }
     } );
-    connect( copyButton_, &QPushButton::clicked, this, [ this ] {
+    connect( copyAction_, &QAction::triggered, this, [ this ] {
         if ( section_ != Section::Own && row_ >= 0 ) {
             Q_EMIT copyRequested( section_, row_ );
         }
     } );
-    connect( exportButton_, &QPushButton::clicked, this, [ this ] {
+    connect( exportAction_, &QAction::triggered, this, [ this ] {
         if ( row_ >= 0 ) {
             Q_EMIT exportRequested( section_, row_ );
         }
     } );
-    connect( importButton_, &QPushButton::clicked, this, &GroupList::importRequested );
+    connect( importAction_, &QAction::triggered, this, &GroupList::importRequested );
 
     updateButtons();
     loadIcons();
@@ -231,7 +223,53 @@ GroupList::GroupList( GroupKind kind, QWidget* parent )
 
 void GroupList::loadIcons()
 {
-    loadListEditIcons( newButton_, deleteButton_, upButton_, downButton_ );
+    IconLoader icons;
+    newOwnAction_->setIcon( icons.load( QStringLiteral( "icons8-plus-16" ) ) );
+    deleteAction_->setIcon( icons.load( QStringLiteral( "icons8-minus-16" ) ) );
+    upAction_->setIcon( icons.load( QStringLiteral( "icons8-up-16" ) ) );
+    downAction_->setIcon( icons.load( QStringLiteral( "icons8-down-arrow-16" ) ) );
+    moreButton_->setIcon( icons.load( QStringLiteral( "more-16" ) ) );
+}
+
+// --- The context menu ---
+
+std::unique_ptr<QMenu> GroupList::contextMenuAt( const QPoint& position )
+{
+    auto* item = tree_->itemAt( position );
+    const auto* parent = item != nullptr ? item->parent() : nullptr;
+    const bool onGroup = parent != nullptr;
+    if ( onGroup ) {
+        setCurrent( static_cast<Section>( parent->data( 0, SectionRole ).toInt() ),
+                    parent->indexOfChild( item ) );
+    }
+
+    // The same actions as the bar and More, so enabled and shown alike.
+    auto menu = std::make_unique<QMenu>( tree_ );
+    menu->addAction( newOwnAction_ );
+    menu->addAction( newTeamAction_ );
+    if ( onGroup ) {
+        menu->addSeparator();
+        menu->addAction( deleteAction_ );
+        menu->addSeparator();
+        menu->addAction( upAction_ );
+        menu->addAction( downAction_ );
+        menu->addSeparator();
+        menu->addAction( shareAction_ );
+        menu->addAction( copyAction_ );
+        menu->addSeparator();
+        menu->addAction( exportAction_ );
+    }
+    else {
+        menu->addSeparator();
+    }
+    menu->addAction( importAction_ );
+    return menu;
+}
+
+void GroupList::showContextMenu( const QPoint& position )
+{
+    const auto menu = contextMenuAt( position );
+    menu->exec( tree_->viewport()->mapToGlobal( position ) );
 }
 
 // --- The sections ---
@@ -445,27 +483,19 @@ void GroupList::updateButtons()
     const bool teamChangeable = teamEditable_ && hasSection( Section::Team );
 
     newTeamAction_->setVisible( teamChangeable );
-    if ( teamChangeable != ( newButton_->menu() != nullptr ) ) {
-        newButton_->setMenu( teamChangeable ? newMenu_ : nullptr );
-        newButton_->setPopupMode( teamChangeable ? QToolButton::MenuButtonPopup
-                                                 : QToolButton::DelayedPopup );
-        // The stylesheet frames a split button by its popup mode, which it
-        // reads only when it polishes the button.
-        newButton_->style()->unpolish( newButton_ );
-        newButton_->style()->polish( newButton_ );
-    }
+    ButtonBar::setSplitMenu( newButton_, teamChangeable ? newMenu_ : nullptr );
 
-    deleteButton_->setEnabled( ( ownSelected && !undeletable_.contains( row_ ) )
+    deleteAction_->setEnabled( ( ownSelected && !undeletable_.contains( row_ ) )
                                || ( teamSelected && teamEditable_ ) );
-    upButton_->setEnabled( ownSelected && row_ > 0 );
-    downButton_->setEnabled( ownSelected && row_ < count( Section::Own ) - 1 );
+    upAction_->setEnabled( ownSelected && row_ > 0 );
+    downAction_->setEnabled( ownSelected && row_ < count( Section::Own ) - 1 );
 
-    shareButton_->setVisible( teamChangeable );
-    shareButton_->setEnabled( ownSelected );
-    copyButton_->setVisible( hasSection( Section::Team ) || hasSection( Section::Plugin ) );
-    copyButton_->setEnabled( teamSelected || pluginSelected );
+    shareAction_->setVisible( teamChangeable );
+    shareAction_->setEnabled( ownSelected );
+    copyAction_->setVisible( hasSection( Section::Team ) || hasSection( Section::Plugin ) );
+    copyAction_->setEnabled( teamSelected || pluginSelected );
 
-    exportButton_->setEnabled( row_ >= 0 );
+    exportAction_->setEnabled( row_ >= 0 );
 }
 
 void GroupList::deleteSelected()

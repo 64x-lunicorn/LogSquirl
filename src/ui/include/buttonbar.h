@@ -23,8 +23,10 @@
 #include <QFrame>
 #include <QSize>
 
+class QAction;
 class QHBoxLayout;
 class QIcon;
+class QMenu;
 class QString;
 class QToolButton;
 
@@ -44,6 +46,25 @@ public:
     // Adds a bar button for an action: its icon only, with the action's text
     // as its tooltip and accessible name.
     QToolButton* addButton( const QIcon& icon, const QString& text );
+
+    // Adds a bar button that triggers action: its icon only, enabled and
+    // shown as the action is, with the action's text as its tooltip and
+    // accessible name, also when the text changes. The same action can be in
+    // a menu too, such as the list's context menu.
+    QToolButton* addButton( QAction* action );
+
+    // Adds the More button at the end of a bar: a bar button that opens menu,
+    // with no arrow of its own, for the list's actions that have no bar
+    // button.
+    QToolButton* addMenuButton( const QIcon& icon, const QString& text, QMenu* menu );
+
+    // The width of the arrow beside a bar button with variants.
+    static constexpr int SplitArrowWidth = 14;
+
+    // Gives a bar button the arrow beside its icon that opens menu, the
+    // variants of its action (New / New Team ...), or takes it away for a
+    // null menu. The button grows or shrinks by the arrow.
+    static void setSplitMenu( QToolButton* button, QMenu* menu );
 
     // Adds a thin line between the buttons before it and those after it.
     void addSeparator();

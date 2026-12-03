@@ -21,8 +21,11 @@
 
 #include "spacing.h"
 
+#include <QAction>
 #include <QHBoxLayout>
 #include <QIcon>
+#include <QMenu>
+#include <QStyle>
 #include <QToolButton>
 #include <QVBoxLayout>
 
@@ -60,6 +63,39 @@ QToolButton* ButtonBar::addButton( const QIcon& icon, const QString& text )
     button->setAutoRaise( true );
     layout_->addWidget( button );
     return button;
+}
+
+QToolButton* ButtonBar::addButton( QAction* action )
+{
+    auto* button = addButton( action->icon(), action->text() );
+    button->setDefaultAction( action );
+    QObject::connect( action, &QAction::changed, button,
+                      [ button, action ] { button->setAccessibleName( action->text() ); } );
+    return button;
+}
+
+QToolButton* ButtonBar::addMenuButton( const QIcon& icon, const QString& text, QMenu* menu )
+{
+    auto* button = addButton( icon, text );
+    button->setMenu( menu );
+    button->setPopupMode( QToolButton::InstantPopup );
+    return button;
+}
+
+void ButtonBar::setSplitMenu( QToolButton* button, QMenu* menu )
+{
+    if ( button->menu() == menu ) {
+        return;
+    }
+    button->setMenu( menu );
+    button->setPopupMode( menu != nullptr ? QToolButton::MenuButtonPopup
+                                          : QToolButton::DelayedPopup );
+    // The stylesheet makes room for the arrow by the popup mode, which it
+    // reads only when it polishes the button.
+    button->style()->unpolish( button );
+    button->style()->polish( button );
+    button->setFixedSize( ButtonSize.width() + ( menu != nullptr ? SplitArrowWidth : 0 ),
+                          ButtonSize.height() );
 }
 
 void ButtonBar::addSeparator()

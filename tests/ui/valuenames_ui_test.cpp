@@ -1319,10 +1319,10 @@ SCENARIO( "The Value Names dialog exports and imports a Naming Group",
     REQUIRE( dir.isValid() );
 
     ValueNamesDialog dialog;
-    auto* exportButton = dialog.findChild<QPushButton*>( QStringLiteral( "exportGroup" ) );
-    REQUIRE( exportButton != nullptr );
-    REQUIRE( dialog.findChild<QPushButton*>( QStringLiteral( "importGroups" ) ) != nullptr );
-    REQUIRE( exportButton->isEnabled() );
+    auto* exportAction = dialog.findChild<QAction*>( QStringLiteral( "exportGroup" ) );
+    REQUIRE( exportAction != nullptr );
+    REQUIRE( dialog.findChild<QAction*>( QStringLiteral( "importGroups" ) ) != nullptr );
+    REQUIRE( exportAction->isEnabled() );
 
     // Exported, then changed here, then imported again.
     const auto file = dir.filePath( suggestedFileName( "BAP", GroupKind::ValueNames ) );
@@ -1440,7 +1440,7 @@ SCENARIO( "The Value Names dialog shows the Team groups below the user's own",
         REQUIRE( groups->hasSection( GroupList::Section::Team ) );
         REQUIRE( groups->count( GroupList::Section::Team ) == 1 );
         REQUIRE_FALSE( groups->newTeamAction()->isVisible() );
-        REQUIRE( dialog.findChild<QPushButton*>( QStringLiteral( "teamShare" ) )->isHidden() );
+        REQUIRE_FALSE( dialog.findChild<QAction*>( QStringLiteral( "teamShare" ) )->isVisible() );
 
         groups->setCurrent( GroupList::Section::Team, 0 );
         // A read-only Team group is not deleted.
@@ -1463,8 +1463,7 @@ SCENARIO( "The Value Names dialog shows the Team groups below the user's own",
             for ( int row = 0; row < captureGroups->rowCount(); ++row ) {
                 REQUIRE_FALSE( captureGroups->cellWidget( row, 1 )->isEnabled() );
             }
-            REQUIRE(
-                dialog.findChild<QPushButton*>( QStringLiteral( "exportGroup" ) )->isEnabled() );
+            REQUIRE( dialog.findChild<QAction*>( QStringLiteral( "exportGroup" ) )->isEnabled() );
 
             preview->setText( QStringLiteral( "BAP << ECU 0x15 0x14" ) );
             REQUIRE( dialog.shownPreview()
@@ -1476,7 +1475,7 @@ SCENARIO( "The Value Names dialog shows the Team groups below the user's own",
 
         AND_WHEN( "it is copied to the user's own groups" )
         {
-            dialog.findChild<QPushButton*>( QStringLiteral( "groupCopy" ) )->click();
+            dialog.findChild<QAction*>( QStringLiteral( "groupCopy" ) )->trigger();
 
             THEN( "the copy is one of the user's own, and can be changed" )
             {
@@ -1520,7 +1519,7 @@ SCENARIO( "The Value Names dialog shows the Team groups below the user's own",
         AND_WHEN( "a group of the user's own is shared and a new Team group added" )
         {
             groups->setCurrent( GroupList::Section::Own, 0 );
-            dialog.findChild<QPushButton*>( QStringLiteral( "teamShare" ) )->click();
+            dialog.findChild<QAction*>( QStringLiteral( "teamShare" ) )->trigger();
             REQUIRE( groups->newTeamAction()->isVisible() );
             groups->newTeamAction()->trigger();
             apply->click();
