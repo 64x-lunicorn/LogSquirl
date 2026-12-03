@@ -1565,6 +1565,16 @@ and the Scratchpad. It contains two tabs:
 *   **Scratchpad tab** -- the same Scratchpad tool described below, accessible
     from the sidebar for convenience.
 
+Docked, the sidebar has no title row: its tabs start at the top, and two
+buttons right of the tabs float it (*Float*) and close it (*Close*). When
+the tabs do not fit, the tab bar scrolls them with its arrows, which stay
+before the two buttons. Floating, the sidebar is a window with the title
+*Sidebar*: drag it by its title onto the left or the right of the main
+window to dock it there, or click the same button, now named *Dock*, or
+double-click its title to dock it where it was. Closing it unchecks
+*View > Sidebar* and the toolbar button, and it opens again at the width it
+had.
+
 The Naming Groups of Value Names are switched in the *Value Names* submenu of
 the context menu and the *Tools* menu (see [Value Names](#value-names)).
 

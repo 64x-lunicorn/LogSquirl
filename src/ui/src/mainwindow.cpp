@@ -138,6 +138,7 @@
 #include "regexlabwindow.h"
 #include "releasepages.h"
 #include "shortcuts.h"
+#include "sidebardock.h"
 #include "tabbedcrawlerwidget.h"
 #include "teamfolder.h"
 #include "theme.h"
@@ -258,53 +259,16 @@ MainWindow::MainWindow( WindowSession session,
     // mainTabWidget_.setTabShape( QTabWidget::Triangular );
     mainTabWidget_.setTabsClosable( true );
 
-    // Create the right sidebar dock with a tabbed panel
-    sidebarDock_ = new QDockWidget( tr( "Sidebar" ), this );
-    sidebarDock_->setObjectName( "sidebarDock" );
-    sidebarDock_->setAllowedAreas( Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea );
-
-    sidebarTabs_ = new QTabWidget( sidebarDock_ );
+    // Create the right sidebar dock with a tabbed panel. Docked it has no
+    // title row: Float and Close sit beside its tabs (#1010).
+    sidebarDock_ = new SidebarDock( this );
+    sidebarTabs_ = sidebarDock_->tabs();
     sidebarTabs_->addTab( &filtersPanel_, tr( "Filters" ) );
     sidebarTabs_->addTab( &scratchPad_, tr( "Scratchpad" ) );
-    sidebarDock_->setWidget( sidebarTabs_ );
     addDockWidget( Qt::RightDockWidgetArea, sidebarDock_ );
-
-    // Replace the default title bar with a custom widget for reliable button sizing
-    {
-        auto* titleBar = new QWidget( sidebarDock_ );
-        auto* titleLayout = new QHBoxLayout( titleBar );
-        titleLayout->setContentsMargins( 6, 2, 6, 2 );
-
-        auto* titleLabel = new QLabel( tr( "Sidebar" ), titleBar );
-        titleLayout->addWidget( titleLabel );
-        titleLayout->addStretch();
-
-        constexpr int kButtonSize = 24;
-        constexpr int kIconSize = 16;
-
-        // Their icons are set by loadIcons().
-        auto* floatButton = new QToolButton( titleBar );
-        sidebarFloatButton_ = floatButton;
-        floatButton->setFixedSize( kButtonSize, kButtonSize );
-        floatButton->setIconSize( QSize( kIconSize, kIconSize ) );
-        floatButton->setAutoRaise( true );
-        floatButton->setToolTip( tr( "Float" ) );
-        titleLayout->addWidget( floatButton );
-
-        auto* closeButton = new QToolButton( titleBar );
-        sidebarCloseButton_ = closeButton;
-        closeButton->setFixedSize( kButtonSize, kButtonSize );
-        closeButton->setIconSize( QSize( kIconSize, kIconSize ) );
-        closeButton->setAutoRaise( true );
-        closeButton->setToolTip( tr( "Close" ) );
-        titleLayout->addWidget( closeButton );
-
-        sidebarDock_->setTitleBarWidget( titleBar );
-
-        connect( closeButton, &QToolButton::clicked, sidebarDock_, &QDockWidget::close );
-        connect( floatButton, &QToolButton::clicked, sidebarDock_,
-                 [ this ] { sidebarDock_->setFloating( !sidebarDock_->isFloating() ); } );
-    }
+    // Their icons are set by loadIcons().
+    sidebarFloatButton_ = sidebarDock_->floatButton();
+    sidebarCloseButton_ = sidebarDock_->closeButton();
 
     sidebarDock_->hide();
 

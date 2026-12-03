@@ -442,7 +442,8 @@ Panel color and rounded only at the bottom, so list and bar read as one box. A b
 of the four kinds of button, beside the push button, the default button and the split button;
 every button is one of them (ADR 0030). `ButtonBar` builds every one alike. The Group List has
 one, and so has the list of the selected group's entries beside it (its filters, Highlighters or
-Naming Rules): New, Delete, Move Up, Move Down.
+Naming Rules): New, Delete, Move Up, Move Down. A bar button outside a Button Bar, such as Float
+and Close beside the sidebar's tabs, carries the `barButton` property and looks the same.
 _Avoid_: toolbar, button row, action strip
 
 ### Structure

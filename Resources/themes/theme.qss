@@ -200,7 +200,9 @@ QToolButton::menu-arrow:open {
  *  a frame attached to the bottom of a list. The list's border
  *  continues around it, it is filled with Panel and rounded
  *  only at the bottom, and it holds bar buttons, icon only,
- *  with no frame: hover and pressed show a fill only.
+ *  with no frame: hover and pressed show a fill only. A bar
+ *  button outside a bar (beside the sidebar tabs) requires:
+ *  button->setProperty("barButton", true);
  * =========================================================== */
 QFrame[buttonBar="true"] {
     background-color: @Panel@;
@@ -210,21 +212,25 @@ QFrame[buttonBar="true"] {
     border-bottom-left-radius: @ControlRadius@;
     border-bottom-right-radius: @ControlRadius@;
 }
-QFrame[buttonBar="true"] QToolButton {
+QFrame[buttonBar="true"] QToolButton,
+QToolButton[barButton="true"] {
     background-color: transparent;
     border: @BorderWidth@ solid transparent;
     border-radius: @ControlRadius@;
     padding: 0px;
 }
-QFrame[buttonBar="true"] QToolButton:hover {
+QFrame[buttonBar="true"] QToolButton:hover,
+QToolButton[barButton="true"]:hover {
     background-color: @ToolButtonHover@;
     border-color: transparent;
 }
-QFrame[buttonBar="true"] QToolButton:pressed {
+QFrame[buttonBar="true"] QToolButton:pressed,
+QToolButton[barButton="true"]:pressed {
     background-color: @ButtonPressed@;
     border-color: transparent;
 }
-QFrame[buttonBar="true"] QToolButton:focus {
+QFrame[buttonBar="true"] QToolButton:focus,
+QToolButton[barButton="true"]:focus {
     border-color: @Highlight@;
 }
 QFrame[buttonBar="true"] QToolButton:disabled {
