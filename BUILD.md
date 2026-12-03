@@ -1114,7 +1114,8 @@ release's checksum file. The Fedora RPM is built against Fedora 44; when a newer
 working there until the build matrix follows, which is why the install instructions name the supported releases.
 The workflow's last check runs dnf itself in clean `fedora:44` and `oraclelinux:10` containers
 (`.github/scripts/check-dnf-repo.sh`): no warning from the signed metadata, every release offered, the downloaded RPM
-is the release asset, and an older release upgrades to the newest with `dnf upgrade`. `createrepo_c` is given the
+is the release asset, and the oldest older release that installs there upgrades to the newest with `dnf upgrade`
+(releases up to 26.12.0 required the distribution's Qt and may not install at all; then the newest is installed). `createrepo_c` is given the
 newest release's publication as revision, so a re-run is meant to give the same metadata.
 
 #### Secrets and environments

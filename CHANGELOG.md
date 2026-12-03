@@ -67,6 +67,14 @@
   Sidebar and the toolbar button stay in step, and the sidebar keeps its
   width. (#1010)
 
+## Build and packaging
+
+- **The APT and DNF repositories get 26.12.1**: Publish Packages checked the
+  upgrade in Fedora 44 from 26.10.0, which requires the distribution's Qt
+  6.11.3 and does not install there, so the whole package site stayed at
+  26.10.0. The check now upgrades from the oldest older release that
+  installs, and installs the newest when none does.
+
 # v26.12.1 (2026-12-03)
 
 A patch release of 26.12. The deb and rpm packages bring their own Qt, so the
