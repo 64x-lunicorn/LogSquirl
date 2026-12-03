@@ -1,46 +1,7 @@
-# v26.12.1 (2026-12-03)
-
-A patch release of 26.12. The deb and rpm packages bring their own Qt, so the
-APT and DNF repositories, which kept 26.10.0 when 26.12.0 came out, offer
-26.12 to Ubuntu 24.04, Fedora 44 and Oracle Linux 10, and the Homebrew cask,
-which stopped at 26.10.0 too, follows again. The Filters tab keeps what you
-expand per tab, hides Filter Groups you do not need, and *Uncheck All*
-replaces *Select All* and *Deselect All*; every button is one of four kinds
-at one height. What 26.12 brings compared to 26.10.0 is summarized at
-https://logsquirl.lunicorn-lab.de/news/release-26-12/.
+# Unreleased
 
 ## Changes
 
-- **The Filters tab expands only the Filter Groups with a checked filter, and
-  keeps what you expand per tab**: a newly opened Log File, and every tab
-  after a restart, shows the groups without a checked filter collapsed.
-  Checking a filter in a collapsed group expands it. What you expand or
-  collapse in a tab stays so while LogSquirl runs, across tab switches and
-  changes to the filter list; while the tab's search has text, every group
-  it lists is expanded, and clearing it brings back what was expanded
-  before. A *My*, *Team* or *Plugin Filter Groups* heading collapsed by hand
-  stays so in its tab only. Before, every group was expanded again on every
-  tab switch and every change to the filter list. (#999)
-- **Filter Groups can be hidden from the sidebar and shown again**: *Hide
-  from sidebar* in a group's context menu in the Filters tab moves it to a
-  collapsed *Hidden* section at the bottom, and *Show in sidebar* there puts
-  it back. My, Team and plugin groups can all be hidden; it is a setting of
-  this user on this machine and changes neither the group nor its Team
-  Folder file. Hiding keeps the checks of the group, the search of the tab
-  also finds filters of hidden groups, and the Edit dialog still lists
-  them. (#1000)
-- **Select All is gone from the Filters tab, and Deselect All is now Uncheck
-  All**: it clears every check of the tab in front, including filters the
-  search hides and those in collapsed or hidden groups, and starts one
-  Search. It is enabled only while a filter is checked, and *Restore
-  previous selection* in the context menu undoes it. (#1001)
-- **Every button is one of four kinds, at one height**: bar buttons, push
-  buttons, the default button and split buttons are each styled one way in
-  every Theme. Push, default and split buttons, line edits and combo boxes
-  are now all 26 px high, so a row of them lines up. A disabled button keeps
-  its frame and fill and only dims its text (High Contrast keeps its dashed
-  border). A split button such as *New* shows one frame with a thin line
-  before its arrow. (#1002)
 - **The Predefined Filters, Highlighters and Value Names dialogs have one
   bar under the group list instead of four rows of buttons**: New, with an
   arrow for *New Team ...* while the Team groups can be changed, Delete,
@@ -105,6 +66,50 @@ https://logsquirl.lunicorn-lab.de/news/release-26-12/.
   Dock or double-click the title to dock it where it was. Close, View >
   Sidebar and the toolbar button stay in step, and the sidebar keeps its
   width. (#1010)
+
+# v26.12.1 (2026-12-03)
+
+A patch release of 26.12. The deb and rpm packages bring their own Qt, so the
+APT and DNF repositories, which kept 26.10.0 when 26.12.0 came out, offer
+26.12 to Ubuntu 24.04, Fedora 44 and Oracle Linux 10, and the Homebrew cask,
+which stopped at 26.10.0 too, follows again. The Filters tab keeps what you
+expand per tab, hides Filter Groups you do not need, and *Uncheck All*
+replaces *Select All* and *Deselect All*; every button is one of four kinds
+at one height. What 26.12 brings compared to 26.10.0 is summarized at
+https://logsquirl.lunicorn-lab.de/news/release-26-12/.
+
+## Changes
+
+- **The Filters tab expands only the Filter Groups with a checked filter, and
+  keeps what you expand per tab**: a newly opened Log File, and every tab
+  after a restart, shows the groups without a checked filter collapsed.
+  Checking a filter in a collapsed group expands it. What you expand or
+  collapse in a tab stays so while LogSquirl runs, across tab switches and
+  changes to the filter list; while the tab's search has text, every group
+  it lists is expanded, and clearing it brings back what was expanded
+  before. A *My*, *Team* or *Plugin Filter Groups* heading collapsed by hand
+  stays so in its tab only. Before, every group was expanded again on every
+  tab switch and every change to the filter list. (#999)
+- **Filter Groups can be hidden from the sidebar and shown again**: *Hide
+  from sidebar* in a group's context menu in the Filters tab moves it to a
+  collapsed *Hidden* section at the bottom, and *Show in sidebar* there puts
+  it back. My, Team and plugin groups can all be hidden; it is a setting of
+  this user on this machine and changes neither the group nor its Team
+  Folder file. Hiding keeps the checks of the group, the search of the tab
+  also finds filters of hidden groups, and the Edit dialog still lists
+  them. (#1000)
+- **Select All is gone from the Filters tab, and Deselect All is now Uncheck
+  All**: it clears every check of the tab in front, including filters the
+  search hides and those in collapsed or hidden groups, and starts one
+  Search. It is enabled only while a filter is checked, and *Restore
+  previous selection* in the context menu undoes it. (#1001)
+- **Every button is one of four kinds, at one height**: bar buttons, push
+  buttons, the default button and split buttons are each styled one way in
+  every Theme. Push, default and split buttons, line edits and combo boxes
+  are now all 26 px high, so a row of them lines up. A disabled button keeps
+  its frame and fill and only dims its text (High Contrast keeps its dashed
+  border). A split button such as *New* shows one frame with a thin line
+  before its arrow. (#1002)
 
 ## Build and packaging
 
