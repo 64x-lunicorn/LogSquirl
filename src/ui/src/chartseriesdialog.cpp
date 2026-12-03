@@ -36,9 +36,11 @@
 
 #include "charttemplategenerator.h"
 #include "logformatdefinition.h"
+#include "theme.h"
 
 ChartSeriesDialog::ChartSeriesDialog( QWidget* parent )
     : QDialog( parent )
+    , selectedColor_( Theme::active().seriesColor( 0 ) )
 {
     setWindowTitle( tr( "Chart Series" ) );
     setMinimumWidth( 400 );

@@ -1319,7 +1319,11 @@ opens the *Chart Series* dialog:
 - *Regex pattern (Y)* chooses the lines to plot, and *Capture group (Y)* the
   group whose number is the Y value. Capture group 0 counts: every matching
   line adds a point with Y = 1, as does a line whose group holds no number.
-- *Color* of the series.
+- *Color* of the series. A new series is proposed the next color of the
+  theme's series palette, ten colors picked to show on the chart in that
+  theme, the eleventh series starting again with the first. A series keeps
+  its color, the one proposed or the one you chose: switching the theme or
+  opening a saved chart under another theme does not change it.
 
 #### Charting a number of a line
 

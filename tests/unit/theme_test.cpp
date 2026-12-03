@@ -1127,6 +1127,68 @@ SCENARIO( "The Regex Lab's match colors are readable in every Theme", "[theme][r
     }
 }
 
+// A new chart series gets its color from the series palette of the Theme
+// (#1009).
+SCENARIO( "Every Theme gives ten series colors that show on its chart", "[theme][chart]" )
+{
+    GIVEN( "each built-in Theme" )
+    {
+        THEN( "each of its ten series colors reaches 3:1 against the Base its chart is drawn on" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                const auto chartBackground = theme.color( ColorToken::Base );
+                for ( std::size_t index = 0; index < SeriesColorCount; ++index ) {
+                    INFO( name.toStdString() << " series color " << index + 1 );
+                    const auto color = theme.seriesColor( index );
+                    REQUIRE( color.isValid() );
+                    REQUIRE( color.alpha() == 255 );
+                    REQUIRE( contrastRatio( color, chartBackground ) >= 3.0 );
+                }
+            }
+        }
+
+        THEN( "the ten series colors differ from each other" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                INFO( name.toStdString() );
+                std::set<QRgb> colors;
+                for ( std::size_t index = 0; index < SeriesColorCount; ++index ) {
+                    colors.insert( theme.seriesColor( index ).rgb() );
+                }
+                REQUIRE( colors.size() == SeriesColorCount );
+            }
+        }
+
+        THEN( "an eleventh series and beyond reuse the ten in turn" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                INFO( name.toStdString() );
+                for ( std::size_t index = 0; index < SeriesColorCount; ++index ) {
+                    REQUIRE( theme.seriesColor( index + SeriesColorCount )
+                             == theme.seriesColor( index ) );
+                }
+            }
+        }
+    }
+
+    GIVEN( "the Light and the Dark Theme" )
+    {
+        const auto light = Theme::fromName( Theme::LightKey, Qt::ColorScheme::Light );
+        const auto dark = Theme::fromName( Theme::DarkKey, Qt::ColorScheme::Light );
+
+        THEN( "each has a palette of its own" )
+        {
+            for ( std::size_t index = 0; index < SeriesColorCount; ++index ) {
+                INFO( "series color " << index + 1 );
+                REQUIRE( light.seriesColor( index ) != dark.seriesColor( index ) );
+            }
+        }
+    }
+}
+
 SCENARIO( "The pull-to-follow bar's stripes stand out in every Theme", "[theme]" )
 {
     GIVEN( "each built-in Theme" )

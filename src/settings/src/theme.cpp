@@ -348,6 +348,18 @@ Theme Theme::light()
         { RegexMatch3Text, "#000000" },
         { RegexMatch4, "#FFAFD2" },
         { RegexMatch4Text, "#000000" },
+        // The series palette of charts (#1009): the order of the colors the
+        // chart has always given out, each dark enough for the white Base.
+        { Series1, "#D62728" },
+        { Series2, "#2E8B2E" },
+        { Series3, "#1F6FD1" },
+        { Series4, "#D35400" },
+        { Series5, "#8E44AD" },
+        { Series6, "#0086B3" },
+        { Series7, "#C2185B" },
+        { Series8, "#6B8E00" },
+        { Series9, "#A0522D" },
+        { Series10, "#00796B" },
     } );
 
     using enum StyleToken;
@@ -510,6 +522,18 @@ Theme Theme::dark()
         { RegexMatch3Text, "#D6E9FF" },
         { RegexMatch4, "#6E2449" },
         { RegexMatch4Text, "#FFD9EA" },
+        // The series palette of charts (#1009): the order of Light's, each
+        // light enough for the dark Base.
+        { Series1, "#FF6B6B" },
+        { Series2, "#5FD35F" },
+        { Series3, "#6CA0FF" },
+        { Series4, "#FFA04D" },
+        { Series5, "#C792EA" },
+        { Series6, "#4DD8F0" },
+        { Series7, "#FF79C6" },
+        { Series8, "#C6E85A" },
+        { Series9, "#FFB3B3" },
+        { Series10, "#4DB6AC" },
     } );
 
     using enum StyleToken;
@@ -670,6 +694,17 @@ Theme Theme::highContrast()
         { RegexMatch3Text, "#000000" },
         { RegexMatch4, "#FF80FF" },
         { RegexMatch4Text, "#000000" },
+        // The series palette of charts (#1009): saturated colors on black.
+        { Series1, "#FF5050" },
+        { Series2, "#00FF00" },
+        { Series3, "#66A3FF" },
+        { Series4, "#FFA500" },
+        { Series5, "#D98CFF" },
+        { Series6, "#00FFFF" },
+        { Series7, "#FF40FF" },
+        { Series8, "#D4FF00" },
+        { Series9, "#FFB6C1" },
+        { Series10, "#20E0C0" },
     } );
 
     using enum StyleToken;
@@ -841,6 +876,18 @@ Theme Theme::smyck()
         { RegexMatch3Text, "#9FD0E3" },
         { RegexMatch4, "#3F2A45" },
         { RegexMatch4Text, "#DCC0E3" },
+        // The series palette of charts (#1009): Smyck's own muted hues, light
+        // enough for its dark Base.
+        { Series1, "#E09690" },
+        { Series2, "#8EB33B" },
+        { Series3, "#6FA8C9" },
+        { Series4, "#D0B03C" },
+        { Series5, "#C8A0D1" },
+        { Series6, "#9CD9F0" },
+        { Series7, "#FBB1F9" },
+        { Series8, "#CDEE69" },
+        { Series9, "#E8A87C" },
+        { Series10, "#77DFD8" },
     } );
 
     using enum StyleToken;
@@ -1021,6 +1068,18 @@ Theme Theme::smyckLight()
         { RegexMatch3Text, "#1B4252" },
         { RegexMatch4, "#EEDFF2" },
         { RegexMatch4Text, "#4A2B52" },
+        // The series palette of charts (#1009): Smyck's hues, dark enough for
+        // the white Base.
+        { Series1, "#B5473A" },
+        { Series2, "#5E7D1E" },
+        { Series3, "#3060A8" },
+        { Series4, "#9A6E12" },
+        { Series5, "#8A5A96" },
+        { Series6, "#1B7A8C" },
+        { Series7, "#A8459F" },
+        { Series8, "#66781A" },
+        { Series9, "#A65A50" },
+        { Series10, "#3A7A5A" },
     } );
 
     using enum StyleToken;
@@ -1210,6 +1269,15 @@ RegexMatchColors Theme::regexMatchColors( std::size_t subPattern ) const
     } };
     const auto& [ text, background ] = Tokens[ subPattern % Tokens.size() ];
     return { color( text ), color( background ) };
+}
+
+QColor Theme::seriesColor( std::size_t seriesBefore ) const
+{
+    using enum ColorToken;
+    static constexpr std::array<ColorToken, SeriesColorCount> Tokens{
+        Series1, Series2, Series3, Series4, Series5, Series6, Series7, Series8, Series9, Series10,
+    };
+    return color( Tokens[ seriesBefore % Tokens.size() ] );
 }
 
 bool Theme::sameColorLabelColor( const QColor& lhs, const QColor& rhs )

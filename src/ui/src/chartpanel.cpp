@@ -39,6 +39,7 @@
 #include "logdata.h"
 #include "logformatdefinition.h"
 #include "plaintext.h"
+#include "theme.h"
 
 ChartPanel::ChartPanel( QWidget* parent )
     : QWidget( parent )
@@ -294,31 +295,39 @@ QVector<ChartSeriesDefinition> ChartPanel::seriesDefinitions() const
     return series_;
 }
 
+namespace {
+
+// The color a series added with others before it gets: from the series
+// palette of the Theme applied now. The series keeps it (#1009).
+QColor seriesColor( qsizetype seriesBefore )
+{
+    return Theme::active().seriesColor( static_cast<std::size_t>( seriesBefore ) );
+}
+
+// Gives each of defs that was stored without a color the color it gets as a
+// series added after seriesBefore others and those of defs before it. A
+// stored color is kept, whatever the Theme.
+void colorUncolored( QVector<ChartSeriesDefinition>& defs, qsizetype seriesBefore )
+{
+    for ( qsizetype i = 0; i < defs.size(); ++i ) {
+        if ( !defs[ i ].color.isValid() ) {
+            defs[ i ].color = seriesColor( seriesBefore + i );
+        }
+    }
+}
+
+} // namespace
+
 void ChartPanel::setSeriesDefinitions( const QVector<ChartSeriesDefinition>& defs )
 {
     series_ = defs;
+    colorUncolored( series_, 0 );
     for ( auto& s : series_ ) {
         s.compilePattern();
     }
     rebuildSeriesCombo();
     extraction_.setSeries( series_ );
 }
-
-namespace {
-
-// The color a series added with others before it gets, from a palette.
-QColor seriesColor( qsizetype seriesBefore )
-{
-    static const QColor palette[] = {
-        QColor( "#e6194b" ), QColor( "#3cb44b" ), QColor( "#4363d8" ), QColor( "#f58231" ),
-        QColor( "#911eb4" ), QColor( "#42d4f4" ), QColor( "#f032e6" ), QColor( "#bfef45" ),
-        QColor( "#fabebe" ), QColor( "#469990" ),
-    };
-    constexpr qsizetype paletteSize = sizeof( palette ) / sizeof( palette[ 0 ] );
-    return palette[ seriesBefore % paletteSize ];
-}
-
-} // namespace
 
 bool ChartPanel::addProposedSeries( const QString& name, const QString& pattern )
 {
@@ -385,6 +394,7 @@ void ChartPanel::addSeriesWizard()
     }
 
     ChartWizardDialog dlg( format_, this );
+    dlg.setProposedColor( seriesColor( series_.size() ) );
     if ( dlg.exec() == QDialog::Accepted ) {
         series_.append( dlg.series() );
         rebuildSeriesCombo();
@@ -523,6 +533,7 @@ void ChartPanel::loadPreset()
     if ( defs.isEmpty() ) {
         return;
     }
+    colorUncolored( defs, 0 );
     series_ = defs;
     rebuildSeriesCombo();
     seriesChanged();
@@ -599,6 +610,7 @@ void ChartPanel::importPreset()
         return;
     }
 
+    colorUncolored( defs, series_.size() );
     series_.append( defs );
     rebuildSeriesCombo();
     seriesChanged();

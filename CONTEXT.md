@@ -421,7 +421,8 @@ window. A Theme is exactly one set of Tokens, and it carries the colors of the C
 the application's palette and stylesheet are both derived from it. Beyond the Color Labels and
 the Row colors of a Match, a Mark and a Mark that is a Match in the Table View (ADR-0013) and
 the 16 basic ANSI colors, a Theme does not color Log Lines — Highlighters and Highlighter Sets are the user's alone.
-It also carries the four match colors the Regex Lab marks the sub-patterns of a logical combination in.
+It also carries the four match colors the Regex Lab marks the sub-patterns of a logical combination in,
+and the series palette of charts: the ten colors a new chart series gets in turn (a series keeps its color).
 _Avoid_: style, skin, palette (a palette is derived from a Theme)
 
 **Token**:

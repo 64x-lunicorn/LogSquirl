@@ -34,10 +34,12 @@
 
 #include "charttemplategenerator.h"
 #include "logformatdefinition.h"
+#include "theme.h"
 
 ChartWizardDialog::ChartWizardDialog( const LogFormatDefinition* format, QWidget* parent )
     : QDialog( parent )
     , format_( format )
+    , selectedColor_( Theme::active().seriesColor( 0 ) )
 {
     setWindowTitle( tr( "Chart Wizard — %1" ).arg( format->title() ) );
     setMinimumWidth( 450 );
@@ -320,6 +322,12 @@ ChartSeriesDefinition ChartWizardDialog::series() const
 
     def.compilePattern();
     return def;
+}
+
+void ChartWizardDialog::setProposedColor( const QColor& color )
+{
+    selectedColor_ = color;
+    updateColorButton();
 }
 
 void ChartWizardDialog::chooseColor()

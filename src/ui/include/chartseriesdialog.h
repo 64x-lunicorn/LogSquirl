@@ -61,7 +61,8 @@ private:
     QLineEdit* patternEdit_;
     QSpinBox* captureGroupSpin_;
     QPushButton* colorButton_;
-    QColor selectedColor_{ "#2196F3" };
+    // The palette's first color until setSeries() sets the series' own.
+    QColor selectedColor_;
 
     // X-axis configuration.
     QGroupBox* xAxisGroup_;

@@ -41,6 +41,11 @@ public:
     // Return the configured series definition ready for extraction.
     ChartSeriesDefinition series() const;
 
+    // The color the series is proposed, until the user picks another: the
+    // next color of the Theme's series palette, as + Add Series proposes
+    // (#1009). The palette's first color when none is set.
+    void setProposedColor( const QColor& color );
+
 private Q_SLOTS:
     void onYFieldChanged( int index );
     void chooseColor();
@@ -60,5 +65,5 @@ private:
     QPushButton* colorButton_;
     QLabel* previewLabel_;
 
-    QColor selectedColor_{ "#2196F3" };
+    QColor selectedColor_;
 };

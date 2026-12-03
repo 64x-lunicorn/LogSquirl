@@ -135,7 +135,19 @@ class QObject;
     X( RegexMatch3 )                                                                               \
     X( RegexMatch3Text )                                                                           \
     X( RegexMatch4 )                                                                               \
-    X( RegexMatch4Text )
+    X( RegexMatch4Text )                                                                           \
+    /* The series palette of charts: the colors a new series gets in turn, */                      \
+    /* each showing on the Base a chart is drawn on (#1009). */                                    \
+    X( Series1 )                                                                                   \
+    X( Series2 )                                                                                   \
+    X( Series3 )                                                                                   \
+    X( Series4 )                                                                                   \
+    X( Series5 )                                                                                   \
+    X( Series6 )                                                                                   \
+    X( Series7 )                                                                                   \
+    X( Series8 )                                                                                   \
+    X( Series9 )                                                                                   \
+    X( Series10 )
 
 // Non-color Tokens: sizes, paddings, border styles and icon images, as
 // stylesheet values.
@@ -205,6 +217,9 @@ struct RegexMatchColors {
     QColor text;
     QColor background;
 };
+
+// The number of colors in a Theme's series palette of charts (#1009).
+inline constexpr std::size_t SeriesColorCount = 10;
 
 // The number of basic ANSI colors a Theme gives: 8 normal and 8 bright.
 inline constexpr std::size_t AnsiBasicColorCount = 16;
@@ -293,6 +308,12 @@ public:
     // four in turn, so that a fifth sub-pattern and beyond reuse them
     // (#1008).
     RegexMatchColors regexMatchColors( std::size_t subPattern ) const;
+
+    // The color a chart series gets when it is added after seriesBefore
+    // others: the Series Tokens, the ten in turn, so that an eleventh series
+    // and beyond reuse them. Only a new series asks: a series keeps the color
+    // it was given, across a Theme switch too (#1009).
+    QColor seriesColor( std::size_t seriesBefore ) const;
 
     // Whether these are the colors a built-in Theme gives the Color Label of
     // slot, and the Color Label may therefore follow the Theme. Colors the
