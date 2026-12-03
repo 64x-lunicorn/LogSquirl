@@ -26,6 +26,7 @@
 #include <QPushButton>
 
 #include "filetypes.h"
+#include "spacing.h"
 
 namespace {
 
@@ -70,6 +71,7 @@ LostFileAssociationsHint::LostFileAssociationsHint( FileAssociations& fileAssoci
 
     auto* layout = new QHBoxLayout( this );
     layout->setContentsMargins( 0, 0, 0, 0 );
+    layout->setSpacing( Spacing::ControlSpacing );
     layout->addWidget( textLabel_ );
     layout->addWidget( restoreButton_ );
     layout->addWidget( dismissButton_ );

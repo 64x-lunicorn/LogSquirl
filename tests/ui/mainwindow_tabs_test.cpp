@@ -26,6 +26,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include <QAbstractButton>
 #include <QAction>
 #include <QActionEvent>
 #include <QApplication>
@@ -433,10 +434,10 @@ private:
     QTimer driver_;
 };
 
-QPushButton* buttonOf( const MergeDialog& dialog, const char* text )
+QAbstractButton* buttonOf( const MergeDialog& dialog, const char* text )
 {
     const auto translated = QApplication::translate( "MergeDialog", text );
-    for ( auto* button : dialog.findChildren<QPushButton*>() ) {
+    for ( auto* button : dialog.findChildren<QAbstractButton*>() ) {
         if ( button->text() == translated ) {
             return button;
         }

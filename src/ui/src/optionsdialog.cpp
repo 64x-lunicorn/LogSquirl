@@ -43,6 +43,7 @@
 #include <QKeySequenceEdit>
 #include <QMessageBox>
 #include <QScrollArea>
+#include <QStackedLayout>
 #include <QToolButton>
 #include <QtGui>
 
@@ -59,12 +60,99 @@
 #include "recentfiles.h"
 #include "savedsearches.h"
 #include "shortcuts.h"
+#include "spacing.h"
 #include "theme.h"
 
 #include "optionsdialog.h"
 
 static constexpr int PollIntervalMin = 10;
 static constexpr int PollIntervalMax = 3600000;
+
+namespace {
+
+// widget is a part of a Qt widget that lays itself out: the button box, a
+// combo box's popup, an item view or a text edit.
+bool isPartOfQtWidget( const QWidget* widget, const QWidget* dialog )
+{
+    for ( ; widget != nullptr && widget != dialog; widget = widget->parentWidget() ) {
+        if ( qobject_cast<const QDialogButtonBox*>( widget ) != nullptr
+             || qobject_cast<const QComboBox*>( widget ) != nullptr
+             || qobject_cast<const QAbstractItemView*>( widget ) != nullptr
+             || qobject_cast<const QAbstractSpinBox*>( widget ) != nullptr
+             || qobject_cast<const QLineEdit*>( widget ) != nullptr
+             || qobject_cast<const QPlainTextEdit*>( widget ) != nullptr ) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool holdsGroupBox( const QLayout& layout )
+{
+    for ( int index = 0; index < layout.count(); ++index ) {
+        if ( qobject_cast<QGroupBox*>( layout.itemAt( index )->widget() ) != nullptr ) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Puts every layout of the dialog, built from its .ui file, on the spacing
+// scale (ADR 0030): the dialog margins around the tabs and the buttons, the
+// group spacing around a tab's groups and between them, the control spacing
+// between the controls of a group. A layout inside a group sits in the
+// group's margins.
+void placeOnSpacingScale( QDialog& dialog, QTabWidget& tabs )
+{
+    QList<QLayout*> pageLayouts;
+    QList<QLayout*> contentLayouts;
+    for ( int index = 0; index < tabs.count(); ++index ) {
+        auto* page = tabs.widget( index );
+        if ( page->layout() != nullptr ) {
+            pageLayouts.append( page->layout() );
+        }
+        auto* scrollArea = page->findChild<QScrollArea*>( QString{}, Qt::FindDirectChildrenOnly );
+        if ( scrollArea != nullptr && scrollArea->widget() != nullptr
+             && scrollArea->widget()->layout() != nullptr ) {
+            contentLayouts.append( scrollArea->widget()->layout() );
+        }
+    }
+
+    for ( auto* layout : dialog.findChildren<QLayout*>() ) {
+        auto* owner = layout->parentWidget();
+        if ( qobject_cast<QStackedLayout*>( layout ) != nullptr
+             || isPartOfQtWidget( owner, &dialog ) ) {
+            continue;
+        }
+        if ( layout == dialog.layout() ) {
+            layout->setContentsMargins( Spacing::DialogMargin, Spacing::DialogMargin,
+                                        Spacing::DialogMargin, Spacing::DialogMargin );
+            layout->setSpacing( Spacing::GroupSpacing );
+        }
+        else if ( pageLayouts.contains( layout ) ) {
+            // The scroll area fills the page.
+            layout->setContentsMargins( 0, 0, 0, 0 );
+            layout->setSpacing( 0 );
+        }
+        else if ( contentLayouts.contains( layout ) ) {
+            layout->setContentsMargins( Spacing::GroupSpacing, Spacing::GroupSpacing,
+                                        Spacing::GroupSpacing, Spacing::GroupSpacing );
+            layout->setSpacing( Spacing::GroupSpacing );
+        }
+        else if ( qobject_cast<QGroupBox*>( owner ) != nullptr && owner->layout() == layout ) {
+            layout->setContentsMargins( Spacing::Medium, Spacing::Medium, Spacing::Medium,
+                                        Spacing::Medium );
+            layout->setSpacing( Spacing::ControlSpacing );
+        }
+        else {
+            layout->setContentsMargins( 0, 0, 0, 0 );
+            layout->setSpacing( holdsGroupBox( *layout ) ? Spacing::GroupSpacing
+                                                         : Spacing::ControlSpacing );
+        }
+    }
+}
+
+} // namespace
 
 // Constructor
 OptionsDialog::OptionsDialog( const LogFormatCatalog& logFormatCatalog, QWidget* parent )
@@ -139,6 +227,8 @@ OptionsDialog::OptionsDialog( const LogFormatCatalog& logFormatCatalog, QWidget*
     setupTeamFolder();
     setupLogFormats( logFormatCatalog );
     setupFileAssociations();
+
+    placeOnSpacingScale( *this, *tabWidget );
 }
 
 //

@@ -27,6 +27,7 @@
 
 class QCheckBox;
 class QListWidget;
+class QAction;
 class QPushButton;
 
 // A Log File the Merge dialog offers: the path its tab holds it under, the
@@ -63,6 +64,6 @@ private:
     QListWidget* list_ = nullptr;
     QCheckBox* dropDuplicates_ = nullptr;
     QPushButton* mergeButton_ = nullptr;
-    QPushButton* moveUpButton_ = nullptr;
-    QPushButton* moveDownButton_ = nullptr;
+    QAction* moveUpAction_ = nullptr;
+    QAction* moveDownAction_ = nullptr;
 };

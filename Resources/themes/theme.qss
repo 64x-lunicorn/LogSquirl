@@ -85,6 +85,26 @@ QPushButton:disabled {
     color: @DisabledButtonText@;
 }
 
+/* A link that opens something, such as a file on the Dashboard's cards —
+ * requires: button->setProperty("linkButton", true);
+ * Not a fifth button kind: it is drawn as text in the Link color, as a
+ * link in a label is, underlined while hovered, with no frame or fill. */
+QPushButton[linkButton="true"],
+QPushButton[linkButton="true"]:hover,
+QPushButton[linkButton="true"]:pressed,
+QPushButton[linkButton="true"]:focus,
+QPushButton[linkButton="true"]:disabled {
+    background-color: transparent;
+    border: none;
+    padding: 3px 0px;
+    min-height: 0px;
+    text-align: left;
+    color: @Link@;
+}
+QPushButton[linkButton="true"]:hover {
+    text-decoration: underline;
+}
+
 
 /* ===========================================================
  *  Tool buttons

@@ -19,15 +19,19 @@
 
 #include "mergedialog.h"
 
+#include "buttonbar.h"
+#include "iconloader.h"
 #include "plaintext.h"
+#include "spacing.h"
 
 #include <QAbstractItemModel>
+#include <QAction>
 #include <QCheckBox>
 #include <QDialogButtonBox>
-#include <QHBoxLayout>
 #include <QLabel>
 #include <QListWidget>
 #include <QPushButton>
+#include <QToolButton>
 #include <QVBoxLayout>
 
 namespace {
@@ -56,20 +60,17 @@ MergeDialog::MergeDialog( const std::vector<MergeCandidate>& candidates, QWidget
         item->setCheckState( Qt::Checked );
     }
 
-    moveUpButton_ = new QPushButton( tr( "Move Up" ), this );
-    moveDownButton_ = new QPushButton( tr( "Move Down" ), this );
-    // The Return key merges, whatever button has the focus last.
-    moveUpButton_->setAutoDefault( false );
-    moveDownButton_->setAutoDefault( false );
-
-    auto* moveButtons = new QVBoxLayout;
-    moveButtons->addWidget( moveUpButton_ );
-    moveButtons->addWidget( moveDownButton_ );
-    moveButtons->addStretch();
-
-    auto* listRow = new QHBoxLayout;
-    listRow->addWidget( list_ );
-    listRow->addLayout( moveButtons );
+    // Move Up and Move Down are bar buttons in the Button Bar under the list
+    // (ADR 0030); the Return key merges, whatever has the focus.
+    moveUpAction_ = new QAction( tr( "Move Up" ), this );
+    moveDownAction_ = new QAction( tr( "Move Down" ), this );
+    IconLoader iconLoader;
+    moveUpAction_->setIcon( iconLoader.load( QStringLiteral( "icons8-up-16" ) ) );
+    moveDownAction_->setIcon( iconLoader.load( QStringLiteral( "icons8-down-arrow-16" ) ) );
+    auto* bar = new ButtonBar;
+    bar->addButton( moveUpAction_ )->setObjectName( QStringLiteral( "moveUpButton" ) );
+    bar->addButton( moveDownAction_ )->setObjectName( QStringLiteral( "moveDownButton" ) );
+    bar->addStretch();
 
     dropDuplicates_ = new QCheckBox( tr( "Drop duplicate lines" ), this );
     dropDuplicates_->setToolTip( tr( "Leaves out a line identical to one already written, from "
@@ -81,15 +82,18 @@ MergeDialog::MergeDialog( const std::vector<MergeCandidate>& candidates, QWidget
     mergeButton_->setDefault( true );
 
     auto* layout = new QVBoxLayout( this );
+    layout->setContentsMargins( Spacing::DialogMargin, Spacing::DialogMargin, Spacing::DialogMargin,
+                                Spacing::DialogMargin );
+    layout->setSpacing( Spacing::GroupSpacing );
     layout->addWidget( explanation );
-    layout->addLayout( listRow );
+    layout->addWidget( ButtonBar::attach( list_, bar, this ) );
     layout->addWidget( dropDuplicates_ );
     layout->addWidget( buttons );
 
     connect( buttons, &QDialogButtonBox::accepted, this, &QDialog::accept );
     connect( buttons, &QDialogButtonBox::rejected, this, &QDialog::reject );
-    connect( moveUpButton_, &QPushButton::clicked, this, [ this ] { moveCurrentRow( -1 ); } );
-    connect( moveDownButton_, &QPushButton::clicked, this, [ this ] { moveCurrentRow( 1 ); } );
+    connect( moveUpAction_, &QAction::triggered, this, [ this ] { moveCurrentRow( -1 ); } );
+    connect( moveDownAction_, &QAction::triggered, this, [ this ] { moveCurrentRow( 1 ); } );
     connect( list_, &QListWidget::currentRowChanged, this, &MergeDialog::updateButtons );
     connect( list_, &QListWidget::itemChanged, this, &MergeDialog::updateButtons );
     // A drag moves the rows in the model.
@@ -135,7 +139,7 @@ void MergeDialog::moveCurrentRow( int by )
 void MergeDialog::updateButtons()
 {
     const auto row = list_->currentRow();
-    moveUpButton_->setEnabled( row > 0 );
-    moveDownButton_->setEnabled( row >= 0 && row < list_->count() - 1 );
+    moveUpAction_->setEnabled( row > 0 );
+    moveDownAction_->setEnabled( row >= 0 && row < list_->count() - 1 );
     mergeButton_->setEnabled( checkedPaths().size() >= 2 );
 }
