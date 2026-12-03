@@ -1,4 +1,13 @@
-# Unreleased
+# v26.12.1 (2026-12-03)
+
+A patch release of 26.12. The deb and rpm packages bring their own Qt, so the
+APT and DNF repositories, which kept 26.10.0 when 26.12.0 came out, offer
+26.12 to Ubuntu 24.04, Fedora 44 and Oracle Linux 10, and the Homebrew cask,
+which stopped at 26.10.0 too, follows again. The Filters tab keeps what you
+expand per tab, hides Filter Groups you do not need, and *Uncheck All*
+replaces *Select All* and *Deselect All*; every button is one of four kinds
+at one height. What 26.12 brings compared to 26.10.0 is summarized at
+https://logsquirl.lunicorn-lab.de/news/release-26-12/.
 
 ## Changes
 
