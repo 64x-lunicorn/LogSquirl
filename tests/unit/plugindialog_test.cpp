@@ -840,6 +840,45 @@ SCENARIO( "A Plugin Management card grows with a larger application font",
     }
 }
 
+// A lone card does not stretch into the room the list has left: it is as
+// tall as its content, with no empty lower half (#1006).
+SCENARIO( "A lone Plugin Management card is as tall as its content",
+          "[plugindialog][plugins][theme]" )
+{
+    ApplicationPlugins plugins;
+    Theme::apply( Theme::LightKey );
+
+    GIVEN( "a catalog of one plugin" )
+    {
+        PluginDialog dialog( plugins );
+        dialog.showCatalog( QByteArrayLiteral( R"({
+            "schema_version": 1,
+            "plugins": [
+                { "id": "io.test.remote", "name": "Remote", "version": "1.0.0",
+                  "download_url": "https://files.test/remote.zip", "sha256": "",
+                  "platforms": ["all"] }
+            ]
+        })" ) );
+        dialog.resize( 750, 550 );
+        showUntilExposed( dialog );
+        QCoreApplication::processEvents();
+
+        THEN( "its one card is as tall as its content needs at its width" )
+        {
+            const auto cards = pluginCards( dialog );
+            REQUIRE( cards.size() == 1 );
+            const auto* card = cards.front();
+            // The card's wrapped labels make its height depend on its width.
+            const auto needed = card->hasHeightForWidth() ? card->heightForWidth( card->width() )
+                                                          : card->sizeHint().height();
+            INFO( "height " << card->height() << ", needed " << needed );
+            CHECK( std::abs( card->height() - needed ) <= 2 );
+        }
+    }
+
+    Theme::apply( Theme::defaultTheme() );
+}
+
 // Light and Dark images of the dialog with a plugin of every state, for the
 // pull request (#1006). Hidden; run it by its tag [plugin-dialog-screenshots]
 // with LOGSQUIRL_SCREENSHOT_DIR set.

@@ -43,9 +43,7 @@ TabGroupManagerDialog::TabGroupManagerDialog( QWidget* parent )
     setMinimumSize( 450, 300 );
 
     auto* mainLayout = new QVBoxLayout( this );
-    mainLayout->setContentsMargins( Spacing::DialogMargin, Spacing::DialogMargin,
-                                    Spacing::DialogMargin, Spacing::DialogMargin );
-    mainLayout->setSpacing( Spacing::GroupSpacing );
+    Spacing::applyDialog( mainLayout );
 
     // -- Table --
     table_ = new QTableWidget( this );

@@ -411,8 +411,7 @@ void RegexLabWindow::buildWidgets()
     // Margins and spacings on the spacing scale, those of a dialog (ADR 0030,
     // #1005).
     auto* layout = new QVBoxLayout( this );
-    layout->setContentsMargins( Spacing::DialogMargin, Spacing::DialogMargin, Spacing::DialogMargin,
-                                Spacing::DialogMargin );
+    Spacing::applyMargins( layout, Spacing::DialogMargin );
     layout->setSpacing( Spacing::ControlSpacing );
     layout->addLayout( patternRow );
     layout->addLayout( optionsRow );

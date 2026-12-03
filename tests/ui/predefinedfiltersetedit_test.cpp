@@ -122,7 +122,7 @@ SCENARIO( "The filters of a Filter Group have a Button Bar under them",
     {
         entrybuttonbar::checkEntryButtonBar(
             *table, buttons,
-            { "New Filter", "Delete Filter", "Move Filter Up", "Move Filter Down" } );
+            { "Add Filter", "Remove Filter", "Move Filter Up", "Move Filter Down" } );
         CHECK( edit.addFilterButton->objectName() == "addFilterButton" );
         CHECK( edit.removeFilterButton->objectName() == "removeFilterButton" );
         CHECK( edit.upFilterButton->objectName() == "upFilterButton" );
@@ -138,7 +138,7 @@ SCENARIO( "The filters of a Filter Group have a Button Bar under them",
         CHECK_FALSE( bar->isAncestorOf( test ) );
         CHECK( test->mapTo( &edit, QPoint( 0, 0 ) ).y()
                > bar->mapTo( &edit, QPoint( 0, bar->height() - 1 ) ).y() );
-        entrybuttonbar::checkStandardPushButton( *test );
+        dialogrules::checkStandardPushButton( *test );
     }
 
     THEN( "the buttons are enabled by the selected filter" )

@@ -57,7 +57,7 @@ public:
     // Search Line reads a pattern, and the tab's sample (#660).
     void setRegexLabAccess( RegexLabAccess access );
 
-    // The bar buttons under the filters (#1004): New, Delete, Move Up and
+    // The bar buttons under the filters (#1004): Add, Remove, Move Up and
     // Move Down, each following its action.
     QToolButton* addFilterButton = nullptr;
     QToolButton* removeFilterButton = nullptr;

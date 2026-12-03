@@ -110,7 +110,7 @@ QAction* actionNamed( ChartPanel& panel, const QString& text )
 
 QAction* addSeriesAction( ChartPanel& panel )
 {
-    return actionNamed( panel, QStringLiteral( "+ Add Series" ) );
+    return actionNamed( panel, QStringLiteral( "Add Series" ) );
 }
 
 // The colors of the series of panel, in order.
@@ -304,7 +304,7 @@ TEST_CASE( "A series added after n others gets color n of the active Theme's ser
                 proposed = dialog->series().color;
                 dialog->reject();
             } );
-            actionNamed( panel, QStringLiteral( "Wizard" ) )->trigger();
+            panel.findChild<QPushButton*>( QStringLiteral( "chartWizardButton" ) )->click();
             REQUIRE( opened );
             CHECK( proposed == theme.seriesColor( 2 ) );
             panel.setLogFormat( nullptr );

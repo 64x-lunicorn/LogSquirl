@@ -22,6 +22,9 @@
 
 #include <array>
 
+#include <QFormLayout>
+#include <QLayout>
+
 // The one row of spacings dialogs and panels use, in pixels (ADR 0030). Qt
 // cannot set a layout's margins or spacing from the stylesheet, so layouts
 // take them from here instead of writing a number of their own.
@@ -45,6 +48,28 @@ inline constexpr int GroupSpacing = Medium;
 inline constexpr int ControlSpacing = Small;
 // Between the bar buttons of a Button Bar: none, separators part the groups.
 inline constexpr int ButtonBarSpacing = 0;
+
+// The same margin on all four sides of layout.
+inline void applyMargins( QLayout* layout, int margin )
+{
+    layout->setContentsMargins( margin, margin, margin, margin );
+}
+
+// layout is a dialog's own: the dialog margins around it, the group spacing
+// between its groups.
+inline void applyDialog( QLayout* layout )
+{
+    applyMargins( layout, DialogMargin );
+    layout->setSpacing( GroupSpacing );
+}
+
+// form lays out labels and their controls: the control spacing between a
+// label and its control and between two rows.
+inline void applyForm( QFormLayout* form )
+{
+    form->setHorizontalSpacing( ControlSpacing );
+    form->setVerticalSpacing( ControlSpacing );
+}
 
 } // namespace Spacing
 

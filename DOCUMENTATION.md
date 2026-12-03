@@ -634,8 +634,9 @@ right-click on a group offers all of these; off the groups, only *New* and
 *Import...*.
 
 The list of what the selected group holds, its filters (its highlighters, its
-Naming Rules), has the same bar below it: *New Filter* (+), *Delete Filter*
-(-), *Move Filter Up* and *Move Filter Down*, each named when you point at it.
+Naming Rules), has the same bar below it: *Add Filter* (+), *Remove Filter*
+(-), *Move Filter Up* and *Move Filter Down* (*Add Highlighter*, *Remove
+Naming Rule* and so on), each named when you point at it.
 
 Groups are exchanged
 the same way as highlighter sets: *Export...* writes the selected group only, to a
@@ -1286,7 +1287,7 @@ regex capture groups.  Toggle it from the **View** menu or the toolbar.
 
 #### Format-aware templates
 
-When a log format is auto-detected the Chart Panel toolbar shows a
+When a log format is auto-detected the Chart Panel shows a
 **Templates** button.  Clicking it opens a menu with pre-configured series
 that can be added with a single click:
 
@@ -1302,7 +1303,7 @@ All templates automatically configure the X-axis with the format's
 timestamp regex and parse format, so you get a time-based chart without
 any manual configuration.
 
-The **"+ Add Series" dialog** also pre-fills the X-axis timestamp fields
+The **Add Series (+) dialog** also pre-fills the X-axis timestamp fields
 when a format is detected, making manual series creation easier.
 
 Templates work in both **text view and table view** — format detection
@@ -1311,10 +1312,10 @@ support all built-in and user-defined format definitions.
 
 #### Manual series
 
-You can still create custom series with the **+ Add Series** button, which
+You can still create custom series with the **Add Series** (+) button beside the series list, which
 opens the *Chart Series* dialog:
 
-- *Name*, shown in the series list of the toolbar and in the tooltip of a
+- *Name*, shown in the series list above the chart and in the tooltip of a
   point.
 - *Regex pattern (Y)* chooses the lines to plot, and *Capture group (Y)* the
   group whose number is the Y value. Capture group 0 counts: every matching
@@ -1343,7 +1344,7 @@ else: whole or with a fraction, negative or not, not hexadecimal. It opens the
 - *Capture group (Y)* 1, the number;
 - the word before the number as the *Name*, `took`.
 
-The X axis is set up as for *+ Add Series*. Edit what you like, and *OK* adds
+The X axis is set up as for *Add Series*. Edit what you like, and *OK* adds
 the series to the chart like any other and opens the chart panel; *Cancel*
 leaves the chart panel as it was.
 
@@ -1375,8 +1376,8 @@ bucket, for example errors per minute:
 The mouse wheel zooms in and out around the pointer, dragging with the middle
 or the right mouse button moves the view, and *Fit* shows all points again.
 Hovering over a point shows its series, its line or time and its value;
-clicking a point goes to its line in the log. *Edit* and *Remove* act on the
-series chosen in the toolbar's list. `View->Show Filter Frequency` adds one
+clicking a point goes to its line in the log. *Edit Series* and *Remove Series*,
+the buttons beside the series list, act on the series chosen in it. `View->Show Filter Frequency` adds one
 counting series for every alternative of the current search.
 
 The series of a file, and whether the panel is shown, are kept in the session
@@ -1384,9 +1385,10 @@ with the file and restored with it.
 
 #### Presets
 
-*Save Preset* keeps the current series under a name, for every file; a preset
-of the same name is replaced. *Load Preset* replaces the series of the chart
-with those of a preset, and *Delete Preset* deletes one without asking.
+The presets, *Export...* and *Import...* are in the *More* menu (...) beside
+the series list. *Save Preset...* keeps the current series under a name, for every file; a preset
+of the same name is replaced. *Load Preset...* replaces the series of the chart
+with those of a preset, and *Delete Preset...* deletes one without asking.
 
 *Export...* writes the current series to a JSON file and *Import...* adds the
 series of such a file to the chart, so a set of series can be shared. The file

@@ -203,8 +203,8 @@ SCENARIO( "The Highlighters dialog tells a Highlighter Set's buttons from a High
 
         THEN( "the Highlighter list's buttons name the Highlighter" )
         {
-            CHECK( setEdit->addHighlighterButton->toolTip() == "New Highlighter" );
-            CHECK( setEdit->removeHighlighterButton->toolTip() == "Delete Highlighter" );
+            CHECK( setEdit->addHighlighterButton->toolTip() == "Add Highlighter" );
+            CHECK( setEdit->removeHighlighterButton->toolTip() == "Remove Highlighter" );
             CHECK( setEdit->upHighlighterButton->toolTip() == "Move Highlighter Up" );
             CHECK( setEdit->downHighlighterButton->toolTip() == "Move Highlighter Down" );
         }
@@ -302,7 +302,7 @@ SCENARIO( "The Highlighters of a set have a Button Bar under them", "[ui][highli
     THEN( "Add | Remove | Move Up and Move Down sit in the bar below the Highlighters" )
     {
         entrybuttonbar::checkEntryButtonBar( *list, buttons,
-                                             { "New Highlighter", "Delete Highlighter",
+                                             { "Add Highlighter", "Remove Highlighter",
                                                "Move Highlighter Up", "Move Highlighter Down" } );
         CHECK( setEdit.addHighlighterButton->objectName() == "addHighlighterButton" );
         CHECK( setEdit.removeHighlighterButton->objectName() == "removeHighlighterButton" );
@@ -319,7 +319,7 @@ SCENARIO( "The Highlighters of a set have a Button Bar under them", "[ui][highli
         CHECK( test->parentWidget() == pattern->parentWidget() );
         CHECK( test->x() > pattern->geometry().right() );
         CHECK( std::abs( test->geometry().center().y() - pattern->geometry().center().y() ) <= 2 );
-        entrybuttonbar::checkStandardPushButton( *test );
+        dialogrules::checkStandardPushButton( *test );
     }
 
     THEN( "the buttons are enabled by the selected Highlighter" )

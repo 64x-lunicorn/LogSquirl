@@ -64,7 +64,7 @@ public:
     // What the Highlighter editor's Test... opens the Regex Lab with (#660).
     void setRegexLabAccess( RegexLabAccess access );
 
-    // The bar buttons under the Highlighters (#1004): New, Delete, Move Up
+    // The bar buttons under the Highlighters (#1004): Add, Remove, Move Up
     // and Move Down, each following its action.
     QToolButton* addHighlighterButton = nullptr;
     QToolButton* removeHighlighterButton = nullptr;

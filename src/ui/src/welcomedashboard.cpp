@@ -194,8 +194,7 @@ void WelcomeDashboard::buildUi()
 
     // One centered column: everything is laid out in its width.
     auto* rootLayout = new QHBoxLayout( content );
-    rootLayout->setContentsMargins( Spacing::XLarge, Spacing::XLarge, Spacing::XLarge,
-                                    Spacing::XLarge );
+    Spacing::applyMargins( rootLayout, Spacing::XLarge );
     rootLayout->setSpacing( 0 );
     rootLayout->addStretch();
     auto* columnWidget = new QWidget( content );

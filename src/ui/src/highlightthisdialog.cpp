@@ -72,7 +72,7 @@ HighlightThisDialog::HighlightThisDialog( const QString& selectedText, const QSt
     setWindowTitle( tr( "Highlight This" ) );
 
     auto* form = new QFormLayout;
-    form->setSpacing( Spacing::ControlSpacing );
+    Spacing::applyForm( form );
 
     pattern_ = new QLineEdit( QRegularExpression::escape( selectedText ), this );
     pattern_->setObjectName( QStringLiteral( "highlighterPattern" ) );
@@ -124,9 +124,7 @@ HighlightThisDialog::HighlightThisDialog( const QString& selectedText, const QSt
 
     buttons_ = new QDialogButtonBox( QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this );
     auto* layout = new QVBoxLayout( this );
-    layout->setContentsMargins( Spacing::DialogMargin, Spacing::DialogMargin, Spacing::DialogMargin,
-                                Spacing::DialogMargin );
-    layout->setSpacing( Spacing::GroupSpacing );
+    Spacing::applyDialog( layout );
     layout->addLayout( form );
     layout->addWidget( buttons_ );
 

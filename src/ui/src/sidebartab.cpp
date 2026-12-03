@@ -119,8 +119,7 @@ SidebarTab::SidebarTab( const QString& searchPlaceholder, QWidget* parent )
 {
     // Margins and spacings on the spacing scale (ADR 0030, #1005).
     auto* mainLayout = new QVBoxLayout( this );
-    mainLayout->setContentsMargins( Spacing::Small, Spacing::Small, Spacing::Small,
-                                    Spacing::Small );
+    Spacing::applyMargins( mainLayout, Spacing::Small );
     mainLayout->setSpacing( Spacing::ControlSpacing );
 
     searchBox_ = new QLineEdit( this );

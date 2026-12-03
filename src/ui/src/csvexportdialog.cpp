@@ -45,8 +45,7 @@ namespace {
 // group's margins (ADR 0030).
 void spaceGroup( QLayout* layout )
 {
-    layout->setContentsMargins( Spacing::Medium, Spacing::Medium, Spacing::Medium,
-                                Spacing::Medium );
+    Spacing::applyMargins( layout, Spacing::Medium );
     layout->setSpacing( Spacing::ControlSpacing );
 }
 
@@ -138,9 +137,7 @@ CsvExportDialog::CsvExportDialog( Setup setup, QWidget* parent )
     connect( buttons, &QDialogButtonBox::rejected, this, &QDialog::reject );
 
     auto* layout = new QVBoxLayout( this );
-    layout->setContentsMargins( Spacing::DialogMargin, Spacing::DialogMargin, Spacing::DialogMargin,
-                                Spacing::DialogMargin );
-    layout->setSpacing( Spacing::GroupSpacing );
+    Spacing::applyDialog( layout );
     layout->addWidget( rowsBox );
     layout->addWidget( columnsBox );
     layout->addWidget( separatorBox );

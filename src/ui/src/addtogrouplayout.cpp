@@ -275,7 +275,7 @@ AddToGroupLayout::AddToGroupLayout( QDialog* dialog )
 {
     form_ = new QFormLayout;
     form_->setFieldGrowthPolicy( QFormLayout::AllNonFixedFieldsGrow );
-    form_->setSpacing( Spacing::ControlSpacing );
+    Spacing::applyForm( form_ );
 
     preview_ = new LinePreview( dialog );
     preview_->setObjectName( QStringLiteral( "preview" ) );
@@ -299,9 +299,7 @@ AddToGroupLayout::AddToGroupLayout( QDialog* dialog )
     QObject::connect( buttons_, &QDialogButtonBox::rejected, dialog, &QDialog::reject );
 
     auto* layout = new QVBoxLayout( dialog );
-    layout->setContentsMargins( Spacing::DialogMargin, Spacing::DialogMargin, Spacing::DialogMargin,
-                                Spacing::DialogMargin );
-    layout->setSpacing( Spacing::GroupSpacing );
+    Spacing::applyDialog( layout );
     layout->addLayout( form_ );
     layout->addWidget( warning_ );
     layout->addStretch( 1 );

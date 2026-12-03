@@ -233,7 +233,8 @@ QFrame[buttonBar="true"] QToolButton:focus,
 QToolButton[barButton="true"]:focus {
     border-color: @Highlight@;
 }
-QFrame[buttonBar="true"] QToolButton:disabled {
+QFrame[buttonBar="true"] QToolButton:disabled,
+QToolButton[barButton="true"]:disabled {
     background-color: transparent;
     border-color: transparent;
 }
@@ -250,7 +251,8 @@ QFrame[buttonBar="true"] QToolButton::menu-button {
     background-color: transparent;
 }
 /* The More button opens its menu with no arrow of its own. */
-QFrame[buttonBar="true"] QToolButton[popupMode="2"]::menu-indicator {
+QFrame[buttonBar="true"] QToolButton[popupMode="2"]::menu-indicator,
+QToolButton[barButton="true"][popupMode="2"]::menu-indicator {
     image: none;
     width: 0px;
     height: 0px;

@@ -50,21 +50,6 @@ constexpr QSize ColorSwatchSize{ 24, 12 };
 
 } // namespace
 
-// The margins and spacings of the chart dialogs, on the spacing scale (ADR
-// 0030, #1005).
-void ChartSeriesDialog::setDialogSpacing( QVBoxLayout* layout )
-{
-    layout->setContentsMargins( Spacing::DialogMargin, Spacing::DialogMargin, Spacing::DialogMargin,
-                                Spacing::DialogMargin );
-    layout->setSpacing( Spacing::GroupSpacing );
-}
-
-void ChartSeriesDialog::setFormSpacing( QFormLayout* form )
-{
-    form->setHorizontalSpacing( Spacing::ControlSpacing );
-    form->setVerticalSpacing( Spacing::ControlSpacing );
-}
-
 ChartSeriesDialog::ChartSeriesDialog( QWidget* parent )
     : QDialog( parent )
     , selectedColor_( Theme::active().seriesColor( 0 ) )
@@ -73,10 +58,10 @@ ChartSeriesDialog::ChartSeriesDialog( QWidget* parent )
     setMinimumWidth( 400 );
 
     auto* layout = new QVBoxLayout( this );
-    setDialogSpacing( layout );
+    Spacing::applyDialog( layout );
 
     auto* form = new QFormLayout;
-    setFormSpacing( form );
+    Spacing::applyForm( form );
 
     nameEdit_ = new QLineEdit;
     nameEdit_->setObjectName( QStringLiteral( "seriesName" ) );
@@ -121,8 +106,8 @@ ChartSeriesDialog::ChartSeriesDialog( QWidget* parent )
         tr( "Extract X-axis values from log lines instead of using line numbers" ) );
 
     auto* xForm = new QFormLayout( xAxisGroup_ );
-    setFormSpacing( xForm );
-    xForm->setContentsMargins( Spacing::Medium, Spacing::Medium, Spacing::Medium, Spacing::Medium );
+    Spacing::applyForm( xForm );
+    Spacing::applyMargins( xForm, Spacing::Medium );
 
     xPatternEdit_ = new QLineEdit;
     xPatternEdit_->setPlaceholderText( tr( R"(e.g. (\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3}))" ) );

@@ -19,9 +19,12 @@
 
 // The Button Bar under a list of a group's entries, the filters of a Filter
 // Group, the Highlighters of a Highlighter Set or the Naming Rules of a Naming
-// Group (#1004): the same bar as under the Group List.
+// Group (#1004): the same bar as under the Group List. The push buttons beside
+// it are held to dialogrules::checkStandardPushButton().
 
 #pragma once
+
+#include "dialog_rules.h"
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -109,20 +112,6 @@ inline void checkEntryButtonBar( const QWidget& list, const QList<QToolButton*>&
     CHECK( separators[ 0 ] < buttons[ 1 ]->x() );
     CHECK( separators[ 1 ] > buttons[ 1 ]->geometry().right() );
     CHECK( separators[ 1 ] < buttons[ 2 ]->x() );
-}
-
-// A push button of the standard height: as high as a plain push button in the
-// same widget.
-inline void checkStandardPushButton( const QPushButton& button )
-{
-    // The Theme's stylesheet may give push buttons a minimum height: that is
-    // the standard one then.
-    QPushButton reference( QStringLiteral( "OK" ), button.parentWidget() );
-    reference.ensurePolished();
-    CHECK( button.height()
-           == std::max( reference.sizeHint().height(), reference.minimumHeight() ) );
-    CHECK( button.minimumHeight() == reference.minimumHeight() );
-    CHECK( button.maximumHeight() == reference.maximumHeight() );
 }
 
 } // namespace entrybuttonbar

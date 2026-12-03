@@ -23,6 +23,7 @@
 #include "spacing.h"
 
 #include <QHBoxLayout>
+#include <QIcon>
 #include <QLabel>
 #include <QTabWidget>
 #include <QToolButton>
@@ -31,16 +32,12 @@ namespace {
 
 // A bar button outside a Button Bar: the stylesheet template styles it from
 // its barButton property as one inside a bar (ADR 0030).
+// The main window gives it its icon, which follows the Theme.
 QToolButton* barButton( const QString& text, const QString& objectName, QWidget* parent )
 {
-    auto* button = new QToolButton( parent );
+    auto* button = ButtonBar::makeBarButton( QIcon(), text, parent );
     button->setObjectName( objectName );
     button->setProperty( "barButton", true );
-    button->setToolButtonStyle( Qt::ToolButtonIconOnly );
-    button->setToolTip( text );
-    button->setAccessibleName( text );
-    button->setFixedSize( ButtonBar::ButtonSize );
-    button->setAutoRaise( true );
     return button;
 }
 

@@ -118,6 +118,11 @@ void placeOnSpacingScale( QDialog& dialog, QTabWidget& tabs )
         }
     }
 
+    const auto place = []( QLayout* layout, int margin, int spacing ) {
+        Spacing::applyMargins( layout, margin );
+        layout->setSpacing( spacing );
+    };
+
     for ( auto* layout : dialog.findChildren<QLayout*>() ) {
         auto* owner = layout->parentWidget();
         if ( qobject_cast<QStackedLayout*>( layout ) != nullptr
@@ -125,29 +130,21 @@ void placeOnSpacingScale( QDialog& dialog, QTabWidget& tabs )
             continue;
         }
         if ( layout == dialog.layout() ) {
-            layout->setContentsMargins( Spacing::DialogMargin, Spacing::DialogMargin,
-                                        Spacing::DialogMargin, Spacing::DialogMargin );
-            layout->setSpacing( Spacing::GroupSpacing );
+            Spacing::applyDialog( layout );
         }
         else if ( pageLayouts.contains( layout ) ) {
             // The scroll area fills the page.
-            layout->setContentsMargins( 0, 0, 0, 0 );
-            layout->setSpacing( 0 );
+            place( layout, 0, 0 );
         }
         else if ( contentLayouts.contains( layout ) ) {
-            layout->setContentsMargins( Spacing::GroupSpacing, Spacing::GroupSpacing,
-                                        Spacing::GroupSpacing, Spacing::GroupSpacing );
-            layout->setSpacing( Spacing::GroupSpacing );
+            place( layout, Spacing::GroupSpacing, Spacing::GroupSpacing );
         }
         else if ( qobject_cast<QGroupBox*>( owner ) != nullptr && owner->layout() == layout ) {
-            layout->setContentsMargins( Spacing::Medium, Spacing::Medium, Spacing::Medium,
-                                        Spacing::Medium );
-            layout->setSpacing( Spacing::ControlSpacing );
+            place( layout, Spacing::Medium, Spacing::ControlSpacing );
         }
         else {
-            layout->setContentsMargins( 0, 0, 0, 0 );
-            layout->setSpacing( holdsGroupBox( *layout ) ? Spacing::GroupSpacing
-                                                         : Spacing::ControlSpacing );
+            place( layout, 0,
+                   holdsGroupBox( *layout ) ? Spacing::GroupSpacing : Spacing::ControlSpacing );
         }
     }
 }

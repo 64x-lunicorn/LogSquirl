@@ -84,8 +84,8 @@ HighlighterSetEdit::HighlighterSetEdit( QWidget* parent )
 
     // The Button Bar under the Highlighters, the same as under the Group List
     // (#1004).
-    addHighlighterAction_ = new QAction( tr( "New Highlighter" ), this );
-    removeHighlighterAction_ = new QAction( tr( "Delete Highlighter" ), this );
+    addHighlighterAction_ = new QAction( tr( "Add Highlighter" ), this );
+    removeHighlighterAction_ = new QAction( tr( "Remove Highlighter" ), this );
     upHighlighterAction_ = new QAction( tr( "Move Highlighter Up" ), this );
     downHighlighterAction_ = new QAction( tr( "Move Highlighter Down" ), this );
     auto* bar = new ButtonBar;

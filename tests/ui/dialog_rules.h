@@ -21,7 +21,9 @@
 // of the four kinds, styled by the Theme alone, at most one of them is the
 // default button, and its layouts space their contents on the spacing scale.
 // checkButtonRules() walks every widget and layout of a shown dialog or panel
-// and checks them all.
+// and checks them all; a QDialog's own layout is held to the dialog margins,
+// and checkDialogMargins() holds a window that is not a QDialog (the Regex
+// Lab) to them too.
 
 #pragma once
 
@@ -40,19 +42,22 @@
 #include <QLayout>
 #include <QLineEdit>
 #include <QList>
+#include <QMainWindow>
+#include <QMargins>
 #include <QPushButton>
 #include <QScrollBar>
 #include <QSpacerItem>
 #include <QStackedLayout>
+#include <QStatusBar>
 #include <QString>
 #include <QStringList>
 #include <QTabBar>
+#include <QToolBar>
 #include <QToolButton>
 #include <QWidget>
 
 #include <algorithm>
 
-#include "entry_button_bar.h"
 #include "spacing.h"
 
 namespace dialogrules {
@@ -64,29 +69,45 @@ inline QString nameOf( const QObject& object )
         .arg( object.metaObject()->className(), object.objectName() );
 }
 
-// widget is a part of a Qt widget that builds itself (the buttons of a
-// QDialogButtonBox, the clear button of a line edit, the scroll buttons of a
-// tab bar, the popup of a combo box): not a widget of the dialog's own.
+// widget is a Qt widget that builds and lays out its parts itself (a button
+// box, a line edit with its clear button, a tab bar with its scroll buttons,
+// a combo box with its popup, a tool bar with its extension button, a status
+// bar, a button): its parts and layouts are Qt's, not the dialog's own.
+inline bool isQtOwnWidget( const QWidget& widget )
+{
+    return qobject_cast<const QDialogButtonBox*>( &widget ) != nullptr
+           || qobject_cast<const QLineEdit*>( &widget ) != nullptr
+           || qobject_cast<const QTabBar*>( &widget ) != nullptr
+           || qobject_cast<const QComboBox*>( &widget ) != nullptr
+           || qobject_cast<const QAbstractSpinBox*>( &widget ) != nullptr
+           || qobject_cast<const QAbstractItemView*>( &widget ) != nullptr
+           || qobject_cast<const QScrollBar*>( &widget ) != nullptr
+           || qobject_cast<const QToolBar*>( &widget ) != nullptr
+           || qobject_cast<const QStatusBar*>( &widget ) != nullptr
+           || qobject_cast<const QAbstractButton*>( &widget ) != nullptr;
+}
+
+// widget is a part of a Qt widget that builds itself (isQtOwnWidget()): not a
+// widget of the dialog's own.
 inline bool isInsideQtWidget( const QWidget& widget, const QWidget& root )
 {
     for ( const auto* ancestor = widget.parentWidget(); ancestor != nullptr && ancestor != &root;
           ancestor = ancestor->parentWidget() ) {
-        if ( qobject_cast<const QDialogButtonBox*>( ancestor ) != nullptr
-             || qobject_cast<const QLineEdit*>( ancestor ) != nullptr
-             || qobject_cast<const QTabBar*>( ancestor ) != nullptr
-             || qobject_cast<const QComboBox*>( ancestor ) != nullptr
-             || qobject_cast<const QAbstractSpinBox*>( ancestor ) != nullptr
-             || qobject_cast<const QAbstractItemView*>( ancestor ) != nullptr
-             || qobject_cast<const QScrollBar*>( ancestor ) != nullptr ) {
+        if ( isQtOwnWidget( *ancestor ) ) {
             return true;
         }
     }
     return false;
 }
 
-// widget is in a Button Bar.
+// widget is a bar button: in a Button Bar, or one outside a bar that carries
+// the barButton property (Float and Close beside the sidebar's tabs, the
+// series actions beside the chart panel's series list).
 inline bool isInButtonBar( const QWidget& widget )
 {
+    if ( widget.property( "barButton" ).toBool() ) {
+        return true;
+    }
     for ( const auto* ancestor = widget.parentWidget(); ancestor != nullptr;
           ancestor = ancestor->parentWidget() ) {
         if ( ancestor->property( "buttonBar" ).toBool() ) {
@@ -126,6 +147,31 @@ inline void checkAtMostOneDefaultButton( const QWidget& root )
     CHECK( defaults.size() <= 1 );
 }
 
+// A push button of the standard height: as high as a plain push button in the
+// same widget.
+inline void checkStandardPushButton( const QPushButton& button )
+{
+    // The Theme's stylesheet may give push buttons a minimum height: that is
+    // the standard one then.
+    QPushButton reference( QStringLiteral( "OK" ), button.parentWidget() );
+    reference.ensurePolished();
+    CHECK( button.height()
+           == std::max( reference.sizeHint().height(), reference.minimumHeight() ) );
+    CHECK( button.minimumHeight() == reference.minimumHeight() );
+    CHECK( button.maximumHeight() == reference.maximumHeight() );
+}
+
+// The layout of window has the dialog margins on all four sides. A QDialog's
+// is checked by checkButtonRules(); this holds a window that is no QDialog to
+// them (the Regex Lab).
+inline void checkDialogMargins( const QWidget& window )
+{
+    REQUIRE( window.layout() != nullptr );
+    CHECK( window.layout()->contentsMargins()
+           == QMargins( Spacing::DialogMargin, Spacing::DialogMargin, Spacing::DialogMargin,
+                        Spacing::DialogMargin ) );
+}
+
 // Every push button of root shown now is one of the standard height, and no
 // button outside a Button Bar has a fixed height of its own.
 inline void checkStandardButtonHeights( const QWidget& root )
@@ -141,7 +187,7 @@ inline void checkStandardButtonHeights( const QWidget& root )
         CHECK_FALSE( fixedHeight );
         if ( auto* push = qobject_cast<QPushButton*>( button );
              push != nullptr && push->isVisible() && !push->isFlat() ) {
-            entrybuttonbar::checkStandardPushButton( *push );
+            checkStandardPushButton( *push );
         }
     }
 }
@@ -194,14 +240,15 @@ inline void checkLayoutsOnScale( const QWidget& root )
     QList<QLayout*> layouts = root.findChildren<QLayout*>();
     for ( auto* layout : layouts ) {
         const auto* owner = layout->parentWidget();
-        // A stack shows one page at a time: it has no spacing to set.
-        // A Button Bar's 2 px above and below its buttons are fixed sizes of
-        // the bar (ADR 0030).
+        // A stack (a QStackedWidget's too) shows one page at a time: it has
+        // no spacing to set. A main window lays out its bars and docks
+        // itself. A Button Bar's 2 px above and below its buttons are fixed
+        // sizes of the bar (ADR 0030).
         if ( owner == nullptr || qobject_cast<const QStackedLayout*>( layout ) != nullptr
+             || qobject_cast<const QMainWindow*>( owner ) != nullptr
              || owner->property( "buttonBar" ).toBool()
              || ( owner != &root
-                  && ( isInsideQtWidget( *owner, root )
-                       || qobject_cast<const QDialogButtonBox*>( owner ) != nullptr ) ) ) {
+                  && ( isQtOwnWidget( *owner ) || isInsideQtWidget( *owner, root ) ) ) ) {
             continue;
         }
         INFO( nameOf( *layout ).toStdString() << " of " << nameOf( *owner ).toStdString() );

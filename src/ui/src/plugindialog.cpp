@@ -84,8 +84,7 @@ PluginDialog::PluginCard::PluginCard( const MergedPlugin& plugin, PluginDialog* 
 
     // Margins and spacings on the spacing scale (ADR 0030, #1005).
     auto* mainLayout = new QHBoxLayout( this );
-    mainLayout->setContentsMargins( Spacing::Medium, Spacing::Medium, Spacing::Medium,
-                                    Spacing::Medium );
+    Spacing::applyMargins( mainLayout, Spacing::Medium );
     mainLayout->setSpacing( Spacing::GroupSpacing );
 
     // Every label reads what the catalog says of the plugin literally (#830).
@@ -147,8 +146,11 @@ PluginDialog::PluginCard::PluginCard( const MergedPlugin& plugin, PluginDialog* 
     installRefusalLabel = addWarningLabel( this, centerLayout, "installRefusalLabel" );
     qtRefusalLabel = addWarningLabel( this, centerLayout, "qtRefusalLabel" );
 
-    centerLayout->addStretch();
+    // Top-aligned rather than stretched: a stretch would make the card
+    // vertically expandable, and a lone card would take the room the list
+    // leaves below it (#1006).
     mainLayout->addLayout( centerLayout, 1 );
+    mainLayout->setAlignment( centerLayout, Qt::AlignTop );
 
     // Right column: action buttons, plain push buttons of the standard height
     // (ADR 0030). The column is at least as wide on every card, so the cards'
@@ -169,8 +171,8 @@ PluginDialog::PluginCard::PluginCard( const MergedPlugin& plugin, PluginDialog* 
     toggleButton = addActionButton( QString(), "toggleButton" );
     configureButton = addActionButton( tr( "Configure..." ), "configureButton" );
 
-    rightLayout->addStretch();
     mainLayout->addLayout( rightLayout );
+    mainLayout->setAlignment( rightLayout, Qt::AlignTop );
 
     updateState( plugin );
 }
@@ -297,9 +299,7 @@ PluginDialog::PluginDialog( ApplicationPlugins& plugins, QNetworkAccessManager* 
 
     // Margins and spacings on the spacing scale (ADR 0030, #1005).
     auto* mainLayout = new QVBoxLayout( this );
-    mainLayout->setContentsMargins( Spacing::DialogMargin, Spacing::DialogMargin,
-                                    Spacing::DialogMargin, Spacing::DialogMargin );
-    mainLayout->setSpacing( Spacing::GroupSpacing );
+    Spacing::applyDialog( mainLayout );
 
     // ── Search bar ───────────────────────────────────────────────────
     searchEdit_ = new QLineEdit( this );

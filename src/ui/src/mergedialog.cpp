@@ -82,9 +82,7 @@ MergeDialog::MergeDialog( const std::vector<MergeCandidate>& candidates, QWidget
     mergeButton_->setDefault( true );
 
     auto* layout = new QVBoxLayout( this );
-    layout->setContentsMargins( Spacing::DialogMargin, Spacing::DialogMargin, Spacing::DialogMargin,
-                                Spacing::DialogMargin );
-    layout->setSpacing( Spacing::GroupSpacing );
+    Spacing::applyDialog( layout );
     layout->addWidget( explanation );
     layout->addWidget( ButtonBar::attach( list_, bar, this ) );
     layout->addWidget( dropDuplicates_ );

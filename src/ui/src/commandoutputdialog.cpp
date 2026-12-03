@@ -61,7 +61,7 @@ CommandOutputDialog::CommandOutputDialog( std::vector<RecentCommand> recentComma
     standardErrorBox_->setChecked( true );
 
     auto* form = new QFormLayout;
-    form->setSpacing( Spacing::ControlSpacing );
+    Spacing::applyForm( form );
     form->addRow( tr( "Command:" ), commandBox_ );
     form->addRow( tr( "Working folder:" ), folderRow );
     form->addRow( QString{}, standardErrorBox_ );
@@ -71,9 +71,7 @@ CommandOutputDialog::CommandOutputDialog( std::vector<RecentCommand> recentComma
     openButton_->setDefault( true );
 
     auto* layout = new QVBoxLayout( this );
-    layout->setContentsMargins( Spacing::DialogMargin, Spacing::DialogMargin, Spacing::DialogMargin,
-                                Spacing::DialogMargin );
-    layout->setSpacing( Spacing::GroupSpacing );
+    Spacing::applyDialog( layout );
     layout->addLayout( form );
     layout->addWidget( buttons );
 

@@ -35,6 +35,7 @@
 #include "chartseriesdialog.h"
 #include "charttemplategenerator.h"
 #include "logformatdefinition.h"
+#include "spacing.h"
 #include "theme.h"
 
 ChartWizardDialog::ChartWizardDialog( const LogFormatDefinition* format, QWidget* parent )
@@ -46,7 +47,7 @@ ChartWizardDialog::ChartWizardDialog( const LogFormatDefinition* format, QWidget
     setMinimumWidth( 450 );
 
     auto* layout = new QVBoxLayout( this );
-    ChartSeriesDialog::setDialogSpacing( layout );
+    Spacing::applyDialog( layout );
 
     auto* introLabel
         = new QLabel( tr( "Build a chart from the detected log format fields.\n"
@@ -56,7 +57,7 @@ ChartWizardDialog::ChartWizardDialog( const LogFormatDefinition* format, QWidget
     layout->addWidget( introLabel );
 
     auto* form = new QFormLayout;
-    ChartSeriesDialog::setFormSpacing( form );
+    Spacing::applyForm( form );
 
     // Name
     nameEdit_ = new QLineEdit;

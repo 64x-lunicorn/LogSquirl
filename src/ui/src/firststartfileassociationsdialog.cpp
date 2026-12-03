@@ -36,9 +36,7 @@ FirstStartFileAssociationsDialog::FirstStartFileAssociationsDialog(
     setWindowTitle( tr( "File Associations" ) );
 
     auto* layout = new QVBoxLayout( this );
-    layout->setContentsMargins( Spacing::DialogMargin, Spacing::DialogMargin, Spacing::DialogMargin,
-                                Spacing::DialogMargin );
-    layout->setSpacing( Spacing::GroupSpacing );
+    Spacing::applyDialog( layout );
 
     auto* heading = new QLabel( tr( "Make LogSquirl the default app" ), this );
     auto headingFont = heading->font();

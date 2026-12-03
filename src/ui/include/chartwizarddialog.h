@@ -42,7 +42,7 @@ public:
     ChartSeriesDefinition series() const;
 
     // The color the series is proposed, until the user picks another: the
-    // next color of the Theme's series palette, as + Add Series proposes
+    // next color of the Theme's series palette, as Add Series proposes
     // (#1009). The palette's first color when none is set.
     void setProposedColor( const QColor& color );
 

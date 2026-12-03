@@ -84,8 +84,8 @@ PredefinedFilterSetEdit::PredefinedFilterSetEdit( QWidget* parent )
 
     // The Button Bar under the filters, the same as under the Group List
     // (#1004).
-    addFilterAction_ = new QAction( tr( "New Filter" ), this );
-    removeFilterAction_ = new QAction( tr( "Delete Filter" ), this );
+    addFilterAction_ = new QAction( tr( "Add Filter" ), this );
+    removeFilterAction_ = new QAction( tr( "Remove Filter" ), this );
     upFilterAction_ = new QAction( tr( "Move Filter Up" ), this );
     downFilterAction_ = new QAction( tr( "Move Filter Down" ), this );
     auto* bar = new ButtonBar;

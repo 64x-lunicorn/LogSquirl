@@ -484,8 +484,8 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     rulesTable_->setEditTriggers( editTriggers_ );
     // The Button Bar under the rules, the same as under the Group List
     // (#1004).
-    addRuleAction_ = new QAction( tr( "New Naming Rule" ), this );
-    removeRuleAction_ = new QAction( tr( "Delete Naming Rule" ), this );
+    addRuleAction_ = new QAction( tr( "Add Naming Rule" ), this );
+    removeRuleAction_ = new QAction( tr( "Remove Naming Rule" ), this );
     upRuleAction_ = new QAction( tr( "Move Naming Rule Up" ), this );
     downRuleAction_ = new QAction( tr( "Move Naming Rule Down" ), this );
     auto* ruleBar = new ButtonBar;

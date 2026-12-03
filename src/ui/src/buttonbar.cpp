@@ -52,15 +52,21 @@ ButtonBar::ButtonBar( QWidget* parent )
     layout_->setSpacing( Spacing::ButtonBarSpacing );
 }
 
-QToolButton* ButtonBar::addButton( const QIcon& icon, const QString& text )
+QToolButton* ButtonBar::makeBarButton( const QIcon& icon, const QString& text, QWidget* parent )
 {
-    auto* button = new QToolButton( this );
+    auto* button = new QToolButton( parent );
     button->setIcon( icon );
     button->setToolButtonStyle( Qt::ToolButtonIconOnly );
     button->setToolTip( text );
     button->setAccessibleName( text );
     button->setFixedSize( ButtonSize );
     button->setAutoRaise( true );
+    return button;
+}
+
+QToolButton* ButtonBar::addButton( const QIcon& icon, const QString& text )
+{
+    auto* button = makeBarButton( icon, text, this );
     layout_->addWidget( button );
     return button;
 }

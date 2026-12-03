@@ -446,7 +446,7 @@ SCENARIO( "The Value Names dialog edits the Naming Groups", "[ui][valuenames][va
 
         WHEN( "a rule is added, named like another, and given a regex and a Name Table" )
         {
-            toolButtonOf( dialog, QStringLiteral( "New Naming Rule" ) )->click();
+            toolButtonOf( dialog, QStringLiteral( "Add Naming Rule" ) )->click();
             REQUIRE( rules->rowCount() == 3 );
             rules->item( 2, 0 )->setText( QStringLiteral( "Id" ) );
             rules->item( 2, 1 )->setText( QStringLiteral( "v=(?<ecu>0x\\d+)" ) );
@@ -1180,7 +1180,7 @@ SCENARIO( "The Naming Rules of a group have a Button Bar under them",
     THEN( "Add | Remove | Move Up and Move Down sit in the bar below the rules" )
     {
         entrybuttonbar::checkEntryButtonBar( *rules, buttons,
-                                             { "New Naming Rule", "Delete Naming Rule",
+                                             { "Add Naming Rule", "Remove Naming Rule",
                                                "Move Naming Rule Up", "Move Naming Rule Down" } );
     }
 
@@ -1514,7 +1514,7 @@ SCENARIO( "The Value Names dialog shows the Team groups below the user's own",
             REQUIRE( name->isReadOnly() );
             REQUIRE( rules->editTriggers() == QAbstractItemView::NoEditTriggers );
             REQUIRE_FALSE(
-                toolButtonOf( dialog, QStringLiteral( "New Naming Rule" ) )->isEnabled() );
+                toolButtonOf( dialog, QStringLiteral( "Add Naming Rule" ) )->isEnabled() );
             REQUIRE_FALSE(
                 toolButtonOf( dialog, QStringLiteral( "Add a Name Table" ) )->isEnabled() );
             REQUIRE_FALSE( caseSensitive->isEnabled() );
@@ -1546,7 +1546,7 @@ SCENARIO( "The Value Names dialog shows the Team groups below the user's own",
                 REQUIRE( groups->currentSection() == GroupList::Section::Own );
                 REQUIRE( groups->currentRow() == 1 );
                 REQUIRE_FALSE( name->isReadOnly() );
-                REQUIRE( toolButtonOf( dialog, QStringLiteral( "New Naming Rule" ) )->isEnabled() );
+                REQUIRE( toolButtonOf( dialog, QStringLiteral( "Add Naming Rule" ) )->isEnabled() );
             }
         }
     }

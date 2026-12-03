@@ -45,6 +45,13 @@ public:
 
     explicit ButtonBar( QWidget* parent = nullptr );
 
+    // A bar button, not yet in any layout: icon only, no frame, of the bar
+    // button size, with text as its tooltip and accessible name. A bar uses
+    // it for its own buttons; a bar button outside a Button Bar (Float and
+    // Close beside the sidebar's tabs) takes it too and sets the barButton
+    // property, so the stylesheet styles it as one inside a bar.
+    static QToolButton* makeBarButton( const QIcon& icon, const QString& text, QWidget* parent );
+
     // Adds a bar button for an action: its icon only, with the action's text
     // as its tooltip and accessible name.
     QToolButton* addButton( const QIcon& icon, const QString& text );
