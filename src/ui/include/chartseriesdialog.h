@@ -27,9 +27,12 @@ class LogFormatDefinition;
 class QCheckBox;
 class QColorDialog;
 class QComboBox;
+class QFormLayout;
 class QGroupBox;
 class QLineEdit;
+class QPushButton;
 class QSpinBox;
+class QVBoxLayout;
 
 // Dialog for adding or editing a single chart series definition.
 // The user provides a name, regex pattern (with at least one capture group),
@@ -49,6 +52,18 @@ public:
 
     // Return the configured series definition.
     ChartSeriesDefinition series() const;
+
+    // A push button of the standard kind that picks a series color, showing
+    // the color as a swatch in its icon: the Theme draws the button itself,
+    // it sets no style sheet of its own (ADR 0030, #1005). The Chart Wizard
+    // has one too.
+    static QPushButton* newColorButton( QWidget* parent );
+    static void showColor( QPushButton* button, const QColor& color );
+
+    // Sets the margins and spacings of a chart dialog's layout, and those of
+    // a form in it, on the spacing scale.
+    static void setDialogSpacing( QVBoxLayout* layout );
+    static void setFormSpacing( QFormLayout* form );
 
 private Q_SLOTS:
     void chooseColor();

@@ -23,6 +23,7 @@
 #include "log.h"
 #include "openfilehelper.h"
 #include "plaintext.h"
+#include "spacing.h"
 
 #include <QButtonGroup>
 #include <QDialogButtonBox>
@@ -43,6 +44,9 @@ using logsquirl::plugins::PluginRepository;
 using logsquirl::plugins::ReleaseEntry;
 
 namespace {
+
+// The least width of a card's action buttons, the same on every card.
+constexpr int ActionButtonMinimumWidth = 90;
 
 // Makes label small secondary text, its look the Theme's (#1006).
 void markAsSecondary( QLabel* label )
@@ -78,9 +82,11 @@ PluginDialog::PluginCard::PluginCard( const MergedPlugin& plugin, PluginDialog* 
     setLineWidth( 1 );
     setObjectName( "PluginCard" );
 
+    // Margins and spacings on the spacing scale (ADR 0030, #1005).
     auto* mainLayout = new QHBoxLayout( this );
-    mainLayout->setContentsMargins( 12, 10, 12, 10 );
-    mainLayout->setSpacing( 12 );
+    mainLayout->setContentsMargins( Spacing::Medium, Spacing::Medium, Spacing::Medium,
+                                    Spacing::Medium );
+    mainLayout->setSpacing( Spacing::GroupSpacing );
 
     // Every label reads what the catalog says of the plugin literally (#830).
     // Icon
@@ -94,9 +100,10 @@ PluginDialog::PluginCard::PluginCard( const MergedPlugin& plugin, PluginDialog* 
 
     // Center column: name, author, description
     auto* centerLayout = new QVBoxLayout();
-    centerLayout->setSpacing( 2 );
+    centerLayout->setSpacing( Spacing::XSmall );
 
     auto* topRow = new QHBoxLayout();
+    topRow->setSpacing( Spacing::ControlSpacing );
     nameLabel = new QLabel( plugin.name, this );
     nameLabel->setTextFormat( Qt::PlainText );
     nameLabel->setObjectName( "pluginName" );
@@ -143,24 +150,24 @@ PluginDialog::PluginCard::PluginCard( const MergedPlugin& plugin, PluginDialog* 
     centerLayout->addStretch();
     mainLayout->addLayout( centerLayout, 1 );
 
-    // Right column: action buttons
+    // Right column: action buttons, plain push buttons of the standard height
+    // (ADR 0030). The column is at least as wide on every card, so the cards'
+    // buttons line up, and grows with a longer translation. None of them is
+    // a default button: Close is the dialog's one (#1005).
     auto* rightLayout = new QVBoxLayout();
-    rightLayout->setSpacing( 6 );
-
-    actionButton = new QPushButton( this );
-    actionButton->setObjectName( "actionButton" );
-    actionButton->setFixedWidth( 90 );
-    rightLayout->addWidget( actionButton );
-
-    toggleButton = new QPushButton( this );
-    toggleButton->setObjectName( "toggleButton" );
-    toggleButton->setFixedWidth( 90 );
-    rightLayout->addWidget( toggleButton );
-
-    configureButton = new QPushButton( tr( "Configure..." ), this );
-    configureButton->setObjectName( "configureButton" );
-    configureButton->setFixedWidth( 90 );
-    rightLayout->addWidget( configureButton );
+    rightLayout->setSpacing( Spacing::ControlSpacing );
+    const auto addActionButton
+        = [ this, rightLayout ]( const QString& text, const char* objectName ) {
+              auto* button = new QPushButton( text, this );
+              button->setObjectName( objectName );
+              button->setAutoDefault( false );
+              button->setMinimumWidth( ActionButtonMinimumWidth );
+              rightLayout->addWidget( button );
+              return button;
+          };
+    actionButton = addActionButton( QString(), "actionButton" );
+    toggleButton = addActionButton( QString(), "toggleButton" );
+    configureButton = addActionButton( tr( "Configure..." ), "configureButton" );
 
     rightLayout->addStretch();
     mainLayout->addLayout( rightLayout );
@@ -288,9 +295,11 @@ PluginDialog::PluginDialog( ApplicationPlugins& plugins, QNetworkAccessManager* 
     setWindowTitle( tr( "Plugin Management" ) );
     resize( 750, 550 );
 
+    // Margins and spacings on the spacing scale (ADR 0030, #1005).
     auto* mainLayout = new QVBoxLayout( this );
-    mainLayout->setContentsMargins( 16, 16, 16, 12 );
-    mainLayout->setSpacing( 10 );
+    mainLayout->setContentsMargins( Spacing::DialogMargin, Spacing::DialogMargin,
+                                    Spacing::DialogMargin, Spacing::DialogMargin );
+    mainLayout->setSpacing( Spacing::GroupSpacing );
 
     // ── Search bar ───────────────────────────────────────────────────
     searchEdit_ = new QLineEdit( this );
@@ -299,33 +308,18 @@ PluginDialog::PluginDialog( ApplicationPlugins& plugins, QNetworkAccessManager* 
     mainLayout->addWidget( searchEdit_ );
 
     // ── Tab bar ──────────────────────────────────────────────────────
-    auto* tabLayout = new QHBoxLayout();
-    tabLayout->setSpacing( 4 );
-
-    tabAll_ = new QToolButton( this );
-    tabAll_->setText( tr( "All" ) );
-    tabAll_->setCheckable( true );
-    tabAll_->setChecked( true );
-    tabAll_->setAutoExclusive( true );
-    tabAll_->setToolButtonStyle( Qt::ToolButtonTextOnly );
-    tabLayout->addWidget( tabAll_ );
-
-    tabInstalled_ = new QToolButton( this );
-    tabInstalled_->setText( tr( "Installed" ) );
-    tabInstalled_->setCheckable( true );
-    tabInstalled_->setAutoExclusive( true );
-    tabInstalled_->setToolButtonStyle( Qt::ToolButtonTextOnly );
-    tabLayout->addWidget( tabInstalled_ );
-
-    tabUpdates_ = new QToolButton( this );
-    tabUpdates_->setText( tr( "Updates" ) );
-    tabUpdates_->setCheckable( true );
-    tabUpdates_->setAutoExclusive( true );
-    tabUpdates_->setToolButtonStyle( Qt::ToolButtonTextOnly );
-    tabLayout->addWidget( tabUpdates_ );
-
-    tabLayout->addStretch();
-    mainLayout->addLayout( tabLayout );
+    // All, Installed and Updates choose which cards are shown: the tabs of a
+    // tab bar the Theme draws, not checkable buttons of a kind of their own
+    // (ADR 0030, #1005).
+    tabs_ = new QTabBar( this );
+    tabs_->setObjectName( QStringLiteral( "pluginTabs" ) );
+    tabs_->setDocumentMode( true );
+    tabs_->setExpanding( false );
+    tabs_->setDrawBase( false );
+    tabs_->addTab( tr( "All" ) );
+    tabs_->addTab( tr( "Installed" ) );
+    tabs_->addTab( tr( "Updates" ) );
+    mainLayout->addWidget( tabs_ );
 
     // ── Scrollable card area ─────────────────────────────────────────
     scrollArea_ = new QScrollArea( this );
@@ -335,7 +329,7 @@ PluginDialog::PluginDialog( ApplicationPlugins& plugins, QNetworkAccessManager* 
     cardContainer_ = new QWidget();
     cardLayout_ = new QVBoxLayout( cardContainer_ );
     cardLayout_->setContentsMargins( 0, 0, 0, 0 );
-    cardLayout_->setSpacing( 8 );
+    cardLayout_->setSpacing( Spacing::ControlSpacing );
     cardLayout_->addStretch();
 
     scrollArea_->setWidget( cardContainer_ );
@@ -355,6 +349,7 @@ PluginDialog::PluginDialog( ApplicationPlugins& plugins, QNetworkAccessManager* 
 
     // ── Footer: auto-load + close ────────────────────────────────────
     auto* footerLayout = new QHBoxLayout();
+    footerLayout->setSpacing( Spacing::ControlSpacing );
 
     auto& config = Configuration::get();
     autoLoadCheck_ = new QCheckBox( tr( "Auto-load enabled plugins on startup" ), this );
@@ -367,27 +362,31 @@ PluginDialog::PluginDialog( ApplicationPlugins& plugins, QNetworkAccessManager* 
 
     footerLayout->addStretch();
 
-    auto* pluginFolderButton = new QPushButton( tr( "Plugin Folder" ), this );
+    // Close, the one default button, and Plugin Folder beside it, in the
+    // dialog's button box (ADR 0030, #1005).
+    auto* buttons = new QDialogButtonBox( QDialogButtonBox::Close, this );
+    auto* pluginFolderButton
+        = buttons->addButton( tr( "Plugin Folder" ), QDialogButtonBox::ActionRole );
+    pluginFolderButton->setObjectName( QStringLiteral( "pluginFolderButton" ) );
+    pluginFolderButton->setAutoDefault( false );
     pluginFolderButton->setToolTip( tr( "Open the user plugin directory in the file manager" ) );
     connect( pluginFolderButton, &QPushButton::clicked, this, []() {
         const auto dir = PluginCatalog::userPluginDirectory();
         QDir().mkpath( dir );
         showPathInFileExplorer( dir );
     } );
-    footerLayout->addWidget( pluginFolderButton );
-
-    auto* closeButton = new QPushButton( tr( "Close" ), this );
+    auto* closeButton = buttons->button( QDialogButtonBox::Close );
+    closeButton->setDefault( true );
+    // Close accepts the dialog, as its button did before it moved into the box.
     connect( closeButton, &QPushButton::clicked, this, &QDialog::accept );
-    footerLayout->addWidget( closeButton );
+    footerLayout->addWidget( buttons );
 
     mainLayout->addLayout( footerLayout );
 
     // ── Connect signals ──────────────────────────────────────────────
     connect( searchEdit_, &QLineEdit::textChanged, this, &PluginDialog::onFilterChanged );
 
-    connect( tabAll_, &QToolButton::clicked, this, [ this ]() { onTabChanged( 0 ); } );
-    connect( tabInstalled_, &QToolButton::clicked, this, [ this ]() { onTabChanged( 1 ); } );
-    connect( tabUpdates_, &QToolButton::clicked, this, [ this ]() { onTabChanged( 2 ); } );
+    connect( tabs_, &QTabBar::currentChanged, this, &PluginDialog::onTabChanged );
 
     connect( &repository_, &PluginRepository::catalogReady, this, &PluginDialog::onCatalogReady );
     connect( &repository_, &PluginRepository::fetchError, this, &PluginDialog::onFetchError );
@@ -719,9 +718,9 @@ void PluginDialog::updateTabBadges()
         }
     }
 
-    tabAll_->setText( tr( "All (%1)" ).arg( mergedPlugins_.size() ) );
-    tabInstalled_->setText( tr( "Installed (%1)" ).arg( installedCount ) );
-    tabUpdates_->setText( updateCount > 0 ? tr( "Updates (%1)" ).arg( updateCount )
+    tabs_->setTabText( 0, tr( "All (%1)" ).arg( mergedPlugins_.size() ) );
+    tabs_->setTabText( 1, tr( "Installed (%1)" ).arg( installedCount ) );
+    tabs_->setTabText( 2, updateCount > 0 ? tr( "Updates (%1)" ).arg( updateCount )
                                           : tr( "Updates" ) );
 }
 

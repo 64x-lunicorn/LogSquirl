@@ -49,6 +49,7 @@
 #include <QToolTip>
 #include <QVBoxLayout>
 
+#include "spacing.h"
 #include "theme.h"
 
 namespace {
@@ -296,6 +297,7 @@ void RegexLabWindow::buildWidgets()
     auto* patternLabel = new QLabel( tr( "&Pattern:" ), this );
     patternLabel->setBuddy( patternEdit_ );
     auto* patternRow = new QHBoxLayout;
+    patternRow->setSpacing( Spacing::ControlSpacing );
     patternRow->addWidget( patternLabel );
     patternRow->addWidget( patternEdit_, 1 );
     patternRow->addWidget( copyPattern_ );
@@ -311,6 +313,7 @@ void RegexLabWindow::buildWidgets()
     logicalCombination_->setToolTip(
         searchLineText( "Enable regular expression logical combining" ) );
     auto* optionsRow = new QHBoxLayout;
+    optionsRow->setSpacing( Spacing::GroupSpacing );
     optionsRow->addWidget( matchCase_ );
     optionsRow->addWidget( useRegexp_ );
     optionsRow->addWidget( inverse_ );
@@ -343,6 +346,7 @@ void RegexLabWindow::buildWidgets()
     auto* sampleLabel = new QLabel( tr( "&Sample:" ), this );
     sampleLabel->setBuddy( sampleChoice_ );
     auto* sampleRow = new QHBoxLayout;
+    sampleRow->setSpacing( Spacing::ControlSpacing );
     sampleRow->addWidget( sampleLabel );
     sampleRow->addWidget( sampleChoice_ );
     sampleRow->addWidget( refreshSample_ );
@@ -404,7 +408,12 @@ void RegexLabWindow::buildWidgets()
     buttons_ = new QDialogButtonBox( QDialogButtonBox::Close, this );
     buttons_->setObjectName( QStringLiteral( "buttons" ) );
 
+    // Margins and spacings on the spacing scale, those of a dialog (ADR 0030,
+    // #1005).
     auto* layout = new QVBoxLayout( this );
+    layout->setContentsMargins( Spacing::DialogMargin, Spacing::DialogMargin, Spacing::DialogMargin,
+                                Spacing::DialogMargin );
+    layout->setSpacing( Spacing::ControlSpacing );
     layout->addLayout( patternRow );
     layout->addLayout( optionsRow );
     layout->addWidget( error_ );

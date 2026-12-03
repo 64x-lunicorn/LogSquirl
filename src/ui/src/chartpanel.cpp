@@ -45,8 +45,11 @@ ChartPanel::ChartPanel( QWidget* parent )
     : QWidget( parent )
 {
     // The chart is the first tab; a Value Count is a tab of its own.
+    // Margins and spacings on the spacing scale (ADR 0030, #1005): the panel
+    // fills its place to the edges.
     auto* panelLayout = new QVBoxLayout( this );
     panelLayout->setContentsMargins( 0, 0, 0, 0 );
+    panelLayout->setSpacing( 0 );
     tabs_ = new QTabWidget;
     tabs_->setDocumentMode( true );
     tabs_->setTabsClosable( true );

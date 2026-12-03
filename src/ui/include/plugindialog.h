@@ -36,7 +36,7 @@
 #include <QPushButton>
 #include <QScrollArea>
 #include <QShowEvent>
-#include <QToolButton>
+#include <QTabBar>
 #include <QVBoxLayout>
 
 #include <map>
@@ -220,9 +220,7 @@ private:
     std::shared_ptr<const LogFormatCatalog> logFormatCatalog_;
 
     QLineEdit* searchEdit_ = nullptr;
-    QToolButton* tabAll_ = nullptr;
-    QToolButton* tabInstalled_ = nullptr;
-    QToolButton* tabUpdates_ = nullptr;
+    QTabBar* tabs_ = nullptr; ///< All, Installed, Updates
     QWidget* cardContainer_ = nullptr;
     QVBoxLayout* cardLayout_ = nullptr;
     QScrollArea* scrollArea_ = nullptr;
