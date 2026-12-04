@@ -298,7 +298,8 @@ jobs:
   # Completes the source SBOM that CI Build generated from the commit it built
   # (sbom-base: CPM packages and pinned platform components) with what the
   # built packages bundle: the Qt, OpenSSL and ICU versions found in the
-  # AppImage, the Windows portable zip and the macOS app, the Ubuntu packages
+  # AppImage, the deb and the rpm packages, the Windows portable zip and the
+  # macOS app, the Ubuntu packages
   # of the system libraries the AppImage bundles, and whatever syft finds in
   # them. The source part comes from the released build run, which
   # built the tagged commit (#221).
@@ -306,7 +307,7 @@ jobs:
   # permission (#212).
   sbom:
     runs-on: ubuntu-24.04
-    # Unpacking three packages and a syft scan; no run history yet (#218).
+    # Unpacking six packages and a syft scan; no run history yet (#218).
     timeout-minutes: 20
     needs: [prepare, sign-mac]
     permissions:
@@ -336,7 +337,7 @@ jobs:
         run: |
           pip install --require-hashes -r scripts/sbom/requirements.txt
           sudo apt-get update -qq
-          sudo apt-get install -y -qq squashfs-tools
+          sudo apt-get install -y -qq squashfs-tools rpm2cpio cpio
 
       - name: Unpack the packages that bundle libraries
         run: |
@@ -346,14 +347,21 @@ jobs:
           appimage=(./packages-appimage/*.AppImage)
           portable=(./packages-windows-x64/*-portable.zip)
           macapp=(./packages-mac-arm64/*.app.tar.gz)
-          for n in "${#appimage[@]}" "${#portable[@]}" "${#macapp[@]}"; do
+          deb=(./packages-noble/*.deb)
+          fedora=(./packages-fedora/*.rpm)
+          oracle=(./packages-oracle/*.rpm)
+          for n in "${#appimage[@]}" "${#portable[@]}" "${#macapp[@]}" "${#deb[@]}" "${#fedora[@]}" "${#oracle[@]}"; do
             if [ "$n" -ne 1 ]; then
-              echo "::error::Expected one AppImage, portable zip and macOS app archive: ${appimage[*]} ${portable[*]} ${macapp[*]}"
+              echo "::error::Expected one AppImage, portable zip, macOS app archive, deb and Fedora and Oracle Linux rpm: ${appimage[*]} ${portable[*]} ${macapp[*]} ${deb[*]} ${fedora[*]} ${oracle[*]}"
               exit 1
             fi
           done
           scan="$RUNNER_TEMP/sbom-scan"
-          mkdir -p "$scan/windows" "$scan/macos"
+          mkdir -p "$scan/windows" "$scan/macos" "$scan/rpm-fedora" "$scan/rpm-oracle"
+          # The deb and the rpm bring Qt along (#1034).
+          dpkg-deb -x "${deb[0]}" "$scan/deb"
+          (cd "$scan/rpm-fedora" && rpm2cpio "$OLDPWD/${fedora[0]}" | cpio -idm --quiet)
+          (cd "$scan/rpm-oracle" && rpm2cpio "$OLDPWD/${oracle[0]}" | cpio -idm --quiet)
           # The SquashFS payload is read at its offset instead of running the
           # AppImage with --appimage-extract.
           offset=$(python scripts/sbom/logsquirl_sbom.py appimage-offset "${appimage[0]}")
@@ -362,7 +370,7 @@ jobs:
           tar -xzf "${macapp[0]}" -C "$scan/macos"
 
       - name: Scan the packages with syft
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           path: ${{ runner.temp }}/sbom-scan
           format: cyclonedx-json
@@ -381,6 +389,7 @@ jobs:
           sbom="sbom/logsquirl-${LOGSQUIRL_VERSION}-sbom.cdx.json"
           python scripts/sbom/logsquirl_sbom.py merge --base sbom-base/logsquirl-sbom-base.cdx.json \
             --scan "appimage=$scan/appimage" --scan "windows=$scan/windows" --scan "macos=$scan/macos" \
+            --scan "deb=$scan/deb" --scan "rpm=$scan/rpm-fedora" --scan "rpm=$scan/rpm-oracle" \
             --deb-manifest appimage=packages-appimage/logsquirl_appimage_debs.json \
             --syft "$RUNNER_TEMP/syft.cdx.json" --require-detected qt,openssl,icu --output "$sbom"
           python scripts/sbom/logsquirl_sbom.py validate "$sbom"
@@ -445,7 +454,7 @@ jobs:
 
       - name: Upload to code scanning
         if: ${{ !cancelled() && hashFiles('sbom-vulns.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: sbom-vulns.sarif
           category: sbom-vulns
@@ -783,7 +792,7 @@ jobs:
       - name: Install cosign
         id: cosign-1
         continue-on-error: true
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
 
       - name: Wait before retrying the cosign installation
         if: steps.cosign-1.outcome == 'failure'
@@ -793,7 +802,7 @@ jobs:
         id: cosign-2
         if: steps.cosign-1.outcome == 'failure'
         continue-on-error: true
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
 
       - name: Wait before retrying the cosign installation
         if: steps.cosign-2.outcome == 'failure'
@@ -801,7 +810,7 @@ jobs:
 
       - name: Install cosign (last attempt)
         if: steps.cosign-2.outcome == 'failure'
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
 
       # Keyless signature over the checksum file, bound to this workflow's
       # identity ci-release.yml@refs/tags/v*: a tag push and a manual release
@@ -1002,6 +1011,9 @@ jobs:
           git -C tap commit --quiet -m "logsquirl ${VERSION}" -- Casks/logsquirl.rb
 
           brew tap 64x-lunicorn/tap "$GITHUB_WORKSPACE/tap"
+          # Homebrew 7 loads nothing from a tap it was not told to trust;
+          # brew install trusts the cask it is given, brew audit does not.
+          brew trust --cask 64x-lunicorn/tap/logsquirl
           brew audit --cask --strict --online 64x-lunicorn/tap/logsquirl
           brew install --cask 64x-lunicorn/tap/logsquirl
           installed=$(defaults read /Applications/logsquirl.app/Contents/Info.plist CFBundleVersion)

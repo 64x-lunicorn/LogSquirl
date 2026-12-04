@@ -89,6 +89,7 @@ class QActionGroup;
 class Session;
 class RecentFiles;
 class RegexLabWindow;
+class SidebarDock;
 struct RegexLabAccess;
 struct RegexLabSampleSource;
 namespace logsquirl::teamfolder {
@@ -696,7 +697,7 @@ private:
     FiltersPanel filtersPanel_;
 
     // Right sidebar dock with tabbed panels
-    QDockWidget* sidebarDock_{ nullptr };
+    SidebarDock* sidebarDock_{ nullptr };
     QToolButton* sidebarFloatButton_{ nullptr };
     QToolButton* sidebarCloseButton_{ nullptr };
     QTabWidget* sidebarTabs_{ nullptr };

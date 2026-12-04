@@ -29,6 +29,8 @@
 
 #include <utility>
 
+#include "spacing.h"
+
 #include "groupedits.h"
 
 namespace {
@@ -69,6 +71,7 @@ GroupChooser::GroupChooser( Texts texts, QWidget* parent )
 
     auto* layout = new QVBoxLayout( this );
     layout->setContentsMargins( 0, 0, 0, 0 );
+    layout->setSpacing( Spacing::ControlSpacing );
     layout->addWidget( combo_ );
     layout->addWidget( name_ );
     layout->addWidget( hint_ );

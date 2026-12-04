@@ -10,7 +10,7 @@
 # std::expected (C++23), so GCC 12 (also shipped by jammy) is installed and made
 # the default compiler.  GCC 12 keeps the libstdc++ requirement at jammy's own
 # runtime level, unlike a PPA-sourced newer GCC which would raise the floor.
-FROM ubuntu:jammy@sha256:076e7bf82319619f28dd0aa9c02ab34b055ad37100395b4f49a2ffba04fb5e11
+FROM ubuntu:jammy@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
 
 ENV DEBIAN_FRONTEND=noninteractive
 

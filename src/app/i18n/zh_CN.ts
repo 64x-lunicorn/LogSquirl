@@ -240,7 +240,7 @@
 <context>
     <name>AddToGroupLayout</name>
     <message>
-        <location filename="../../ui/src/addtogrouplayout.cpp" line="287"/>
+        <location filename="../../ui/src/addtogrouplayout.cpp" line="289"/>
         <source>Preview:</source>
         <translation>预览：</translation>
     </message>
@@ -248,305 +248,307 @@
 <context>
     <name>ChartPanel</name>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="64"/>
-        <source>+ Add Series</source>
-        <translation>+ 添加序列</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="65"/>
-        <source>Add a new chart series</source>
-        <translation>添加新的图表序列</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="68"/>
-        <source>Wizard</source>
-        <translation>向导</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="70"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="155"/>
         <source>Guided chart builder — pick fields from the detected log format</source>
         <translation>引导式图表构建器 — 从检测到的日志格式中选取字段</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="77"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="163"/>
         <source>Templates</source>
         <translation>模板</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="79"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="167"/>
         <source>Add pre-configured chart series from the detected log format</source>
         <translation>根据检测到的日志格式添加预配置的图表序列</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="87"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="82"/>
         <source>Select series to edit or remove</source>
         <translation>选择要编辑或删除的序列</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="92"/>
-        <source>Edit</source>
-        <translation>编辑</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="93"/>
-        <source>Edit selected series</source>
-        <translation>编辑所选序列</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="97"/>
-        <source>Remove</source>
-        <translation>删除</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="98"/>
-        <source>Remove selected series</source>
-        <translation>删除所选序列</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="104"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="172"/>
         <source>Fit</source>
         <translation>适应</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="105"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="175"/>
         <source>Fit chart to data bounds</source>
         <translation>使图表适应数据范围</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="110"/>
-        <location filename="../../ui/src/chartpanel.cpp" line="490"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="548"/>
         <source>Save Preset</source>
         <translation>保存预设</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="111"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="120"/>
         <source>Save current series as a reusable preset</source>
         <translation>将当前序列保存为可复用的预设</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="114"/>
-        <location filename="../../ui/src/chartpanel.cpp" line="511"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="569"/>
         <source>Load Preset</source>
         <translation>加载预设</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="115"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="124"/>
         <source>Load a saved preset</source>
         <translation>加载已保存的预设</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="118"/>
-        <location filename="../../ui/src/chartpanel.cpp" line="536"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="595"/>
         <source>Delete Preset</source>
         <translation>删除预设</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="119"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="128"/>
         <source>Delete a saved preset</source>
         <translation>删除已保存的预设</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="125"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="134"/>
         <source>Export current series to a JSON file</source>
         <translation>将当前序列导出为 JSON 文件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="124"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="133"/>
         <source>Export...</source>
         <translation>导出...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="128"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="103"/>
+        <source>Add Series</source>
+        <translation>添加序列</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartpanel.cpp" line="107"/>
+        <source>Edit Series</source>
+        <translation>编辑序列</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartpanel.cpp" line="112"/>
+        <source>Remove Series</source>
+        <translation>删除序列</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartpanel.cpp" line="119"/>
+        <source>Save Preset...</source>
+        <translation>保存预设...</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartpanel.cpp" line="123"/>
+        <source>Load Preset...</source>
+        <translation>加载预设...</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartpanel.cpp" line="127"/>
+        <source>Delete Preset...</source>
+        <translation>删除预设...</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartpanel.cpp" line="137"/>
         <source>Import...</source>
         <translation>导入...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="129"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="138"/>
         <source>Import series from a JSON file</source>
         <translation>从 JSON 文件导入序列</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="137"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="141"/>
+        <source>More</source>
+        <translation>更多</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartpanel.cpp" line="151"/>
+        <source>Wizard...</source>
+        <translation>向导...</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartpanel.cpp" line="186"/>
         <source>Extracting chart data… %p%</source>
         <translation>正在提取图表数据… %p%</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="147"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="196"/>
         <source>Chart</source>
         <translation>图表</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="173"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="222"/>
         <source>field %1</source>
         <translation>字段 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="193"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="242"/>
         <source>Values of %1</source>
         <translation>%1 的值</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="357"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="414"/>
         <source>Filter: %1</source>
         <translation>过滤器：%1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="490"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="548"/>
         <source>No series defined to save.</source>
         <translation>没有可保存的序列。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="495"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="553"/>
         <source>Save Chart Preset</source>
         <translation>保存图表预设</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="495"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="553"/>
         <source>Preset name:</source>
         <translation>预设名称：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="511"/>
-        <location filename="../../ui/src/chartpanel.cpp" line="536"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="569"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="595"/>
         <source>No presets saved yet.</source>
         <translation>尚未保存任何预设。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="517"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="575"/>
         <source>Load Chart Preset</source>
         <translation>加载图表预设</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="517"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="575"/>
         <source>Select preset:</source>
         <translation>选择预设：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="542"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="601"/>
         <source>Delete Chart Preset</source>
         <translation>删除图表预设</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="543"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="602"/>
         <source>Select preset to delete:</source>
         <translation>选择要删除的预设：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="555"/>
-        <location filename="../../ui/src/chartpanel.cpp" line="567"/>
-        <location filename="../../ui/src/chartpanel.cpp" line="575"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="614"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="626"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="634"/>
         <source>Export</source>
         <translation>导出</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="555"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="614"/>
         <source>No series defined to export.</source>
         <translation>没有可导出的序列。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="559"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="618"/>
         <source>Export Chart Preset</source>
         <translation>导出图表预设</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="560"/>
-        <location filename="../../ui/src/chartpanel.cpp" line="583"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="619"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="642"/>
         <source>JSON files (*.json)</source>
         <translation>JSON 文件 (*.json)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="568"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="627"/>
         <source>Cannot write to %1</source>
         <translation>无法写入 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="576"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="635"/>
         <source>Failed to write all data to %1</source>
         <translation>未能将全部数据写入 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="582"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="641"/>
         <source>Import Chart Preset</source>
         <translation>导入图表预设</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="590"/>
-        <location filename="../../ui/src/chartpanel.cpp" line="597"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="649"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="656"/>
         <source>Import</source>
         <translation>导入</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="590"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="649"/>
         <source>Cannot read %1</source>
         <translation>无法读取 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="598"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="657"/>
         <source>No valid series found in %1</source>
         <translation>在 %1 中未找到有效的序列</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="621"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="690"/>
         <source>Templates (%1)</source>
         <translation>模板 (%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="626"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="695"/>
         <source>Log Level Distribution</source>
         <translation>日志级别分布</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="628"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="697"/>
         <source>All Levels (1 s buckets)</source>
         <translation>所有级别（1 秒间隔）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="631"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="700"/>
         <source>All Levels (5 s buckets)</source>
         <translation>所有级别（5 秒间隔）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="634"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="703"/>
         <source>All Levels (1 min buckets)</source>
         <translation>所有级别（1 分钟间隔）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="648"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="717"/>
         <source>%1 only</source>
         <translation>仅 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="664"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="733"/>
         <source>Message Rate</source>
         <translation>消息速率</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="665"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="734"/>
         <source>per Second</source>
         <translation>每秒</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="668"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="737"/>
         <source>per 5 Seconds</source>
         <translation>每 5 秒</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="671"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="740"/>
         <source>per 10 Seconds</source>
         <translation>每 10 秒</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="674"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="743"/>
         <source>per Minute</source>
         <translation>每分钟</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="683"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="752"/>
         <source>Numeric Fields</source>
         <translation>数值字段</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="695"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="764"/>
         <source>Field Occurrence</source>
         <translation>字段出现次数</translation>
     </message>
@@ -554,214 +556,224 @@
 <context>
     <name>ChartSeriesDialog</name>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="43"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="57"/>
         <source>Chart Series</source>
         <translation>图表序列</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="52"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="68"/>
         <source>e.g. Response Time</source>
         <translation>例如：响应时间</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="53"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="69"/>
         <source>Name:</source>
         <translation>名称：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="57"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="73"/>
         <source>e.g. duration=(\d+\.?\d*)ms</source>
         <translation>e.g. duration=(\d+\.?\d*)ms</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="58"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="74"/>
         <source>Regex pattern (Y):</source>
         <translation>正则表达式 (Y)：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="61"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="77"/>
         <source>Capture group 0 = count occurrences (Y=1 per match).
 Otherwise the capture group should match a numeric value.</source>
         <translation>捕获组 0 = 统计出现次数（每个匹配 Y=1）。
 否则捕获组应匹配一个数值。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="75"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="91"/>
         <source>0 = count occurrences (Y=1 per match); 1+ = extract numeric value</source>
         <translation>0 = 统计出现次数（每个匹配 Y=1）；1+ = 提取数值</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="76"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="92"/>
         <source>Capture group (Y):</source>
         <translation>捕获组 (Y)：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="82"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="97"/>
         <source>Color:</source>
         <translation>颜色：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="87"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="102"/>
         <source>X-Axis (custom)</source>
         <translation>X 轴（自定义）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="91"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="106"/>
         <source>Extract X-axis values from log lines instead of using line numbers</source>
         <translation>从日志行中提取 X 轴的值，而不是使用行号</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="96"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="113"/>
         <source>e.g. (\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3})</source>
         <translation>e.g. (\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3})</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="97"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="114"/>
         <source>Pattern:</source>
         <translation>表达式：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="103"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="120"/>
         <source>Capture group:</source>
         <translation>捕获组：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="105"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="122"/>
         <source>Parse as timestamp</source>
         <translation>解析为时间戳</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="109"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="126"/>
         <source>MM-dd HH:mm:ss.zzz</source>
         <translation>MM-dd HH:mm:ss.zzz</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="111"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="128"/>
         <source>Format:</source>
         <translation>格式：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="113"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="130"/>
         <source>Qt date/time tokens: yyyy, MM, dd, HH, mm, ss, zzz</source>
         <translation>Qt 日期/时间标记：yyyy, MM, dd, HH, mm, ss, zzz</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="124"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="141"/>
         <source>No aggregation</source>
         <translation>不聚合</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="125"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="142"/>
         <source>100 ms</source>
         <translation>100 毫秒</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="126"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="143"/>
         <source>500 ms</source>
         <translation>500 毫秒</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="127"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="144"/>
         <source>1 second</source>
         <translation>1 秒</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="128"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="145"/>
         <source>5 seconds</source>
         <translation>5 秒</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="129"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="146"/>
         <source>10 seconds</source>
         <translation>10 秒</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="130"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="147"/>
         <source>30 seconds</source>
         <translation>30 秒</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="131"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="148"/>
         <source>1 minute</source>
         <translation>1 分钟</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="132"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="149"/>
         <source>5 minutes</source>
         <translation>5 分钟</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="135"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="152"/>
         <source>Group data points into time buckets and sum Y values.
 Useful with count mode (Y capture group = 0) to see activity peaks.</source>
         <translation>将数据点按时间间隔分组并对 Y 值求和。
 与计数模式（Y 捕获组 = 0）配合使用可查看活动高峰。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="137"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="154"/>
         <source>Aggregate:</source>
         <translation>聚合：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="248"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="265"/>
         <source>Series Color</source>
         <translation>序列颜色</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="266"/>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="272"/>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="280"/>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="288"/>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="298"/>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="305"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="279"/>
+        <source>Choose...</source>
+        <translation>选择...</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="281"/>
+        <source>Series color</source>
+        <translation>序列颜色</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="306"/>
         <location filename="../../ui/src/chartseriesdialog.cpp" line="312"/>
         <location filename="../../ui/src/chartseriesdialog.cpp" line="320"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="328"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="338"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="345"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="352"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="360"/>
         <source>Validation</source>
         <translation>验证</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="266"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="306"/>
         <source>Please enter a series name.</source>
         <translation>请输入序列名称。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="273"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="313"/>
         <source>Invalid regex pattern:
 %1</source>
         <translation>无效的正则表达式：
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="281"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="321"/>
         <source>The pattern needs at least one capture group () for Y values.
 Set capture group to 0 for count mode.</source>
         <translation>表达式至少需要一个用于 Y 值的捕获组 ()。
 将捕获组设为 0 可使用计数模式。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="289"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="329"/>
         <source>Capture group %1 does not exist. The pattern has %2 group(s).</source>
         <translation>捕获组 %1 不存在。该表达式有 %2 个组。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="299"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="339"/>
         <source>Please enter an X-axis regex pattern.</source>
         <translation>请输入 X 轴的正则表达式。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="306"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="346"/>
         <source>Invalid X-axis regex:
 %1</source>
         <translation>无效的 X 轴正则表达式：
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="313"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="353"/>
         <source>X-axis capture group %1 does not exist. Pattern has %2 group(s).</source>
         <translation>X 轴捕获组 %1 不存在。该表达式有 %2 个组。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="321"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="361"/>
         <source>Please enter a timestamp format.</source>
         <translation>请输入时间戳格式。</translation>
     </message>
@@ -769,12 +781,12 @@ Set capture group to 0 for count mode.</source>
 <context>
     <name>ChartWizardDialog</name>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="42"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="46"/>
         <source>Chart Wizard — %1</source>
         <translation>图表向导 — %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="48"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="53"/>
         <source>Build a chart from the detected log format fields.
 Select what to measure (Y-Axis), what to plot against (X-Axis),
 and optionally add a filter to narrow down matching lines.</source>
@@ -783,17 +795,17 @@ and optionally add a filter to narrow down matching lines.</source>
 并可选择添加过滤器以缩小匹配行的范围。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="60"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="64"/>
         <source>e.g. Error Rate, Response Time</source>
         <translation>例如：错误率、响应时间</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="61"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="65"/>
         <source>Name:</source>
         <translation>名称：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="65"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="69"/>
         <source>Select the field to chart.
 &quot;Count occurrences&quot; counts how often lines match.
 Numeric fields extract their value.</source>
@@ -802,12 +814,12 @@ Numeric fields extract their value.</source>
 数值字段提取其值。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="70"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="74"/>
         <source>Y-Axis (measure):</source>
         <translation>Y 轴（度量）：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="74"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="78"/>
         <source>Select the X-Axis.
 &quot;Timestamp&quot; uses the log&apos;s time field.
 &quot;Line Number&quot; uses sequential ordering.</source>
@@ -816,171 +828,171 @@ Numeric fields extract their value.</source>
 “行号”使用顺序排列。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="77"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="81"/>
         <source>X-Axis (over):</source>
         <translation>X 轴（横坐标）：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="81"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="85"/>
         <source>No aggregation</source>
         <translation>不聚合</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="82"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="86"/>
         <source>100 ms</source>
         <translation>100 毫秒</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="83"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="87"/>
         <source>500 ms</source>
         <translation>500 毫秒</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="84"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="88"/>
         <source>1 second</source>
         <translation>1 秒</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="85"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="89"/>
         <source>5 seconds</source>
         <translation>5 秒</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="86"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="90"/>
         <source>10 seconds</source>
         <translation>10 秒</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="87"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="91"/>
         <source>30 seconds</source>
         <translation>30 秒</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="88"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="92"/>
         <source>1 minute</source>
         <translation>1 分钟</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="89"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="93"/>
         <source>5 minutes</source>
         <translation>5 分钟</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="91"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="95"/>
         <source>Group data points into time buckets and sum Y values.
 Only applies when X-Axis is Timestamp.</source>
         <translation>将数据点按时间间隔分组并对 Y 值求和。
 仅在 X 轴为时间戳时生效。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="93"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="97"/>
         <source>Bucket size:</source>
         <translation>间隔大小：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="98"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="102"/>
         <source>Optional: e.g. error|warning (leave empty for all lines)</source>
         <translation>可选：例如 error|warning（留空则包含所有行）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="100"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="104"/>
         <source>Additional regex filter applied before extraction.
 Only lines matching BOTH the field pattern AND this filter are counted.</source>
         <translation>在提取之前应用的附加正则表达式过滤器。
 只统计同时匹配字段表达式和此过滤器的行。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="102"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="106"/>
         <source>Filter (optional):</source>
         <translation>过滤器（可选）：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="109"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="112"/>
         <source>Color:</source>
         <translation>颜色：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="135"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="137"/>
         <source>Count occurrences (all matching lines)</source>
         <translation>统计出现次数（所有匹配行）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="147"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="149"/>
         <source>%1 (numeric value)</source>
         <translation>%1（数值）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="161"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="163"/>
         <source>Count by field: %1</source>
         <translation>按字段计数：%1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="166"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="168"/>
         <source>Timestamp (%1)</source>
         <translation>时间戳 (%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="168"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="170"/>
         <source>Line Number</source>
         <translation>行号</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="186"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="188"/>
         <source>Will count all lines matching the log format pattern.</source>
         <translation>将统计所有匹配日志格式表达式的行。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="190"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="192"/>
         <source>Will count lines matching: %1</source>
         <translation>将统计匹配以下内容的行：%1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="196"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="198"/>
         <source>Will extract numeric value from field &quot;%1&quot;.</source>
         <translation>将从字段“%1”中提取数值。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="200"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="202"/>
         <source>Will count occurrences where field &quot;%1&quot; is present.</source>
         <translation>将统计字段“%1”出现的次数。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="207"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="209"/>
         <source>Line Count</source>
         <translation>行数</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="327"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="335"/>
         <source>Series Color</source>
         <translation>序列颜色</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="345"/>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="354"/>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="363"/>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="370"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="350"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="359"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="368"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="375"/>
         <source>Validation</source>
         <translation>验证</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="345"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="350"/>
         <source>Please enter a series name.</source>
         <translation>请输入序列名称。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="355"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="360"/>
         <source>Invalid filter regex:
 %1</source>
         <translation>无效的过滤器正则表达式：
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="364"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="369"/>
         <source>Could not build a valid pattern from the selected fields.</source>
         <translation>无法根据所选字段构建有效的表达式。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="371"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="376"/>
         <source>The generated regex pattern is invalid:
 %1
 
@@ -994,37 +1006,37 @@ Pattern: %2</source>
 <context>
     <name>CommandOutputDialog</name>
     <message>
-        <location filename="../../ui/src/commandoutputdialog.cpp" line="39"/>
+        <location filename="../../ui/src/commandoutputdialog.cpp" line="41"/>
         <source>Include standard error</source>
         <translation>包含标准错误输出</translation>
     </message>
     <message>
-        <location filename="../../ui/src/commandoutputdialog.cpp" line="41"/>
+        <location filename="../../ui/src/commandoutputdialog.cpp" line="43"/>
         <source>Open Command Output</source>
         <translation>打开命令输出</translation>
     </message>
     <message>
-        <location filename="../../ui/src/commandoutputdialog.cpp" line="47"/>
+        <location filename="../../ui/src/commandoutputdialog.cpp" line="49"/>
         <source>e.g. journalctl -f</source>
         <translation>例如 journalctl -f</translation>
     </message>
     <message>
-        <location filename="../../ui/src/commandoutputdialog.cpp" line="53"/>
+        <location filename="../../ui/src/commandoutputdialog.cpp" line="55"/>
         <source>Browse...</source>
         <translation>浏览...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/commandoutputdialog.cpp" line="61"/>
+        <location filename="../../ui/src/commandoutputdialog.cpp" line="65"/>
         <source>Command:</source>
         <translation>命令：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/commandoutputdialog.cpp" line="62"/>
+        <location filename="../../ui/src/commandoutputdialog.cpp" line="66"/>
         <source>Working folder:</source>
         <translation>工作文件夹：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/commandoutputdialog.cpp" line="111"/>
+        <location filename="../../ui/src/commandoutputdialog.cpp" line="117"/>
         <source>Working folder</source>
         <translation>工作文件夹</translation>
     </message>
@@ -1032,7 +1044,7 @@ Pattern: %2</source>
 <context>
     <name>CommandPalette</name>
     <message>
-        <location filename="../../ui/src/commandpalette.cpp" line="125"/>
+        <location filename="../../ui/src/commandpalette.cpp" line="144"/>
         <source>Type a command...</source>
         <translation>输入命令...</translation>
     </message>
@@ -1374,76 +1386,76 @@ Pattern: %2</source>
 <context>
     <name>CsvExportDialog</name>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="45"/>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="51"/>
         <location filename="../../ui/src/csvexportdialog.cpp" line="58"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="64"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="71"/>
         <source>Export as CSV</source>
         <translation>导出为 CSV</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="46"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="59"/>
         <source>CSV files (*.csv)</source>
         <translation>CSV 文件 (*.csv)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="52"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="65"/>
         <source>%1 already exists.
 Do you want to replace it?</source>
         <translation>%1 已存在。
 是否要替换它？</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="60"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="73"/>
         <source>Rows</source>
         <translation>行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="63"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="77"/>
         <source>All rows</source>
         <translation>所有行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="64"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="78"/>
         <source>Selected rows</source>
         <translation>所选行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="78"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="92"/>
         <source>Columns</source>
         <translation>列</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="90"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="105"/>
         <source>Separator</source>
         <translation>分隔符</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="92"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="108"/>
         <source>Comma</source>
         <translation>逗号</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="93"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="109"/>
         <source>Semicolon</source>
         <translation>分号</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="94"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="110"/>
         <source>Tab</source>
         <translation>制表符</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="107"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="123"/>
         <source>Write column names as the first row</source>
         <translation>将列名写为第一行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="111"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="127"/>
         <source>A field starting with =, +, - or @ is written with an apostrophe before it, so that a spreadsheet shows it as text.</source>
         <translation>以 =、+、- 或 @ 开头的字段会在前面加一个撇号写入，以便电子表格将其显示为文本。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="117"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="133"/>
         <source>Export...</source>
         <translation>导出...</translation>
     </message>
@@ -1613,41 +1625,46 @@ Do you want to replace it?</source>
 <context>
     <name>FiltersPanel</name>
     <message>
-        <location filename="../../ui/src/filterspanel.cpp" line="32"/>
+        <location filename="../../ui/src/filterspanel.cpp" line="41"/>
         <source>Search filters...</source>
         <translation>搜索过滤器...</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/filterspanel.cpp" line="191"/>
+        <source>Hidden (%1)</source>
+        <translation>已隐藏 (%1)</translation>
     </message>
 </context>
 <context>
     <name>FirstStartFileAssociationsDialog</name>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="34"/>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="137"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="36"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="140"/>
         <source>File Associations</source>
         <translation>文件关联</translation>
     </message>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="38"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="41"/>
         <source>Make LogSquirl the default app</source>
         <translation>将 LogSquirl 设为默认应用</translation>
     </message>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="67"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="70"/>
         <source>You can change this later on the File Associations page of the Options.</source>
         <translation>您可以稍后在首选项的“文件关联”页面中更改此设置。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="72"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="75"/>
         <source>Later</source>
         <translation>稍后</translation>
     </message>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="74"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="77"/>
         <source>Don&apos;t ask again</source>
         <translation>不再询问</translation>
     </message>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="75"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="78"/>
         <source>Apply</source>
         <translation>应用</translation>
     </message>
@@ -1886,47 +1903,52 @@ Do you want to replace it?</source>
         <translation>将文件中的命名组添加到您自己的命名组中。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="155"/>
+        <location filename="../../ui/src/grouplist.cpp" line="139"/>
         <source>Share with team</source>
         <translation>与团队共享</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="157"/>
+        <location filename="../../ui/src/grouplist.cpp" line="141"/>
         <source>Adds a Team copy of the selected group of your own.</source>
         <translation>为您自己的所选分组添加一份团队副本。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="158"/>
+        <location filename="../../ui/src/grouplist.cpp" line="142"/>
         <source>Copy to my groups</source>
         <translation>复制到我的分组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="160"/>
+        <location filename="../../ui/src/grouplist.cpp" line="144"/>
         <source>Adds a copy of the selected group to your own.</source>
         <translation>将所选分组的副本添加到您自己的分组中。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="176"/>
+        <location filename="../../ui/src/grouplist.cpp" line="145"/>
         <source>Export...</source>
         <translation>导出...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="179"/>
+        <location filename="../../ui/src/grouplist.cpp" line="148"/>
         <source>Import...</source>
         <translation>导入...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="274"/>
+        <location filename="../../ui/src/grouplist.cpp" line="178"/>
+        <source>More</source>
+        <translation>更多</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/grouplist.cpp" line="309"/>
         <source>Shared through the Team Folder: they change when the team changes them.</source>
         <translation>通过团队文件夹共享：团队修改后它们会随之变化。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="277"/>
+        <location filename="../../ui/src/grouplist.cpp" line="312"/>
         <source>Shipped by the enabled plugins: read-only, and gone when the plugin is disabled.</source>
         <translation>由已启用的插件提供：只读，插件禁用后即消失。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="477"/>
+        <location filename="../../ui/src/grouplist.cpp" line="508"/>
         <source>This deletes the group for the whole team.</source>
         <translation>这将为整个团队删除该分组。</translation>
     </message>
@@ -1934,63 +1956,63 @@ Do you want to replace it?</source>
 <context>
     <name>HighlightThisDialog</name>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="71"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="72"/>
         <source>Highlight This</source>
         <translation>高亮此内容</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="77"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="79"/>
         <source>The regex of the Highlighter; proposed from the selection, it matches the selected text as it is</source>
         <translation>高亮规则的正则表达式；根据所选内容建议，按原样匹配所选文本</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="79"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="81"/>
         <source>Pattern:</source>
         <translation>表达式：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="84"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="86"/>
         <source>Colors:</source>
         <translation>颜色：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="85"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="87"/>
         <source>Highlight:</source>
         <translation>高亮：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="100"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="102"/>
         <source>New Highlighter Set</source>
         <translation>新建高亮规则集</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="101"/>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="238"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="103"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="243"/>
         <source>Highlighter Set</source>
         <translation>高亮规则集</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="106"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="109"/>
         <source>Highlighter Set:</source>
         <translation>高亮规则集：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="119"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="123"/>
         <source>Preview:</source>
         <translation>预览：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="175"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="180"/>
         <source>The pattern is empty.</source>
         <translation>表达式为空。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="178"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="183"/>
         <source>The regex is not valid: %1</source>
         <translation>正则表达式无效：%1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="181"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="186"/>
         <source>The regex does not match this Log Line, so it colors nothing here.</source>
         <translation>该正则表达式不匹配此日志行，因此此处不会着色。</translation>
     </message>
@@ -2101,22 +2123,22 @@ Do you want to replace it?</source>
 <context>
     <name>HighlighterColoring</name>
     <message>
-        <location filename="../../ui/src/highlightercoloring.cpp" line="58"/>
+        <location filename="../../ui/src/highlightercoloring.cpp" line="59"/>
         <source>Text...</source>
         <translation>文字...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightercoloring.cpp" line="60"/>
+        <location filename="../../ui/src/highlightercoloring.cpp" line="61"/>
         <source>Background...</source>
         <translation>背景...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightercoloring.cpp" line="71"/>
+        <location filename="../../ui/src/highlightercoloring.cpp" line="74"/>
         <source>The whole Log Line</source>
         <translation>整行日志</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightercoloring.cpp" line="73"/>
+        <location filename="../../ui/src/highlightercoloring.cpp" line="76"/>
         <source>Only the matched text</source>
         <translation>仅匹配的文本</translation>
     </message>
@@ -2164,27 +2186,37 @@ Do you want to replace it?</source>
         <translation>变化颜色</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlighteredit.ui" line="121"/>
-        <source>Text Color: </source>
-        <translation>文字颜色: </translation>
+        <location filename="../../ui/include/highlighteredit.ui" line="124"/>
+        <source>Pick the color of the text</source>
+        <translation>选择文字颜色</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlighteredit.ui" line="142"/>
-        <source>Background Color: </source>
-        <translation>背景色: </translation>
+        <location filename="../../ui/include/highlighteredit.ui" line="127"/>
+        <source>Text...</source>
+        <translation>文字...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlighteredit.cpp" line="75"/>
+        <location filename="../../ui/include/highlighteredit.ui" line="137"/>
+        <source>Pick the color of the background</source>
+        <translation>选择背景色</translation>
+    </message>
+    <message>
+        <location filename="../../ui/include/highlighteredit.ui" line="140"/>
+        <source>Background...</source>
+        <translation>背景...</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/highlighteredit.cpp" line="76"/>
         <source>Extended Regexp</source>
         <translation>扩展正则表达式</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlighteredit.cpp" line="75"/>
+        <location filename="../../ui/src/highlighteredit.cpp" line="76"/>
         <source>Fixed Strings</source>
         <translation>固定字符串</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlighteredit.cpp" line="251"/>
+        <location filename="../../ui/src/highlighteredit.cpp" line="264"/>
         <source>Color presets:</source>
         <translation>颜色预设：</translation>
     </message>
@@ -2202,22 +2234,22 @@ Do you want to replace it?</source>
         <translation>设置名称:</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlightersetedit.ui" line="43"/>
-        <source>New Highlighter</source>
+        <location filename="../../ui/src/highlightersetedit.cpp" line="87"/>
+        <source>Add Highlighter</source>
         <translation>添加高亮规则</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlightersetedit.ui" line="57"/>
-        <source>Delete Highlighter</source>
+        <location filename="../../ui/src/highlightersetedit.cpp" line="88"/>
+        <source>Remove Highlighter</source>
         <translation>删除高亮规则</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlightersetedit.ui" line="84"/>
+        <location filename="../../ui/src/highlightersetedit.cpp" line="89"/>
         <source>Move Highlighter Up</source>
         <translation>向上移动</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlightersetedit.ui" line="98"/>
+        <location filename="../../ui/src/highlightersetedit.cpp" line="90"/>
         <source>Move Highlighter Down</source>
         <translation>向下移动</translation>
     </message>
@@ -2358,42 +2390,42 @@ Do you want to replace it?</source>
 <context>
     <name>LostFileAssociationsHint</name>
     <message>
-        <location filename="../../ui/src/lostfileassociationshint.cpp" line="56"/>
+        <location filename="../../ui/src/lostfileassociationshint.cpp" line="57"/>
         <source>LogSquirl no longer opens %1 files.</source>
         <translation>LogSquirl 不再打开 %1 文件。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/lostfileassociationshint.cpp" line="59"/>
+        <location filename="../../ui/src/lostfileassociationshint.cpp" line="60"/>
         <source>The associations of %1 point at the old location of LogSquirl, %2.</source>
         <translation>%1 的关联指向 LogSquirl 的旧位置 %2。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/lostfileassociationshint.cpp" line="63"/>
+        <location filename="../../ui/src/lostfileassociationshint.cpp" line="64"/>
         <source>You can choose the file types LogSquirl opens on the File Associations page of the Options.</source>
         <translation>您可以在首选项的“文件关联”页面中选择 LogSquirl 打开的文件类型。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/lostfileassociationshint.cpp" line="66"/>
+        <location filename="../../ui/src/lostfileassociationshint.cpp" line="67"/>
         <source>Restore</source>
         <translation>恢复</translation>
     </message>
     <message>
-        <location filename="../../ui/src/lostfileassociationshint.cpp" line="67"/>
+        <location filename="../../ui/src/lostfileassociationshint.cpp" line="68"/>
         <source>Make LogSquirl open these files again.</source>
         <translation>让 LogSquirl 重新打开这些文件。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/lostfileassociationshint.cpp" line="68"/>
+        <location filename="../../ui/src/lostfileassociationshint.cpp" line="69"/>
         <source>Dismiss</source>
         <translation>忽略</translation>
     </message>
     <message>
-        <location filename="../../ui/src/lostfileassociationshint.cpp" line="69"/>
+        <location filename="../../ui/src/lostfileassociationshint.cpp" line="70"/>
         <source>Do not tell again until you choose the file types again.</source>
         <translation>在您再次选择文件类型之前不再提示。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/lostfileassociationshint.cpp" line="91"/>
+        <location filename="../../ui/src/lostfileassociationshint.cpp" line="93"/>
         <source>File Associations</source>
         <translation>文件关联</translation>
     </message>
@@ -2419,60 +2451,60 @@ Do you want to replace it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1872"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1844"/>
         <source>Open URL as log file</source>
         <translation>打开URL作为日志文件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4210"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4189"/>
         <source>Select item to remove from favorites</source>
         <translation>选择要从收藏中移除的项目</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4255"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4234"/>
         <source>logsquirl -- switch to file</source>
         <translation>logsquirl -- 切换到已打开的文件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4371"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4395"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4350"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4374"/>
         <source>Save Session As</source>
         <translation>会话另存为</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4372"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4407"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4351"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4386"/>
         <source>LogSquirl sessions (*.%1)</source>
         <translation>LogSquirl 会话 (*.%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4396"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4375"/>
         <source>The session could not be saved to %1:
 %2</source>
         <translation>无法将会话保存到 %1：
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4406"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4416"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4469"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4385"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4395"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4448"/>
         <source>Open Session</source>
         <translation>打开会话</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4422"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4401"/>
         <source>The session file %1 could not be read:
 %2</source>
         <translation>无法读取会话文件 %1：
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4443"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4422"/>
         <source>The session holds no log files.</source>
         <translation>该会话不包含日志文件。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4444"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4423"/>
         <source>None of the log files of this session could be opened. They are missing or already open:
 
 %1</source>
@@ -2481,7 +2513,7 @@ Do you want to replace it?</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4470"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4449"/>
         <source>These log files of the session were left out. They are missing or already open in another window:
 
 %1</source>
@@ -2490,203 +2522,187 @@ Do you want to replace it?</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4535"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4514"/>
         <source>logsquirl - generate crash dump</source>
         <translation>logsquirl - 生成崩溃记录</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4536"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4515"/>
         <source>This will shutdown logsquirl and generate diagnostic crash dump. Continue?</source>
         <translation>关闭logsquirl并产生诊断性的崩溃信息。是否继续？</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1562"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1534"/>
         <source>Open window</source>
         <translation>打开窗口</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1563"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1535"/>
         <source>Quit</source>
         <translation>退出</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1624"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1596"/>
         <source>Open file</source>
         <translation>打开文件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1619"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3430"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1591"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3409"/>
         <source>All files (*)</source>
         <translation>全部文件 (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1647"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1619"/>
         <source>Downloading %1</source>
         <translation>正在下载 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1668"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="1673"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1640"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1645"/>
         <source>LogSquirl - File download</source>
         <translation>LogSquirl -- 文件下载</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1674"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1646"/>
         <source>Failed to create temp file</source>
         <translation>创建临时文件失败</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1699"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1671"/>
         <source>logsquirl - remove from recent</source>
         <translation>logsquirl - 从最近文件中移除</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1700"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1672"/>
         <source>Could not read file %1. Remove it from recent files?</source>
         <translation>无法读取文件%1, 是否从最近的文件中移除？</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1721"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1693"/>
         <source>logsquirl - remove from favorites</source>
         <translation>logsquirl - 从收藏中移除</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1722"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1694"/>
         <source>Could not read file %1. Remove it from favorites?</source>
         <translation>无法读取文件%1, 从收藏夹中删除它?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1813"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1785"/>
         <source>logsquirl - clear file</source>
         <translation>logsquirl - 清除文件内容</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1872"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1844"/>
         <source>URL to download:</source>
         <translation>下载文件的URL:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2506"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2482"/>
         <source>About LogSquirl</source>
         <translation>关于LogSquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2507"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2483"/>
         <source>&lt;h2&gt;LogSquirl %1&lt;/h2&gt;&lt;p&gt;A fast, advanced log explorer.&lt;/p&gt;&lt;p&gt;Built %2 from %3&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/64x-lunicorn/LogSquirl&quot;&gt;https://github.com/64x-lunicorn/LogSquirl&lt;/a&gt;&lt;/p&gt;&lt;p&gt;This is a fork of &lt;a href=&quot;https://github.com/variar/klogg&quot;&gt;klogg&lt;/a&gt; by Anton Filimonov, which is a fork of &lt;a href=&quot;https://github.com/nickbnf/glogg&quot;&gt;glogg&lt;/a&gt; by Nicolas Bonnefon.&lt;/p&gt;&lt;p&gt;Using icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt; project&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2020 Nicolas Bonnefon, Anton Filimonov and other contributors&lt;/p&gt;&lt;p&gt;You may modify and redistribute the program under the terms of the GPL (version 3 or later).&lt;/p&gt;</source>
         <translation>&lt;h2&gt;LogSquirl %1&lt;/h2&gt;&lt;p&gt;一款快速、先进的日志浏览器。&lt;/p&gt;&lt;p&gt;构建于 %2，源自 %3&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/64x-lunicorn/LogSquirl&quot;&gt;https://github.com/64x-lunicorn/LogSquirl&lt;/a&gt;&lt;/p&gt;&lt;p&gt;本程序是 Anton Filimonov 的 &lt;a href=&quot;https://github.com/variar/klogg&quot;&gt;klogg&lt;/a&gt; 的分支，而 klogg 是 Nicolas Bonnefon 的 &lt;a href=&quot;https://github.com/nickbnf/glogg&quot;&gt;glogg&lt;/a&gt; 的分支。&lt;/p&gt;&lt;p&gt;使用了 &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt; 项目的图标&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2020 Nicolas Bonnefon、Anton Filimonov 及其他贡献者&lt;/p&gt;&lt;p&gt;您可以依据 GPL（第 3 版或更高版本）的条款修改和再发布本程序。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2526"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2502"/>
         <source>About Qt</source>
         <translation>关于QT</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2539"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2515"/>
         <source>logsquirl documentation</source>
         <translation>logsquirl文档</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3370"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3349"/>
         <source>%1 expands past the %2 MB LogSquirl decompresses at most, so it was not opened. Raise the limit on the File page of the Preferences, under Archives.</source>
         <translation>%1 解压后超过了 LogSquirl 最多解压的 %2 MB，因此未打开。请在首选项的“文件”页面的“压缩包”下提高该限制。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3429"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3408"/>
         <source>Open file from archive</source>
         <translation>从压缩包中打开文件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3778"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3757"/>
         <source>Failed to convert %1 with %2</source>
         <translation>使用 %2 转换 %1 失败</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3814"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3793"/>
         <source>Converting %1 with %2</source>
         <translation>正在使用 %2 转换 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3991"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3970"/>
         <source>Untitled</source>
         <translation>未命名</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4001"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3980"/>
         <source>%1 - %2%3</source>
         <translation>%1 - %2%3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3345"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3411"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3457"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3777"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4001"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3324"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3390"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3436"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3756"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3980"/>
         <source>logsquirl</source>
         <translation>logsquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="262"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="278"/>
-        <source>Sidebar</source>
-        <translation>侧边栏</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="267"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="266"/>
         <source>Filters</source>
         <translation>过滤器</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="268"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="267"/>
         <source>Scratchpad</source>
         <translation>暂存器</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="291"/>
-        <source>Float</source>
-        <translation>浮动</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="299"/>
-        <source>Close</source>
-        <translation>关闭</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="410"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3130"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="382"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3109"/>
         <source>Dashboard</source>
         <translation>仪表板</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="503"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="475"/>
         <source>LogSquirl main window</source>
         <translation>LogSquirl 主窗口</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="504"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="476"/>
         <source>Open files</source>
         <translation>已打开的文件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="706"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="678"/>
         <source>Standard input</source>
         <translation>标准输入</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="730"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="702"/>
         <source>Standard input
 %1</source>
         <translation>标准输入
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="710"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="722"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="682"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="694"/>
         <source>stdin</source>
         <translation>stdin</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="736"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="708"/>
         <source>%1
 Working folder: %2
 %3</source>
@@ -2695,246 +2711,246 @@ Working folder: %2
 %3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="746"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="718"/>
         <source>Open Command Output</source>
         <translation>打开命令输出</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="780"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="752"/>
         <source>Standard input closed</source>
         <translation>标准输入已关闭</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1814"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1786"/>
         <source>Clear file %1? File content will be removed from disk, this is irreversible</source>
         <translation>要清除文件 %1 吗？文件内容将从磁盘中删除，此操作不可撤销</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2349"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2325"/>
         <source>Team group changed</source>
         <translation>团队分组已更改</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2350"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2326"/>
         <source>Somebody else changed the Team group &quot;%1&quot; since you started editing it.</source>
         <translation>自您开始编辑以来，其他人更改了团队分组“%1”。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2357"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2333"/>
         <source>Keep your version and replace theirs, take theirs and drop your change, or save yours as a copy next to theirs?</source>
         <translation>保留您的版本并替换对方的版本、采用对方的版本并放弃您的更改，还是将您的版本另存为副本放在对方的版本旁边？</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2359"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2335"/>
         <source>Somebody deleted it. Keep your version to publish it again, or take the deletion and drop your change?</source>
         <translation>有人已将其删除。保留您的版本以重新发布，还是接受删除并放弃您的更改？</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2361"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2337"/>
         <source>Keep mine</source>
         <translation>保留我的</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2362"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2338"/>
         <source>Take theirs</source>
         <translation>采用对方的</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2363"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2339"/>
         <source>Save mine as a copy</source>
         <translation>将我的另存为副本</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2392"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2368"/>
         <source>Click to sync now.</source>
         <translation>点击立即同步。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2420"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2396"/>
         <source>Start %1 data source</source>
         <translation>启动 %1 数据源</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2428"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2404"/>
         <source>(no data source plugins)</source>
         <translation>（没有数据源插件）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2471"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2447"/>
         <source>Plugin Error</source>
         <translation>插件错误</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2472"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2448"/>
         <source>Failed to load plugin:
 %1</source>
         <translation>加载插件失败：
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2484"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2460"/>
         <source>DataSource Error</source>
         <translation>数据源错误</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2499"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2475"/>
         <source>DataSource: %1
 %2</source>
         <translation>数据源：%1
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2584"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2560"/>
         <source>Index cache cleared (%1 MB freed)</source>
         <translation>索引缓存已清除（释放了 %1 MB）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2653"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2629"/>
         <source>Merged (dedup)</source>
         <translation>已合并（去重）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2653"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2629"/>
         <source>Merged</source>
         <translation>已合并</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2691"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2667"/>
         <source>Import Chipmunk filters</source>
         <translation>导入 Chipmunk 过滤器</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2692"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2668"/>
         <source>Chipmunk filters (*.json);;All files (*)</source>
         <translation>Chipmunk 过滤器 (*.json);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2700"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2676"/>
         <source>Import error</source>
         <translation>导入错误</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2701"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2677"/>
         <source>Could not open file: %1</source>
         <translation>无法打开文件：%1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2709"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="2721"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="2755"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2685"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2697"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2731"/>
         <source>Import result</source>
         <translation>导入结果</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2710"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2686"/>
         <source>No filters found in the selected file.</source>
         <translation>所选文件中未找到过滤器。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2722"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2698"/>
         <source>A filter group named &apos;%1&apos; already exists. Skipping filter import.</source>
         <translation>名为“%1”的过滤器分组已存在。跳过过滤器导入。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2756"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2732"/>
         <source>Imported %1 filter(s) and %2 highlighter set.</source>
         <translation>已导入 %1 个过滤器和 %2 个高亮规则集。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2839"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2815"/>
         <source>Ln:%1/%2</source>
         <translation>行:%1/%2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2844"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2820"/>
         <source>Ln:%1/%2 Col:%3 Sel:%4|%5</source>
         <translation>行:%1/%2 列:%3 选:%4|%5</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2853"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2829"/>
         <source>Ln:%1/%2 Sel:%4|%5</source>
         <translation>行:%1/%2 选:%4|%5</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2888"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2864"/>
         <source> - Indexing lines... (%1 %)</source>
         <translation> - 正在索引行... (%1 %)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2933"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2909"/>
         <source>Not enough memory.</source>
         <translation>内存不足。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2935"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2911"/>
         <source>The system does not have enough memory to hold the index for this file. The file will now be closed.</source>
         <translation>系统内存不足，无法保存此文件的索引。文件将被关闭。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3007"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2983"/>
         <source>Close Tab</source>
         <translation>关闭标签页</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3008"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2984"/>
         <source>Close tab &quot;%1&quot;?</source>
         <translation>要关闭标签页“%1”吗？</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3017"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2993"/>
         <source>Don&apos;t ask again</source>
         <translation>不再询问</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3011"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2987"/>
         <source>Close Tabs</source>
         <translation>关闭标签页</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../ui/src/mainwindow.cpp" line="3012"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2988"/>
         <source>Close %n tab(s)?</source>
         <translation>
             <numerusform>要关闭 %n 个标签页吗？</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3346"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3325"/>
         <source>Extract archive to temp folder?</source>
         <translation>将存档解压缩到临时文件夹？</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="662"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3380"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="634"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3359"/>
         <source>Extracting %1</source>
         <translation>正在解压 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3412"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3391"/>
         <source>Failed to decompress %1</source>
         <translation>解压 %1 失败</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3458"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3437"/>
         <source>Failed to extract %1</source>
         <translation>提取 %1 失败</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4002"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3981"/>
         <source> (build </source>
         <translation> （构建 </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4028"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4007"/>
         <source>&amp;%1 %2</source>
         <translation>&amp;%1 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4083"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4062"/>
         <source>modified on %1</source>
         <translation>修改于 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4209"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4188"/>
         <source>Remove from favorites</source>
         <translation>从收藏中移除</translation>
     </message>
@@ -2957,37 +2973,37 @@ Working folder: %2
 <context>
     <name>MergeDialog</name>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="40"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="44"/>
         <source>Merge Log Files</source>
         <translation>合并日志文件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="43"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="47"/>
         <source>Check the Log Files to merge and put them in the order they are written in.</source>
         <translation>勾选要合并的日志文件，并按写入顺序排列。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="59"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="65"/>
         <source>Move Up</source>
         <translation>上移</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="60"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="66"/>
         <source>Move Down</source>
         <translation>下移</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="74"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="75"/>
         <source>Drop duplicate lines</source>
         <translation>丢弃重复行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="75"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="76"/>
         <source>Leaves out a line identical to one already written, from any of the files.</source>
         <translation>省略与已写入的行相同的行，无论来自哪个文件。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="79"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="80"/>
         <source>Merge</source>
         <translation>合并</translation>
     </message>
@@ -2995,52 +3011,52 @@ Working folder: %2
 <context>
     <name>NameTableCsvImportDialog</name>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="282"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="284"/>
         <source>Import CSV</source>
         <translation>导入 CSV</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="291"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="293"/>
         <source>Separator detected: %1</source>
         <translation>检测到的分隔符：%1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="301"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="303"/>
         <source>Key column:</source>
         <translation>键列：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="302"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="304"/>
         <source>Name column:</source>
         <translation>名称列：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="304"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="306"/>
         <source>New table (named after the file)</source>
         <translation>新建表（以文件命名）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="307"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="309"/>
         <source>Replace the rows of &quot;%1&quot;</source>
         <translation>替换“%1”的行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="309"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="311"/>
         <source>Append to &quot;%1&quot;</source>
         <translation>追加到“%1”</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="312"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="314"/>
         <source>Import into:</source>
         <translation>导入到：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="315"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="317"/>
         <source>The key and the name need different columns.</source>
         <translation>键和名称需要不同的列。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="318"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="320"/>
         <source>The first line is a header</source>
         <translation>第一行是标题行</translation>
     </message>
@@ -3048,157 +3064,157 @@ Working folder: %2
 <context>
     <name>NameValueDialog</name>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="113"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="118"/>
         <source>Name This Value</source>
         <translation>命名此值</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="116"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="121"/>
         <source>Rename %1 %2</source>
         <translation>重命名 %1 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="119"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="124"/>
         <source>Name %1 in %2</source>
         <translation>在 %2 中命名 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="195"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="209"/>
         <source>Value Names</source>
         <translation>值名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="196"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="210"/>
         <source>OK shares this Naming Group with the team.</source>
         <translation>单击 OK 即与团队共享此命名组。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="197"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="211"/>
         <source>The new Naming Group has no name.</source>
         <translation>新命名组没有名称。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="198"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="212"/>
         <source>A Naming Group named &quot;%1&quot; exists already.</source>
         <translation>名为“%1”的命名组已存在。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="201"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="215"/>
         <source>Naming Group:</source>
         <translation>命名组：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="213"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="228"/>
         <source>Name Table:</source>
         <translation>名称表：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="177"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="191"/>
         <source>The regex of the Naming Rule; its first capture group is the value looked up in the Name Table</source>
         <translation>命名规则的正则表达式；其第一个捕获组是在名称表中查找的值</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="131"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="136"/>
         <source>The key of the value in the Name Table</source>
         <translation>该值在名称表中的键</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="134"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="139"/>
         <source>Its name</source>
         <translation>其名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="135"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="140"/>
         <source>The name the value is shown with</source>
         <translation>显示该值时使用的名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="136"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="141"/>
         <source>More rows...</source>
         <translation>更多行...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="138"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="143"/>
         <source>Show every row of the Name Table, to add and remove rows</source>
         <translation>显示名称表的所有行，以便添加和删除行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="173"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="187"/>
         <source>Value:</source>
         <translation>值：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="179"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="193"/>
         <source>Naming Rule:</source>
         <translation>命名规则：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="183"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="197"/>
         <source>How a named value is shown: {name} is its name, {value} the value itself</source>
         <translation>已命名值的显示方式：{name} 是其名称，{value} 是值本身</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="185"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="199"/>
         <source>Template:</source>
         <translation>模板：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="191"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="205"/>
         <source>My Naming Groups</source>
         <translation>我的命名组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="192"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="206"/>
         <source>Team Naming Groups</source>
         <translation>团队命名组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="193"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="207"/>
         <source>New Naming Group...</source>
         <translation>新建命名组...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="194"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="208"/>
         <source>New Team Naming Group...</source>
         <translation>新建团队命名组...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="148"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="154"/>
         <source>Key</source>
         <translation>键</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="148"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="154"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="154"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="162"/>
         <source>Add Row</source>
         <translation>添加行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="155"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="163"/>
         <source>Remove Row</source>
         <translation>删除行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="382"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="397"/>
         <source>New Name Table</source>
         <translation>新建名称表</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="548"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="563"/>
         <source>Rule</source>
         <translation>规则</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="562"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="577"/>
         <source>The regex is not valid: %1</source>
         <translation>正则表达式无效：%1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="565"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="580"/>
         <source>The regex does not match this Log Line, so it names nothing here.</source>
         <translation>正则表达式与此日志行不匹配，因此此处不会命名任何内容。</translation>
     </message>
@@ -3557,7 +3573,7 @@ Working folder: %2
     </message>
     <message>
         <location filename="../../ui/include/optionsdialog.ui" line="1195"/>
-        <location filename="../../ui/src/optionsdialog.cpp" line="616"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="703"/>
         <source>File Associations</source>
         <translation>文件关联</translation>
     </message>
@@ -3843,42 +3859,42 @@ Working folder: %2
         <translation>详细级别</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="192"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="279"/>
         <source>Extended Regexp</source>
         <translation>扩展正则表达式</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="192"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="279"/>
         <source>Fixed Strings</source>
         <translation>固定字符串</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="198"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="285"/>
         <source>Qt</source>
         <translation>Qt</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="198"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="285"/>
         <source>Vectorscan</source>
         <translation>Vectorscan</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="416"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="503"/>
         <source>Last synced: %1</source>
         <translation>上次同步：%1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="419"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="506"/>
         <source>never</source>
         <translation>从未</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="442"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="529"/>
         <source>Built-in</source>
         <translation>内置</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="444"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="531"/>
         <source>User</source>
         <translation>用户</translation>
     </message>
@@ -3923,34 +3939,34 @@ Working folder: %2
         <translation>未为这些文件提供 LogSquirl。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="798"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="885"/>
         <source>Turned off when LogSquirl was installed. Run the installer again to turn it back on.</source>
         <translation>安装 LogSquirl 时已关闭。再次运行安装程序即可重新开启。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1071"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1158"/>
         <source>LogSquirl needs to be restarted to apply some changes. </source>
         <translation>LogSquirl 需要重新启动才能应用部分更改。 </translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1260"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1347"/>
         <source>Click or press Enter to record a shortcut, Escape cancels.
 Backspace or Delete clears the shortcut.</source>
         <translation>单击或按 Enter 键录制快捷键，按 Escape 键取消。
 按 Backspace 或 Delete 键清除快捷键。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1275"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1362"/>
         <source>Action</source>
         <translation>操作</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1276"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1363"/>
         <source>Primary shortcut</source>
         <translation>主快捷键</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1278"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1365"/>
         <source>Secondary shortcut</source>
         <translation>备用快捷键</translation>
     </message>
@@ -3986,130 +4002,125 @@ Backspace or Delete clears the shortcut.</source>
 <context>
     <name>PluginDialog</name>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="164"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="172"/>
         <source>Configure...</source>
         <translation>配置...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="201"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="206"/>
         <source>License: %1</source>
         <translation>许可证：%1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="227"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="233"/>
         <source>Install</source>
         <translation>安装</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="234"/>
-        <location filename="../../ui/src/plugindialog.cpp" line="248"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="240"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="254"/>
         <source>Disable</source>
         <translation>禁用</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="240"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="246"/>
         <source>Enable</source>
         <translation>启用</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="245"/>
-        <location filename="../../ui/src/plugindialog.cpp" line="951"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="251"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="939"/>
         <source>Update</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="259"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="265"/>
         <source>Open the configuration of this plugin</source>
         <translation>打开此插件的配置</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="262"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="268"/>
         <source>This plugin has no configuration</source>
         <translation>此插件没有配置</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="265"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="271"/>
         <source>Enable the plugin to open its configuration</source>
         <translation>启用插件以打开其配置</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="291"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="297"/>
         <source>Plugin Management</source>
         <translation>插件管理</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="300"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="306"/>
         <source>Search plugins...</source>
         <translation>搜索插件...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="309"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="319"/>
         <source>All</source>
         <translation>全部</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="317"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="320"/>
         <source>Installed</source>
         <translation>已安装</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="324"/>
-        <location filename="../../ui/src/plugindialog.cpp" line="728"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="321"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="724"/>
         <source>Updates</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="353"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="344"/>
         <source>Fetching plugin catalog...</source>
         <translation>正在获取插件目录...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="363"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="355"/>
         <source>Auto-load enabled plugins on startup</source>
         <translation>启动时自动加载已启用的插件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="373"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="369"/>
         <source>Plugin Folder</source>
         <translation>插件文件夹</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="374"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="372"/>
         <source>Open the user plugin directory in the file manager</source>
         <translation>在文件管理器中打开用户插件目录</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="382"/>
-        <source>Close</source>
-        <translation>关闭</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="437"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="433"/>
         <source>%1 plugins available</source>
         <translation>%1 个可用插件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="452"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="448"/>
         <source>Error: %1</source>
         <translation>错误：%1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="474"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="470"/>
         <source>Downloaded to %1</source>
         <translation>已下载到 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="496"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="492"/>
         <source>%1 installed and activated.</source>
         <translation>%1 已安装并激活。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="497"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="493"/>
         <source>Plugin Installed</source>
         <translation>插件已安装</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="498"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="494"/>
         <source>%1 has been installed and activated.
 
 You can now use it from the Plugins menu.</source>
@@ -4118,113 +4129,113 @@ You can now use it from the Plugins menu.</source>
 现在可以通过“插件”菜单使用它。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="510"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="506"/>
         <source>Download failed: %1</source>
         <translation>下载失败：%1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="511"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="507"/>
         <source>Download Error</source>
         <translation>下载错误</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="520"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="516"/>
         <source>No compatible download available on this platform.</source>
         <translation>没有适用于此平台的兼容下载。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="725"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="721"/>
         <source>All (%1)</source>
         <translation>全部 (%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="726"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="722"/>
         <source>Installed (%1)</source>
         <translation>已安装 (%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="727"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="723"/>
         <source>Updates (%1)</source>
         <translation>更新 (%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="738"/>
-        <location filename="../../ui/src/plugindialog.cpp" line="854"/>
-        <location filename="../../ui/src/plugindialog.cpp" line="884"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="734"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="850"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="880"/>
         <source>Install Error</source>
         <translation>安装错误</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="739"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="735"/>
         <source>No compatible download available for %1 on this platform.</source>
         <translation>%1 没有适用于此平台的兼容下载。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="754"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="750"/>
         <source>Downloading %1...</source>
         <translation>正在下载 %1...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="760"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="756"/>
         <source>Installing...</source>
         <translation>正在安装...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="797"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="793"/>
         <source>Plugin disabled.</source>
         <translation>插件已禁用。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="807"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="803"/>
         <source>Plugin Error</source>
         <translation>插件错误</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="808"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="804"/>
         <source>Failed to load %1:
 %2</source>
         <translation>加载 %1 失败：
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="811"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="807"/>
         <source>Plugin enabled.</source>
         <translation>插件已启用。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="852"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="848"/>
         <source>Installation refused.</source>
         <translation>已拒绝安装。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="855"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="851"/>
         <source>The plugin id %1 is not a plain name and names no folder in the plugin folder.</source>
         <translation>插件 ID %1 不是简单名称，不对应插件文件夹中的任何文件夹。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="882"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="878"/>
         <source>Installation failed.</source>
         <translation>安装失败。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="885"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="881"/>
         <source>Failed to extract plugin archive:
 %1</source>
         <translation>解压插件压缩包失败：
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="899"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="895"/>
         <source>Extracted but failed to load.</source>
         <translation>已解压但加载失败。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="900"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="896"/>
         <source>Load Error</source>
         <translation>加载错误</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="901"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="897"/>
         <source>Plugin was extracted but could not be loaded:
 %1
 
@@ -4235,17 +4246,17 @@ Restart LogSquirl to try again.</source>
 请重新启动 LogSquirl 后重试。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="949"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="937"/>
         <source>Active</source>
         <translation>已激活</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="953"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="941"/>
         <source>Disabled</source>
         <translation>已禁用</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="955"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="943"/>
         <source>Available</source>
         <translation>可用</translation>
     </message>
@@ -4279,47 +4290,47 @@ Restart LogSquirl to try again.</source>
         <translation>过滤器分组名称：</translation>
     </message>
     <message>
-        <location filename="../../ui/include/predefinedfiltersetedit.ui" line="39"/>
-        <source>New Filter</source>
-        <translation>新建过滤器</translation>
-    </message>
-    <message>
-        <location filename="../../ui/include/predefinedfiltersetedit.ui" line="53"/>
-        <source>Delete Filter</source>
-        <translation>删除过滤器</translation>
-    </message>
-    <message>
-        <location filename="../../ui/include/predefinedfiltersetedit.ui" line="70"/>
+        <location filename="../../ui/include/predefinedfiltersetedit.ui" line="62"/>
         <source>Test the pattern of the selected filter on Log Lines in the Regex Lab</source>
         <translation>在正则实验室中用日志行测试所选过滤器的模式</translation>
     </message>
     <message>
-        <location filename="../../ui/include/predefinedfiltersetedit.ui" line="73"/>
+        <location filename="../../ui/include/predefinedfiltersetedit.ui" line="65"/>
         <source>Test...</source>
         <translation>测试...</translation>
     </message>
     <message>
-        <location filename="../../ui/include/predefinedfiltersetedit.ui" line="93"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="87"/>
+        <source>Add Filter</source>
+        <translation>添加过滤器</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="88"/>
+        <source>Remove Filter</source>
+        <translation>删除过滤器</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="89"/>
         <source>Move Filter Up</source>
         <translation>上移过滤器</translation>
     </message>
     <message>
-        <location filename="../../ui/include/predefinedfiltersetedit.ui" line="107"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="90"/>
         <source>Move Filter Down</source>
         <translation>下移过滤器</translation>
     </message>
     <message>
-        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="171"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="196"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="171"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="196"/>
         <source>Pattern</source>
         <translation>表达式</translation>
     </message>
     <message>
-        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="172"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="197"/>
         <source>Regex</source>
         <translation>正则表达式</translation>
     </message>
@@ -5250,24 +5261,24 @@ Restart LogSquirl to try again.</source>
         <translation>正在恢复会话...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="651"/>
-        <location filename="../../ui/src/charttemplategenerator.cpp" line="238"/>
-        <location filename="../../ui/src/charttemplategenerator.cpp" line="258"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="720"/>
+        <location filename="../../ui/src/charttemplategenerator.cpp" line="232"/>
+        <location filename="../../ui/src/charttemplategenerator.cpp" line="252"/>
         <source>Level: %1</source>
         <translation>级别：%1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/charttemplategenerator.cpp" line="288"/>
+        <location filename="../../ui/src/charttemplategenerator.cpp" line="282"/>
         <source>Message Rate</source>
         <translation>消息速率</translation>
     </message>
     <message>
-        <location filename="../../ui/src/charttemplategenerator.cpp" line="336"/>
+        <location filename="../../ui/src/charttemplategenerator.cpp" line="330"/>
         <source>%1 (value)</source>
         <translation>%1（值）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/charttemplategenerator.cpp" line="385"/>
+        <location filename="../../ui/src/charttemplategenerator.cpp" line="379"/>
         <source>Field: %1</source>
         <translation>字段：%1</translation>
     </message>
@@ -5280,167 +5291,167 @@ Restart LogSquirl to try again.</source>
 <context>
     <name>RegexLabWindow</name>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="289"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="292"/>
         <source>Pattern</source>
         <translation>模式</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="291"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="294"/>
         <source>Copy pattern</source>
         <translation>复制模式</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="294"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="297"/>
         <source>&amp;Pattern:</source>
         <translation>模式(&amp;P):</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="339"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="340"/>
         <source>Selected Log Lines</source>
         <translation>选中的日志行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="340"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="341"/>
         <source>Lines around the current line</source>
         <translation>当前行周围的行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="342"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="343"/>
         <source>Pasted text</source>
         <translation>粘贴的文本</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="343"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="344"/>
         <source>Refresh sample</source>
         <translation>刷新样本</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="345"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="346"/>
         <source>&amp;Sample:</source>
         <translation>样本(&amp;S):</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="357"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="359"/>
         <source>Paste or type sample lines here.</source>
         <translation>在此粘贴或输入样本行。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="358"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="360"/>
         <source>Sample lines</source>
         <translation>样本行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="365"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="367"/>
         <source>The sub-patterns that match the line</source>
         <translation>与该行匹配的子模式</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="385"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="387"/>
         <source>Group</source>
         <translation>组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="385"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="387"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="385"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="387"/>
         <source>Text</source>
         <translation>文本</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="390"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="392"/>
         <source>Capture groups of the line with the cursor</source>
         <translation>光标所在行的捕获组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="588"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="594"/>
         <source>Regex Lab</source>
         <translation>正则实验室</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="589"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="595"/>
         <source>Regex Lab - %1</source>
         <translation>正则实验室 - %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="794"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="818"/>
         <source>(no part in the match)</source>
         <translation>（未参与匹配）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="833"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="857"/>
         <source>Sub-patterns: %1</source>
         <translation>子模式：%1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="852"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="876"/>
         <source>Line %1: no sub-pattern matches</source>
         <translation>第 %1 行：没有匹配的子模式</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="853"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="877"/>
         <source>Line %1: sub-patterns %2 match</source>
         <translation>第 %1 行：子模式 %2 匹配</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="876"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="900"/>
         <source>Error at character %1 of the pattern: %2</source>
         <translation>模式第 %1 个字符处出错：%2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="917"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="941"/>
         <source>Lines longer than %1 characters are shown and marked only up to there; whether they match is decided on the whole line.</source>
         <translation>超过 %1 个字符的行只显示和标记到该处；是否匹配按整行判断。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="922"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="946"/>
         <source>Not every match is marked: at most %1 in a line and %2 in all.</source>
         <translation>并非每个匹配都被标记：每行最多 %1 个，总共最多 %2 个。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="940"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="964"/>
         <source>%1 lines took more than %2 ms each. On such a line the engine may have given up and reported no match, as a Search would.</source>
         <translation>有 %1 行各自耗时超过 %2 毫秒。在这样的行上，引擎可能已放弃并报告不匹配，搜索也会如此。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="870"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="894"/>
         <source>Error in the pattern: %1</source>
         <translation>模式中有错误：%1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="899"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="923"/>
         <source>No Log Lines are selected in the tab.</source>
         <translation>标签页中没有选中的日志行。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="900"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="924"/>
         <source>The tab shows no Log Lines.</source>
         <translation>标签页没有显示日志行。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="903"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="927"/>
         <source>Type a pattern to see what it matches in the sample.</source>
         <translation>输入模式以查看它在样本中匹配的内容。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="906"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="930"/>
         <source>%1 of %2 sample lines match.</source>
         <translation>%2 行样本中有 %1 行匹配。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="910"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="934"/>
         <source>The evaluation stopped after %1 ms, at line %2 of %3.</source>
         <translation>评估在 %1 毫秒后停止，停在第 %2 行（共 %3 行）。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="929"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="953"/>
         <source>Only the first %1 lines of the sample are evaluated.</source>
         <translation>只评估样本的前 %1 行。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="935"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="959"/>
         <source>Evaluating the sample took %1 ms: the pattern may backtrack excessively on some lines.</source>
         <translation>评估样本耗时 %1 毫秒：该模式可能在某些行上过度回溯。</translation>
     </message>
@@ -5555,47 +5566,76 @@ Restart LogSquirl to try again.</source>
     </message>
 </context>
 <context>
+    <name>SidebarDock</name>
+    <message>
+        <location filename="../../ui/src/sidebardock.cpp" line="47"/>
+        <source>Sidebar</source>
+        <translation>侧边栏</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/sidebardock.cpp" line="66"/>
+        <location filename="../../ui/src/sidebardock.cpp" line="105"/>
+        <source>Float</source>
+        <translation>浮动</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/sidebardock.cpp" line="67"/>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/sidebardock.cpp" line="105"/>
+        <source>Dock</source>
+        <translation>停靠</translation>
+    </message>
+</context>
+<context>
     <name>SidebarTab</name>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="99"/>
-        <source>Select All</source>
-        <translation>全选</translation>
+        <location filename="../../ui/src/sidebartab.cpp" line="156"/>
+        <source>Uncheck All</source>
+        <translation>全部取消勾选</translation>
     </message>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="100"/>
-        <source>Deselect All</source>
-        <translation>取消全选</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="101"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="158"/>
         <source>Edit...</source>
         <translation>编辑...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="171"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="226"/>
         <source>Shipped by the plugin %1</source>
         <translation>由插件 %1 提供</translation>
     </message>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="176"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="231"/>
         <source>A Team group, shared through the Team Folder</source>
         <translation>团队分组，通过团队文件夹共享</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/sidebartab.cpp" line="517"/>
+        <source>Show in sidebar</source>
+        <translation>在侧边栏中显示</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/sidebartab.cpp" line="521"/>
+        <source>Hide from sidebar</source>
+        <translation>从侧边栏隐藏</translation>
     </message>
 </context>
 <context>
     <name>SoloSelection</name>
     <message>
-        <location filename="../../ui/src/soloselection.cpp" line="127"/>
+        <location filename="../../ui/src/soloselection.cpp" line="143"/>
         <source>Show only this</source>
         <translation>仅显示此项</translation>
     </message>
     <message>
-        <location filename="../../ui/src/soloselection.cpp" line="139"/>
+        <location filename="../../ui/src/soloselection.cpp" line="155"/>
         <source>Restore previous selection</source>
         <translation>恢复之前的选择</translation>
     </message>
     <message>
-        <location filename="../../ui/src/soloselection.cpp" line="153"/>
+        <location filename="../../ui/src/soloselection.cpp" line="177"/>
         <source>Double-click: show only this</source>
         <translation>双击：仅显示此项</translation>
     </message>
@@ -5603,67 +5643,67 @@ Restart LogSquirl to try again.</source>
 <context>
     <name>TabGroupManagerDialog</name>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="37"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="42"/>
         <source>Manage Tab Groups</source>
         <translation>管理标签页分组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="45"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="51"/>
         <source>Color</source>
         <translation>颜色</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="45"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="51"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="45"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="51"/>
         <source>Tabs</source>
         <translation>标签页</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="58"/>
-        <source>Rename...</source>
-        <translation>重命名...</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="59"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="65"/>
         <source>Change Color...</source>
         <translation>更改颜色...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="60"/>
-        <source>Delete</source>
-        <translation>删除</translation>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="64"/>
+        <source>Rename Tab Group...</source>
+        <translation>重命名标签页分组...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="61"/>
-        <source>Close</source>
-        <translation>关闭</translation>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="66"/>
+        <source>Delete Tab Group</source>
+        <translation>删除标签页分组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="144"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="78"/>
+        <source>More</source>
+        <translation>更多</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="170"/>
         <source>Rename Group</source>
         <translation>重命名分组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="144"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="170"/>
         <source>Group name:</source>
         <translation>分组名称：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="162"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="188"/>
         <source>Group Color</source>
         <translation>分组颜色</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="180"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="206"/>
         <source>Delete Group</source>
         <translation>删除分组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="181"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="207"/>
         <source>Delete group &quot;%1&quot;? Tabs will be ungrouped.</source>
         <translation>要删除分组“%1”吗？其中的标签页将取消分组。</translation>
     </message>
@@ -6229,314 +6269,314 @@ Without a date, %1 is used.</source>
 <context>
     <name>ValueNamesDialog</name>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="93"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="95"/>
         <source>tab</source>
         <translation>制表符</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="96"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="98"/>
         <source>semicolon</source>
         <translation>分号</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="98"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="100"/>
         <source>comma</source>
         <translation>逗号</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="108"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="110"/>
         <source>Rule &quot;%1&quot;: the regex is not valid: %2</source>
         <translation>规则“%1”：正则表达式无效：%2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="111"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="113"/>
         <source>Table &quot;%1&quot;, row %2: the key is not a valid regex: %3</source>
         <translation>表“%1”第 %2 行：键不是有效的正则表达式：%3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="114"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="116"/>
         <source>Table &quot;%1&quot;, row %2: the key &quot;%3&quot; is already in row %4, so this row is never used</source>
         <translation>表“%1”第 %2 行：键“%3”已在第 %4 行出现，因此此行永远不会被使用</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="120"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="122"/>
         <source>Table &quot;%1&quot;, row %2: the name uses %3, but the key has no such group</source>
         <translation>表“%1”第 %2 行：名称使用了 %3，但键没有这样的组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="124"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="126"/>
         <source>Rule &quot;%1&quot;: this group has no Name Table &quot;%2&quot;</source>
         <translation>规则“%1”：此组没有名称表“%2”</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="127"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="129"/>
         <source>Rule &quot;%1&quot;: the regex has no capture group %2</source>
         <translation>规则“%1”：正则表达式没有捕获组 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="130"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="132"/>
         <source>Rule &quot;%1&quot;: capture group %2 is given a Name Table more than once; only the first is used</source>
         <translation>规则“%1”：捕获组 %2 被指定了多个名称表；只使用第一个</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="134"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="136"/>
         <source>Rule &quot;%1&quot;: another rule of the group has this name</source>
         <translation>规则“%1”：组中另一条规则使用了这个名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="137"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="139"/>
         <source>Rule &quot;%1&quot;: the template holds a line break or control character, which is shown as a space</source>
         <translation>规则“%1”：模板包含换行符或控制字符，将显示为空格</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="141"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="143"/>
         <source>Table &quot;%1&quot;, row %2: the name holds a line break or control character, which is shown as a space</source>
         <translation>表“%1”第 %2 行：名称包含换行符或控制字符，将显示为空格</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="152"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="154"/>
         <source>CSV line %1: the key &quot;%2&quot; was already read on line %3; the first wins</source>
         <translation>CSV 第 %1 行：键“%2”已在第 %3 行读取；以第一个为准</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="157"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="159"/>
         <source>CSV line %1: no key or no name; the line is skipped</source>
         <translation>CSV 第 %1 行：缺少键或名称；已跳过该行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="160"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="162"/>
         <source>CSV line %1: the name of &quot;%2&quot; is empty</source>
         <translation>CSV 第 %1 行：“%2”的名称为空</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="163"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="165"/>
         <source>CSV line %1: the name of &quot;%2&quot; holds a line break or control character, which is shown as a space</source>
         <translation>CSV 第 %1 行：“%2”的名称包含换行符或控制字符，将显示为空格</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="379"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="381"/>
         <source>Value Names</source>
         <translation>值名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="487"/>
-        <source>Move up</source>
-        <translation>上移</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="488"/>
-        <source>Move down</source>
-        <translation>下移</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="399"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="418"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="510"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="401"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="420"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="519"/>
         <source>Name:</source>
         <translation>名称：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="460"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="462"/>
         <source>Naming Rules</source>
         <translation>命名规则</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="437"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="466"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="439"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="468"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="466"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="468"/>
         <source>Regex</source>
         <translation>正则表达式</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="466"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="468"/>
         <source>Template</source>
         <translation>模板</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="485"/>
-        <source>Add a Naming Rule</source>
-        <translation>添加命名规则</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="486"/>
-        <source>Remove the Naming Rule</source>
-        <translation>删除命名规则</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="529"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="538"/>
         <source>Capture group</source>
         <translation>捕获组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="529"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="538"/>
         <source>Name Table</source>
         <translation>名称表</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="407"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="409"/>
         <source>Name Tables</source>
         <translation>名称表</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="421"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="423"/>
         <source>Add a Name Table</source>
         <translation>添加名称表</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="422"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="424"/>
         <source>Remove the Name Table</source>
         <translation>删除名称表</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="432"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="434"/>
         <source>Keys are case-sensitive</source>
         <translation>键区分大小写</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="437"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="439"/>
         <source>Key regex</source>
         <translation>键正则表达式</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="442"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="444"/>
         <source>Add a row</source>
         <translation>添加行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="443"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="445"/>
         <source>Remove the selected rows</source>
         <translation>删除所选行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="444"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="446"/>
         <source>Import CSV...</source>
         <translation>导入 CSV...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="445"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="447"/>
         <source>Export CSV...</source>
         <translation>导出 CSV...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="446"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="448"/>
         <source>Paste</source>
         <translation>粘贴</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="447"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="449"/>
         <source>Adds the rows copied from a spreadsheet: key, then name.</source>
         <translation>添加从电子表格复制的行：先键，后名称。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="512"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="487"/>
+        <source>Add Naming Rule</source>
+        <translation>添加命名规则</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="488"/>
+        <source>Remove Naming Rule</source>
+        <translation>删除命名规则</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="489"/>
+        <source>Move Naming Rule Up</source>
+        <translation>上移命名规则</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="490"/>
+        <source>Move Naming Rule Down</source>
+        <translation>下移命名规则</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="521"/>
         <source>Template:</source>
         <translation>模板：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="514"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="523"/>
         <source>Regex:</source>
         <translation>正则表达式：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="524"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="533"/>
         <source>Choose the Name Table of each capture group:</source>
         <translation>为每个捕获组选择名称表：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="541"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="550"/>
         <source>Preview</source>
         <translation>预览</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="546"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="555"/>
         <source>Paste a sample Log Line here: all rules of the group run on it, checked or not</source>
         <translation>在此粘贴一条示例日志行：组中所有规则都会应用，无论是否勾选</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="763"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="787"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="797"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="772"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="796"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="806"/>
         <source>New Naming Group</source>
         <translation>新建命名组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="956"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="992"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="965"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1001"/>
         <source>Rule</source>
         <translation>规则</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1057"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1066"/>
         <source>whole match</source>
         <translation>整个匹配</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1079"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1088"/>
         <source>(none)</source>
         <translation>（无）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1095"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1104"/>
         <source>New Name Table...</source>
         <translation>新建名称表...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1478"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1484"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1487"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1493"/>
         <source>Import CSV</source>
         <translation>导入 CSV</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1478"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1487"/>
         <source>CSV files (*.csv *.tsv *.txt);;All files (*)</source>
         <translation>CSV 文件 (*.csv *.tsv *.txt);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1485"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1494"/>
         <source>The file %1 could not be read.</source>
         <translation>无法读取文件 %1。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1506"/>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1515"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1524"/>
         <source>Export CSV</source>
         <translation>导出 CSV</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1508"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1517"/>
         <source>CSV files (*.csv);;All files (*)</source>
         <translation>CSV 文件 (*.csv);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1516"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1694"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1525"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1703"/>
         <source>The file %1 could not be written.</source>
         <translation>无法写入文件 %1。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1685"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1693"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1694"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1702"/>
         <source>Export Naming Group</source>
         <translation>导出命名组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1686"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1724"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1695"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1733"/>
         <source>Value Names (*.conf)</source>
         <translation>值名称 (*.conf)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1705"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1729"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1714"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1738"/>
         <source>Import Naming Groups</source>
         <translation>导入命名组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1724"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1733"/>
         <source>Select one or more files to open</source>
         <translation>选择一个或多个要打开的文件</translation>
     </message>
@@ -6562,77 +6602,77 @@ Without a date, %1 is used.</source>
 <context>
     <name>WelcomeDashboard</name>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="317"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="316"/>
         <source>Open File</source>
         <translation>打开文件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="318"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="317"/>
         <source>Load Session</source>
         <translation>加载会话</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="319"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="318"/>
         <source>Recent Files</source>
         <translation>最近打开的文件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="320"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="319"/>
         <source>Favorites</source>
         <translation>收藏</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="321"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="320"/>
         <source>Plugins</source>
         <translation>插件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="322"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="321"/>
         <source>Drop log files here to open them</source>
         <translation>将日志文件拖放到此处即可打开</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="340"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="339"/>
         <source>LogSquirl is open source</source>
         <translation>LogSquirl 是开源软件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="342"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="341"/>
         <source>Report an Issue</source>
         <translation>报告问题</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="343"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="342"/>
         <source>Documentation</source>
         <translation>文档</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="406"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="405"/>
         <source>Find LogSquirl useful? Leave a star on GitHub.</source>
         <translation>觉得 LogSquirl 有用吗？在 GitHub 上点个星标吧。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="408"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="407"/>
         <source>Dismiss</source>
         <translation>忽略</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="515"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="514"/>
         <source>No recent files</source>
         <translation>没有最近打开的文件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="541"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="540"/>
         <source>No favorites</source>
         <translation>没有收藏</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="563"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="562"/>
         <source>No plugins available</source>
         <translation>没有可用的插件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="573"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="572"/>
         <source>No plugins installed</source>
         <translation>没有已安装的插件</translation>
     </message>

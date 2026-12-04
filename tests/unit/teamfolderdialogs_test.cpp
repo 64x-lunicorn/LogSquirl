@@ -22,6 +22,7 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <QAction>
 #include <QCoreApplication>
 #include <QDialogButtonBox>
 #include <QPushButton>
@@ -54,11 +55,11 @@ PredefinedFilterSet makeGroup( const QString& name, const QString& pattern = "ER
     return group;
 }
 
-QPushButton* buttonNamed( QWidget& parent, const QString& text )
+QAction* actionNamed( QWidget& parent, const QString& text )
 {
-    for ( auto* button : parent.findChildren<QPushButton*>() ) {
-        if ( button->text() == text ) {
-            return button;
+    for ( auto* action : parent.findChildren<QAction*>() ) {
+        if ( action->text() == text ) {
+            return action;
         }
     }
     return nullptr;
@@ -103,8 +104,8 @@ TEST_CASE( "The Highlighters Dialog with Team sets takes a selection of its own 
     REQUIRE( groups->currentSection() == GroupList::Section::Own );
     REQUIRE( groups->currentRow() >= 0 );
 
-    auto* share = buttonNamed( dialog, "Share with team" );
-    auto* copy = buttonNamed( dialog, "Copy to my groups" );
+    auto* share = actionNamed( dialog, "Share with team" );
+    auto* copy = actionNamed( dialog, "Copy to my groups" );
     REQUIRE( share );
     REQUIRE( copy );
     CHECK( share->isEnabled() );
@@ -116,14 +117,14 @@ TEST_CASE( "The Highlighters Dialog with Team sets takes a selection of its own 
     REQUIRE( groups->hasSection( GroupList::Section::Team ) );
     REQUIRE( teamBefore == 1 );
 
-    share->click();
+    share->trigger();
     CHECK( groups->count( GroupList::Section::Team ) == 2 );
 
     groups->setCurrent( GroupList::Section::Team, 0 );
     CHECK( copy->isEnabled() );
     CHECK( groups->deleteButton()->isEnabled() );
     const auto own = groups->count( GroupList::Section::Own );
-    copy->click();
+    copy->trigger();
     CHECK( groups->count( GroupList::Section::Own ) == own + 1 );
     QCoreApplication::processEvents();
 }

@@ -376,3 +376,51 @@ SCENARIO( "Show only this reaches the groups under headings and leaves the headi
         }
     }
 }
+
+SCENARIO( "Uncheck All unchecks every unit of a sidebar tree and Restore brings the checks back",
+          "[ui][soloselection][uncheckall]" )
+{
+    // #1001: Uncheck All clears every check, those of hidden and collapsed
+    // groups too, and can be undone as Show only this can.
+    GIVEN( "a tree with a1, b1 and the group C checked, and the group B hidden and A collapsed" )
+    {
+        QTreeWidget tree;
+        fill( tree );
+        SoloSelection solo( &tree, textKey );
+        QSignalSpy changed( &solo, &SoloSelection::checksChanged );
+        QSignalSpy itemChanged( &tree, &QTreeWidget::itemChanged );
+        for ( const auto* text : { "a1", "b1", "C" } ) {
+            itemNamed( tree, QString::fromLatin1( text ) )->setCheckState( 0, Qt::Checked );
+        }
+        itemNamed( tree, QStringLiteral( "B" ) )->setHidden( true );
+        itemNamed( tree, QStringLiteral( "A" ) )->setExpanded( false );
+        itemChanged.clear();
+
+        WHEN( "every unit is unchecked" )
+        {
+            solo.uncheckAll();
+
+            THEN( "nothing is checked, told once and not item by item" )
+            {
+                REQUIRE( checked( tree ).isEmpty() );
+                REQUIRE( changed.count() == 1 );
+                REQUIRE( itemChanged.isEmpty() );
+                REQUIRE( solo.canRestore() );
+            }
+
+            AND_WHEN( "the previous selection is restored" )
+            {
+                solo.restore();
+
+                THEN( "the checks from before are back, once" )
+                {
+                    REQUIRE( checked( tree )
+                             == QStringList{ QStringLiteral( "a1" ), QStringLiteral( "b1" ),
+                                             QStringLiteral( "C" ) } );
+                    REQUIRE( changed.count() == 2 );
+                    REQUIRE_FALSE( solo.canRestore() );
+                }
+            }
+        }
+    }
+}

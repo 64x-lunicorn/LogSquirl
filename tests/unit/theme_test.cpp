@@ -22,10 +22,13 @@
 #include <algorithm>
 #include <cmath>
 #include <map>
+#include <set>
 #include <vector>
 
+#include <QApplication>
 #include <QDir>
 #include <QFile>
+#include <QFont>
 #include <QRegularExpression>
 #include <QTemporaryDir>
 
@@ -641,12 +644,92 @@ SCENARIO( "The Command Palette's badge and shortcut Tokens are readable in every
                                         theme.color( ColorToken::BadgeBackground ) )
                          >= 4.5 );
                 REQUIRE( contrastRatio( theme.color( ColorToken::SecondaryText ),
-                                        theme.color( ColorToken::Base ) )
+                                        theme.color( ColorToken::Menu ) )
+                         >= 4.5 );
+                REQUIRE( contrastRatio( theme.color( ColorToken::WindowText ),
+                                        theme.color( ColorToken::Menu ) )
                          >= 4.5 );
                 REQUIRE( contrastRatio( theme.color( ColorToken::HighlightedSecondaryText ),
                                         theme.color( ColorToken::Highlight ) )
                          >= 4.5 );
             }
+        }
+    }
+}
+
+SCENARIO( "The Plugin dialog's status badges and warnings are readable in every Theme", "[theme]" )
+{
+    GIVEN( "each built-in Theme" )
+    {
+        THEN( "StatusText reaches 4.5:1 on each status color" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                for ( const auto token : { ColorToken::StatusOk, ColorToken::StatusWarning,
+                                           ColorToken::StatusInactive, ColorToken::StatusInfo } ) {
+                    INFO( name.toStdString() << " " << Theme::tokenName( token ).toStdString() );
+                    REQUIRE(
+                        contrastRatio( theme.color( ColorToken::StatusText ), theme.color( token ) )
+                        >= 4.5 );
+                }
+            }
+        }
+
+        THEN( "a warning in StatusWarning reaches 4.5:1 on the Panel of a card" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                INFO( name.toStdString() );
+                REQUIRE( contrastRatio( theme.color( ColorToken::StatusWarning ),
+                                        theme.color( ColorToken::Panel ) )
+                         >= 4.5 );
+            }
+        }
+    }
+}
+
+SCENARIO( "Small secondary text is smaller than the application font and grows with it", "[theme]" )
+{
+    GIVEN( "an application font sized in points" )
+    {
+        QFont font;
+        font.setPointSizeF( 13 );
+
+        THEN( "secondary text is 11 of its 13 points" )
+        {
+            REQUIRE( Theme::secondaryFontSize( font ) == QStringLiteral( "11.0pt" ) );
+        }
+
+        WHEN( "the font is twice as large" )
+        {
+            font.setPointSizeF( 26 );
+
+            THEN( "so is secondary text" )
+            {
+                REQUIRE( Theme::secondaryFontSize( font ) == QStringLiteral( "22.0pt" ) );
+            }
+        }
+    }
+
+    GIVEN( "an application font sized in pixels" )
+    {
+        QFont font;
+        font.setPixelSize( 26 );
+
+        THEN( "secondary text is sized in pixels too" )
+        {
+            REQUIRE( Theme::secondaryFontSize( font ) == QStringLiteral( "22px" ) );
+        }
+    }
+
+    GIVEN( "the stylesheet of a Theme" )
+    {
+        THEN( "it sizes secondary text from the application font" )
+        {
+            const auto theme = Theme::fromName( Theme::LightKey, Qt::ColorScheme::Light );
+            REQUIRE( theme.styleSheet().contains(
+                QStringLiteral( "font-size: %1;" )
+                    .arg( Theme::secondaryFontSize( QApplication::font() ) ) ) );
         }
     }
 }
@@ -811,6 +894,86 @@ SCENARIO( "High Contrast shows hovered and disabled push buttons differently", "
     }
 }
 
+SCENARIO( "Buttons and inputs are one height in every Theme", "[theme]" )
+{
+    GIVEN( "each built-in Theme" )
+    {
+        THEN( "its ControlHeight is 26px" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                INFO( name.toStdString() );
+                REQUIRE( theme.value( StyleToken::ControlHeight ) == QStringLiteral( "26px" ) );
+            }
+        }
+    }
+}
+
+SCENARIO( "A control's content height falls back to 26px without a ControlHeight in px", "[theme]" )
+{
+    GIVEN( "a ControlHeight in px" )
+    {
+        THEN( "the content height is it inside the border" )
+        {
+            REQUIRE(
+                Theme::controlContentHeight( QStringLiteral( "26px" ), QStringLiteral( "1px" ) )
+                == QStringLiteral( "24px" ) );
+            REQUIRE(
+                Theme::controlContentHeight( QStringLiteral( "30px" ), QStringLiteral( "2px" ) )
+                == QStringLiteral( "26px" ) );
+        }
+    }
+
+    GIVEN( "no ControlHeight, or one not in px" )
+    {
+        THEN( "the content height is that of a 26px control, never negative" )
+        {
+            for ( const auto& height : { QString{}, QStringLiteral( "auto" ),
+                                         QStringLiteral( "2em" ), QStringLiteral( "-4px" ) } ) {
+                INFO( height.toStdString() );
+                REQUIRE( Theme::controlContentHeight( height, QStringLiteral( "1px" ) )
+                         == QStringLiteral( "24px" ) );
+            }
+        }
+    }
+}
+
+SCENARIO( "A disabled button keeps the frame of an enabled one but in High Contrast", "[theme]" )
+{
+    GIVEN( "every Theme but High Contrast" )
+    {
+        THEN( "a disabled button's border is an enabled one's, solid, and only its text is dimmed" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                if ( name == Theme::HighContrastKey ) {
+                    continue;
+                }
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                INFO( name.toStdString() );
+                REQUIRE( theme.color( ColorToken::DisabledButtonBorder )
+                         == theme.color( ColorToken::InputBorder ) );
+                REQUIRE( theme.value( StyleToken::DisabledBorderStyle )
+                         == QStringLiteral( "solid" ) );
+                REQUIRE( theme.color( ColorToken::DisabledButtonText )
+                         != theme.color( ColorToken::ButtonText ) );
+            }
+        }
+    }
+
+    GIVEN( "the High Contrast Theme" )
+    {
+        const auto theme = Theme::fromName( Theme::HighContrastKey, Qt::ColorScheme::Light );
+
+        THEN( "a disabled button's border is gray and dashed" )
+        {
+            REQUIRE( theme.value( StyleToken::DisabledBorderStyle ) == QStringLiteral( "dashed" ) );
+            REQUIRE( theme.color( ColorToken::DisabledButtonBorder ).saturation() == 0 );
+            REQUIRE( theme.color( ColorToken::DisabledButtonBorder ).lightness()
+                     < theme.color( ColorToken::InputBorder ).lightness() );
+        }
+    }
+}
+
 SCENARIO( "Every Theme's line numbers read against its Viewport margin", "[theme]" )
 {
     GIVEN( "each built-in Theme" )
@@ -863,6 +1026,164 @@ SCENARIO( "An error marker's text is readable in every Theme", "[theme]" )
                 REQUIRE( contrastRatio( theme.color( ColorToken::ErrorText ),
                                         theme.color( ColorToken::ErrorBackground ) )
                          >= 4.5 );
+            }
+        }
+
+        // The Regex Lab writes what is wrong with a pattern in ErrorText
+        // straight on its window (#1008).
+        THEN( "its error text reaches 4.5:1 on the window too" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                INFO( name.toStdString() );
+                REQUIRE( contrastRatio( theme.color( ColorToken::ErrorText ),
+                                        theme.color( ColorToken::Window ) )
+                         >= 4.5 );
+            }
+        }
+    }
+}
+
+// The Regex Lab marks the matches of each sub-pattern of a logical
+// combination in a match color of the Theme (#1008).
+SCENARIO( "The Regex Lab's match colors are readable in every Theme", "[theme][regexlab]" )
+{
+    GIVEN( "each built-in Theme" )
+    {
+        THEN( "each of its four match colors has text reaching 4.5:1 on its background" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                for ( std::size_t index = 0; index < RegexMatchColorCount; ++index ) {
+                    INFO( name.toStdString() << " match color " << index + 1 );
+                    const auto colors = theme.regexMatchColors( index );
+                    REQUIRE( colors.text.isValid() );
+                    REQUIRE( colors.background.isValid() );
+                    REQUIRE( colors.background.alpha() == 255 );
+                    REQUIRE( contrastRatio( colors.text, colors.background ) >= 4.5 );
+                }
+            }
+        }
+
+        THEN( "the four match colors differ from each other" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                INFO( name.toStdString() );
+                std::set<QRgb> backgrounds;
+                for ( std::size_t index = 0; index < RegexMatchColorCount; ++index ) {
+                    backgrounds.insert( theme.regexMatchColors( index ).background.rgb() );
+                }
+                REQUIRE( backgrounds.size() == RegexMatchColorCount );
+            }
+        }
+
+        THEN( "a fifth sub-pattern and beyond reuse the four in turn" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                INFO( name.toStdString() );
+                for ( std::size_t index = 0; index < RegexMatchColorCount; ++index ) {
+                    const auto first = theme.regexMatchColors( index );
+                    const auto again = theme.regexMatchColors( index + RegexMatchColorCount );
+                    REQUIRE( again.text == first.text );
+                    REQUIRE( again.background == first.background );
+                }
+            }
+        }
+    }
+
+    GIVEN( "the Light Theme" )
+    {
+        const auto light = Theme::fromName( Theme::LightKey, Qt::ColorScheme::Light );
+
+        THEN( "it keeps the yellow green blue and pink with black text the Lab always had" )
+        {
+            const std::array<QColor, RegexMatchColorCount> backgrounds{ QColor( 255, 225, 80 ),
+                                                                        QColor( 150, 225, 150 ),
+                                                                        QColor( 150, 200, 255 ),
+                                                                        QColor( 255, 175, 210 ) };
+            for ( std::size_t index = 0; index < RegexMatchColorCount; ++index ) {
+                INFO( "match color " << index + 1 );
+                REQUIRE( light.regexMatchColors( index ).background == backgrounds[ index ] );
+                REQUIRE( light.regexMatchColors( index ).text == QColor( Qt::black ) );
+            }
+        }
+    }
+
+    GIVEN( "the Dark Theme" )
+    {
+        const auto dark = Theme::fromName( Theme::DarkKey, Qt::ColorScheme::Light );
+
+        THEN( "it marks matches in dark colors with light text" )
+        {
+            for ( std::size_t index = 0; index < RegexMatchColorCount; ++index ) {
+                INFO( "match color " << index + 1 );
+                const auto colors = dark.regexMatchColors( index );
+                REQUIRE( colors.background.lightnessF() < 0.4f );
+                REQUIRE( colors.text.lightnessF() > 0.8f );
+            }
+        }
+    }
+}
+
+// A new chart series gets its color from the series palette of the Theme
+// (#1009).
+SCENARIO( "Every Theme gives ten series colors that show on its chart", "[theme][chart]" )
+{
+    GIVEN( "each built-in Theme" )
+    {
+        THEN( "each of its ten series colors reaches 3:1 against the Base its chart is drawn on" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                const auto chartBackground = theme.color( ColorToken::Base );
+                for ( std::size_t index = 0; index < SeriesColorCount; ++index ) {
+                    INFO( name.toStdString() << " series color " << index + 1 );
+                    const auto color = theme.seriesColor( index );
+                    REQUIRE( color.isValid() );
+                    REQUIRE( color.alpha() == 255 );
+                    REQUIRE( contrastRatio( color, chartBackground ) >= 3.0 );
+                }
+            }
+        }
+
+        THEN( "the ten series colors differ from each other" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                INFO( name.toStdString() );
+                std::set<QRgb> colors;
+                for ( std::size_t index = 0; index < SeriesColorCount; ++index ) {
+                    colors.insert( theme.seriesColor( index ).rgb() );
+                }
+                REQUIRE( colors.size() == SeriesColorCount );
+            }
+        }
+
+        THEN( "an eleventh series and beyond reuse the ten in turn" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                INFO( name.toStdString() );
+                for ( std::size_t index = 0; index < SeriesColorCount; ++index ) {
+                    REQUIRE( theme.seriesColor( index + SeriesColorCount )
+                             == theme.seriesColor( index ) );
+                }
+            }
+        }
+    }
+
+    GIVEN( "the Light and the Dark Theme" )
+    {
+        const auto light = Theme::fromName( Theme::LightKey, Qt::ColorScheme::Light );
+        const auto dark = Theme::fromName( Theme::DarkKey, Qt::ColorScheme::Light );
+
+        THEN( "each has a palette of its own" )
+        {
+            for ( std::size_t index = 0; index < SeriesColorCount; ++index ) {
+                INFO( "series color " << index + 1 );
+                REQUIRE( light.seriesColor( index ) != dark.seriesColor( index ) );
             }
         }
     }

@@ -34,18 +34,34 @@
 #include <QUuid>
 #include <QVBoxLayout>
 
+#include <QIcon>
+#include <QPainter>
+#include <QPixmap>
+
 #include "charttemplategenerator.h"
 #include "logformatdefinition.h"
+#include "spacing.h"
+#include "theme.h"
+
+namespace {
+
+// The color swatch in the icon of a color button.
+constexpr QSize ColorSwatchSize{ 24, 12 };
+
+} // namespace
 
 ChartSeriesDialog::ChartSeriesDialog( QWidget* parent )
     : QDialog( parent )
+    , selectedColor_( Theme::active().seriesColor( 0 ) )
 {
     setWindowTitle( tr( "Chart Series" ) );
     setMinimumWidth( 400 );
 
     auto* layout = new QVBoxLayout( this );
+    Spacing::applyDialog( layout );
 
     auto* form = new QFormLayout;
+    Spacing::applyForm( form );
 
     nameEdit_ = new QLineEdit;
     nameEdit_->setObjectName( QStringLiteral( "seriesName" ) );
@@ -75,8 +91,7 @@ ChartSeriesDialog::ChartSeriesDialog( QWidget* parent )
         tr( "0 = count occurrences (Y=1 per match); 1+ = extract numeric value" ) );
     form->addRow( tr( "Capture group (Y):" ), captureGroupSpin_ );
 
-    colorButton_ = new QPushButton;
-    colorButton_->setFixedSize( 60, 24 );
+    colorButton_ = newColorButton( this );
     updateColorButton();
     connect( colorButton_, &QPushButton::clicked, this, &ChartSeriesDialog::chooseColor );
     form->addRow( tr( "Color:" ), colorButton_ );
@@ -91,6 +106,8 @@ ChartSeriesDialog::ChartSeriesDialog( QWidget* parent )
         tr( "Extract X-axis values from log lines instead of using line numbers" ) );
 
     auto* xForm = new QFormLayout( xAxisGroup_ );
+    Spacing::applyForm( xForm );
+    Spacing::applyMargins( xForm, Spacing::Medium );
 
     xPatternEdit_ = new QLineEdit;
     xPatternEdit_->setPlaceholderText( tr( R"(e.g. (\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3}))" ) );
@@ -254,10 +271,33 @@ void ChartSeriesDialog::chooseColor()
 
 void ChartSeriesDialog::updateColorButton()
 {
-    // Qt resolves palette(mid) again whenever it repolishes the button, which
-    // every Theme switch does, so only a color change sets the stylesheet.
-    colorButton_->setStyleSheet( QString( "background-color: %1; border: 1px solid palette(mid);" )
-                                     .arg( selectedColor_.name() ) );
+    showColor( colorButton_, selectedColor_ );
+}
+
+QPushButton* ChartSeriesDialog::newColorButton( QWidget* parent )
+{
+    auto* button = new QPushButton( tr( "Choose..." ), parent );
+    button->setObjectName( QStringLiteral( "seriesColor" ) );
+    button->setAccessibleName( tr( "Series color" ) );
+    button->setIconSize( ColorSwatchSize );
+    // As wide as its text and swatch, not as the form's fields.
+    button->setSizePolicy( QSizePolicy::Maximum, button->sizePolicy().verticalPolicy() );
+    return button;
+}
+
+void ChartSeriesDialog::showColor( QPushButton* button, const QColor& color )
+{
+    // The swatch has an edge in a darker shade of its own color, so a color
+    // close to the button's fill still shows.
+    QPixmap swatch( ColorSwatchSize * button->devicePixelRatioF() );
+    swatch.setDevicePixelRatio( button->devicePixelRatioF() );
+    swatch.fill( color );
+    QPainter painter( &swatch );
+    painter.setPen( color.darker( 160 ) );
+    painter.drawRect( QRect( QPoint( 0, 0 ), ColorSwatchSize - QSize( 1, 1 ) ) );
+    painter.end();
+    button->setIcon( QIcon( swatch ) );
+    button->setToolTip( color.name() );
 }
 
 void ChartSeriesDialog::validateAndAccept()

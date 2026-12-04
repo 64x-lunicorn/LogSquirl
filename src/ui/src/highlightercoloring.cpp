@@ -29,6 +29,7 @@
 
 #include "highlighteredit.h"
 #include "highlighterpresets.h"
+#include "spacing.h"
 
 HighlighterColoring::HighlighterColoring( QWidget* parent )
     : QObject( parent )
@@ -36,7 +37,7 @@ HighlighterColoring::HighlighterColoring( QWidget* parent )
     // The presets as swatches, one row of the soft and one of the strong, and
     // the buttons picking a color freely: those of the Highlighter editor.
     auto* presets = new QGridLayout;
-    presets->setSpacing( 4 );
+    presets->setSpacing( Spacing::XSmall );
     const auto& colorPresets = highlighterColorPresets();
     for ( int i = 0; i < HighlighterColorPresetCount; ++i ) {
         const auto& preset = colorPresets[ static_cast<size_t>( i ) ];
@@ -60,10 +61,12 @@ HighlighterColoring::HighlighterColoring( QWidget* parent )
     backColorButton_ = new QPushButton( tr( "Background..." ), parent );
     backColorButton_->setObjectName( QStringLiteral( "backColorButton" ) );
     auto* pickers = new QHBoxLayout;
+    pickers->setSpacing( Spacing::ControlSpacing );
     pickers->addWidget( foreColorButton_ );
     pickers->addWidget( backColorButton_ );
     pickers->addStretch( 1 );
     auto* colors = new QVBoxLayout;
+    colors->setSpacing( Spacing::ControlSpacing );
     colors->addLayout( presets );
     colors->addLayout( pickers );
     colors_ = colors;
@@ -74,6 +77,7 @@ HighlighterColoring::HighlighterColoring( QWidget* parent )
     onlyMatch_->setObjectName( QStringLiteral( "colorOnlyMatch" ) );
     wholeLine_->setChecked( true );
     auto* highlight = new QHBoxLayout;
+    highlight->setSpacing( Spacing::ControlSpacing );
     highlight->addWidget( wholeLine_ );
     highlight->addWidget( onlyMatch_ );
     highlight->addStretch( 1 );

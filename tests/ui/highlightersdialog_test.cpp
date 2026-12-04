@@ -33,6 +33,9 @@
 #include <QTest>
 #include <QToolButton>
 
+#include <cstdlib>
+
+#include "entry_button_bar.h"
 #include "highlighter.h"
 #include "highlighteredit.h"
 #include "highlightersdialog.h"
@@ -200,8 +203,8 @@ SCENARIO( "The Highlighters dialog tells a Highlighter Set's buttons from a High
 
         THEN( "the Highlighter list's buttons name the Highlighter" )
         {
-            CHECK( setEdit->addHighlighterButton->toolTip() == "New Highlighter" );
-            CHECK( setEdit->removeHighlighterButton->toolTip() == "Delete Highlighter" );
+            CHECK( setEdit->addHighlighterButton->toolTip() == "Add Highlighter" );
+            CHECK( setEdit->removeHighlighterButton->toolTip() == "Remove Highlighter" );
             CHECK( setEdit->upHighlighterButton->toolTip() == "Move Highlighter Up" );
             CHECK( setEdit->downHighlighterButton->toolTip() == "Move Highlighter Down" );
         }
@@ -273,6 +276,87 @@ SCENARIO( "OK in the Highlighters dialog saves the selected set of the user's ow
                 REQUIRE( sets.size() == 1 );
                 CHECK( sets.front().name() == "Mine renamed" );
             }
+        }
+    }
+}
+
+// The Highlighters of a set have the same Button Bar as the Group List;
+// Test... stays a standard push button beside the pattern it tests (#1004).
+SCENARIO( "The Highlighters of a set have a Button Bar under them", "[ui][highlighters][entrybar]" )
+{
+    auto set = HighlighterSet::createNewSet( "Mine" );
+    set.addHighlighter( Highlighter( "ERROR", false, true, Qt::red, Qt::white ) );
+    set.addHighlighter( Highlighter( "WARN", false, true, Qt::black, Qt::yellow ) );
+    set.addHighlighter( Highlighter( "INFO", false, true, Qt::black, Qt::green ) );
+
+    HighlighterSetEdit setEdit;
+    setEdit.setHighlighters( set );
+    showUntilExposed( setEdit );
+    // The editor selects the first Highlighter once the event loop runs.
+    QCoreApplication::processEvents();
+    auto* list = setEdit.highlighterListWidget;
+    const QList<QToolButton*> buttons{ setEdit.addHighlighterButton,
+                                       setEdit.removeHighlighterButton, setEdit.upHighlighterButton,
+                                       setEdit.downHighlighterButton };
+
+    THEN( "Add | Remove | Move Up and Move Down sit in the bar below the Highlighters" )
+    {
+        entrybuttonbar::checkEntryButtonBar( *list, buttons,
+                                             { "Add Highlighter", "Remove Highlighter",
+                                               "Move Highlighter Up", "Move Highlighter Down" } );
+        CHECK( setEdit.addHighlighterButton->objectName() == "addHighlighterButton" );
+        CHECK( setEdit.removeHighlighterButton->objectName() == "removeHighlighterButton" );
+        CHECK( setEdit.upHighlighterButton->objectName() == "upHighlighterButton" );
+        CHECK( setEdit.downHighlighterButton->objectName() == "downHighlighterButton" );
+    }
+
+    THEN( "Test... is a standard push button right of the pattern" )
+    {
+        auto* form = setEdit.findChild<HighlighterEdit*>();
+        REQUIRE( form != nullptr );
+        const auto* test = form->testPatternButton;
+        const auto* pattern = form->patternEdit;
+        CHECK( test->parentWidget() == pattern->parentWidget() );
+        CHECK( test->x() > pattern->geometry().right() );
+        CHECK( std::abs( test->geometry().center().y() - pattern->geometry().center().y() ) <= 2 );
+        dialogrules::checkStandardPushButton( *test );
+    }
+
+    THEN( "the buttons are enabled by the selected Highlighter" )
+    {
+        CHECK( setEdit.addHighlighterButton->isEnabled() );
+        list->setCurrentRow( 0 );
+        CHECK( setEdit.removeHighlighterButton->isEnabled() );
+        CHECK_FALSE( setEdit.upHighlighterButton->isEnabled() );
+        CHECK( setEdit.downHighlighterButton->isEnabled() );
+        list->setCurrentRow( 2 );
+        CHECK( setEdit.upHighlighterButton->isEnabled() );
+        CHECK_FALSE( setEdit.downHighlighterButton->isEnabled() );
+
+        setEdit.reset();
+        for ( const auto* button : buttons ) {
+            CHECK_FALSE( button->isEnabled() );
+        }
+    }
+
+    WHEN( "the buttons are clicked" )
+    {
+        list->setCurrentRow( 0 );
+        setEdit.downHighlighterButton->click();
+        QTest::qWait( 20 );
+        CHECK( setEdit.highlighters().highlighters()[ 1 ].pattern() == "ERROR" );
+        setEdit.removeHighlighterButton->click();
+        QTest::qWait( 20 );
+        setEdit.addHighlighterButton->click();
+        QTest::qWait( 20 );
+
+        THEN( "they move, remove and add Highlighters" )
+        {
+            const auto highlighters = setEdit.highlighters().highlighters();
+            REQUIRE( highlighters.size() == 3 );
+            CHECK( highlighters[ 0 ].pattern() == "WARN" );
+            CHECK( highlighters[ 1 ].pattern() == "INFO" );
+            CHECK( highlighters[ 2 ].pattern() == "New Highlighter" );
         }
     }
 }

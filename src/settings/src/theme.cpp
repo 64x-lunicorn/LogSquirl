@@ -26,6 +26,7 @@
 #include <QApplication>
 #include <QDir>
 #include <QFile>
+#include <QFont>
 #include <QPointer>
 #include <QRegularExpression>
 #include <QStyle>
@@ -34,6 +35,7 @@
 #include <QTextStream>
 
 #include <algorithm>
+#include <optional>
 #include <vector>
 
 // The stylesheet template is compiled into this static library. Nothing else
@@ -300,10 +302,13 @@ Theme Theme::light()
         { IndicatorIndeterminate, "#CFE2FF" },
         { IndicatorDisabled, "#F1F3F5" },
         { IndicatorDisabledBorder, "#CED4DA" },
-        { StatusOk, "#2EA043" },
-        { StatusWarning, "#D29922" },
+        // The status colors are the backgrounds of badges with StatusText on
+        // them, 4.5:1 and more; StatusWarning is also the text of a warning
+        // on a Panel, 5.0:1 (#1006).
+        { StatusOk, "#1A7F37" },
+        { StatusWarning, "#8A5A00" },
         { StatusInactive, "#6E7681" },
-        { StatusInfo, "#388BFD" },
+        { StatusInfo, "#0969DA" },
         { StatusText, "#FFFFFF" },
         // Shortcuts in a selected row; SecondaryText is on Base.
         { HighlightedSecondaryText, "#FFFFFF" },
@@ -331,6 +336,30 @@ Theme Theme::light()
         { DefaultButtonBorder, "#0056B3" },
         { DefaultButtonHover, "#004494" },
         { DefaultButtonFocusBorder, "#212529" },
+        // A disabled button keeps an enabled one's frame: only its text dims.
+        { DisabledButtonBorder, "#CED4DA" },
+        // The Regex Lab's match colors (#1008): yellow, green, blue and pink
+        // pastels with black text, as the Lab has always marked matches.
+        { RegexMatch1, "#FFE150" },
+        { RegexMatch1Text, "#000000" },
+        { RegexMatch2, "#96E196" },
+        { RegexMatch2Text, "#000000" },
+        { RegexMatch3, "#96C8FF" },
+        { RegexMatch3Text, "#000000" },
+        { RegexMatch4, "#FFAFD2" },
+        { RegexMatch4Text, "#000000" },
+        // The series palette of charts (#1009): the order of the colors the
+        // chart has always given out, each dark enough for the white Base.
+        { Series1, "#D62728" },
+        { Series2, "#2E8B2E" },
+        { Series3, "#1F6FD1" },
+        { Series4, "#D35400" },
+        { Series5, "#8E44AD" },
+        { Series6, "#0086B3" },
+        { Series7, "#C2185B" },
+        { Series8, "#6B8E00" },
+        { Series9, "#A0522D" },
+        { Series10, "#00796B" },
     } );
 
     using enum StyleToken;
@@ -367,6 +396,9 @@ Theme Theme::light()
         // Panes, header cells and group boxes have no box: surface colors
         // separate them.
         { BoxBorderWidth, "0px" },
+        // The outer height of push, default and split buttons, line edits
+        // and combo boxes, so that a row of them lines up (#1002).
+        { ControlHeight, "26px" },
     } );
     return theme;
 }
@@ -445,11 +477,14 @@ Theme Theme::dark()
         { IndicatorIndeterminate, "#1E3A5F" },
         { IndicatorDisabled, "#252526" },
         { IndicatorDisabledBorder, "#505050" },
+        // Bright status colors, so that StatusWarning reads as the text of a
+        // warning on a Panel (5.4:1), with the background as the badge text
+        // on all of them, 4.9:1 and more (#1006).
         { StatusOk, "#2EA043" },
         { StatusWarning, "#D29922" },
-        { StatusInactive, "#6E7681" },
+        { StatusInactive, "#8B949E" },
         { StatusInfo, "#388BFD" },
-        { StatusText, "#FFFFFF" },
+        { StatusText, "#1E1E1E" },
         // White on Highlight stays below 4.5:1, so dark text.
         { HighlightedSecondaryText, "#1E1E1E" },
         { BadgeBackground, "#3A3A3E" },
@@ -476,6 +511,29 @@ Theme Theme::dark()
         { DefaultButtonBorder, "#2F6FDB" },
         { DefaultButtonHover, "#2A66C9" },
         { DefaultButtonFocusBorder, "#E0E0E0" },
+        { DisabledButtonBorder, "#505050" },
+        // The Regex Lab's match colors (#1008): dark yellow, green, blue and
+        // pink with light text of the same hue.
+        { RegexMatch1, "#5C4A00" },
+        { RegexMatch1Text, "#FFF1B3" },
+        { RegexMatch2, "#1E5631" },
+        { RegexMatch2Text, "#D4F5DC" },
+        { RegexMatch3, "#1D4A7A" },
+        { RegexMatch3Text, "#D6E9FF" },
+        { RegexMatch4, "#6E2449" },
+        { RegexMatch4Text, "#FFD9EA" },
+        // The series palette of charts (#1009): the order of Light's, each
+        // light enough for the dark Base.
+        { Series1, "#FF6B6B" },
+        { Series2, "#5FD35F" },
+        { Series3, "#6CA0FF" },
+        { Series4, "#FFA04D" },
+        { Series5, "#C792EA" },
+        { Series6, "#4DD8F0" },
+        { Series7, "#FF79C6" },
+        { Series8, "#C6E85A" },
+        { Series9, "#FFB3B3" },
+        { Series10, "#4DB6AC" },
     } );
 
     using enum StyleToken;
@@ -509,6 +567,7 @@ Theme Theme::dark()
         { ControlRadius, "4px" },
         { PopupRadius, "6px" },
         { BoxBorderWidth, "0px" },
+        { ControlHeight, "26px" },
     } );
     return theme;
 }
@@ -622,6 +681,30 @@ Theme Theme::highContrast()
         { DefaultButtonBorder, "#FFFFFF" },
         { DefaultButtonHover, "#1F1F1F" },
         { DefaultButtonFocusBorder, "#FFFF00" },
+        // Gray, and dashed (DisabledBorderStyle): a disabled button differs
+        // from an enabled one by more than its text.
+        { DisabledButtonBorder, "#808080" },
+        // The Regex Lab's match colors (#1008): full yellow, green, cyan and
+        // magenta with black text, far above 7:1.
+        { RegexMatch1, "#FFFF00" },
+        { RegexMatch1Text, "#000000" },
+        { RegexMatch2, "#00FF00" },
+        { RegexMatch2Text, "#000000" },
+        { RegexMatch3, "#00FFFF" },
+        { RegexMatch3Text, "#000000" },
+        { RegexMatch4, "#FF80FF" },
+        { RegexMatch4Text, "#000000" },
+        // The series palette of charts (#1009): saturated colors on black.
+        { Series1, "#FF5050" },
+        { Series2, "#00FF00" },
+        { Series3, "#66A3FF" },
+        { Series4, "#FFA500" },
+        { Series5, "#D98CFF" },
+        { Series6, "#00FFFF" },
+        { Series7, "#FF40FF" },
+        { Series8, "#D4FF00" },
+        { Series9, "#FFB6C1" },
+        { Series10, "#20E0C0" },
     } );
 
     using enum StyleToken;
@@ -659,6 +742,8 @@ Theme Theme::highContrast()
         { ControlRadius, "0px" },
         { PopupRadius, "0px" },
         { BoxBorderWidth, "2px" },
+        // Dark's: the thicker border is taken off the padding inside it.
+        { ControlHeight, "26px" },
     } );
     return theme;
 }
@@ -780,6 +865,29 @@ Theme Theme::smyck()
         // Darker rather than lighter on hover: light text stays above 4.5:1.
         { DefaultButtonHover, "#1A5E6B" },
         { DefaultButtonFocusBorder, "#F7F7F7" },
+        { DisabledButtonBorder, "#5D5D5D" },
+        // The Regex Lab's match colors (#1008): the SMYCK yellow, green, blue
+        // and magenta as text on dark tints of themselves.
+        { RegexMatch1, "#4A3F14" },
+        { RegexMatch1Text, "#E8D27A" },
+        { RegexMatch2, "#2E3D14" },
+        { RegexMatch2Text, "#B7D670" },
+        { RegexMatch3, "#1C3A47" },
+        { RegexMatch3Text, "#9FD0E3" },
+        { RegexMatch4, "#3F2A45" },
+        { RegexMatch4Text, "#DCC0E3" },
+        // The series palette of charts (#1009): Smyck's own muted hues, light
+        // enough for its dark Base.
+        { Series1, "#E09690" },
+        { Series2, "#8EB33B" },
+        { Series3, "#6FA8C9" },
+        { Series4, "#D0B03C" },
+        { Series5, "#C8A0D1" },
+        { Series6, "#9CD9F0" },
+        { Series7, "#FBB1F9" },
+        { Series8, "#CDEE69" },
+        { Series9, "#E8A87C" },
+        { Series10, "#77DFD8" },
     } );
 
     using enum StyleToken;
@@ -814,6 +922,7 @@ Theme Theme::smyck()
         { ControlRadius, "4px" },
         { PopupRadius, "6px" },
         { BoxBorderWidth, "0px" },
+        { ControlHeight, "26px" },
     } );
     return theme;
 }
@@ -911,17 +1020,15 @@ Theme Theme::smyckLight()
         { IndicatorIndeterminate, "#CFE5EA" },
         { IndicatorDisabled, "#EFEFEF" },
         { IndicatorDisabledBorder, "#C4C4C4" },
-        { StatusOk, "#8EB33B" },
-        { StatusWarning, "#D0B03C" },
-        // A gray dark enough for StatusText, and still a step below the
-        // borders around it.
-        { StatusInactive, "#989898" },
-        // The scheme's blue, not its cyan: StatusText reaches 4.8:1 on it,
-        // and only 4.0:1 on the cyan.
-        { StatusInfo, "#4E90A7" },
-        // The status colors are backgrounds here, and the scheme's background
-        // is the text color that reaches 4.5:1 on all of them.
-        { StatusText, "#1B1B1B" },
+        // The scheme's green, yellow and blue darkened, and its light black:
+        // StatusWarning is also the text of a warning on a Panel (4.9:1), so
+        // the badges are dark with the scheme's light white on them, 4.5:1
+        // and more (#1006).
+        { StatusOk, "#56721C" },
+        { StatusWarning, "#735F12" },
+        { StatusInactive, "#5D5D5D" },
+        { StatusInfo, "#2F6B80" },
+        { StatusText, "#F7F7F7" },
         { HighlightedSecondaryText, "#F7F7F7" },
         { BadgeBackground, "#D8D8D8" },
         { BadgeText, "#1B1B1B" },
@@ -950,6 +1057,29 @@ Theme Theme::smyckLight()
         // Darker on hover: light text stays above 4.5:1.
         { DefaultButtonHover, "#1A5E6B" },
         { DefaultButtonFocusBorder, "#1B1B1B" },
+        { DisabledButtonBorder, "#C4C4C4" },
+        // The Regex Lab's match colors (#1008): pale tints of the SMYCK
+        // yellow, green, blue and magenta with dark text of the same hue.
+        { RegexMatch1, "#F3E7B8" },
+        { RegexMatch1Text, "#4A3C00" },
+        { RegexMatch2, "#E2EDC8" },
+        { RegexMatch2Text, "#2F4010" },
+        { RegexMatch3, "#D3E9F2" },
+        { RegexMatch3Text, "#1B4252" },
+        { RegexMatch4, "#EEDFF2" },
+        { RegexMatch4Text, "#4A2B52" },
+        // The series palette of charts (#1009): Smyck's hues, dark enough for
+        // the white Base.
+        { Series1, "#B5473A" },
+        { Series2, "#5E7D1E" },
+        { Series3, "#3060A8" },
+        { Series4, "#9A6E12" },
+        { Series5, "#8A5A96" },
+        { Series6, "#1B7A8C" },
+        { Series7, "#A8459F" },
+        { Series8, "#66781A" },
+        { Series9, "#A65A50" },
+        { Series10, "#3A7A5A" },
     } );
 
     using enum StyleToken;
@@ -985,6 +1115,7 @@ Theme Theme::smyckLight()
         { ControlRadius, "4px" },
         { PopupRadius, "6px" },
         { BoxBorderWidth, "0px" },
+        { ControlHeight, "26px" },
     } );
     return theme;
 }
@@ -1127,6 +1258,28 @@ const std::array<QColor, AnsiBasicColorCount>& Theme::ansiColors() const
     return ansiColors_;
 }
 
+RegexMatchColors Theme::regexMatchColors( std::size_t subPattern ) const
+{
+    using enum ColorToken;
+    static constexpr std::array<std::pair<ColorToken, ColorToken>, RegexMatchColorCount> Tokens{ {
+        { RegexMatch1Text, RegexMatch1 },
+        { RegexMatch2Text, RegexMatch2 },
+        { RegexMatch3Text, RegexMatch3 },
+        { RegexMatch4Text, RegexMatch4 },
+    } };
+    const auto& [ text, background ] = Tokens[ subPattern % Tokens.size() ];
+    return { color( text ), color( background ) };
+}
+
+QColor Theme::seriesColor( std::size_t seriesBefore ) const
+{
+    using enum ColorToken;
+    static constexpr std::array<ColorToken, SeriesColorCount> Tokens{
+        Series1, Series2, Series3, Series4, Series5, Series6, Series7, Series8, Series9, Series10,
+    };
+    return color( Tokens[ seriesBefore % Tokens.size() ] );
+}
+
 bool Theme::sameColorLabelColor( const QColor& lhs, const QColor& rhs )
 {
     return lhs == rhs;
@@ -1209,6 +1362,13 @@ QString Theme::styleSheet() const
 
     const auto& text = styleSheetTemplate();
     const auto tokenValue = [ this ]( const QString& name ) -> std::optional<QString> {
+        if ( name == QLatin1String( "ControlContentHeight" ) ) {
+            return controlContentHeight( value( StyleToken::ControlHeight ),
+                                         value( StyleToken::BorderWidth ) );
+        }
+        if ( name == QLatin1String( "SecondaryFontSize" ) ) {
+            return secondaryFontSize( QApplication::font() );
+        }
         const auto& colorNames = colorTokenNames();
         if ( const auto it = std::find( colorNames.begin(), colorNames.end(), name );
              it != colorNames.end() ) {
@@ -1240,6 +1400,36 @@ QString Theme::styleSheet() const
     }
     result += QStringView( text ).mid( copiedUpTo );
     return result;
+}
+
+QString Theme::controlContentHeight( const QString& controlHeight, const QString& borderWidth )
+{
+    // A length in px, such as "26px"; nullopt for any other.
+    const auto pixels = []( const QString& length ) -> std::optional<int> {
+        if ( !length.endsWith( QStringLiteral( "px" ) ) ) {
+            return std::nullopt;
+        }
+        bool ok = false;
+        const auto value = length.chopped( 2 ).trimmed().toInt( &ok );
+        return ok && value >= 0 ? std::optional{ value } : std::nullopt;
+    };
+    constexpr int DefaultControlHeight = 26;
+    const auto height = pixels( controlHeight ).value_or( DefaultControlHeight );
+    const auto border = pixels( borderWidth ).value_or( 0 );
+    return QStringLiteral( "%1px" ).arg( std::max( 0, height - 2 * border ) );
+}
+
+QString Theme::secondaryFontSize( const QFont& applicationFont )
+{
+    // 11 of the 13 points of the macOS application font, the size secondary
+    // text had in pixels before it followed the font.
+    constexpr double Scale = 11.0 / 13.0;
+    if ( applicationFont.pointSizeF() > 0 ) {
+        const auto points = std::max( 1.0, applicationFont.pointSizeF() * Scale );
+        return QStringLiteral( "%1pt" ).arg( points, 0, 'f', 1 );
+    }
+    const auto pixels = std::max( 1, qRound( applicationFont.pixelSize() * Scale ) );
+    return QStringLiteral( "%1px" ).arg( pixels );
 }
 
 QString Theme::userThemesDirectory()

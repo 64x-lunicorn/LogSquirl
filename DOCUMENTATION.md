@@ -622,13 +622,21 @@ groups the same way, in one list on the left: your own under *My Filter
 Groups* (*My Highlighter Sets*, *My Naming Groups*), the team's under *Team
 Filter Groups* when the Team Folder is on, and those of enabled plugins under
 *Plugin Filter Groups*, read-only, with the plugin as their source; disabling
-the plugin removes them. Below the list, *New Filter Group* adds a group of your
+the plugin removes them. The bar below the list holds icon buttons, each naming
+its action when you point at it: *New Filter Group* (+) adds a group of your
 own; when the Team groups can be changed, the arrow beside it offers *New Team
 Filter Group*. *Delete*, *Move Up* and *Move Down* act on the selected group
-(*Delete* asks first for a Team group: it goes for the whole team), *Share
-with team* publishes a copy of a group of your own, *Copy to my groups* copies
-a Team or plugin group into your own, and *Export...* and *Import...* below
-exchange groups as files.
+(*Delete* asks first for a Team group: it goes for the whole team). *More*
+(...), at the right end of the bar, opens a menu: *Share with team* publishes a
+copy of a group of your own, *Copy to my groups* copies a Team or plugin group
+into your own, and *Export...* and *Import...* exchange groups as files. A
+right-click on a group offers all of these; off the groups, only *New* and
+*Import...*.
+
+The list of what the selected group holds, its filters (its highlighters, its
+Naming Rules), has the same bar below it: *Add Filter* (+), *Remove Filter*
+(-), *Move Filter Up* and *Move Filter Down* (*Add Highlighter*, *Remove
+Naming Rule* and so on), each named when you point at it.
 
 Groups are exchanged
 the same way as highlighter sets: *Export...* writes the selected group only, to a
@@ -638,7 +646,7 @@ same id or name exists (see [Using highlighters](#using-highlighters)). A group
 that carries the id of the Default group never replaces your Default group; it
 arrives as a group of its own.
 
-*Test...* next to the filter buttons opens the [Regex Lab](#regex-lab) with the
+*Test...* below the filters opens the [Regex Lab](#regex-lab) with the
 pattern of the selected filter, on the Log Lines of the tab in front (or on
 pasted text while no file is open). The Lab reads the pattern exactly as the search
 line of the tab in front reads it once the filter is used there: with the
@@ -699,8 +707,9 @@ sample*, not continuously, so a followed file does not move under you.
 While you type, the Lab shows after a short pause:
 
 - every line of the sample, the matching ones shaded and the matched text
-  marked; for a logical combination each sub-pattern's matches in a color of
-  their own. At most 100 matches of a line and 10000 in all are marked, and the
+  marked; for a logical combination each sub-pattern's matches in one of the
+  theme's four match colors, a fifth sub-pattern and beyond reusing them in
+  turn. At most 100 matches of a line and 10000 in all are marked, and the
   Lab says so when there are more;
 - for a logical combination, its sub-patterns, numbered in the order written
   and in their colors, and beside each line the numbers of those that match
@@ -813,7 +822,7 @@ dark text and 8 strong colors with white text; one click sets both the text
 and the background color.
 
 A highlighter set can be handed to someone else: select it in the
-`Highlighters` dialog and use *Export...*, which writes that one set to a file
+`Highlighters` dialog and use *Export...* in the *More* menu below the list, which writes that one set to a file
 and proposes a file name from the set's name (`<name>_highlighter.conf`). Keep
 the `.conf` extension so that *logsquirl* can import the file. *Import...* reads
 every set in the selected files. Each set is identified by a unique id. When a
@@ -998,7 +1007,7 @@ key first. *Paste* adds the rows copied from a spreadsheet, key then name, to
 the selected table.
 
 **Sharing Naming Groups.** Naming Groups are exchanged the same way as filter
-groups and highlighter sets. *Export...*, below the groups in the dialog,
+groups and highlighter sets. *Export...*, in the *More* menu below the groups,
 writes the selected group with its Name Tables, and without its checks, to a
 file named `<name>_valuenames.conf` by default; *Import...* reads the Naming
 Groups of the selected files, asking *Replace*, *Keep both* or *Skip* when a
@@ -1011,9 +1020,9 @@ Naming Group.
 
 With the Team Folder on, the team's Naming Groups are listed below your own in
 the dialog, under *Team Naming Groups*, and last in the *Value Names* submenu,
-marked *(Team)*; their checks are yours alone. *Share with team* publishes a
-copy of the selected group of your own, *New Team Naming Group* beside *New
-Naming Group* adds one, and changes to a Team group are published on *OK* or
+marked *(Team)*; their checks are yours alone. *Share with team*, in the
+*More* menu, publishes a copy of the selected group of your own, *New Team
+Naming Group*, behind the arrow beside *New Naming Group*, adds one, and changes to a Team group are published on *OK* or
 *Apply*; *Copy to my groups* copies a Team group into your own, and *Delete*
 deletes the selected Team group for everyone, after asking. When the Team Folder cannot
 publish, the Team groups are shown and previewed but not changed. When someone
@@ -1278,7 +1287,7 @@ regex capture groups.  Toggle it from the **View** menu or the toolbar.
 
 #### Format-aware templates
 
-When a log format is auto-detected the Chart Panel toolbar shows a
+When a log format is auto-detected the Chart Panel shows a
 **Templates** button.  Clicking it opens a menu with pre-configured series
 that can be added with a single click:
 
@@ -1294,7 +1303,7 @@ All templates automatically configure the X-axis with the format's
 timestamp regex and parse format, so you get a time-based chart without
 any manual configuration.
 
-The **"+ Add Series" dialog** also pre-fills the X-axis timestamp fields
+The **Add Series (+) dialog** also pre-fills the X-axis timestamp fields
 when a format is detected, making manual series creation easier.
 
 Templates work in both **text view and table view** — format detection
@@ -1303,15 +1312,19 @@ support all built-in and user-defined format definitions.
 
 #### Manual series
 
-You can still create custom series with the **+ Add Series** button, which
+You can still create custom series with the **Add Series** (+) button beside the series list, which
 opens the *Chart Series* dialog:
 
-- *Name*, shown in the series list of the toolbar and in the tooltip of a
+- *Name*, shown in the series list above the chart and in the tooltip of a
   point.
 - *Regex pattern (Y)* chooses the lines to plot, and *Capture group (Y)* the
   group whose number is the Y value. Capture group 0 counts: every matching
   line adds a point with Y = 1, as does a line whose group holds no number.
-- *Color* of the series.
+- *Color* of the series. A new series is proposed the next color of the
+  theme's series palette, ten colors picked to show on the chart in that
+  theme, the eleventh series starting again with the first. A series keeps
+  its color, the one proposed or the one you chose: switching the theme or
+  opening a saved chart under another theme does not change it.
 
 #### Charting a number of a line
 
@@ -1331,7 +1344,7 @@ else: whole or with a fraction, negative or not, not hexadecimal. It opens the
 - *Capture group (Y)* 1, the number;
 - the word before the number as the *Name*, `took`.
 
-The X axis is set up as for *+ Add Series*. Edit what you like, and *OK* adds
+The X axis is set up as for *Add Series*. Edit what you like, and *OK* adds
 the series to the chart like any other and opens the chart panel; *Cancel*
 leaves the chart panel as it was.
 
@@ -1363,8 +1376,8 @@ bucket, for example errors per minute:
 The mouse wheel zooms in and out around the pointer, dragging with the middle
 or the right mouse button moves the view, and *Fit* shows all points again.
 Hovering over a point shows its series, its line or time and its value;
-clicking a point goes to its line in the log. *Edit* and *Remove* act on the
-series chosen in the toolbar's list. `View->Show Filter Frequency` adds one
+clicking a point goes to its line in the log. *Edit Series* and *Remove Series*,
+the buttons beside the series list, act on the series chosen in it. `View->Show Filter Frequency` adds one
 counting series for every alternative of the current search.
 
 The series of a file, and whether the panel is shown, are kept in the session
@@ -1372,9 +1385,10 @@ with the file and restored with it.
 
 #### Presets
 
-*Save Preset* keeps the current series under a name, for every file; a preset
-of the same name is replaced. *Load Preset* replaces the series of the chart
-with those of a preset, and *Delete Preset* deletes one without asking.
+The presets, *Export...* and *Import...* are in the *More* menu (...) beside
+the series list. *Save Preset...* keeps the current series under a name, for every file; a preset
+of the same name is replaced. *Load Preset...* replaces the series of the chart
+with those of a preset, and *Delete Preset...* deletes one without asking.
 
 *Export...* writes the current series to a JSON file and *Import...* adds the
 series of such a file to the chart, so a set of series can be shared. The file
@@ -1553,6 +1567,16 @@ and the Scratchpad. It contains two tabs:
 *   **Scratchpad tab** -- the same Scratchpad tool described below, accessible
     from the sidebar for convenience.
 
+Docked, the sidebar has no title row: its tabs start at the top, and two
+buttons right of the tabs float it (*Float*) and close it (*Close*). When
+the tabs do not fit, the tab bar scrolls them with its arrows, which stay
+before the two buttons. Floating, the sidebar is a window with the title
+*Sidebar*: drag it by its title onto the left or the right of the main
+window to dock it there, or click the same button, now named *Dock*, or
+double-click its title to dock it where it was. Closing it unchecks
+*View > Sidebar* and the toolbar button, and it opens again at the width it
+had.
+
 The Naming Groups of Value Names are switched in the *Value Names* submenu of
 the context menu and the *Tools* menu (see [Value Names](#value-names)).
 
@@ -1562,16 +1586,35 @@ whose groups it all hides; it only changes what is listed, so the filters it
 hides keep their checks and come back checked when the search is cleared.
 While searching, every group listed is expanded; clearing the search brings
 back what was expanded before.
-*Select All* and *Deselect All* check or uncheck what is listed, and *Edit...*
-opens the *Predefined Filters* dialog.
+*Uncheck All*, below the list, unchecks every filter checked in the tab in
+front: those the search hides, those in collapsed groups, and those of
+plugin and Team groups that have not loaded yet. It runs one
+search of the tab in front, with no filters, and changes no other tab; it is
+disabled while nothing is checked, and on the Dashboard. To check every
+filter of a group, use the group's own check. *Edit...*, at the right, opens
+the *Predefined Filters* dialog.
 
 *Show only this*, in the context menu of a filter, checks only that one and unchecks every other, in every group, the ones the search
 hides included; on a Filter Group, it checks only that group's filters. A
 double-click on a filter or a group does the same, and their tool tips
 say so; on a heading, neither does anything. *Restore previous selection*, in
 the same context menu, brings back the checks as they were before the last
-*Show only this*, once; it is disabled when there is nothing to restore.
+*Show only this* or *Uncheck All*, once, and searches with them; it is
+disabled when there is nothing to restore.
 Bringing another tab to the front forgets what could be restored.
+
+*Hide from sidebar*, in the context menu of a Filter Group, moves the whole
+group to a heading *Hidden (n)* at the bottom of the Filters tab, collapsed;
+the heading is there only while a group is hidden. *Show in sidebar*, in the
+context menu of a hidden group, puts it back in its usual place. Your own,
+Team and plugin groups can all be hidden. Hiding is a setting of yours on
+this computer: it changes neither the group nor its Team Folder file nor the
+plugin, and nobody else of the Team sees it; a hidden group that is gone is
+forgotten. A hidden group keeps its checks in every tab and runs no search;
+when one of its filters is checked in the tab in front, the *Hidden*
+heading is expanded. *Uncheck All* and the search box take in the hidden
+groups too, which the search lists under *Hidden*. The *Predefined Filters*
+dialog lists every group, hidden or not.
 
 The Filters Panel can be toggled using the filter icon in the toolbar.
 

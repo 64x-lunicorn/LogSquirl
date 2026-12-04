@@ -36,7 +36,7 @@
 #include <QPushButton>
 #include <QScrollArea>
 #include <QShowEvent>
-#include <QToolButton>
+#include <QTabBar>
 #include <QVBoxLayout>
 
 #include <map>
@@ -200,8 +200,11 @@ private:
     /** Update the tab badge counts. */
     void updateTabBadges();
 
-    /** Return the style sheet for a status badge. */
-    static QString badgeStyleSheet( PluginState state );
+    /**
+     * The statusBadge property of a badge for state, by which the Theme's
+     * stylesheet colors it: ok, warning, inactive or info (#1006).
+     */
+    static QString badgeStyle( PluginState state );
 
     /** Return the display text for a status badge. */
     static QString badgeText( PluginState state );
@@ -217,9 +220,7 @@ private:
     std::shared_ptr<const LogFormatCatalog> logFormatCatalog_;
 
     QLineEdit* searchEdit_ = nullptr;
-    QToolButton* tabAll_ = nullptr;
-    QToolButton* tabInstalled_ = nullptr;
-    QToolButton* tabUpdates_ = nullptr;
+    QTabBar* tabs_ = nullptr; ///< All, Installed, Updates
     QWidget* cardContainer_ = nullptr;
     QVBoxLayout* cardLayout_ = nullptr;
     QScrollArea* scrollArea_ = nullptr;

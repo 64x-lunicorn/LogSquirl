@@ -34,6 +34,7 @@
 #include "groupedits.h"
 #include "highlightercoloring.h"
 #include "highlighterset.h"
+#include "spacing.h"
 
 namespace {
 
@@ -71,6 +72,7 @@ HighlightThisDialog::HighlightThisDialog( const QString& selectedText, const QSt
     setWindowTitle( tr( "Highlight This" ) );
 
     auto* form = new QFormLayout;
+    Spacing::applyForm( form );
 
     pattern_ = new QLineEdit( QRegularExpression::escape( selectedText ), this );
     pattern_->setObjectName( QStringLiteral( "highlighterPattern" ) );
@@ -101,6 +103,7 @@ HighlightThisDialog::HighlightThisDialog( const QString& selectedText, const QSt
     newSetName_ = new QLineEdit( freeSetName( tr( "Highlighter Set" ), sets_ ), this );
     newSetName_->setObjectName( QStringLiteral( "newSetName" ) );
     auto* setLine = new QHBoxLayout;
+    setLine->setSpacing( Spacing::ControlSpacing );
     setLine->addWidget( set_, 1 );
     setLine->addWidget( newSetName_, 1 );
     form->addRow( tr( "Highlighter Set:" ), setLine );
@@ -114,12 +117,14 @@ HighlightThisDialog::HighlightThisDialog( const QString& selectedText, const QSt
     warning_->setObjectName( QStringLiteral( "previewWarning" ) );
     warning_->setWordWrap( true );
     auto* previewColumn = new QVBoxLayout;
+    previewColumn->setSpacing( Spacing::ControlSpacing );
     previewColumn->addWidget( preview_ );
     previewColumn->addWidget( warning_ );
     form->addRow( tr( "Preview:" ), previewColumn );
 
     buttons_ = new QDialogButtonBox( QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this );
     auto* layout = new QVBoxLayout( this );
+    Spacing::applyDialog( layout );
     layout->addLayout( form );
     layout->addWidget( buttons_ );
 

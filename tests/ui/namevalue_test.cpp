@@ -44,6 +44,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 #include <QTimer>
+#include <QToolButton>
 #include <QUrl>
 
 #include <functional>
@@ -608,7 +609,7 @@ SCENARIO( "The Name this value dialog proposes everything from the Log Line, all
 
             AND_WHEN( "a row is added and filled in" )
             {
-                QTest::mouseClick( childOf<QPushButton>( dialog, QStringLiteral( "addRow" ) ),
+                QTest::mouseClick( childOf<QToolButton>( dialog, QStringLiteral( "addRow" ) ),
                                    Qt::LeftButton );
                 auto* rows = childOf<QTableWidget>( dialog, QStringLiteral( "nameRows" ) );
                 REQUIRE( rows->rowCount() == 2 );

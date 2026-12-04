@@ -17,6 +17,7 @@
 #include <QIcon>
 
 class QAbstractButton;
+class QAction;
 
 // Loads an icon from the resources in the variant the active Theme asks for:
 // the inverse variant when Theme::usesInverseIcons().
@@ -45,5 +46,9 @@ private:
 // remove, move up and move down buttons, in the active Theme's variant.
 void loadListEditIcons( QAbstractButton* add, QAbstractButton* remove, QAbstractButton* up,
                         QAbstractButton* down );
+
+// The same icons for the actions behind the bar buttons of a list's Button Bar
+// (#1004).
+void loadListEditIcons( QAction* add, QAction* remove, QAction* up, QAction* down );
 
 #endif // LOGSQUIRL_ICONLOADER_H

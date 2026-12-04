@@ -43,6 +43,9 @@ add_library(
   ${CMAKE_CURRENT_SOURCE_DIR}/include/namevaluedialog.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/teamgroupedits.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/grouplist.h
+  ${CMAKE_CURRENT_SOURCE_DIR}/include/buttonbar.h
+  ${CMAKE_CURRENT_SOURCE_DIR}/include/sidebardock.h
+  ${CMAKE_CURRENT_SOURCE_DIR}/include/spacing.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/groupchooser.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/choosergroups.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/savelinesdialog.h
@@ -91,6 +94,7 @@ add_library(
   ${CMAKE_CURRENT_SOURCE_DIR}/include/chipmunkimporter.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/commandpalette.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/filterspanel.h
+  ${CMAKE_CURRENT_SOURCE_DIR}/include/hiddenfiltergroups.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/sidebartab.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/soloselection.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/encodings.h
@@ -173,6 +177,8 @@ add_library(
   ${CMAKE_CURRENT_SOURCE_DIR}/src/valuenamesdialog.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/namevaluedialog.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/grouplist.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/buttonbar.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/sidebardock.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/groupchooser.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/savelinesdialog.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/viewset.cpp
@@ -217,6 +223,7 @@ add_library(
   ${CMAKE_CURRENT_SOURCE_DIR}/src/scratchpad.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/tabbedscratchpad.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/filterspanel.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/hiddenfiltergroups.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/sidebartab.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/soloselection.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/favoritefiles.cpp

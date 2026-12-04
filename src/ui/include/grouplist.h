@@ -28,9 +28,12 @@
 #include "groupexchange.h"
 #include "plugingroup.h"
 
+#include <memory>
+
+#include <QMenu>
+
 class QAction;
-class QMenu;
-class QPushButton;
+class QPoint;
 class QToolButton;
 class QTreeWidget;
 class QTreeWidgetItem;
@@ -39,7 +42,10 @@ class QTreeWidgetItem;
 // Highlighters Dialog and the Value Names Dialog edit (#893): Filter Groups,
 // Highlighter Sets or Naming Groups. The user's own groups, the Team groups and
 // the Plugin groups are sections of one list, each under a title naming the
-// kind; below it one row of buttons and Export... and Import....
+// kind; below it a Button Bar (#1003): New, with an arrow for New Team ... when
+// the Team groups can be changed, Delete, Move Up, Move Down and More, whose
+// menu holds Share with team, Copy to my groups, Export... and Import.... The
+// list's context menu offers the same.
 //
 // The dialog holds the groups. It hands the list their names, section by
 // section, and does what the list says the user asked for: the list changes
@@ -124,22 +130,32 @@ public:
     {
         return downButton_;
     }
-    QPushButton* shareButton() const
+    QToolButton* moreButton() const
     {
-        return shareButton_;
+        return moreButton_;
     }
-    QPushButton* copyButton() const
+    // The items of the More menu.
+    QAction* shareAction() const
     {
-        return copyButton_;
+        return shareAction_;
     }
-    QPushButton* exportButton() const
+    QAction* copyAction() const
     {
-        return exportButton_;
+        return copyAction_;
     }
-    QPushButton* importButton() const
+    QAction* exportAction() const
     {
-        return importButton_;
+        return exportAction_;
     }
+    QAction* importAction() const
+    {
+        return importAction_;
+    }
+
+    // The context menu for a right-click at position in the list's viewport.
+    // On a group it selects the group and offers what the bar and More offer;
+    // off the groups, on a section's title too, only New and Import....
+    std::unique_ptr<QMenu> contextMenuAt( const QPoint& position );
 
 Q_SIGNALS:
     // Another group is selected, or none is (row -1): the dialog shows it.
@@ -170,21 +186,28 @@ private:
     void selectionChanged();
     void updateButtons();
     void deleteSelected();
+    void showContextMenu( const QPoint& position );
     void loadIcons();
 
     logsquirl::groupexchange::GroupKind kind_;
     QTreeWidget* tree_ = nullptr;
-    QToolButton* newButton_ = nullptr;
-    QMenu* newMenu_ = nullptr;
+    // The bar buttons trigger these actions, which the context menu offers
+    // too.
     QAction* newOwnAction_ = nullptr;
     QAction* newTeamAction_ = nullptr;
+    QAction* deleteAction_ = nullptr;
+    QAction* upAction_ = nullptr;
+    QAction* downAction_ = nullptr;
+    QAction* shareAction_ = nullptr;
+    QAction* copyAction_ = nullptr;
+    QAction* exportAction_ = nullptr;
+    QAction* importAction_ = nullptr;
+    QToolButton* newButton_ = nullptr;
+    QMenu* newMenu_ = nullptr;
     QToolButton* deleteButton_ = nullptr;
     QToolButton* upButton_ = nullptr;
     QToolButton* downButton_ = nullptr;
-    QPushButton* shareButton_ = nullptr;
-    QPushButton* copyButton_ = nullptr;
-    QPushButton* exportButton_ = nullptr;
-    QPushButton* importButton_ = nullptr;
+    QToolButton* moreButton_ = nullptr;
 
     QSet<int> undeletable_;
     bool teamEditable_ = false;

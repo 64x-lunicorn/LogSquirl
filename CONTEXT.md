@@ -264,9 +264,11 @@ _Avoid_: shipped filter, bundled set
 **Group List**:
 The one list the Predefined Filters, Highlighters and Value Names dialogs show their groups
 in: the user's own, the Team groups and, for Filter Groups and Highlighter Sets, the Plugin
-groups as sections, short rows of buttons below it
-whose labels name the kind, Export... and Import... last; it needs no more width than its widest
-group name or row. The dialog holds the groups and
+groups as sections, a Button Bar below it: New, with an arrow for New Team ... while the Team
+groups can be changed, Delete, Move Up, Move Down and, at the right end, More, whose menu holds
+Share with team, Copy to my groups, Export... and Import.... The bar buttons' tooltips name the
+kind ("New Filter Group"). A right-click on a group offers the same, off the groups only New and
+Import.... It needs no more width than its widest group name or the bar. The dialog holds the groups and
 hands the list their names; the list says what the user asked for and changes no group itself.
 _Avoid_: set list, group panel
 
@@ -419,6 +421,8 @@ window. A Theme is exactly one set of Tokens, and it carries the colors of the C
 the application's palette and stylesheet are both derived from it. Beyond the Color Labels and
 the Row colors of a Match, a Mark and a Mark that is a Match in the Table View (ADR-0013) and
 the 16 basic ANSI colors, a Theme does not color Log Lines — Highlighters and Highlighter Sets are the user's alone.
+It also carries the four match colors the Regex Lab marks the sub-patterns of a logical combination in,
+and the series palette of charts: the ten colors a new chart series gets in turn (a series keeps its color).
 _Avoid_: style, skin, palette (a palette is derived from a Theme)
 
 **Token**:
@@ -429,6 +433,19 @@ color them. The Table View's Row colors are Tokens (`MatchRow`, `MarkRow`, `Mark
 no user colors them, and the Row's text reaches 4.5:1 on each. A user can override Dark Tokens by
 name in the settings, and add a stylesheet of their own on top.
 _Avoid_: variable, constant, design value
+
+**Button Bar**:
+The bar attached to the bottom of a list that holds the list's icon actions (new, delete, up,
+down, more) as bar buttons: icon only, no frame, the action as tooltip and accessible name, in
+groups parted by thin separators. The list's border continues around it, it is filled with the
+Panel color and rounded only at the bottom, so list and bar read as one box. A bar button is one
+of the four kinds of button, beside the push button, the default button and the split button;
+every button is one of them (ADR 0030). `ButtonBar` builds every one alike. The Group List has
+one (New, Delete, Move Up, Move Down, More), and so has the list of the selected group's entries
+beside it (its filters, Highlighters or Naming Rules): Add, Remove, Move Up, Move Down, each named
+for the entry ("Add Filter", "Remove Highlighter"). A bar button outside a Button Bar, such as Float
+and Close beside the sidebar's tabs, carries the `barButton` property and looks the same.
+_Avoid_: toolbar, button row, action strip
 
 ### Structure
 

@@ -187,7 +187,9 @@ SCENARIO( "ChartSeriesDefinition JSON serialization", "[chartseries]" )
                 REQUIRE( def.name == "Minimal" );
                 REQUIRE( def.captureGroup == 1 );
                 REQUIRE( def.visible );
-                REQUIRE( def.color == QColor( "#2196F3" ) );
+                // No color is fixed in code: the Chart Panel gives a series
+                // without one a color of the Theme's series palette (#1009).
+                REQUIRE_FALSE( def.color.isValid() );
                 REQUIRE_FALSE( def.hasCustomXAxis() );
                 REQUIRE_FALSE( def.isTimestampXAxis() );
             }

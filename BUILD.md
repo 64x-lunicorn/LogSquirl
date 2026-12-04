@@ -886,18 +886,21 @@ running it on master without that publishes any hash tag still missing.
 > base unless you intend to drop support for older distros. (The `.deb` is still
 > produced on Ubuntu 24.04 and targets that release and newer.)
 
-> **deb and rpm packages need the distribution's Qt:** unlike the AppImage, the
-> `.deb` and `.rpm` packages do not bundle Qt. They are linked against the Qt of
-> the build image (aqtinstall, `QT_VERSION` in `docker/*/Dockerfile`) and declare
-> the distribution's Qt packages with that version as the minimum
-> (`CPACK_DEBIAN_PACKAGE_DEPENDS` / `CPACK_RPM_PACKAGE_REQUIRES` in
-> `CMakeLists.txt`, taken from the Qt CMake found). On a distribution whose Qt is
-> older, the package manager refuses to install the package; use the AppImage
-> there. CI Build's package check (`packaging/linux/check-package.sh`) verifies in
-> a plain container of each target distribution that the package ships no static
-> libraries, headers (except the Plugin SDK header) or CMake files of its
-> dependencies, that it declares the Qt dependency, and that it installs exactly
-> when the distribution's Qt is new enough; otherwise the job logs a warning.
+> **deb and rpm packages bring their own Qt (#1034):** like the AppImage, the
+> `.deb` and `.rpm` packages bundle the Qt of the build image (aqtinstall,
+> `QT_VERSION` in `docker/*/Dockerfile`), so they install whatever Qt the
+> distribution has. CI Build configures them with `-DLOGSQUIRL_BUNDLE_QT=ON`
+> (`cmake/BundleQt.cmake`): the executables go to `/usr/lib/logsquirl` with the
+> Qt libraries in `lib/`, Qt's plugins in `qtplugins/` (only the xcb platform
+> plugin, #514) and a `qt.conf`, and `/usr/bin` gets symlinks to them. The
+> packages declare the system libraries the ELF files link (dpkg-shlibdeps, rpm's
+> dependency generator), never a Qt package. CI Build's package check
+> (`packaging/linux/check-package.sh`) verifies in a plain container of each
+> target distribution that the package ships no static libraries, headers
+> (except the Plugin SDK header) or CMake files of its dependencies, that it
+> brings the build's Qt and requires none of the distribution's, and that it
+> installs, its command line tool runs and the application loads the bundled
+> xcb platform plugin.
 
 ### Release Process
 
@@ -1047,7 +1050,8 @@ new release. That makes a stale cask a stale install, so CI Release's `update-ho
 1. It takes the hash from the `logsquirl-mac-arm64.dmg` line of the release's checksum file, which lists the signed
    DMG as published (`.github/scripts/release-cask.py`). A cask that already has the release and hash, or a newer
    release, stays as it is: a re-run pushes nothing and an older release never downgrades the cask.
-2. It commits the change in its clone of the tap, taps that clone, runs `brew audit --cask --strict --online`,
+2. It commits the change in its clone of the tap, taps that clone, trusts the cask (`brew trust --cask`, which
+   Homebrew 7 requires before `brew audit` loads it), runs `brew audit --cask --strict --online`,
    installs the cask, checks that the installed app's `CFBundleVersion` is the release's version and uninstalls it
    again, on a macOS runner and without launching the app. The audit checks URL and hash, not that the DMG holds
    the app the cask names; the install does.
@@ -1110,7 +1114,8 @@ release's checksum file. The Fedora RPM is built against Fedora 44; when a newer
 working there until the build matrix follows, which is why the install instructions name the supported releases.
 The workflow's last check runs dnf itself in clean `fedora:44` and `oraclelinux:10` containers
 (`.github/scripts/check-dnf-repo.sh`): no warning from the signed metadata, every release offered, the downloaded RPM
-is the release asset, and an older release upgrades to the newest with `dnf upgrade`. `createrepo_c` is given the
+is the release asset, and the oldest older release that installs there upgrades to the newest with `dnf upgrade`
+(releases up to 26.12.0 required the distribution's Qt and may not install at all; then the newest is installed). `createrepo_c` is given the
 newest release's publication as revision, so a re-run is meant to give the same metadata.
 
 #### Secrets and environments

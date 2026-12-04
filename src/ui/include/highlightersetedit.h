@@ -47,6 +47,9 @@
 #include "highlighterset.h"
 #include "ui_highlightersetedit.h"
 
+class QAction;
+class QToolButton;
+
 class HighlighterSetEdit : public QWidget, public Ui::HighlighterSetEdit {
     Q_OBJECT
 
@@ -60,6 +63,13 @@ public:
 
     // What the Highlighter editor's Test... opens the Regex Lab with (#660).
     void setRegexLabAccess( RegexLabAccess access );
+
+    // The bar buttons under the Highlighters (#1004): Add, Remove, Move Up
+    // and Move Down, each following its action.
+    QToolButton* addHighlighterButton = nullptr;
+    QToolButton* removeHighlighterButton = nullptr;
+    QToolButton* upHighlighterButton = nullptr;
+    QToolButton* downHighlighterButton = nullptr;
 
 Q_SIGNALS:
     void changed();
@@ -87,6 +97,12 @@ private:
 
 private:
     HighlighterEdit* highlighterEdit_;
+
+    // What the bar buttons trigger.
+    QAction* addHighlighterAction_ = nullptr;
+    QAction* removeHighlighterAction_ = nullptr;
+    QAction* upHighlighterAction_ = nullptr;
+    QAction* downHighlighterAction_ = nullptr;
 
     // Temporary HighlighterSet modified by the dialog
     // it is copied from the one in Config()

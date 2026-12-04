@@ -26,12 +26,12 @@
 #include <QFormLayout>
 #include <QHBoxLayout>
 #include <QPalette>
-#include <QStyle>
 #include <QVBoxLayout>
 
 #include <algorithm>
 #include <vector>
 
+#include "spacing.h"
 #include "theme.h"
 
 namespace {
@@ -275,6 +275,7 @@ AddToGroupLayout::AddToGroupLayout( QDialog* dialog )
 {
     form_ = new QFormLayout;
     form_->setFieldGrowthPolicy( QFormLayout::AllNonFixedFieldsGrow );
+    Spacing::applyForm( form_ );
 
     preview_ = new LinePreview( dialog );
     preview_->setObjectName( QStringLiteral( "preview" ) );
@@ -282,6 +283,7 @@ AddToGroupLayout::AddToGroupLayout( QDialog* dialog )
     previewNote_->setObjectName( QStringLiteral( "previewNote" ) );
     previewNote_->hide();
     auto* previewRow = new QHBoxLayout;
+    previewRow->setSpacing( Spacing::ControlSpacing );
     previewRow->addWidget( preview_, 1 );
     previewRow->addWidget( previewNote_ );
     form_->addRow( tr( "Preview:" ), previewRow );
@@ -297,11 +299,12 @@ AddToGroupLayout::AddToGroupLayout( QDialog* dialog )
     QObject::connect( buttons_, &QDialogButtonBox::rejected, dialog, &QDialog::reject );
 
     auto* layout = new QVBoxLayout( dialog );
+    Spacing::applyDialog( layout );
     layout->addLayout( form_ );
     layout->addWidget( warning_ );
     layout->addStretch( 1 );
     // The buttons apart from the preview, the warning line hidden.
-    layout->addSpacing( dialog->style()->pixelMetric( QStyle::PM_LayoutVerticalSpacing ) );
+    layout->addSpacing( Spacing::GroupSpacing );
     layout->addWidget( buttons_ );
 }
 

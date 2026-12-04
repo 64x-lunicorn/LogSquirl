@@ -20,17 +20,23 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "applicationplugins.h"
+#include "configuration.h"
 #include "logformatcatalog.h"
 #include "modal_answers.h"
 #include "plugincatalog.h"
 #include "plugindialog.h"
 #include "shown_widget.h"
+#include "theme.h"
 
+#include <QApplication>
 #include <QCheckBox>
 #include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QDir>
 #include <QFile>
+#include <QFont>
+#include <QFrame>
+#include <QImage>
 #include <QLabel>
 #include <QLibrary>
 #include <QMessageBox>
@@ -155,6 +161,125 @@ QByteArray remoteCatalog( const QString& sha256 )
         .arg( sha256 )
         .toUtf8();
 }
+
+/// The enabled plugins stand in the configuration, where the dialog reads
+/// them; put back afterwards.
+struct EnabledPluginsInConfiguration {
+    explicit EnabledPluginsInConfiguration( const QStringList& enabled )
+        : before( Configuration::get().enabledPlugins() )
+    {
+        Configuration::get().setEnabledPlugins( enabled );
+    }
+    ~EnabledPluginsInConfiguration()
+    {
+        Configuration::get().setEnabledPlugins( before );
+    }
+    EnabledPluginsInConfiguration( const EnabledPluginsInConfiguration& ) = delete;
+    EnabledPluginsInConfiguration& operator=( const EnabledPluginsInConfiguration& ) = delete;
+
+    QStringList before;
+};
+
+const auto EnabledId = QStringLiteral( "io.test.enabled" );
+const auto DisabledId = QStringLiteral( "io.test.disabled" );
+const auto UpdatedId = QStringLiteral( "io.test.updated" );
+
+/// A plugin of each state on a card of its own, and a warning: installed
+/// and enabled, installed and disabled, installed with a newer release in
+/// the catalog, and only in the catalog, without a checksum, so its card
+/// says why it cannot be installed.
+struct PluginsOfEveryState {
+    PluginsOfEveryState()
+        : enabled( { EnabledId, UpdatedId } )
+    {
+        REQUIRE( root.isValid() );
+        for ( const auto& id : { EnabledId, DisabledId, UpdatedId } ) {
+            installPlugin( root.path(), id, QStringLiteral( LOGSQUIRL_SDK_EXAMPLE_PATH ) );
+        }
+        plugins.catalog().discoverPluginsIn( root.path() );
+    }
+
+    static QByteArray catalog()
+    {
+        return QStringLiteral( R"({
+            "schema_version": 1,
+            "plugins": [
+                { "id": "%1", "name": "Plugin %1", "version": "2.0.0",
+                  "download_url": "https://files.test/updated.zip", "sha256": "%2",
+                  "platforms": ["all"] },
+                { "id": "io.test.remote", "name": "Remote", "version": "1.0.0",
+                  "author": "The Remote Authors", "license": "MIT",
+                  "description": "Reads the logs of a remote service, with a description long enough to wrap onto a second line of its card.",
+                  "download_url": "https://files.test/remote.zip", "sha256": "",
+                  "platforms": ["all"] }
+            ]
+        })" )
+            .arg( UpdatedId, QString( 64, 'a' ) )
+            .toUtf8();
+    }
+
+    QTemporaryDir root;
+    ApplicationPlugins plugins;
+    EnabledPluginsInConfiguration enabled;
+};
+
+/// The dialog's cards, once those a rebuild replaced are gone.
+QList<QFrame*> pluginCards( const PluginDialog& dialog )
+{
+    QCoreApplication::sendPostedEvents( nullptr, QEvent::DeferredDelete );
+    return dialog.findChildren<QFrame*>( QStringLiteral( "PluginCard" ) );
+}
+
+/// The color the widget is drawn in at a point.
+QColor drawnColor( QWidget* widget, QPoint at )
+{
+    const auto image = widget->grab().toImage();
+    return image.pixelColor( at * image.devicePixelRatio() );
+}
+
+/// The color a badge state is drawn on.
+ColorToken badgeToken( const QString& state )
+{
+    if ( state == "ok" ) {
+        return ColorToken::StatusOk;
+    }
+    if ( state == "warning" ) {
+        return ColorToken::StatusWarning;
+    }
+    if ( state == "inactive" ) {
+        return ColorToken::StatusInactive;
+    }
+    REQUIRE( state == "info" );
+    return ColorToken::StatusInfo;
+}
+
+/// font, larger by factor, in points or in pixels as it is sized.
+QFont scaledFont( QFont font, double factor )
+{
+    if ( font.pointSizeF() > 0 ) {
+        font.setPointSizeF( font.pointSizeF() * factor );
+    }
+    else {
+        font.setPixelSize( qRound( font.pixelSize() * factor ) );
+    }
+    return font;
+}
+
+/// The size of font, in points or in pixels as it is sized.
+double fontSize( const QFont& font )
+{
+    return font.pointSizeF() > 0 ? font.pointSizeF() : font.pixelSize();
+}
+
+/// Puts the application font back when it goes, and the Theme with it.
+struct ApplicationFontRestorer {
+    ~ApplicationFontRestorer()
+    {
+        QApplication::setFont( font );
+        Theme::apply( Theme::defaultTheme() );
+    }
+    QFont font = QApplication::font();
+};
 
 } // namespace
 
@@ -534,4 +659,249 @@ SCENARIO( "Plugin Management gives a card its button back after a failed install
             }
         }
     }
+}
+
+// The cards, badges and texts of the dialog take their look from the Theme's
+// stylesheet, and a Theme switch recolors them in the open dialog (#1006).
+SCENARIO( "Plugin Management takes the look of its cards and texts from the Theme",
+          "[plugindialog][plugins][theme]" )
+{
+    GIVEN( "the dialog open with a plugin of every state and a warning" )
+    {
+        PluginsOfEveryState state;
+        Theme::apply( Theme::LightKey );
+        PluginDialog dialog( state.plugins );
+        dialog.showCatalog( PluginsOfEveryState::catalog() );
+        showUntilExposed( dialog );
+        QCoreApplication::processEvents();
+
+        const auto cards = pluginCards( dialog );
+        REQUIRE( cards.size() == 4 );
+        const auto badges = dialog.findChildren<QLabel*>( QStringLiteral( "statusBadge" ) );
+        REQUIRE( badges.size() == 4 );
+
+        THEN( "the dialog and its widgets set no stylesheet of their own" )
+        {
+            CHECK( dialog.styleSheet().isEmpty() );
+            for ( const auto* widget : dialog.findChildren<QWidget*>() ) {
+                INFO( widget->metaObject()->className()
+                      << " " << widget->objectName().toStdString() );
+                CHECK( widget->styleSheet().isEmpty() );
+            }
+        }
+
+        THEN( "there is a badge of every state" )
+        {
+            QStringList states;
+            for ( const auto* badge : badges ) {
+                states.append( badge->property( "statusBadge" ).toString() );
+            }
+            states.sort();
+            CHECK( states == QStringList{ "inactive", "info", "ok", "warning" } );
+        }
+
+        THEN( "the name is the dialog font in bold and the description the dialog font" )
+        {
+            for ( auto* card : cards ) {
+                const auto* name = card->findChild<QLabel*>( QStringLiteral( "pluginName" ) );
+                REQUIRE( name != nullptr );
+                CHECK( name->font().bold() );
+                CHECK( fontSize( name->font() ) == fontSize( dialog.font() ) );
+                const auto* description
+                    = card->findChild<QLabel*>( QStringLiteral( "descriptionLabel" ) );
+                REQUIRE( description != nullptr );
+                CHECK_FALSE( description->font().bold() );
+                CHECK( fontSize( description->font() ) == fontSize( dialog.font() ) );
+            }
+        }
+
+        for ( const auto& name : Theme::builtInThemes() ) {
+            WHEN( "the Theme is switched to " + name.toStdString() + " with the dialog open" )
+            {
+                Theme::apply( name );
+                QCoreApplication::processEvents();
+                const auto& theme = Theme::active();
+
+                THEN( "the open dialog shows the Theme's colors" )
+                {
+                    REQUIRE( pluginCards( dialog ) == cards );
+                    for ( auto* card : cards ) {
+                        CHECK( drawnColor( card, QPoint( card->width() / 2, 4 ) )
+                               == theme.color( ColorToken::Panel ) );
+                    }
+                    for ( auto* badge : badges ) {
+                        const auto badgeState = badge->property( "statusBadge" ).toString();
+                        INFO( badgeState.toStdString() );
+                        CHECK( drawnColor( badge, QPoint( 3, badge->height() / 2 ) )
+                               == theme.color( badgeToken( badgeState ) ) );
+                        CHECK( badge->palette().color( QPalette::WindowText )
+                               == theme.color( ColorToken::StatusText ) );
+                    }
+
+                    auto secondary = 0;
+                    for ( const auto* label : dialog.findChildren<QLabel*>() ) {
+                        if ( label->property( "secondary" ).toString() == "text" ) {
+                            ++secondary;
+                            INFO( label->text().toStdString() );
+                            CHECK( label->palette().color( QPalette::WindowText )
+                                   == theme.color( ColorToken::SecondaryText ) );
+                            CHECK( fontSize( label->font() ) < fontSize( dialog.font() ) );
+                        }
+                    }
+                    // Version and author of every card, the license of the
+                    // remote one and the status line.
+                    CHECK( secondary >= 2 * 4 + 1 + 1 );
+
+                    const auto refusals
+                        = dialog.findChildren<QLabel*>( QStringLiteral( "installRefusalLabel" ) );
+                    auto shownWarnings = 0;
+                    for ( const auto* label : refusals ) {
+                        if ( label->isVisibleTo( &dialog ) ) {
+                            ++shownWarnings;
+                            CHECK( label->palette().color( QPalette::WindowText )
+                                   == theme.color( ColorToken::StatusWarning ) );
+                            CHECK( fontSize( label->font() ) < fontSize( dialog.font() ) );
+                        }
+                    }
+                    CHECK( shownWarnings == 1 );
+                }
+            }
+        }
+
+        Theme::apply( Theme::defaultTheme() );
+    }
+}
+
+// The secondary text of a card is sized from the application font, and a
+// card is as tall as its content, so a larger font cuts nothing off (#1006).
+SCENARIO( "A Plugin Management card grows with a larger application font",
+          "[plugindialog][plugins][theme]" )
+{
+    ApplicationFontRestorer restorer;
+    PluginsOfEveryState state;
+
+    // The size of the secondary text of the dialog's cards.
+    const auto secondarySize = []( const PluginDialog& dialog ) {
+        for ( const auto* label : dialog.findChildren<QLabel*>() ) {
+            if ( label->property( "secondary" ).toString() == "text" ) {
+                return fontSize( label->font() );
+            }
+        }
+        FAIL( "no secondary text" );
+        return 0.0;
+    };
+
+    GIVEN( "the size of secondary text under the application font" )
+    {
+        Theme::apply( Theme::LightKey );
+        double normalSize = 0;
+        {
+            PluginDialog dialog( state.plugins );
+            dialog.showCatalog( PluginsOfEveryState::catalog() );
+            showUntilExposed( dialog );
+            normalSize = secondarySize( dialog );
+        }
+
+        WHEN( "the dialog opens under an application font half as large again" )
+        {
+            QApplication::setFont( scaledFont( restorer.font, 1.5 ) );
+            Theme::apply( Theme::LightKey );
+            PluginDialog dialog( state.plugins );
+            dialog.showCatalog( PluginsOfEveryState::catalog() );
+            dialog.resize( 750, 550 );
+            showUntilExposed( dialog );
+            QCoreApplication::processEvents();
+
+            THEN( "the secondary text is larger, and still smaller than the dialog font" )
+            {
+                CHECK( secondarySize( dialog ) > normalSize );
+                CHECK( secondarySize( dialog ) < fontSize( dialog.font() ) );
+            }
+
+            THEN( "every card is tall enough for all of its text" )
+            {
+                const auto cards = pluginCards( dialog );
+                REQUIRE( cards.size() == 4 );
+                for ( auto* card : cards ) {
+                    for ( auto* label : card->findChildren<QLabel*>() ) {
+                        if ( !label->isVisibleTo( card ) || label->text().isEmpty() ) {
+                            continue;
+                        }
+                        INFO( label->text().toStdString() );
+                        const auto needed = label->wordWrap()
+                                                ? label->heightForWidth( label->width() )
+                                                : label->sizeHint().height();
+                        CHECK( label->height() >= needed );
+                        CHECK( card->rect().contains( label->geometry() ) );
+                    }
+                }
+            }
+        }
+    }
+}
+
+// A lone card does not stretch into the room the list has left: it is as
+// tall as its content, with no empty lower half (#1006).
+SCENARIO( "A lone Plugin Management card is as tall as its content",
+          "[plugindialog][plugins][theme]" )
+{
+    ApplicationPlugins plugins;
+    Theme::apply( Theme::LightKey );
+
+    GIVEN( "a catalog of one plugin" )
+    {
+        PluginDialog dialog( plugins );
+        dialog.showCatalog( QByteArrayLiteral( R"({
+            "schema_version": 1,
+            "plugins": [
+                { "id": "io.test.remote", "name": "Remote", "version": "1.0.0",
+                  "download_url": "https://files.test/remote.zip", "sha256": "",
+                  "platforms": ["all"] }
+            ]
+        })" ) );
+        dialog.resize( 750, 550 );
+        showUntilExposed( dialog );
+        QCoreApplication::processEvents();
+
+        THEN( "its one card is as tall as its content needs at its width" )
+        {
+            const auto cards = pluginCards( dialog );
+            REQUIRE( cards.size() == 1 );
+            const auto* card = cards.front();
+            // The card's wrapped labels make its height depend on its width.
+            const auto needed = card->hasHeightForWidth() ? card->heightForWidth( card->width() )
+                                                          : card->sizeHint().height();
+            INFO( "height " << card->height() << ", needed " << needed );
+            CHECK( std::abs( card->height() - needed ) <= 2 );
+        }
+    }
+
+    Theme::apply( Theme::defaultTheme() );
+}
+
+// Light and Dark images of the dialog with a plugin of every state, for the
+// pull request (#1006). Hidden; run it by its tag [plugin-dialog-screenshots]
+// with LOGSQUIRL_SCREENSHOT_DIR set.
+SCENARIO( "Plugin Management is rendered to screenshots",
+          "[.screenshots][plugin-dialog-screenshots]" )
+{
+    const auto directory = qEnvironmentVariable( "LOGSQUIRL_SCREENSHOT_DIR" );
+    if ( directory.isEmpty() ) {
+        FAIL( "Set LOGSQUIRL_SCREENSHOT_DIR to the directory the images are written to" );
+    }
+    REQUIRE( QDir().mkpath( directory ) );
+
+    PluginsOfEveryState state;
+    for ( const auto& name : Theme::builtInThemes() ) {
+        Theme::apply( name );
+        PluginDialog dialog( state.plugins );
+        dialog.showCatalog( PluginsOfEveryState::catalog() );
+        showUntilExposed( dialog );
+        QTest::qWait( 100 );
+        const auto file = QDir( directory )
+                              .filePath( QStringLiteral( "dialog-plugins-%1.png" )
+                                             .arg( name.toLower().replace( ' ', '-' ) ) );
+        CHECK( dialog.grab().save( file ) );
+    }
+    Theme::apply( Theme::defaultTheme() );
 }

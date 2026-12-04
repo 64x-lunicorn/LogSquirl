@@ -19,24 +19,43 @@
 
 #include "addpredefinedfilterdialog.h"
 #include "addtogrouplayout.h"
+#include "buttonbar.h"
 #include "chartpanel.h"
 #include "chartseries.h"
+#include "commandoutputdialog.h"
 #include "crawlerwidget.h"
+#include "csvexportdialog.h"
+#include "fake_file_associations.h"
+#include "firststartfileassociationsdialog.h"
+#include "grouplist.h"
+#include "highlighteredit.h"
+#include "highlightersdialog.h"
 #include "highlighterset.h"
+#include "highlightthisdialog.h"
+#include "iconloader.h"
 #include "logdata.h"
 #include "logformatcatalog.h"
 #include "logtableview.h"
+#include "lostfileassociationshint.h"
 #include "mainwindow.h"
+#include "mergedialog.h"
 #include "namevaluedialog.h"
+#include "optionsdialog.h"
 #include "pathline.h"
 #include "predefinedfilters.h"
+#include "predefinedfiltersdialog.h"
 #include "recentfiles.h"
 #include "session.h"
 #include "shown_widget.h"
+#include "spacing.h"
+#include "tabgroupinfo.h"
+#include "tabgroupmanagerdialog.h"
 #include "test_policies.h"
 #include "test_utils.h"
 #include "theme.h"
 #include "valuenamescollection.h"
+#include "valuenamesdialog.h"
+#include "welcomedashboard.h"
 
 #include <QAbstractButton>
 #include <QAbstractItemView>
@@ -48,6 +67,7 @@
 #include <QDir>
 #include <QFile>
 #include <QGridLayout>
+#include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
@@ -237,6 +257,13 @@ public:
                                     { Disabled, disabled( defaultButton() ) },
                                     { Focused, defaultButton() } } );
         addButtons<QToolButton>( "Tool button" );
+        addRow( "Split button", { { Normal, splitButton() },
+                                  { Disabled, disabled( splitButton() ) },
+                                  { Focused, splitButton() } } );
+        addRow( "One height",
+                { { Normal, controlRow() }, { Disabled, disabled( controlRow() ) } } );
+        addRow( "Button Bar", { { Normal, listWithButtonBar() },
+                                { Disabled, disabled( listWithButtonBar() ) } } );
         addCheckBoxes();
         addRadioButtons();
         addLineEdits();
@@ -325,6 +352,50 @@ private:
                         { Disabled, disabled( button( className, false ) ) },
                         { DisabledChecked, disabled( button( className, true ) ) },
                         { Focused, button( className, false ) } } );
+    }
+
+    static QWidget* splitButton()
+    {
+        auto* button = new QToolButton;
+        button->setText( "New" );
+        auto* menu = new QMenu( button );
+        menu->addAction( "New Team" );
+        button->setMenu( menu );
+        button->setPopupMode( QToolButton::MenuButtonPopup );
+        return button;
+    }
+
+    // A push button, a split button, a line edit and a combo box in a row,
+    // which ControlHeight lines up.
+    static QWidget* controlRow()
+    {
+        auto* row = new QWidget;
+        auto* layout = new QHBoxLayout( row );
+        layout->setContentsMargins( 0, 0, 0, 0 );
+        layout->setSpacing( Spacing::ControlSpacing );
+        layout->addWidget( new QPushButton( "Apply" ) );
+        layout->addWidget( splitButton() );
+        layout->addWidget( new QLineEdit( "Line edit" ) );
+        auto* combo = new QComboBox;
+        combo->addItem( "Combo" );
+        layout->addWidget( combo );
+        return row;
+    }
+
+    static QWidget* listWithButtonBar()
+    {
+        auto* list = new QListWidget;
+        list->addItems( { "First item", "Second item" } );
+        auto* bar = new ButtonBar;
+        IconLoader icons;
+        bar->addButton( icons.load( "icons8-plus-16" ), "New" );
+        bar->addButton( icons.load( "icons8-minus-16" ), "Delete" );
+        bar->addSeparator();
+        bar->addButton( icons.load( "icons8-up-16" ), "Move up" );
+        bar->addButton( icons.load( "icons8-down-arrow-16" ), "Move down" );
+        auto* widget = ButtonBar::attach( list, bar );
+        widget->setFixedSize( 190, 110 );
+        return widget;
     }
 
     static QWidget* checkBox( Qt::CheckState state )
@@ -891,4 +962,190 @@ SCENARIO( "The dialogs that add from the Log Line to a group are rendered to scr
     filterGroups.save();
     namingGroups.setGroups( storedNamingGroups );
     namingGroups.save();
+}
+
+// The Group List's Button Bar and More menu in the Predefined Filters,
+// Highlighters and Value Names dialogs, in the Light and the Dark Theme
+// (#1003), and the Button Bar under the selected group's entries, one entry
+// added (#1004). Hidden as the runs above are; run it on its own by its tag
+// [group-list-screenshots].
+SCENARIO( "The dialogs with a Group List are rendered to screenshots",
+          "[.screenshots][group-list-screenshots]" )
+{
+    const auto directory = qEnvironmentVariable( "LOGSQUIRL_SCREENSHOT_DIR" );
+    if ( directory.isEmpty() ) {
+        FAIL( "Set LOGSQUIRL_SCREENSHOT_DIR to the directory the images are written to" );
+    }
+    REQUIRE( QDir().mkpath( directory ) );
+
+    Screenshots screenshots( directory );
+    for ( const auto& theme : QStringList{ Theme::LightKey, Theme::DarkKey } ) {
+        INFO( theme.toStdString() );
+        Theme::apply( theme );
+        screenshots.setTheme( theme );
+        settle();
+
+        const auto render = [ & ]( QDialog& dialog, GroupList& list, const QString& name,
+                                   const QString& addEntryButton ) {
+            list.setCurrent( GroupList::Section::Own, 0 );
+            showUntilExposed( dialog );
+            settle();
+            if ( auto* add = dialog.findChild<QToolButton*>( addEntryButton );
+                 add != nullptr && add->isEnabled() ) {
+                add->click();
+                settle();
+            }
+            screenshots.save( &dialog, "dialog-" + name );
+            auto* menu = list.moreButton()->menu();
+            menu->popup(
+                list.moreButton()->mapToGlobal( QPoint( 0, list.moreButton()->height() ) ) );
+            settle();
+            screenshots.save( menu, "menu-" + name + "-more" );
+            menu->hide();
+            dialog.hide();
+        };
+        {
+            PredefinedFiltersDialog dialog;
+            dialog.showTeamGroups( { PredefinedFilterSet::createNewSet( "Backend" ) }, true );
+            render( dialog, *dialog.groupList(), QStringLiteral( "predefined-filters" ),
+                    QStringLiteral( "addFilterButton" ) );
+        }
+        {
+            HighlightersDialog dialog;
+            dialog.showTeamGroups( { HighlighterSet::createNewSet( "Backend" ) }, true );
+            render( dialog, *dialog.groupList(), QStringLiteral( "highlighters" ),
+                    QStringLiteral( "addHighlighterButton" ) );
+        }
+        {
+            ValueNamesDialog dialog;
+            render( dialog, *dialog.groupList(), QStringLiteral( "value-names" ),
+                    QStringLiteral( "addRuleButton" ) );
+        }
+    }
+
+    Theme::apply( Theme::defaultTheme() );
+}
+
+// The places of the first part of #1005 in the Dark Theme, each dialog built
+// on its own: the Options dialog's pages, Merge, Highlight This, the
+// Highlighter editor, Command Output, Name This Value, Add as Predefined
+// Filter, the first start file associations, the lost associations hint, CSV
+// export, the Tab Group manager and the Dashboard. Hidden as the runs above
+// are; run it on its own by its tag [button-rules-screenshots].
+SCENARIO( "The dialogs of the button rules are rendered to screenshots",
+          "[.screenshots][button-rules-screenshots]" )
+{
+    const auto directory = qEnvironmentVariable( "LOGSQUIRL_SCREENSHOT_DIR" );
+    if ( directory.isEmpty() ) {
+        FAIL( "Set LOGSQUIRL_SCREENSHOT_DIR to the directory the images are written to" );
+    }
+    REQUIRE( QDir().mkpath( directory ) );
+
+    Screenshots screenshots( directory );
+    Theme::apply( Theme::DarkKey );
+    screenshots.setTheme( Theme::DarkKey );
+    settle();
+
+    const auto render = [ & ]( QWidget& widget, const QString& view ) {
+        showUntilExposed( widget );
+        settle();
+        screenshots.save( &widget, view );
+        widget.hide();
+    };
+
+    {
+        LogFormatCatalog catalog;
+        OptionsDialog dialog( catalog );
+        showUntilExposed( dialog );
+        auto* tabs = dialog.findChild<QTabWidget*>();
+        REQUIRE( tabs != nullptr );
+        for ( int i = 0; i < tabs->count(); ++i ) {
+            tabs->setCurrentIndex( i );
+            settle( 50 );
+            screenshots.save( &dialog, "dialog-options-" + slug( tabs->tabText( i ) ) );
+        }
+    }
+    {
+        MergeDialog dialog( { { "/logs/a.log", "a.log", "/logs/a.log" },
+                              { "/logs/b.log", "b.log", "/logs/b.log" },
+                              { "/logs/c.log", "c.log", "/logs/c.log" } } );
+        render( dialog, QStringLiteral( "dialog-merge" ) );
+    }
+    {
+        HighlightThisDialog dialog( QStringLiteral( "refused" ),
+                                    QStringLiteral( "connection refused by host" ) );
+        render( dialog, QStringLiteral( "dialog-highlight-this" ) );
+    }
+    {
+        HighlighterEdit edit( Highlighter{} );
+        edit.setHighlighter(
+            Highlighter( QStringLiteral( "error" ), false, false, Qt::black, Qt::yellow ) );
+        edit.resize( 520, edit.sizeHint().height() );
+        render( edit, QStringLiteral( "highlighter-edit" ) );
+    }
+    {
+        CommandOutputDialog dialog( { RecentCommand{ QStringLiteral( "journalctl -f" ), {} } } );
+        render( dialog, QStringLiteral( "dialog-command-output" ) );
+    }
+    {
+        const auto line = QStringLiteral( "modem EsimState=9 done" );
+        NameValueDialog dialog( line, logsquirl::valuenames::LineRange{ line.indexOf( u'9' ), 1 } );
+        render( dialog, QStringLiteral( "dialog-name-this-value-1005" ) );
+        dialog.findChild<QPushButton*>( QStringLiteral( "moreRows" ) )->click();
+        render( dialog, QStringLiteral( "dialog-name-this-value-rows-1005" ) );
+    }
+    {
+        AddPredefinedFilterDialog dialog( QStringLiteral( "connection refused" ) );
+        render( dialog, QStringLiteral( "dialog-add-as-predefined-filter-1005" ) );
+    }
+    {
+        FakeFileAssociations associations;
+        FirstStartFileAssociationsDialog dialog( associations, { "log" } );
+        render( dialog, QStringLiteral( "dialog-first-start-associations" ) );
+        LostFileAssociationsHint hint( associations, { "log" }, {} );
+        render( hint, QStringLiteral( "lost-associations-hint" ) );
+    }
+    {
+        CsvExportDialog::Setup setup;
+        setup.rowOptions = { { QStringLiteral( "Include marks" ) } };
+        setup.columns = { { QStringLiteral( "Time" ) }, { QStringLiteral( "Message" ) } };
+        CsvExportDialog dialog( setup );
+        render( dialog, QStringLiteral( "dialog-csv-export" ) );
+    }
+    {
+        auto& groups = TabGroupInfo::getSynced();
+        const auto id = groups.addGroup( QStringLiteral( "Backend" ), Qt::darkCyan );
+        groups.save();
+        {
+            TabGroupManagerDialog dialog;
+            dialog.findChild<QTableWidget*>()->selectRow( 0 );
+            render( dialog, QStringLiteral( "dialog-tab-groups-1005" ) );
+        }
+        groups.removeGroup( id ).save();
+    }
+    {
+        QTemporaryDir logDirectory;
+        const auto file = logDirectory.filePath( QStringLiteral( "app.log" ) );
+        {
+            QFile log( file );
+            REQUIRE( log.open( QIODevice::WriteOnly ) );
+        }
+        auto& recentFiles = RecentFiles::getSynced();
+        const auto storedRecent = recentFiles.recentFiles();
+        recentFiles.addRecent( file );
+        recentFiles.save();
+        {
+            WelcomeDashboard dashboard;
+            dashboard.resize( 900, 760 );
+            dashboard.refresh();
+            render( dashboard, QStringLiteral( "dashboard-1005" ) );
+        }
+        recentFiles.removeAll();
+        for ( auto path = storedRecent.crbegin(); path != storedRecent.crend(); ++path ) {
+            recentFiles.addRecent( *path );
+        }
+        recentFiles.save();
+    }
+
+    Theme::apply( Theme::defaultTheme() );
 }

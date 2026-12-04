@@ -2,6 +2,92 @@
 
 ## Changes
 
+- **The Predefined Filters, Highlighters and Value Names dialogs have one
+  bar under the group list instead of four rows of buttons**: New, with an
+  arrow for *New Team ...* while the Team groups can be changed, Delete,
+  Move Up, Move Down and, at the right end, More. More opens a menu with
+  *Share with team*, *Copy to my groups*, *Export...* and *Import...*; each
+  item is enabled and shown as its button was. Every bar button names its
+  action in a tooltip. A right-click on a group offers all of these, and off
+  the groups only New and *Import...*. (#1003)
+- **The filters, Highlighters and Naming Rules of a group get the same bar**:
+  under the list of the selected group's entries sit Add, Remove, Move Up
+  and Move Down as icon buttons, each naming the entry it acts on ("Add
+  Filter", "Remove Highlighter", "Move Naming Rule Up"). A filter's *Test...*
+  is now a push button below the filters instead of sitting among the list
+  buttons. (#1004)
+- **Every dialog uses only the four button kinds and one spacing scale**:
+  dialogs have 16 px margins, 12 px between groups and 8 px between
+  controls. Merge's Move Up / Move Down, Name This Value's Add Row / Remove
+  Row and Manage Tab Groups' Rename and Delete are icon buttons in a bar
+  under their list; Manage Tab Groups has *Change Color...* in that bar's
+  More menu, the same actions in the table's context menu, and Close at the
+  bottom right. The Highlighter editor's color buttons read *Text...* and
+  *Background...* with the color as their icon. The Plugin dialog's All,
+  Installed and Updates are tabs, Close is its one default button, and its
+  cards' buttons no longer cut off a longer translation. The chart panel has
+  Add, Edit and Remove Series as icon buttons beside the series list, with
+  the presets, Export and Import in their More menu, and *Wizard...*,
+  *Templates* and *Fit* as plain buttons, so nothing hides in an overflow
+  menu any more. The color button of the Chart Wizard and the Chart Series
+  dialog shows the color as a swatch. The Dashboard's file links take their
+  look from the Theme. (#1005)
+- **The Plugin dialog takes its look from the Theme and the font size**: its
+  cards, status badges, secondary text and warnings change color at once
+  when the Theme is switched with the dialog open. Version, author, license
+  and the status line are drawn smaller than the application font and grow
+  with it, and a card is exactly as tall as its content. Every badge text
+  reaches 4.5:1 on its badge in every Theme, and so do the warnings: Light
+  has darker status colors, Dark has dark text on its badges, and Smyck
+  Light has dark badges with light text. (#1006)
+- **The Command Palette looks like a popup of the Theme**: its frame has the
+  popup border, rounded corners and menu fill of the active Theme, its input
+  and list draw no frame of their own, a line in the Theme's border color
+  sits under the input, and the selected command is highlighted like a menu
+  item. A Theme switch recolors an open palette. (#1007)
+- **The Regex Lab marks sub-pattern matches in colors of the Theme**: Light
+  keeps its four colors, while Dark, High Contrast, Smyck and Smyck Light
+  mark matches in colors of their own, each with its text readable at
+  4.5:1, in the sample, the numbered slots and the legend. The error text
+  takes the Theme's error color, and a Theme switch recolors an open Lab at
+  once. (#1008)
+- **A new chart series gets its color from the Theme's series palette**:
+  every Theme carries ten series colors that show on its chart background,
+  instead of one fixed list where some colors hardly showed on a light chart
+  and others on a dark one. A series added after n others gets color n,
+  starting again after ten. A series keeps the color it was given or that
+  you picked: switching the Theme or opening a saved chart under another
+  Theme does not change it. (#1009)
+- **The docked sidebar has no title row**: its tabs start at the top of the
+  dock, and Float and Close are two bar buttons right of the tabs, after the
+  tab bar's scroll arrows, so they stay in view however many tabs there
+  are. Floating, the sidebar is a window titled "Sidebar"; drag it by its
+  title onto the left or the right of the window to dock it there, or click
+  Dock or double-click the title to dock it where it was. Close, View >
+  Sidebar and the toolbar button stay in step, and the sidebar keeps its
+  width. (#1010)
+
+## Build and packaging
+
+- **The APT and DNF repositories get 26.12.1**: Publish Packages checked the
+  upgrade in Fedora 44 from 26.10.0, which requires the distribution's Qt
+  6.11.3 and does not install there, so the whole package site stayed at
+  26.10.0. The check now upgrades from the oldest older release that
+  installs, and installs the newest when none does.
+
+# v26.12.1 (2026-12-03)
+
+A patch release of 26.12. The deb and rpm packages bring their own Qt, so the
+APT and DNF repositories, which kept 26.10.0 when 26.12.0 came out, offer
+26.12 to Ubuntu 24.04, Fedora 44 and Oracle Linux 10, and the Homebrew cask,
+which stopped at 26.10.0 too, follows again. The Filters tab keeps what you
+expand per tab, hides Filter Groups you do not need, and *Uncheck All*
+replaces *Select All* and *Deselect All*; every button is one of four kinds
+at one height. What 26.12 brings compared to 26.10.0 is summarized at
+https://logsquirl.lunicorn-lab.de/news/release-26-12/.
+
+## Changes
+
 - **The Filters tab expands only the Filter Groups with a checked filter, and
   keeps what you expand per tab**: a newly opened Log File, and every tab
   after a restart, shows the groups without a checked filter collapsed.
@@ -12,6 +98,43 @@
   before. A *My*, *Team* or *Plugin Filter Groups* heading collapsed by hand
   stays so in its tab only. Before, every group was expanded again on every
   tab switch and every change to the filter list. (#999)
+- **Filter Groups can be hidden from the sidebar and shown again**: *Hide
+  from sidebar* in a group's context menu in the Filters tab moves it to a
+  collapsed *Hidden* section at the bottom, and *Show in sidebar* there puts
+  it back. My, Team and plugin groups can all be hidden; it is a setting of
+  this user on this machine and changes neither the group nor its Team
+  Folder file. Hiding keeps the checks of the group, the search of the tab
+  also finds filters of hidden groups, and the Edit dialog still lists
+  them. (#1000)
+- **Select All is gone from the Filters tab, and Deselect All is now Uncheck
+  All**: it clears every check of the tab in front, including filters the
+  search hides and those in collapsed or hidden groups, and starts one
+  Search. It is enabled only while a filter is checked, and *Restore
+  previous selection* in the context menu undoes it. (#1001)
+- **Every button is one of four kinds, at one height**: bar buttons, push
+  buttons, the default button and split buttons are each styled one way in
+  every Theme. Push, default and split buttons, line edits and combo boxes
+  are now all 26 px high, so a row of them lines up. A disabled button keeps
+  its frame and fill and only dims its text (High Contrast keeps its dashed
+  border). A split button such as *New* shows one frame with a thin line
+  before its arrow. (#1002)
+
+## Build and packaging
+
+- **The deb and rpm packages bring their own Qt**: like the AppImage, the
+  Windows installer and the macOS app, they bundle the Qt LogSquirl is built
+  with, so they install on Ubuntu 24.04, Fedora 44 and Oracle Linux 10 whatever
+  Qt the distribution has. LogSquirl and its Qt live in `/usr/lib/logsquirl`,
+  with `logsquirl` and `logsquirl_grep` linked into `/usr/bin`; the packages
+  depend on the system libraries Qt needs instead of the distribution's Qt.
+  Before, they required the distribution's Qt in at least the version they were
+  built with: Ubuntu 24.04, with Qt 6.4, could not install them from the APT
+  repository, and since Qt 6.12.1 neither could Fedora 44, so the APT and DNF
+  repositories did not get 26.12.0. The release SBOM lists the Qt of the deb and
+  the rpm. (#1034)
+- **The Homebrew cask follows the releases again**: CI Release trusts the
+  cask before it audits it, which Homebrew 7 requires. With 26.12.0 the
+  cask update stopped there, so the cask still offered 26.10.0.
 
 # v26.12.0 (2026-12-01)
 

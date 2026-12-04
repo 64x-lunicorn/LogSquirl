@@ -25,6 +25,7 @@
 
 #include <QAction>
 #include <QCoreApplication>
+#include <QDialogButtonBox>
 #include <QMenu>
 #include <QMessageBox>
 #include <QPushButton>
@@ -34,6 +35,9 @@
 #include <QToolButton>
 #include <QTreeWidget>
 
+#include <algorithm>
+
+#include "buttonbar.h"
 #include "grouplist.h"
 #include "highlightersdialog.h"
 #include "modal_answers.h"
@@ -62,19 +66,36 @@ QStringList shownTexts( const GroupList& list )
     for ( int index = 0; index < tree->topLevelItemCount(); ++index ) {
         texts.append( tree->topLevelItem( index )->text( 0 ) );
     }
-    const QList<const QAbstractButton*> buttons{ list.newButton(),    list.deleteButton(),
-                                                 list.upButton(),     list.downButton(),
-                                                 list.shareButton(),  list.copyButton(),
-                                                 list.exportButton(), list.importButton() };
+    const QList<const QAbstractButton*> buttons{ list.newButton(), list.deleteButton(),
+                                                 list.upButton(), list.downButton(),
+                                                 list.moreButton() };
     for ( const auto* button : buttons ) {
         texts.append( button->text() );
         texts.append( button->toolTip() );
+        texts.append( button->accessibleName() );
+    }
+    for ( const auto* action : list.moreButton()->menu()->actions() ) {
+        texts.append( action->text() );
+        texts.append( action->statusTip() );
     }
     REQUIRE( list.newButton()->menu() != nullptr );
     for ( const auto* action : list.newButton()->menu()->actions() ) {
         texts.append( action->text() );
     }
     return texts;
+}
+
+// The Button Bars in widget, told by the property the stylesheet draws them
+// by.
+QList<QFrame*> barsOf( const QWidget& widget )
+{
+    QList<QFrame*> bars;
+    for ( auto* frame : widget.findChildren<QFrame*>() ) {
+        if ( frame->property( "buttonBar" ).toBool() ) {
+            bars.append( frame );
+        }
+    }
+    return bars;
 }
 
 // The texts with the kind's name taken out.
@@ -164,9 +185,283 @@ TEST_CASE( "The Group List says the same for every kind of group, apart from the
     CHECK( other.deleteButton()->toolTip() == "Delete " + name.one );
     CHECK( other.upButton()->toolTip() == "Move " + name.one + " Up" );
     CHECK( other.downButton()->toolTip() == "Move " + name.one + " Down" );
-    CHECK( other.exportButton()->text() == "Export..." );
-    CHECK( other.importButton()->text() == "Import..." );
+    CHECK( other.exportAction()->text() == "Export..." );
+    CHECK( other.importAction()->text() == "Import..." );
     CHECK( other.newTeamAction()->text() == "New Team " + name.one );
+}
+
+TEST_CASE( "The Group List has one Button Bar under its list and no other buttons",
+           "[ui][grouplist]" )
+{
+    GroupList list( GroupKind::Highlighter );
+    fill( list );
+    showUntilExposed( list );
+
+    const auto bars = barsOf( list );
+    REQUIRE( bars.size() == 1 );
+    auto* bar = bars.front();
+    CHECK( list.findChildren<QPushButton*>().isEmpty() );
+
+    // Attached right below the list, as wide as it.
+    auto* tree = list.findChild<QTreeWidget*>( QStringLiteral( "groupList" ) );
+    REQUIRE( tree->parentWidget() == bar->parentWidget() );
+    CHECK( bar->geometry().top() == tree->geometry().bottom() + 1 );
+    CHECK( bar->width() == tree->width() );
+
+    // New, Delete, Move Up, Move Down, More, left to right; the More button
+    // at the right end.
+    const QList<QToolButton*> buttons{ list.newButton(), list.deleteButton(), list.upButton(),
+                                       list.downButton(), list.moreButton() };
+    CHECK( bar->findChildren<QToolButton*>().size() == buttons.size() );
+    for ( int index = 0; index < buttons.size(); ++index ) {
+        INFO( "button " << index );
+        REQUIRE( buttons[ index ] != nullptr );
+        CHECK( buttons[ index ]->parentWidget() == bar );
+        if ( index > 0 ) {
+            CHECK( buttons[ index ]->x() > buttons[ index - 1 ]->x() );
+        }
+    }
+    CHECK( list.moreButton()->geometry().right() >= bar->width() - 8 );
+    // Parted by a separator after New and after Delete.
+    const auto frames = bar->findChildren<QFrame*>();
+    CHECK( std::count_if( frames.begin(), frames.end(),
+                          []( const QFrame* frame ) {
+                              return frame->property( "buttonBarSeparator" ).toBool();
+                          } )
+           == 2 );
+
+    // Each with a tooltip and an accessible name, the kind's words.
+    CHECK( list.newButton()->toolTip() == "New Highlighter Set" );
+    CHECK( list.deleteButton()->toolTip() == "Delete Highlighter Set" );
+    CHECK( list.upButton()->toolTip() == "Move Highlighter Set Up" );
+    CHECK( list.downButton()->toolTip() == "Move Highlighter Set Down" );
+    CHECK( list.moreButton()->toolTip() == "More" );
+    for ( const auto* button : buttons ) {
+        INFO( button->objectName().toStdString() );
+        CHECK_FALSE( button->toolTip().isEmpty() );
+        CHECK( button->accessibleName() == button->toolTip() );
+        CHECK( button->toolButtonStyle() == Qt::ToolButtonIconOnly );
+    }
+
+    // The names the tests find them by.
+    CHECK( list.newButton()->objectName() == "groupNew" );
+    CHECK( list.deleteButton()->objectName() == "groupDelete" );
+    CHECK( list.upButton()->objectName() == "groupUp" );
+    CHECK( list.downButton()->objectName() == "groupDown" );
+    CHECK( list.newTeamAction()->objectName() == "teamAdd" );
+}
+
+TEST_CASE( "The Group List's More menu holds Share with team, Copy to my groups, Export... and "
+           "Import...",
+           "[ui][grouplist]" )
+{
+    GroupList list( GroupKind::Filter );
+    fill( list );
+
+    auto* menu = list.moreButton()->menu();
+    REQUIRE( menu != nullptr );
+    CHECK( list.moreButton()->popupMode() == QToolButton::InstantPopup );
+    const auto actions = menu->actions();
+    REQUIRE( actions.size() == 5 );
+    CHECK( actions[ 0 ] == list.shareAction() );
+    CHECK( actions[ 1 ] == list.copyAction() );
+    CHECK( actions[ 2 ]->isSeparator() );
+    CHECK( actions[ 3 ] == list.exportAction() );
+    CHECK( actions[ 4 ] == list.importAction() );
+
+    CHECK( list.shareAction()->objectName() == "teamShare" );
+    CHECK( list.copyAction()->objectName() == "groupCopy" );
+    CHECK( list.exportAction()->objectName() == "exportGroup" );
+    CHECK( list.importAction()->objectName() == "importGroups" );
+
+    CHECK( list.shareAction()->text() == "Share with team" );
+    CHECK( list.copyAction()->text() == "Copy to my groups" );
+    CHECK( list.exportAction()->text() == "Export..." );
+    CHECK( list.importAction()->text() == "Import..." );
+
+    // What the buttons said in their tooltips the items say as status tips.
+    CHECK( list.shareAction()->statusTip()
+           == "Adds a Team copy of the selected group of your own." );
+    CHECK( list.copyAction()->statusTip() == "Adds a copy of the selected group to your own." );
+    CHECK( list.exportAction()->statusTip()
+           == "Writes the selected Filter Group to a file of its own." );
+    CHECK( list.importAction()->statusTip() == "Adds the Filter Groups of files to your own." );
+}
+
+SCENARIO( "The Group List's New has its arrow and More its Share with team only with Team groups "
+          "that can be changed",
+          "[ui][grouplist]" )
+{
+    GroupList list( GroupKind::Filter );
+    list.setOwnGroups( { "Default", "Mine" }, { 0 } );
+
+    WHEN( "the Team Folder is off" )
+    {
+        THEN( "New has no arrow, and More offers no Share with team nor Copy to my groups" )
+        {
+            CHECK( list.newButton()->menu() == nullptr );
+            CHECK( list.newButton()->popupMode() != QToolButton::MenuButtonPopup );
+            CHECK( list.newButton()->width() == ButtonBar::ButtonSize.width() );
+            CHECK_FALSE( list.newTeamAction()->isVisible() );
+            CHECK_FALSE( list.shareAction()->isVisible() );
+            CHECK_FALSE( list.copyAction()->isVisible() );
+            CHECK( list.exportAction()->isVisible() );
+            CHECK( list.importAction()->isVisible() );
+        }
+    }
+
+    WHEN( "the Team groups can be changed" )
+    {
+        list.setTeamGroups( { "Shared" }, true );
+
+        THEN( "the arrow beside New offers New Team, and More offers Share with team" )
+        {
+            REQUIRE( list.newButton()->menu() != nullptr );
+            CHECK( list.newButton()->popupMode() == QToolButton::MenuButtonPopup );
+            CHECK( list.newButton()->width()
+                   == ButtonBar::ButtonSize.width() + ButtonBar::SplitArrowWidth );
+            CHECK( list.newButton()->menu()->actions().contains( list.newTeamAction() ) );
+            CHECK( list.newTeamAction()->isVisible() );
+            CHECK( list.shareAction()->isVisible() );
+            CHECK( list.copyAction()->isVisible() );
+        }
+
+        AND_WHEN( "they become read-only" )
+        {
+            list.setTeamGroups( { "Shared" }, false );
+
+            THEN( "the arrow and Share with team go, Copy to my groups stays" )
+            {
+                CHECK( list.newButton()->menu() == nullptr );
+                CHECK( list.newButton()->width() == ButtonBar::ButtonSize.width() );
+                CHECK_FALSE( list.shareAction()->isVisible() );
+                CHECK( list.copyAction()->isVisible() );
+            }
+        }
+    }
+}
+
+namespace {
+
+// The texts of the visible items of menu, separators as "-", those at the
+// ends and doubled ones left out, as QMenu shows them.
+QStringList shownItems( const QMenu& menu )
+{
+    QStringList items;
+    for ( const auto* action : menu.actions() ) {
+        if ( !action->isVisible() ) {
+            continue;
+        }
+        if ( action->isSeparator() ) {
+            if ( !items.isEmpty() && items.last() != "-" ) {
+                items.append( QStringLiteral( "-" ) );
+            }
+            continue;
+        }
+        items.append( action->text() );
+    }
+    if ( !items.isEmpty() && items.last() == "-" ) {
+        items.removeLast();
+    }
+    return items;
+}
+
+} // namespace
+
+SCENARIO( "The Group List's context menu offers what the bar and More offer", "[ui][grouplist]" )
+{
+    GroupList list( GroupKind::Filter );
+    fill( list );
+    list.resize( 300, 400 );
+    showUntilExposed( list );
+    auto* tree = list.findChild<QTreeWidget*>( QStringLiteral( "groupList" ) );
+    QSignalSpy current( &list, &GroupList::currentChanged );
+
+    WHEN( "a group of the user's own is right-clicked" )
+    {
+        const auto* item = tree->topLevelItem( 0 )->child( 1 );
+        const auto menu = list.contextMenuAt( tree->visualItemRect( item ).center() );
+
+        THEN( "it is selected, and the menu holds New, Delete, Move Up and Down, then More's "
+              "items" )
+        {
+            CHECK( list.currentSection() == Section::Own );
+            CHECK( list.currentRow() == 1 );
+            CHECK( current.count() == 1 );
+            REQUIRE( menu != nullptr );
+            CHECK( shownItems( *menu )
+                   == QStringList{ "New Filter Group", "New Team Filter Group", "-",
+                                   "Delete Filter Group", "-", "Move Filter Group Up",
+                                   "Move Filter Group Down", "-", "Share with team",
+                                   "Copy to my groups", "-", "Export...", "Import..." } );
+        }
+
+        THEN( "its items are enabled as the bar's and More's are" )
+        {
+            for ( const auto* action : menu->actions() ) {
+                if ( action->text() == "Delete Filter Group" ) {
+                    CHECK( action->isEnabled() == list.deleteButton()->isEnabled() );
+                }
+            }
+            CHECK( menu->actions().contains( list.shareAction() ) );
+            CHECK( menu->actions().contains( list.exportAction() ) );
+            CHECK( list.shareAction()->isEnabled() );
+            CHECK_FALSE( list.copyAction()->isEnabled() );
+        }
+
+        AND_WHEN( "Move Filter Group Down is chosen in it" )
+        {
+            QSignalSpy moved( &list, &GroupList::moveRequested );
+            for ( auto* action : menu->actions() ) {
+                if ( action->text() == "Move Filter Group Down" ) {
+                    action->trigger();
+                }
+            }
+
+            THEN( "the move is asked for, as with the bar button" )
+            {
+                REQUIRE( moved.count() == 1 );
+                CHECK( moved.at( 0 ) == QVariantList{ 1, 1 } );
+            }
+        }
+    }
+
+    WHEN( "a section's title is right-clicked, or the list below the groups" )
+    {
+        const auto onTitle
+            = list.contextMenuAt( tree->visualItemRect( tree->topLevelItem( 1 ) ).center() );
+        const auto below = list.contextMenuAt( QPoint( 10, tree->viewport()->height() - 2 ) );
+
+        THEN( "only New and Import... are offered" )
+        {
+            const QStringList offGroups{ "New Filter Group", "New Team Filter Group", "-",
+                                         "Import..." };
+            REQUIRE( onTitle != nullptr );
+            REQUIRE( below != nullptr );
+            CHECK( shownItems( *onTitle ) == offGroups );
+            CHECK( shownItems( *below ) == offGroups );
+        }
+    }
+
+    WHEN( "the Team Folder is off and the list is right-clicked off the groups" )
+    {
+        GroupList own( GroupKind::Filter );
+        own.setOwnGroups( { "Default" }, { 0 } );
+        const auto menu = own.contextMenuAt( QPoint( 2, 2 ) );
+
+        THEN( "it offers no New Team" )
+        {
+            CHECK( shownItems( *menu ) == QStringList{ "New Filter Group", "-", "Import..." } );
+        }
+    }
+
+    WHEN( "the list asks for its context menu" )
+    {
+        THEN( "it shows the Group List's" )
+        {
+            CHECK( tree->contextMenuPolicy() == Qt::CustomContextMenu );
+        }
+    }
 }
 
 SCENARIO( "The Group List enables what can be done with the group selected", "[ui][grouplist]" )
@@ -181,13 +476,13 @@ SCENARIO( "The Group List enables what can be done with the group selected", "[u
         {
             CHECK( list.currentRow() == -1 );
             CHECK( list.newButton()->isEnabled() );
-            CHECK( list.importButton()->isEnabled() );
+            CHECK( list.importAction()->isEnabled() );
             CHECK_FALSE( list.deleteButton()->isEnabled() );
             CHECK_FALSE( list.upButton()->isEnabled() );
             CHECK_FALSE( list.downButton()->isEnabled() );
-            CHECK_FALSE( list.shareButton()->isEnabled() );
-            CHECK_FALSE( list.copyButton()->isEnabled() );
-            CHECK_FALSE( list.exportButton()->isEnabled() );
+            CHECK_FALSE( list.shareAction()->isEnabled() );
+            CHECK_FALSE( list.copyAction()->isEnabled() );
+            CHECK_FALSE( list.exportAction()->isEnabled() );
         }
     }
 
@@ -209,9 +504,9 @@ SCENARIO( "The Group List enables what can be done with the group selected", "[u
             CHECK( list.deleteButton()->isEnabled() );
             CHECK( list.upButton()->isEnabled() );
             CHECK( list.downButton()->isEnabled() );
-            CHECK( list.shareButton()->isEnabled() );
-            CHECK_FALSE( list.copyButton()->isEnabled() );
-            CHECK( list.exportButton()->isEnabled() );
+            CHECK( list.shareAction()->isEnabled() );
+            CHECK_FALSE( list.copyAction()->isEnabled() );
+            CHECK( list.exportAction()->isEnabled() );
         }
     }
 
@@ -238,12 +533,12 @@ SCENARIO( "The Group List enables what can be done with the group selected", "[u
 
         THEN( "it is copied, deleted and exported, not moved or shared" )
         {
-            CHECK( list.copyButton()->isEnabled() );
+            CHECK( list.copyAction()->isEnabled() );
             CHECK( list.deleteButton()->isEnabled() );
-            CHECK( list.exportButton()->isEnabled() );
+            CHECK( list.exportAction()->isEnabled() );
             CHECK_FALSE( list.upButton()->isEnabled() );
             CHECK_FALSE( list.downButton()->isEnabled() );
-            CHECK_FALSE( list.shareButton()->isEnabled() );
+            CHECK_FALSE( list.shareAction()->isEnabled() );
         }
 
         AND_WHEN( "the Team groups are read-only" )
@@ -253,10 +548,10 @@ SCENARIO( "The Group List enables what can be done with the group selected", "[u
 
             THEN( "it is only copied and exported; no Team group is added or shared into" )
             {
-                CHECK( list.copyButton()->isEnabled() );
-                CHECK( list.exportButton()->isEnabled() );
+                CHECK( list.copyAction()->isEnabled() );
+                CHECK( list.exportAction()->isEnabled() );
                 CHECK_FALSE( list.deleteButton()->isEnabled() );
-                CHECK( list.shareButton()->isHidden() );
+                CHECK( !list.shareAction()->isVisible() );
                 CHECK_FALSE( list.newTeamAction()->isVisible() );
             }
         }
@@ -268,11 +563,11 @@ SCENARIO( "The Group List enables what can be done with the group selected", "[u
 
         THEN( "it is only copied and exported" )
         {
-            CHECK( list.copyButton()->isEnabled() );
-            CHECK( list.exportButton()->isEnabled() );
+            CHECK( list.copyAction()->isEnabled() );
+            CHECK( list.exportAction()->isEnabled() );
             CHECK_FALSE( list.deleteButton()->isEnabled() );
             CHECK_FALSE( list.upButton()->isEnabled() );
-            CHECK_FALSE( list.shareButton()->isEnabled() );
+            CHECK_FALSE( list.shareAction()->isEnabled() );
         }
     }
 
@@ -323,8 +618,8 @@ SCENARIO( "The Group List says what the user asked for", "[ui][grouplist]" )
         list.setCurrent( Section::Own, 1 );
         list.upButton()->click();
         list.downButton()->click();
-        list.shareButton()->click();
-        list.exportButton()->click();
+        list.shareAction()->trigger();
+        list.exportAction()->trigger();
         list.deleteButton()->click();
 
         THEN( "each is asked for that group; the list changes no group itself" )
@@ -346,9 +641,9 @@ SCENARIO( "The Group List says what the user asked for", "[ui][grouplist]" )
     {
         QSignalSpy copied( &list, &GroupList::copyRequested );
         list.setCurrent( Section::Team, 0 );
-        list.copyButton()->click();
+        list.copyAction()->trigger();
         list.setCurrent( Section::Plugin, 0 );
-        list.copyButton()->click();
+        list.copyAction()->trigger();
 
         THEN( "a copy of each among the user's own is asked for" )
         {
@@ -361,7 +656,7 @@ SCENARIO( "The Group List says what the user asked for", "[ui][grouplist]" )
     WHEN( "Import... is clicked" )
     {
         QSignalSpy imported( &list, &GroupList::importRequested );
-        list.importButton()->click();
+        list.importAction()->trigger();
 
         THEN( "an import is asked for" )
         {
@@ -401,6 +696,25 @@ TEST_CASE( "The three dialogs list their groups in the Group List", "[ui][groupl
     CHECK( filters.groupList()->newButton()->text() == "New Filter Group" );
     CHECK( highlighters.groupList()->newButton()->text() == "New Highlighter Set" );
     CHECK( valueNames.groupList()->newButton()->text() == "New Naming Group" );
+
+    // Each the same bar under its list and no other rows of buttons; OK,
+    // Cancel and Apply in the dialog's button box, OK the default button.
+    const QList<QDialog*> dialogs{ &filters, &highlighters, &valueNames };
+    const QList<GroupList*> lists{ filters.groupList(), highlighters.groupList(),
+                                   valueNames.groupList() };
+    for ( int index = 0; index < dialogs.size(); ++index ) {
+        INFO( "dialog " << index );
+        CHECK( barsOf( *lists[ index ] ).size() == 1 );
+        CHECK( lists[ index ]->findChildren<QPushButton*>().isEmpty() );
+        auto* box = dialogs[ index ]->findChild<QDialogButtonBox*>();
+        REQUIRE( box != nullptr );
+        CHECK( box->button( QDialogButtonBox::Ok ) != nullptr );
+        CHECK( box->button( QDialogButtonBox::Cancel ) != nullptr );
+        CHECK( box->button( QDialogButtonBox::Apply ) != nullptr );
+        showUntilExposed( *dialogs[ index ] );
+        CHECK( box->button( QDialogButtonBox::Ok )->isDefault() );
+        dialogs[ index ]->hide();
+    }
 
     // The Team groups are a section of the same list.
     filters.showTeamGroups( { PredefinedFilterSet::createNewSet( "Theirs" ) }, true );
@@ -461,19 +775,23 @@ void checkNarrowGroupList( QDialog& dialog, GroupList& list )
     CHECK( listSide->width() >= narrowest );
     CHECK( listSide->width() <= 320 );
 
-    // At its narrowest, every button is shown whole.
-    const QList<QAbstractButton*> buttons{ list.newButton(),    list.deleteButton(),
-                                           list.upButton(),     list.downButton(),
-                                           list.shareButton(),  list.copyButton(),
-                                           list.exportButton(), list.importButton() };
-    for ( auto* button : buttons ) {
+    // At its narrowest, every bar button is shown whole, at the bar button's
+    // fixed size, inside the list; none overlaps the next.
+    const QList<QAbstractButton*> buttons{ list.newButton(), list.deleteButton(), list.upButton(),
+                                           list.downButton(), list.moreButton() };
+    for ( int index = 0; index < buttons.size(); ++index ) {
+        auto* button = buttons[ index ];
         INFO( button->objectName().toStdString()
-              << ": " << button->width() << " px wide, needs " << button->sizeHint().width()
-              << " px, at x " << button->x() );
+              << ": " << button->width() << " px wide, at x " << button->x() );
         CHECK( button->isVisible() );
-        CHECK( button->width() >= button->sizeHint().width() );
-        CHECK( button->x() >= 0 );
-        CHECK( button->geometry().right() < list.width() );
+        CHECK( button->width() >= ButtonBar::ButtonSize.width() );
+        CHECK( button->height() == ButtonBar::ButtonSize.height() );
+        const auto box = QRect( button->mapTo( &list, QPoint( 0, 0 ) ), button->size() );
+        CHECK( box.left() >= 0 );
+        CHECK( box.right() < list.width() );
+        if ( index > 0 ) {
+            CHECK( button->x() > buttons[ index - 1 ]->geometry().right() );
+        }
     }
 }
 
