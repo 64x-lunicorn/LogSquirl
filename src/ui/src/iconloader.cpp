@@ -23,7 +23,10 @@
 
 #include <array>
 
-constexpr std::array<int, 8> IconSizes{ 0, 16 };
+// The scalable file (size 0) and the 16px one. Each is loaded once: the array
+// held eight entries, six of them 0 again, so every icon was loaded, and since
+// #1043 tinted for its disabled state, seven times over for nothing.
+constexpr std::array<int, 2> IconSizes{ 0, 16 };
 
 void loadListEditIcons( QAbstractButton* add, QAbstractButton* remove, QAbstractButton* up,
                         QAbstractButton* down )
