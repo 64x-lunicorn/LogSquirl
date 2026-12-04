@@ -373,7 +373,7 @@ void OptionsDialog::setupTextRoles()
 {
     // Hints and notes explain; they stay out of the way of the settings.
     for ( auto* note : { showDashboardHintLabel, ansiColorSequencesNoteLabel,
-                         fileAssociationsNoteLabel, teamFolderNoteLabel } ) {
+                         fileAssociationsNoteLabel, teamFolderHintLabel, teamFolderNoteLabel } ) {
         Theme::setTextRole( *note, TextRole::Secondary );
     }
 }

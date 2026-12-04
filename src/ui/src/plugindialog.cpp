@@ -63,8 +63,8 @@ QLabel* addWarningLabel( QWidget* card, QVBoxLayout* layout, const char* objectN
     label->setTextFormat( Qt::PlainText );
     label->setObjectName( objectName );
     label->setWordWrap( true );
-    Theme::setTextRole( *label, TextRole::Secondary );
     label->setProperty( "tone", QStringLiteral( "warning" ) );
+    Theme::setTextRole( *label, TextRole::Secondary );
     label->setVisible( false );
     layout->addWidget( label );
     return label;

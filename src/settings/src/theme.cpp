@@ -25,8 +25,10 @@
 
 #include <QApplication>
 #include <QDir>
+#include <QEvent>
 #include <QFile>
 #include <QFont>
+#include <QMetaObject>
 #include <QPointer>
 #include <QRegularExpression>
 #include <QStyle>
@@ -1561,6 +1563,45 @@ void runRefreshes()
     }
 }
 
+// Sets the active Theme's stylesheet again when the application font changes
+// at runtime, so that secondary text and headings, which the stylesheet sizes
+// from the application font, follow it (#1012). Queued: the font change is
+// still being sent to every widget when the filter sees it.
+class ApplicationFontFollower : public QObject {
+public:
+    using QObject::QObject;
+
+protected:
+    bool eventFilter( QObject* watched, QEvent* event ) override
+    {
+        if ( watched == qApp && event->type() == QEvent::ApplicationFontChange ) {
+            QMetaObject::invokeMethod( this, &ApplicationFontFollower::followFont,
+                                       Qt::QueuedConnection );
+        }
+        return QObject::eventFilter( watched, event );
+    }
+
+private:
+    static void followFont()
+    {
+        const auto styleSheet
+            = activeTheme().styleSheetWithUserFile( Theme::userThemesDirectory() );
+        if ( styleSheet != qApp->styleSheet() ) {
+            qApp->setStyleSheet( styleSheet );
+            runRefreshes();
+        }
+    }
+};
+
+void followApplicationFont()
+{
+    static QPointer<ApplicationFontFollower> follower;
+    if ( follower.isNull() ) {
+        follower = new ApplicationFontFollower( qApp );
+        qApp->installEventFilter( follower );
+    }
+}
+
 void applyResolved( const QString& name, Qt::ColorScheme systemScheme )
 {
     LOG_INFO << "Setting theme to " << name;
@@ -1585,6 +1626,7 @@ void applyResolved( const QString& name, Qt::ColorScheme systemScheme )
 
     qApp->setPalette( theme.palette() );
     qApp->setStyleSheet( theme.styleSheetWithUserFile( Theme::userThemesDirectory() ) );
+    followApplicationFont();
 
     // Only now, with Qt's repolish over, may widgets touch their styles.
     runRefreshes();

@@ -24,6 +24,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <QApplication>
+#include <QCoreApplication>
 #include <QFont>
 #include <QLabel>
 #include <QList>
@@ -157,6 +158,9 @@ SCENARIO( "Hints and notes are secondary text of one size and color in every dia
                                            "fileAssociationsNoteLabel", "teamFolderNoteLabel" } ) {
                     checkSecondary( *labelNamed( dialog, note ), theme );
                 }
+                // Shown only with a Team Folder failure to explain.
+                CHECK( labelNamed( dialog, "teamFolderHintLabel" )->property( "textRole" )
+                       == QStringLiteral( "secondary" ) );
             }
 
             THEN( "the hints of the Chart Series dialog are secondary text" )
@@ -228,6 +232,45 @@ SCENARIO( "Secondary text and headings grow with a larger application font",
                 CHECK( fontSize( labelNamed( dialog, "seriesPatternHint" )->font() )
                        > secondary * 1.5 );
                 CHECK( headingSizes().front() > heading * 1.5 );
+            }
+        }
+    }
+}
+
+// A change of the application font while the application runs, such as a
+// larger system font, reaches text in a role without the Theme being applied
+// again, and an open Welcome dashboard's headings with it.
+SCENARIO( "Headings of an open dashboard follow an application font changed at runtime",
+          "[ui][theme][textRoles]" )
+{
+    ApplicationFontRestorer restorer;
+    Theme::apply( Theme::LightKey );
+
+    GIVEN( "the Welcome dashboard shown" )
+    {
+        WelcomeDashboard dashboard;
+        showUntilExposed( dashboard );
+        const auto* title = dashboard.findChild<QLabel*>( QStringLiteral( "dashboardCardTitle" ) );
+        REQUIRE( title != nullptr );
+        const auto before = fontSize( title->font() );
+
+        WHEN( "the application font becomes twice as large" )
+        {
+            auto larger = QApplication::font();
+            if ( larger.pointSizeF() > 0 ) {
+                larger.setPointSizeF( larger.pointSizeF() * 2 );
+            }
+            else {
+                larger.setPixelSize( larger.pixelSize() * 2 );
+            }
+            QApplication::setFont( larger );
+            QCoreApplication::processEvents();
+            QCoreApplication::processEvents();
+
+            THEN( "its headings are larger too, still in the heading role" )
+            {
+                CHECK( fontSize( title->font() ) > before * 1.5 );
+                checkHeading( *title );
             }
         }
     }
