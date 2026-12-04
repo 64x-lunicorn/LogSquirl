@@ -592,192 +592,192 @@ Otherwise the capture group should match a numeric value.</source>
 Інакше група захоплення має відповідати числовому значенню.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="91"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="90"/>
         <source>0 = count occurrences (Y=1 per match); 1+ = extract numeric value</source>
         <translation>0 = підрахунок входжень (Y=1 на збіг); 1+ = отримати числове значення</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="92"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="91"/>
         <source>Capture group (Y):</source>
         <translation>Група захоплення (Y):</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="97"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="96"/>
         <source>Color:</source>
         <translation>Колір:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="102"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="101"/>
         <source>X-Axis (custom)</source>
         <translation>Вісь X (власна)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="106"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="105"/>
         <source>Extract X-axis values from log lines instead of using line numbers</source>
         <translation>Отримувати значення осі X з рядків логу замість номерів рядків</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="113"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="112"/>
         <source>e.g. (\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3})</source>
         <translation>напр. (\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3})</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="114"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="113"/>
         <source>Pattern:</source>
         <translation>Шаблон:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="120"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="119"/>
         <source>Capture group:</source>
         <translation>Група захоплення:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="122"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="121"/>
         <source>Parse as timestamp</source>
         <translation>Розбирати як часову мітку</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="126"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="125"/>
         <source>MM-dd HH:mm:ss.zzz</source>
         <translation>MM-dd HH:mm:ss.zzz</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="128"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="127"/>
         <source>Format:</source>
         <translation>Формат:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="130"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="129"/>
         <source>Qt date/time tokens: yyyy, MM, dd, HH, mm, ss, zzz</source>
         <translation>Токени дати/часу Qt: yyyy, MM, dd, HH, mm, ss, zzz</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="141"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="139"/>
         <source>No aggregation</source>
         <translation>Без агрегації</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="142"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="140"/>
         <source>100 ms</source>
         <translation>100 мс</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="143"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="141"/>
         <source>500 ms</source>
         <translation>500 мс</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="144"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="142"/>
         <source>1 second</source>
         <translation>1 секунда</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="145"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="143"/>
         <source>5 seconds</source>
         <translation>5 секунд</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="146"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="144"/>
         <source>10 seconds</source>
         <translation>10 секунд</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="147"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="145"/>
         <source>30 seconds</source>
         <translation>30 секунд</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="148"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="146"/>
         <source>1 minute</source>
         <translation>1 хвилина</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="149"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="147"/>
         <source>5 minutes</source>
         <translation>5 хвилин</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="152"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="150"/>
         <source>Group data points into time buckets and sum Y values.
 Useful with count mode (Y capture group = 0) to see activity peaks.</source>
         <translation>Групувати точки даних у часові інтервали та підсумовувати значення Y.
 Корисно в режимі підрахунку (група захоплення Y = 0), щоб бачити піки активності.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="154"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="152"/>
         <source>Aggregate:</source>
         <translation>Агрегація:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="265"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="263"/>
         <source>Series Color</source>
         <translation>Колір серії</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="279"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="277"/>
         <source>Choose...</source>
         <translation>Вибрати...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="281"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="279"/>
         <source>Series color</source>
         <translation>Колір серії</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="306"/>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="312"/>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="320"/>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="328"/>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="338"/>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="345"/>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="352"/>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="360"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="304"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="310"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="318"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="326"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="336"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="343"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="350"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="358"/>
         <source>Validation</source>
         <translation>Перевірка</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="306"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="304"/>
         <source>Please enter a series name.</source>
         <translation>Введіть назву серії.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="313"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="311"/>
         <source>Invalid regex pattern:
 %1</source>
         <translation>Недійсний шаблон regex:
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="321"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="319"/>
         <source>The pattern needs at least one capture group () for Y values.
 Set capture group to 0 for count mode.</source>
         <translation>Шаблон повинен містити принаймні одну групу захоплення () для значень Y.
 Для режиму підрахунку встановіть групу захоплення 0.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="329"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="327"/>
         <source>Capture group %1 does not exist. The pattern has %2 group(s).</source>
         <translation>Група захоплення %1 не існує. Шаблон містить груп: %2.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="339"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="337"/>
         <source>Please enter an X-axis regex pattern.</source>
         <translation>Введіть шаблон regex для осі X.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="346"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="344"/>
         <source>Invalid X-axis regex:
 %1</source>
         <translation>Недійсний regex для осі X:
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="353"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="351"/>
         <source>X-axis capture group %1 does not exist. Pattern has %2 group(s).</source>
         <translation>Група захоплення осі X %1 не існує. Шаблон містить груп: %2.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="361"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="359"/>
         <source>Please enter a timestamp format.</source>
         <translation>Введіть формат часової мітки.</translation>
     </message>
@@ -916,87 +916,87 @@ Only lines matching BOTH the field pattern AND this filter are counted.</source>
         <translation>Колір:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="137"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="136"/>
         <source>Count occurrences (all matching lines)</source>
         <translation>Підрахунок входжень (усі відповідні рядки)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="149"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="148"/>
         <source>%1 (numeric value)</source>
         <translation>%1 (числове значення)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="163"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="162"/>
         <source>Count by field: %1</source>
         <translation>Підрахунок за полем: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="168"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="167"/>
         <source>Timestamp (%1)</source>
         <translation>Часова мітка (%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="170"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="169"/>
         <source>Line Number</source>
         <translation>Номер рядка</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="188"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="187"/>
         <source>Will count all lines matching the log format pattern.</source>
         <translation>Буде підраховано всі рядки, що відповідають шаблону формату логу.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="192"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="191"/>
         <source>Will count lines matching: %1</source>
         <translation>Буде підраховано рядки, що збігаються з: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="198"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="197"/>
         <source>Will extract numeric value from field &quot;%1&quot;.</source>
         <translation>Буде отримано числове значення з поля &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="202"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="201"/>
         <source>Will count occurrences where field &quot;%1&quot; is present.</source>
         <translation>Буде підраховано входження, де присутнє поле &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="209"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="208"/>
         <source>Line Count</source>
         <translation>Кількість рядків</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="335"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="334"/>
         <source>Series Color</source>
         <translation>Колір серії</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="350"/>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="359"/>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="368"/>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="375"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="349"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="358"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="367"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="374"/>
         <source>Validation</source>
         <translation>Перевірка</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="350"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="349"/>
         <source>Please enter a series name.</source>
         <translation>Введіть назву серії.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="360"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="359"/>
         <source>Invalid filter regex:
 %1</source>
         <translation>Недійсний regex фільтра:
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="369"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="368"/>
         <source>Could not build a valid pattern from the selected fields.</source>
         <translation>Не вдалося побудувати дійсний шаблон з вибраних полів.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="376"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="375"/>
         <source>The generated regex pattern is invalid:
 %1
 
@@ -1048,7 +1048,7 @@ Pattern: %2</source>
 <context>
     <name>CommandPalette</name>
     <message>
-        <location filename="../../ui/src/commandpalette.cpp" line="144"/>
+        <location filename="../../ui/src/commandpalette.cpp" line="195"/>
         <source>Type a command...</source>
         <translation>Введіть команду...</translation>
     </message>
@@ -1642,33 +1642,33 @@ Do you want to replace it?</source>
 <context>
     <name>FirstStartFileAssociationsDialog</name>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="36"/>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="140"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="37"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="139"/>
         <source>File Associations</source>
         <translation>Асоціації файлів</translation>
     </message>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="41"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="42"/>
         <source>Make LogSquirl the default app</source>
         <translation>Зробити LogSquirl типовою програмою</translation>
     </message>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="70"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="69"/>
         <source>You can change this later on the File Associations page of the Options.</source>
         <translation>Ви можете змінити це пізніше на сторінці «Асоціації файлів» у налаштуваннях.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="75"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="74"/>
         <source>Later</source>
         <translation>Пізніше</translation>
     </message>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="77"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="76"/>
         <source>Don&apos;t ask again</source>
         <translation>Більше не питати</translation>
     </message>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="78"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="77"/>
         <source>Apply</source>
         <translation>Застосувати</translation>
     </message>
@@ -2160,52 +2160,52 @@ Do you want to replace it?</source>
         <translation>Шаблон пошуку: </translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlighteredit.ui" line="39"/>
+        <location filename="../../ui/include/highlighteredit.ui" line="42"/>
         <source>Test the pattern on Log Lines in the Regex Lab</source>
         <translation>Перевірити шаблон на рядках журналу в Лабораторії регулярних виразів</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlighteredit.ui" line="42"/>
+        <location filename="../../ui/include/highlighteredit.ui" line="45"/>
         <source>Test...</source>
         <translation>Перевірити...</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlighteredit.ui" line="53"/>
+        <location filename="../../ui/include/highlighteredit.ui" line="56"/>
         <source>Pattern type:</source>
         <translation>Тип шаблону:</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlighteredit.ui" line="70"/>
+        <location filename="../../ui/include/highlighteredit.ui" line="72"/>
         <source>Ignore case</source>
         <translation>Ігнорувати регістр</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlighteredit.ui" line="83"/>
+        <location filename="../../ui/include/highlighteredit.ui" line="85"/>
         <source>Highlight only match</source>
         <translation>Підсвічувати лише збіг</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlighteredit.ui" line="97"/>
+        <location filename="../../ui/include/highlighteredit.ui" line="95"/>
         <source>Variate colors</source>
         <translation>Варіювати кольори</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlighteredit.ui" line="124"/>
+        <location filename="../../ui/include/highlighteredit.ui" line="122"/>
         <source>Pick the color of the text</source>
         <translation>Вибрати колір тексту</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlighteredit.ui" line="127"/>
+        <location filename="../../ui/include/highlighteredit.ui" line="125"/>
         <source>Text...</source>
         <translation>Текст...</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlighteredit.ui" line="137"/>
+        <location filename="../../ui/include/highlighteredit.ui" line="135"/>
         <source>Pick the color of the background</source>
         <translation>Вибрати колір фону</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlighteredit.ui" line="140"/>
+        <location filename="../../ui/include/highlighteredit.ui" line="138"/>
         <source>Background...</source>
         <translation>Фон...</translation>
     </message>
@@ -2228,12 +2228,13 @@ Do you want to replace it?</source>
 <context>
     <name>HighlighterSetEdit</name>
     <message>
-        <location filename="../../ui/include/highlightersetedit.ui" line="14"/>
+        <location filename="../../ui/include/highlightersetedit.ui" line="6"/>
+        <location filename="../../ui/src/highlightersetedit.cpp" line="106"/>
         <source>Highlighters</source>
         <translation>Підсвічування</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlightersetedit.ui" line="22"/>
+        <location filename="../../ui/include/highlightersetedit.ui" line="10"/>
         <source>Set name:</source>
         <translation>Назва набору:</translation>
     </message>
@@ -2268,58 +2269,53 @@ Do you want to replace it?</source>
     </message>
     <message>
         <location filename="../../ui/include/highlightersdialog.ui" line="47"/>
-        <source>Highlighter Set properties</source>
-        <translation>Властивості набору підсвічувань</translation>
-    </message>
-    <message>
-        <location filename="../../ui/include/highlightersdialog.ui" line="61"/>
         <source>Color labels</source>
         <translation>Кольорові мітки</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlightersdialog.ui" line="69"/>
+        <location filename="../../ui/include/highlightersdialog.ui" line="55"/>
         <source>Text color</source>
         <translation>Колір тексту</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlightersdialog.ui" line="79"/>
+        <location filename="../../ui/include/highlightersdialog.ui" line="65"/>
         <source>Background color</source>
         <translation>Колір фону</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlightersdialog.ui" line="86"/>
+        <location filename="../../ui/include/highlightersdialog.ui" line="72"/>
         <source>Include into cycle</source>
         <translation>Включити до циклу</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="241"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="238"/>
         <source>New Highlighter Set</source>
         <translation>Новий набір підсвічувань</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="363"/>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="372"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="360"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="369"/>
         <source>Export highlighters configuration</source>
         <translation>Експортувати конфігурацію підсвічувань</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="373"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="370"/>
         <source>The file %1 could not be written.</source>
         <translation>Не вдалося записати файл %1.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="382"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="379"/>
         <source>Select one or more files to open</source>
         <translation>Виберіть один або кілька файлів для відкриття</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="389"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="386"/>
         <source>Import highlighters configuration</source>
         <translation>Імпорт конфігурації підсвічувань</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="364"/>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="382"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="361"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="379"/>
         <source>Highlighters (*.conf)</source>
         <translation>Підсвічування (*.conf)</translation>
     </message>
@@ -3584,7 +3580,7 @@ Working folder: %2
     </message>
     <message>
         <location filename="../../ui/include/optionsdialog.ui" line="1195"/>
-        <location filename="../../ui/src/optionsdialog.cpp" line="703"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="704"/>
         <source>File Associations</source>
         <translation>Асоціації файлів</translation>
     </message>
@@ -3865,42 +3861,42 @@ Working folder: %2
         <translation>Деталізація</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="279"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="280"/>
         <source>Extended Regexp</source>
         <translation>Розширений Regexp</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="279"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="280"/>
         <source>Fixed Strings</source>
         <translation>Фіксовані рядки</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="285"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="286"/>
         <source>Qt</source>
         <translation>Qt</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="285"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="286"/>
         <source>Vectorscan</source>
         <translation>Vectorscan</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="503"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="504"/>
         <source>Last synced: %1</source>
         <translation>Остання синхронізація: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="506"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="507"/>
         <source>never</source>
         <translation>ніколи</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="529"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="530"/>
         <source>Built-in</source>
         <translation>Вбудований</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="531"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="532"/>
         <source>User</source>
         <translation>Користувач</translation>
     </message>
@@ -3945,34 +3941,34 @@ Working folder: %2
         <translation>LogSquirl не пропонується для цих файлів.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="885"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="886"/>
         <source>Turned off when LogSquirl was installed. Run the installer again to turn it back on.</source>
         <translation>Вимкнено під час встановлення LogSquirl. Запустіть інсталятор ще раз, щоб увімкнути знову.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1158"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1159"/>
         <source>LogSquirl needs to be restarted to apply some changes. </source>
         <translation>LogSquirl потрібно перезапустити для застосування деяких змін. </translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1347"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1348"/>
         <source>Click or press Enter to record a shortcut, Escape cancels.
 Backspace or Delete clears the shortcut.</source>
         <translation>Клацніть або натисніть Enter, щоб записати комбінацію клавіш, Escape — скасувати.
 Backspace або Delete очищає комбінацію.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1362"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1363"/>
         <source>Action</source>
         <translation>Дія</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1363"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1364"/>
         <source>Primary shortcut</source>
         <translation>Основна комбінація</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1365"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1366"/>
         <source>Secondary shortcut</source>
         <translation>Додаткова комбінація</translation>
     </message>
@@ -4008,125 +4004,125 @@ Backspace або Delete очищає комбінацію.</translation>
 <context>
     <name>PluginDialog</name>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="172"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="174"/>
         <source>Configure...</source>
         <translation>Налаштувати...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="206"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="208"/>
         <source>License: %1</source>
         <translation>Ліцензія: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="233"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="235"/>
         <source>Install</source>
         <translation>Встановити</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="240"/>
-        <location filename="../../ui/src/plugindialog.cpp" line="254"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="242"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="256"/>
         <source>Disable</source>
         <translation>Вимкнути</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="246"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="248"/>
         <source>Enable</source>
         <translation>Увімкнути</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="251"/>
-        <location filename="../../ui/src/plugindialog.cpp" line="939"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="253"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="941"/>
         <source>Update</source>
         <translation>Оновити</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="265"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="267"/>
         <source>Open the configuration of this plugin</source>
         <translation>Відкрити налаштування цього плагіна</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="268"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="270"/>
         <source>This plugin has no configuration</source>
         <translation>Цей плагін не має налаштувань</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="271"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="273"/>
         <source>Enable the plugin to open its configuration</source>
         <translation>Увімкніть плагін, щоб відкрити його налаштування</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="297"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="299"/>
         <source>Plugin Management</source>
         <translation>Керування плагінами</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="306"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="308"/>
         <source>Search plugins...</source>
         <translation>Пошук плагінів...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="319"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="321"/>
         <source>All</source>
         <translation>Усі</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="320"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="322"/>
         <source>Installed</source>
         <translation>Встановлені</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="321"/>
-        <location filename="../../ui/src/plugindialog.cpp" line="724"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="323"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="726"/>
         <source>Updates</source>
         <translation>Оновлення</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="344"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="346"/>
         <source>Fetching plugin catalog...</source>
         <translation>Отримання каталогу плагінів...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="355"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="357"/>
         <source>Auto-load enabled plugins on startup</source>
         <translation>Автоматично завантажувати увімкнені плагіни під час запуску</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="369"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="371"/>
         <source>Plugin Folder</source>
         <translation>Тека плагінів</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="372"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="374"/>
         <source>Open the user plugin directory in the file manager</source>
         <translation>Відкрити теку плагінів користувача у файловому менеджері</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="433"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="435"/>
         <source>%1 plugins available</source>
         <translation>Доступно плагінів: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="448"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="450"/>
         <source>Error: %1</source>
         <translation>Помилка: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="470"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="472"/>
         <source>Downloaded to %1</source>
         <translation>Завантажено до %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="492"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="494"/>
         <source>%1 installed and activated.</source>
         <translation>%1 встановлено та активовано.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="493"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="495"/>
         <source>Plugin Installed</source>
         <translation>Плагін встановлено</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="494"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="496"/>
         <source>%1 has been installed and activated.
 
 You can now use it from the Plugins menu.</source>
@@ -4135,113 +4131,113 @@ You can now use it from the Plugins menu.</source>
 Тепер ним можна користуватися через меню Плагіни.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="506"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="508"/>
         <source>Download failed: %1</source>
         <translation>Помилка завантаження: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="507"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="509"/>
         <source>Download Error</source>
         <translation>Помилка завантаження</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="516"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="518"/>
         <source>No compatible download available on this platform.</source>
         <translation>Немає сумісного завантаження для цієї платформи.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="721"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="723"/>
         <source>All (%1)</source>
         <translation>Усі (%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="722"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="724"/>
         <source>Installed (%1)</source>
         <translation>Встановлені (%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="723"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="725"/>
         <source>Updates (%1)</source>
         <translation>Оновлення (%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="734"/>
-        <location filename="../../ui/src/plugindialog.cpp" line="850"/>
-        <location filename="../../ui/src/plugindialog.cpp" line="880"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="736"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="852"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="882"/>
         <source>Install Error</source>
         <translation>Помилка встановлення</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="735"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="737"/>
         <source>No compatible download available for %1 on this platform.</source>
         <translation>Для %1 немає сумісного завантаження для цієї платформи.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="750"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="752"/>
         <source>Downloading %1...</source>
         <translation>Завантаження %1...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="756"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="758"/>
         <source>Installing...</source>
         <translation>Встановлення...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="793"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="795"/>
         <source>Plugin disabled.</source>
         <translation>Плагін вимкнено.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="803"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="805"/>
         <source>Plugin Error</source>
         <translation>Помилка плагіна</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="804"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="806"/>
         <source>Failed to load %1:
 %2</source>
         <translation>Не вдалося завантажити %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="807"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="809"/>
         <source>Plugin enabled.</source>
         <translation>Плагін увімкнено.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="848"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="850"/>
         <source>Installation refused.</source>
         <translation>Встановлення відхилено.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="851"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="853"/>
         <source>The plugin id %1 is not a plain name and names no folder in the plugin folder.</source>
         <translation>Ідентифікатор плагіна %1 не є простою назвою і не позначає жодної теки в теці плагінів.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="878"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="880"/>
         <source>Installation failed.</source>
         <translation>Помилка встановлення.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="881"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="883"/>
         <source>Failed to extract plugin archive:
 %1</source>
         <translation>Не вдалося розпакувати архів плагіна:
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="895"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="897"/>
         <source>Extracted but failed to load.</source>
         <translation>Розпаковано, але не вдалося завантажити.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="896"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="898"/>
         <source>Load Error</source>
         <translation>Помилка завантаження</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="897"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="899"/>
         <source>Plugin was extracted but could not be loaded:
 %1
 
@@ -4252,17 +4248,17 @@ Restart LogSquirl to try again.</source>
 Перезапустіть LogSquirl, щоб спробувати знову.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="937"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="939"/>
         <source>Active</source>
         <translation>Активний</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="941"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="943"/>
         <source>Disabled</source>
         <translation>Вимкнений</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="943"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="945"/>
         <source>Available</source>
         <translation>Доступний</translation>
     </message>
@@ -6610,77 +6606,77 @@ Without a date, %1 is used.</source>
 <context>
     <name>WelcomeDashboard</name>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="316"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="317"/>
         <source>Open File</source>
         <translation>Відкрити файл</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="317"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="318"/>
         <source>Load Session</source>
         <translation>Завантажити сесію</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="318"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="319"/>
         <source>Recent Files</source>
         <translation>Нещодавні файли</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="319"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="320"/>
         <source>Favorites</source>
         <translation>Обране</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="320"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="321"/>
         <source>Plugins</source>
         <translation>Плагіни</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="321"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="322"/>
         <source>Drop log files here to open them</source>
         <translation>Перетягніть сюди лог-файли, щоб відкрити їх</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="339"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="340"/>
         <source>LogSquirl is open source</source>
         <translation>LogSquirl має відкритий код</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="341"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="342"/>
         <source>Report an Issue</source>
         <translation>Повідомити про проблему</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="342"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="343"/>
         <source>Documentation</source>
         <translation>Документація</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="405"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="406"/>
         <source>Find LogSquirl useful? Leave a star on GitHub.</source>
         <translation>LogSquirl вам корисний? Поставте зірку на GitHub.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="407"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="408"/>
         <source>Dismiss</source>
         <translation>Відхилити</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="514"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="496"/>
         <source>No recent files</source>
         <translation>Немає нещодавніх файлів</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="540"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="522"/>
         <source>No favorites</source>
         <translation>Немає обраного</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="562"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="544"/>
         <source>No plugins available</source>
         <translation>Немає доступних плагінів</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="572"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="554"/>
         <source>No plugins installed</source>
         <translation>Немає встановлених плагінів</translation>
     </message>
