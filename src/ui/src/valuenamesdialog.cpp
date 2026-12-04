@@ -43,6 +43,7 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QRegularExpression>
+#include <QSignalBlocker>
 #include <QSpinBox>
 #include <QSplitter>
 #include <QStackedWidget>
@@ -413,6 +414,12 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     tablesList_->setObjectName( QStringLiteral( "tablesList" ) );
     tablesList_->setItemDelegate( new EntryListDelegate( tablesList_ ) );
     tablesList_->setHorizontalScrollBarPolicy( Qt::ScrollBarAlwaysOff );
+    addRowAction_ = new QAction( tr( "Add a row" ), this );
+    removeRowAction_ = new QAction( tr( "Remove the selected rows" ), this );
+    pasteAction_ = new QAction( tr( "Paste rows" ), this );
+    pasteAction_->setToolTip( tr( "Adds the rows copied from a spreadsheet: key, then name." ) );
+    importCsvAction_ = new QAction( tr( "Import CSV..." ), this );
+    exportCsvAction_ = new QAction( tr( "Export CSV..." ), this );
     addTableAction_ = new QAction( tr( "Add Name Table" ), this );
     removeTableAction_ = new QAction( tr( "Remove Name Table" ), this );
     auto* tableBar = new ButtonBar;
@@ -421,6 +428,14 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     tableBar->addButton( removeTableAction_ )
         ->setObjectName( QStringLiteral( "removeTableButton" ) );
     tableBar->addStretch();
+    // Pasting rows and importing a CSV file make a new table while none is
+    // selected, so they are here too, not only under a table's rows.
+    auto* tablesMenu = new QMenu( this );
+    tablesMenu->addAction( pasteAction_ );
+    tablesMenu->addSeparator();
+    tablesMenu->addAction( importCsvAction_ );
+    tablesMoreButton_ = tableBar->addMenuButton( QIcon(), tr( "More" ), tablesMenu );
+    tablesMoreButton_->setObjectName( QStringLiteral( "tablesMore" ) );
 
     // --- Right: the Entry Editor of the selected rule or table ---
     auto* entryEditor = new QWidget;
@@ -433,6 +448,9 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     noEntry_ = new QWidget( entryEditors_ );
     entryEditors_->addWidget( noEntry_ );
 
+    // Between a field with its label and the next: the group spacing, of
+    // which the layout's control spacing is already there.
+    constexpr int BetweenFieldGroups = Spacing::GroupSpacing - Spacing::ControlSpacing;
     const auto labeled = []( const QString& text, QWidget* field, QWidget* parent ) {
         auto* label = new QLabel( text, parent );
         label->setBuddy( field );
@@ -476,13 +494,13 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     auto* captureLabel = labeled( tr( "Choose the Name Table of each capture group:" ),
                                   captureGroups_, ruleEditor_ );
     captureLabel->setWordWrap( true );
-    ruleLayout->addSpacing( Spacing::GroupSpacing - Spacing::ControlSpacing );
+    ruleLayout->addSpacing( BetweenFieldGroups );
     ruleLayout->addWidget( captureLabel );
     ruleLayout->addWidget( captureGroups_, 1 );
     ruleTemplate_ = new QLineEdit( ruleEditor_ );
     ruleTemplate_->setObjectName( QStringLiteral( "ruleTemplate" ) );
     ruleTemplate_->setPlaceholderText( NamingRule::defaultTemplate() );
-    ruleLayout->addSpacing( Spacing::GroupSpacing - Spacing::ControlSpacing );
+    ruleLayout->addSpacing( BetweenFieldGroups );
     ruleLayout->addWidget( labeled( tr( "Template:" ), ruleTemplate_, ruleEditor_ ) );
     ruleLayout->addWidget( ruleTemplate_ );
     entryEditors_->addWidget( ruleEditor_ );
@@ -500,19 +518,19 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     tableLayout->addWidget( tableName_ );
     caseSensitive_ = new QCheckBox( tr( "Keys are case-sensitive" ), tableEditor_ );
     caseSensitive_->setObjectName( QStringLiteral( "caseSensitive" ) );
-    tableLayout->addWidget( caseSensitive_ );
+    // Its option in the two equal columns of the form style (ADR 0030).
+    auto* tableOptions = new QGridLayout;
+    tableOptions->setHorizontalSpacing( Spacing::ControlSpacing );
+    tableOptions->setColumnStretch( 0, 1 );
+    tableOptions->setColumnStretch( 1, 1 );
+    tableOptions->addWidget( caseSensitive_, 0, 0 );
+    tableLayout->addLayout( tableOptions );
     rowsTable_ = new QTableWidget( 0, 2, tableEditor_ );
     rowsTable_->setObjectName( QStringLiteral( "rowsTable" ) );
     rowsTable_->setHorizontalHeaderLabels( { tr( "Key regex" ), tr( "Name" ) } );
     rowsTable_->horizontalHeader()->setSectionResizeMode( QHeaderView::Stretch );
     rowsTable_->setSelectionBehavior( QAbstractItemView::SelectRows );
     editTriggers_ = rowsTable_->editTriggers();
-    addRowAction_ = new QAction( tr( "Add a row" ), this );
-    removeRowAction_ = new QAction( tr( "Remove the selected rows" ), this );
-    pasteAction_ = new QAction( tr( "Paste rows" ), this );
-    pasteAction_->setToolTip( tr( "Adds the rows copied from a spreadsheet: key, then name." ) );
-    importCsvAction_ = new QAction( tr( "Import CSV..." ), this );
-    exportCsvAction_ = new QAction( tr( "Export CSV..." ), this );
     auto* rowsMenu = new QMenu( this );
     rowsMenu->addAction( pasteAction_ );
     rowsMenu->addSeparator();
@@ -553,7 +571,10 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     previewLayout->addWidget( previewResult_ );
     warnings_ = new QListWidget( entryEditor );
     warnings_->setObjectName( QStringLiteral( "warnings" ) );
-    warnings_->setMaximumHeight( 6 * warnings_->fontMetrics().lineSpacing() );
+    // A few warnings are seen at once; more scroll, so that the editor
+    // above keeps its room.
+    constexpr int ShownWarnings = 6;
+    warnings_->setMaximumHeight( ShownWarnings * warnings_->fontMetrics().lineSpacing() );
     previewLayout->addWidget( warnings_ );
     entryEditorLayout->addLayout( previewLayout );
 
@@ -639,7 +660,9 @@ void ValueNamesDialog::loadIcons()
     QAction unusedDown;
     loadListEditIcons( addTableAction_, removeTableAction_, &unusedUp, &unusedDown );
     loadListEditIcons( addRowAction_, removeRowAction_, &unusedUp, &unusedDown );
-    rowsMoreButton_->setIcon( IconLoader().load( QStringLiteral( "more-16" ) ) );
+    const auto more = IconLoader().load( QStringLiteral( "more-16" ) );
+    rowsMoreButton_->setIcon( more );
+    tablesMoreButton_->setIcon( more );
 }
 
 void ValueNamesDialog::setRegexLabAccess( RegexLabAccess access )
@@ -851,10 +874,7 @@ void ValueNamesDialog::populateRules( int selectRow )
     rulesList_->setCurrentRow( selectRow );
     ruleRow_ = selectRow;
     if ( selectRow >= 0 ) {
-        // A rule or a table is selected, never both.
-        tablesList_->setCurrentRow( -1 );
-        tableRow_ = -1;
-        populateRows();
+        deselectTable();
     }
     regexEditStart_.reset();
     populateRuleFields();
@@ -887,11 +907,8 @@ void ValueNamesDialog::ruleSelected()
     regexEditStart_.reset();
     updating_ = true;
     if ( ruleRow_ >= 0 ) {
-        // A rule or a table is selected, never both.
-        tablesList_->setCurrentRow( -1 );
-        tableRow_ = -1;
         csvWarnings_.clear();
-        populateRows();
+        deselectTable();
     }
     populateRuleFields();
     updating_ = false;
@@ -952,6 +969,28 @@ void ValueNamesDialog::populateRuleFields()
     // A rule of a group that cannot be changed is still tested, without
     // Apply.
     testRuleButton_->setEnabled( selected );
+}
+
+// A rule or a table is selected, never both: selecting one takes the
+// selection from the other list.
+void ValueNamesDialog::deselectRule()
+{
+    const QSignalBlocker blocker( rulesList_ );
+    rulesList_->setCurrentRow( -1 );
+    ruleRow_ = -1;
+    regexEditStart_.reset();
+    const auto wasUpdating = std::exchange( updating_, true );
+    populateRuleFields();
+    updating_ = wasUpdating;
+    populateCaptureGroups();
+}
+
+void ValueNamesDialog::deselectTable()
+{
+    const QSignalBlocker blocker( tablesList_ );
+    tablesList_->setCurrentRow( -1 );
+    tableRow_ = -1;
+    populateRows();
 }
 
 void ValueNamesDialog::showEntryEditor()
@@ -1243,17 +1282,10 @@ void ValueNamesDialog::populateTables( int selectRow )
     tablesList_->setCurrentRow( selectRow );
     tableRow_ = selectRow;
     if ( selectRow >= 0 ) {
-        // A rule or a table is selected, never both.
-        rulesList_->setCurrentRow( -1 );
-        ruleRow_ = -1;
-        regexEditStart_.reset();
-        populateRuleFields();
+        deselectRule();
     }
     updating_ = false;
 
-    if ( selectRow >= 0 ) {
-        populateCaptureGroups();
-    }
     populateRows();
     showEntryEditor();
     updateButtons();
@@ -1280,14 +1312,7 @@ void ValueNamesDialog::tableSelected()
     tableRow_ = tablesList_->currentRow();
     csvWarnings_.clear();
     if ( tableRow_ >= 0 ) {
-        // A rule or a table is selected, never both.
-        updating_ = true;
-        rulesList_->setCurrentRow( -1 );
-        ruleRow_ = -1;
-        regexEditStart_.reset();
-        populateRuleFields();
-        updating_ = false;
-        populateCaptureGroups();
+        deselectRule();
     }
     populateRows();
     showEntryEditor();
@@ -1408,7 +1433,7 @@ void ValueNamesDialog::caseSensitivityChanged( bool caseSensitive )
 
 void ValueNamesDialog::populateRows()
 {
-    updating_ = true;
+    const auto wasUpdating = std::exchange( updating_, true );
     const auto* table = currentTable();
     const auto rows = table != nullptr ? table->rows : QList<NameRow>{};
     rowsTable_->setRowCount( static_cast<int>( rows.size() ) );
@@ -1423,7 +1448,7 @@ void ValueNamesDialog::populateRows()
     caseSensitive_->setChecked( table != nullptr && table->caseSensitive );
     caseSensitive_->setEnabled( table != nullptr && editable() );
     rowsTable_->setEnabled( table != nullptr );
-    updating_ = false;
+    updating_ = wasUpdating;
 }
 
 void ValueNamesDialog::rowEdited( QTableWidgetItem* item )

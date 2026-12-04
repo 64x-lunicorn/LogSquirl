@@ -21,7 +21,11 @@
 
 #include <QAction>
 #include <QCheckBox>
+#include <QEvent>
+#include <QKeyEvent>
 #include <QToolButton>
+
+#include <algorithm>
 
 #include "buttonbar.h"
 #include "entrylistdelegate.h"
@@ -96,11 +100,27 @@ PredefinedFilterSetEdit::PredefinedFilterSetEdit( QWidget* parent )
         }
     } );
     connect( testFilterButton, &QPushButton::clicked, this, &PredefinedFilterSetEdit::testFilter );
+    // Enter in a field ends nothing but the typing, as it ended a cell's edit
+    // before: what is typed is taken at once, and OK stays a click away.
+    filterNameEdit->installEventFilter( this );
+    filterPatternEdit->installEventFilter( this );
 
     loadIcons();
     Theme::whenApplied( this, [ this ] { loadIcons(); } );
 
     reset();
+}
+
+bool PredefinedFilterSetEdit::eventFilter( QObject* watched, QEvent* event )
+{
+    if ( ( watched == filterNameEdit || watched == filterPatternEdit )
+         && event->type() == QEvent::KeyPress ) {
+        const auto key = static_cast<QKeyEvent*>( event )->key();
+        if ( key == Qt::Key_Return || key == Qt::Key_Enter ) {
+            return true;
+        }
+    }
+    return QWidget::eventFilter( watched, event );
 }
 
 void PredefinedFilterSetEdit::loadIcons()

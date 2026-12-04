@@ -263,6 +263,9 @@ private:
     // Shows the rule or the table in that row of its Entry List as it is.
     void updateRuleRow( int row );
     void updateTableRow( int row );
+    // Takes the selection from the rule or the table: the other was selected.
+    void deselectRule();
+    void deselectTable();
     // Shows the editor of the selected rule or table, or none, in the Entry
     // Editor; a rule or a table is selected, never both.
     void showEntryEditor();
@@ -344,6 +347,9 @@ private:
     // The Button Bar under the tables.
     QAction* addTableAction_ = nullptr;
     QAction* removeTableAction_ = nullptr;
+    // Its More menu: Paste rows and Import CSV..., which make a new table
+    // while none is selected.
+    QToolButton* tablesMoreButton_ = nullptr;
 
     // The Entry Editor: a page for a rule, one for a table, and an empty one
     // while neither is selected.

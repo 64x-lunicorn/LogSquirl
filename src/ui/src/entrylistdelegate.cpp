@@ -29,9 +29,12 @@
 
 namespace {
 
-// Between the rows' text and their edges, and between name and pattern.
+// Between the rows' text and their edges.
 constexpr int HorizontalPadding = Spacing::Small;
 constexpr int VerticalPadding = Spacing::XSmall;
+// Between a name and its pattern below it: no layout spacing, but the one
+// pixel that keeps two lines of text in different fonts apart, as the
+// mockup's rows have them.
 constexpr int LineSpacing = 1;
 
 QFont detailFont( const QStyleOptionViewItem& option )

@@ -1044,6 +1044,23 @@ SCENARIO( "The rows of a Name Table have a Button Bar with a More menu",
         }
     }
     CHECK( entries == QStringList{ "Paste rows", "Import CSV...", "Export CSV..." } );
+
+    // Paste rows and Import CSV... make a new table while none is selected:
+    // they are in the More menu under the Name Tables too.
+    auto* tablesMore = dialog.findChild<QToolButton*>( QStringLiteral( "tablesMore" ) );
+    REQUIRE( tablesMore != nullptr );
+    REQUIRE( tablesMore->menu() != nullptr );
+    QStringList tableEntries;
+    for ( const auto* action : tablesMore->menu()->actions() ) {
+        if ( !action->isSeparator() ) {
+            tableEntries.append( action->text() );
+            CHECK( action->isEnabled() );
+        }
+    }
+    CHECK( tableEntries == QStringList{ "Paste rows", "Import CSV..." } );
+    CHECK( entrybuttonbar::barUnder(
+               *dialog.findChild<QListWidget*>( QStringLiteral( "tablesList" ) ) )
+               ->isAncestorOf( tablesMore ) );
     const auto before = rows->rowCount();
     toolButtonOf( dialog, QStringLiteral( "Add a row" ) )->click();
     CHECK( rows->rowCount() == before + 1 );

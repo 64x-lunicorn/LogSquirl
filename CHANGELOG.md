@@ -82,7 +82,8 @@
   before. A filter is no longer edited in a table cell: its row shows its
   name and, below it in the Log Font, its pattern, and the panel holds its
   *Name:*, its *Matching Pattern:* with *Test...* beside it, and *Regex*.
-  What is typed there shows in the row at once. Team and plugin Filter
+  What is typed there shows in the row at once, and Enter in it closes
+  nothing. Team and plugin Filter
   Groups that cannot be changed show the panel read-only. (#1013, #1014)
 - **The Value Names dialog shows each Naming Rule and Name Table once**:
   instead of three boxes stacked on top of each other, the selected Naming
@@ -92,7 +93,9 @@
   *Regex:* with a new *Test...* that opens the Regex Lab, the Name Table of
   each capture group and *Template:*; a table's *Name:*, *Keys are
   case-sensitive* and its rows, with Add and Remove in the bar under them
-  and *Paste rows*, *Import CSV...* and *Export CSV...* in its More menu.
+  and *Paste rows*, *Import CSV...* and *Export CSV...* in its More menu;
+  *Paste rows* and *Import CSV...* are in the More menu under the Name
+  Tables too, where they make a new table while none is selected.
   The preview of a sample Log Line and the group's warnings stay visible
   below either. The rules table with editable cells and the Name Table list
   that renamed a table in place are gone. (#1015)
