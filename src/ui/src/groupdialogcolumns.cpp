@@ -32,29 +32,39 @@ namespace GroupDialogColumns {
 
 QFrame* layOutGroup( QWidget& groupWidget, const Group& group )
 {
+    return layOutGroup( groupWidget, group.nameLabel, group.nameEdit,
+                        { EntryList{ group.entryListTitle, group.entryList, 1 } },
+                        group.entryEditor );
+}
+
+QFrame* layOutGroup( QWidget& groupWidget, QLabel* nameLabel, QLineEdit* nameEdit,
+                     const QList<EntryList>& entryLists, QWidget* entryEditor )
+{
     delete groupWidget.layout();
     auto* columns = new QHBoxLayout( &groupWidget );
     columns->setContentsMargins( 0, 0, 0, 0 );
     columns->setSpacing( Spacing::GroupSpacing );
 
-    // The middle column: the name, its label above it, then the Entry List
+    // The middle column: the name, its label above it, then each Entry List
     // under its title.
     auto* middle = new QVBoxLayout;
     middle->setSpacing( Spacing::GroupSpacing );
     auto* name = new QVBoxLayout;
     name->setSpacing( Spacing::XSmall );
-    name->addWidget( group.nameLabel );
-    name->addWidget( group.nameEdit );
+    name->addWidget( nameLabel );
+    name->addWidget( nameEdit );
     middle->addLayout( name );
 
-    auto* entries = new QVBoxLayout;
-    entries->setSpacing( Spacing::XSmall );
-    auto* title = new QLabel( group.entryListTitle, &groupWidget );
-    title->setObjectName( QStringLiteral( "entryListTitle" ) );
-    title->setBuddy( group.entryList );
-    entries->addWidget( title );
-    entries->addWidget( group.entryList, 1 );
-    middle->addLayout( entries, 1 );
+    for ( const auto& entryList : entryLists ) {
+        auto* entries = new QVBoxLayout;
+        entries->setSpacing( Spacing::XSmall );
+        auto* title = new QLabel( entryList.title, &groupWidget );
+        title->setObjectName( QStringLiteral( "entryListTitle" ) );
+        title->setBuddy( entryList.list );
+        entries->addWidget( title );
+        entries->addWidget( entryList.list, 1 );
+        middle->addLayout( entries, entryList.stretch );
+    }
     columns->addLayout( middle, 1 );
 
     // The right column: the Entry Editor in its panel, the Theme's frame
@@ -64,7 +74,7 @@ QFrame* layOutGroup( QWidget& groupWidget, const Group& group )
     auto* panelLayout = new QVBoxLayout( panel );
     Spacing::applyMargins( panelLayout, Spacing::Large );
     panelLayout->setSpacing( Spacing::GroupSpacing );
-    panelLayout->addWidget( group.entryEditor );
+    panelLayout->addWidget( entryEditor );
     columns->addWidget( panel, 2 );
 
     return panel;

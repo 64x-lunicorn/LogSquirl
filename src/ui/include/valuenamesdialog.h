@@ -33,6 +33,7 @@
 #include "grouplist.h"
 #include "nametablecsv.h"
 #include "naminggroup.h"
+#include "regexlabwindow.h"
 #include "teamfolder.h"
 #include "teamgroupedits.h"
 #include "valuenamer.h"
@@ -48,6 +49,7 @@ class QListWidget;
 class QListWidgetItem;
 class QPushButton;
 class QSpinBox;
+class QStackedWidget;
 class QTableWidget;
 class QTableWidgetItem;
 class QToolButton;
@@ -103,13 +105,15 @@ private:
     QDialogButtonBox* buttons_ = nullptr;
 };
 
-// The Value Names dialog (#647), built like the Predefined Filters Dialog:
-// the user's own Naming Groups on the left; on the right, in the order they
-// are filled in (#884), the selected group's Name Tables with the name and
-// rows of the selected one, then its Naming Rules with the fields of the
-// selected one and which Name Table each of its capture groups uses; below,
-// a preview line showing a sample Log Line with the group's Value Names and
-// what is wrong with the group.
+// The Value Names dialog (#647), in the three columns of a group dialog
+// (#1015): the user's own Naming Groups on the left; in the middle the
+// selected group's name, its Naming Rules and its Name Tables, two Entry Lists
+// each with its Button Bar; on the right the Entry Editor of the rule or the
+// table selected in either -- a rule's name, regex, the Name Table of each of
+// its capture groups and template, or a table's name, how its keys match and
+// its rows -- and below it, whatever is selected, a preview line showing a
+// sample Log Line with the group's Value Names and what is wrong with the
+// group. Every field of a rule or a table is shown once.
 //
 // It edits a copy of the groups, their checks included. OK and Apply hand them to
 // ValueNamesCollection, save it and, if anything changed, say valueNamesChanged().
@@ -187,6 +191,10 @@ public:
         return groupList_;
     }
 
+    // What Test... beside a Naming Rule's regex opens the Regex Lab with: the
+    // sample of the tab in front.
+    void setRegexLabAccess( RegexLabAccess access );
+
 Q_SIGNALS:
     // OK or Apply changed the Naming Groups or their checks.
     void valueNamesChanged();
@@ -211,7 +219,6 @@ private Q_SLOTS:
     void moveRuleUp();
     void moveRuleDown();
     void ruleSelected();
-    void ruleEdited( QTableWidgetItem* item );
     // The field of the selected rule's name, regex or template was edited.
     void ruleFieldEdited( int column, const QString& text );
     void ruleFieldFinished();
@@ -219,7 +226,6 @@ private Q_SLOTS:
     void addTable();
     void removeTable();
     void tableSelected();
-    void tableRenamed( QListWidgetItem* item );
     void tableNameEdited( const QString& text );
     void tableNameFinished();
     void caseSensitivityChanged( bool caseSensitive );
@@ -252,8 +258,17 @@ private:
     // Sets the name, regex or template of the rule in that row to the text,
     // as far as the rule takes it; what it holds now.
     QString editRule( int row, int column, QString text );
-    // Shows the selected rule in the fields below the rules.
+    // Shows the selected rule in the fields of the Entry Editor.
     void populateRuleFields();
+    // Shows the rule or the table in that row of its Entry List as it is.
+    void updateRuleRow( int row );
+    void updateTableRow( int row );
+    // Shows the editor of the selected rule or table, or none, in the Entry
+    // Editor; a rule or a table is selected, never both.
+    void showEntryEditor();
+    // Test... beside the selected rule's regex, and what its Apply writes.
+    void testRule();
+    void applyTestedRule( int row, const QString& pattern );
     // Renames the Name Table in that row, uniquely in the group, and the rules
     // that use it follow; the name it has now.
     QString renameTable( int row, const QString& text );
@@ -306,13 +321,16 @@ private:
     // The row of the Team group shown, -1 when none is. One group is shown
     // at a time: groupRow_ or teamRow_ is -1.
     int teamRow_ = -1;
-    // How the tables of a group that may be changed start editing.
+    // How the rows of a Name Table that may be changed start editing.
     QAbstractItemView::EditTriggers editTriggers_;
+    RegexLabAccess regexLabAccess_;
 
     QWidget* groupEditor_ = nullptr;
     QLineEdit* groupName_ = nullptr;
 
-    QTableWidget* rulesTable_ = nullptr;
+    // The Entry Lists: one row per rule, its name and its regex; one row per
+    // table, its name and its row count.
+    QListWidget* rulesList_ = nullptr;
     // The Button Bar under the rules (#1004): its buttons trigger these.
     QAction* addRuleAction_ = nullptr;
     QAction* removeRuleAction_ = nullptr;
@@ -322,22 +340,34 @@ private:
     QToolButton* removeRuleButton_ = nullptr;
     QToolButton* upRuleButton_ = nullptr;
     QToolButton* downRuleButton_ = nullptr;
+    QListWidget* tablesList_ = nullptr;
+    // The Button Bar under the tables.
+    QAction* addTableAction_ = nullptr;
+    QAction* removeTableAction_ = nullptr;
+
+    // The Entry Editor: a page for a rule, one for a table, and an empty one
+    // while neither is selected.
+    QStackedWidget* entryEditors_ = nullptr;
+    QWidget* noEntry_ = nullptr;
+    QWidget* ruleEditor_ = nullptr;
+    QWidget* tableEditor_ = nullptr;
+
     QLineEdit* ruleName_ = nullptr;
     QLineEdit* ruleRegex_ = nullptr;
+    QPushButton* testRuleButton_ = nullptr;
     QLineEdit* ruleTemplate_ = nullptr;
     QTableWidget* captureGroups_ = nullptr;
 
-    QListWidget* tablesList_ = nullptr;
     QLineEdit* tableName_ = nullptr;
-    QToolButton* addTableButton_ = nullptr;
-    QToolButton* removeTableButton_ = nullptr;
     QCheckBox* caseSensitive_ = nullptr;
     QTableWidget* rowsTable_ = nullptr;
-    QToolButton* addRowButton_ = nullptr;
-    QToolButton* removeRowButton_ = nullptr;
-    QToolButton* importCsvButton_ = nullptr;
-    QToolButton* exportCsvButton_ = nullptr;
-    QToolButton* pasteButton_ = nullptr;
+    // The Button Bar under the rows, and its More menu.
+    QAction* addRowAction_ = nullptr;
+    QAction* removeRowAction_ = nullptr;
+    QAction* pasteAction_ = nullptr;
+    QAction* importCsvAction_ = nullptr;
+    QAction* exportCsvAction_ = nullptr;
+    QToolButton* rowsMoreButton_ = nullptr;
 
     QLineEdit* previewInput_ = nullptr;
     QLabel* previewResult_ = nullptr;

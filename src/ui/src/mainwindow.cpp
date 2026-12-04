@@ -2041,6 +2041,7 @@ void MainWindow::editValueNames()
     const auto& collection = ValueNamesCollection::get();
     auto applied = collection.generation();
     ValueNamesDialog dialog( this );
+    dialog.setRegexLabAccess( regexLabAccess() );
     if ( const auto teamFolder = session_.teamFolder();
          teamFolder && teamFolder->state() != TeamFolder::State::Off ) {
         showTeamGroupsIn( dialog, *teamFolder, teamFolder->namingGroups(),

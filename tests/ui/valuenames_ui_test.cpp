@@ -32,6 +32,7 @@
 #include <QDialogButtonBox>
 #include <QFile>
 #include <QFontMetrics>
+#include <QFrame>
 #include <QGroupBox>
 #include <QHash>
 #include <QHeaderView>
@@ -45,6 +46,7 @@
 #include <QSignalSpy>
 #include <QSpinBox>
 #include <QSplitter>
+#include <QStackedWidget>
 #include <QTableWidget>
 #include <QTemporaryDir>
 #include <QTest>
@@ -61,9 +63,11 @@
 #include "crawler_children.h"
 #include "crawlerwidget.h"
 #include "entry_button_bar.h"
+#include "entrylistdelegate.h"
 #include "groupexchange.h"
 #include "logformatcatalog.h"
 #include "mainwindow.h"
+#include "regexlabwindow.h"
 #include "session.h"
 #include "shown_widget.h"
 #include "test_policies.h"
@@ -150,6 +154,17 @@ QToolButton* toolButtonOf( QWidget& widget, const QString& toolTipOrText )
     }
     FAIL( "no tool button " << toolTipOrText.toStdString() );
     return nullptr;
+}
+
+// Types text into the field of that name in the dialog's Entry Editor and
+// ends the edit, as Enter or leaving the field does.
+void editField( QWidget& dialog, const char* name, const QString& text )
+{
+    auto* field = dialog.findChild<QLineEdit*>( QString::fromLatin1( name ) );
+    REQUIRE( field != nullptr );
+    field->setText( text );
+    Q_EMIT field->textEdited( text );
+    Q_EMIT field->editingFinished();
 }
 
 // Whether each of the collection's groups is checked.
@@ -404,7 +419,7 @@ SCENARIO( "The Value Names dialog edits the Naming Groups", "[ui][valuenames][va
     {
         ValueNamesDialog dialog;
         QSignalSpy changed( &dialog, &ValueNamesDialog::valueNamesChanged );
-        auto* rules = dialog.findChild<QTableWidget*>( QStringLiteral( "rulesTable" ) );
+        auto* rules = dialog.findChild<QListWidget*>( QStringLiteral( "rulesList" ) );
         auto* rows = dialog.findChild<QTableWidget*>( QStringLiteral( "rowsTable" ) );
         auto* tables = dialog.findChild<QListWidget*>( QStringLiteral( "tablesList" ) );
         auto* captureGroups = dialog.findChild<QTableWidget*>( QStringLiteral( "captureGroups" ) );
@@ -418,7 +433,7 @@ SCENARIO( "The Value Names dialog edits the Naming Groups", "[ui][valuenames][va
         REQUIRE( warnings != nullptr );
 
         REQUIRE( dialog.groupList()->count( GroupList::Section::Own ) == 1 );
-        REQUIRE( rules->rowCount() == 2 );
+        REQUIRE( rules->count() == 2 );
         REQUIRE( tables->count() == 3 );
         // The rule BAP ECU is selected: two capture groups, tables ECU and Function.
         REQUIRE( captureGroups->rowCount() == 2 );
@@ -447,10 +462,13 @@ SCENARIO( "The Value Names dialog edits the Naming Groups", "[ui][valuenames][va
         WHEN( "a rule is added, named like another, and given a regex and a Name Table" )
         {
             toolButtonOf( dialog, QStringLiteral( "Add Naming Rule" ) )->click();
-            REQUIRE( rules->rowCount() == 3 );
-            rules->item( 2, 0 )->setText( QStringLiteral( "Id" ) );
-            rules->item( 2, 1 )->setText( QStringLiteral( "v=(?<ecu>0x\\d+)" ) );
-            rules->item( 2, 2 )->setText( QStringLiteral( "{name}" ) );
+            REQUIRE( rules->count() == 3 );
+            rules->setCurrentRow( 2 );
+            editField( dialog, "ruleName", QStringLiteral( "Id" ) );
+            rules->setCurrentRow( 2 );
+            editField( dialog, "ruleRegex", QStringLiteral( "v=(?<ecu>0x\\d+)" ) );
+            rules->setCurrentRow( 2 );
+            editField( dialog, "ruleTemplate", QStringLiteral( "{name}" ) );
             REQUIRE( captureGroups->rowCount() == 1 );
             REQUIRE( captureGroups->item( 0, 0 )->text() == QStringLiteral( "1 (ecu)" ) );
             auto* combo = qobject_cast<QComboBox*>( captureGroups->cellWidget( 0, 1 ) );
@@ -462,7 +480,7 @@ SCENARIO( "The Value Names dialog edits the Naming Groups", "[ui][valuenames][va
             {
                 const auto& added = dialog.groups()[ 0 ].rules()[ 2 ];
                 REQUIRE( added.name == QStringLiteral( "Id (2)" ) );
-                REQUIRE( rules->item( 2, 0 )->text() == QStringLiteral( "Id (2)" ) );
+                REQUIRE( rules->item( 2 )->text() == QStringLiteral( "Id (2)" ) );
                 REQUIRE(
                     added.groupTables
                     == QList<GroupTable>{ { QStringLiteral( "ecu" ), QStringLiteral( "ECU" ) } } );
@@ -493,8 +511,8 @@ SCENARIO( "The Value Names dialog edits the Naming Groups", "[ui][valuenames][va
             REQUIRE( rows->rowCount() == 2 );
             rows->item( 1, 0 )->setText( QStringLiteral( "8" ) );
             rows->item( 1, 1 )->setText( QStringLiteral( "eight" ) );
-            tables->item( 0 )->setText( QStringLiteral( "Ecus" ) );
             tables->setCurrentRow( 0 );
+            editField( dialog, "tableName", QStringLiteral( "Ecus" ) );
             dialog.findChild<QCheckBox*>( QStringLiteral( "caseSensitive" ) )->setChecked( true );
             preview->setText( QStringLiteral( "id=8 BAP << ECU 0x15 0x14" ) );
 
@@ -527,7 +545,8 @@ SCENARIO( "The Value Names dialog edits the Naming Groups", "[ui][valuenames][va
             rows->item( 2, 1 )->setText( QStringLiteral( "again" ) );
             rows->item( 3, 0 )->setText( QStringLiteral( "9" ) );
             rows->item( 3, 1 )->setText( QStringLiteral( "nine{1}" ) );
-            rules->item( 1, 1 )->setText( QStringLiteral( "id=(\\d+" ) );
+            rules->setCurrentRow( 1 );
+            editField( dialog, "ruleRegex", QStringLiteral( "id=(\\d+" ) );
 
             THEN( "the warnings tell of each, with its row" )
             {
@@ -627,7 +646,8 @@ SCENARIO( "The Value Names dialog edits the Naming Groups", "[ui][valuenames][va
 
         WHEN( "the regex of the rule BAP ECU loses its second capture group" )
         {
-            rules->item( 0, 1 )->setText( QStringLiteral( "BAP << ECU (0x[0-9A-F]{2})" ) );
+            rules->setCurrentRow( 0 );
+            editField( dialog, "ruleRegex", QStringLiteral( "BAP << ECU (0x[0-9A-F]{2})" ) );
 
             THEN( "the table of the group gone goes, that of group 1 stays" )
             {
@@ -641,8 +661,9 @@ SCENARIO( "The Value Names dialog edits the Naming Groups", "[ui][valuenames][va
 
         WHEN( "a rule looking up its whole match gets a capture group, then it is renamed" )
         {
-            rules->selectRow( 1 );
-            rules->item( 1, 1 )->setText( QStringLiteral( "id=\\d+" ) );
+            rules->setCurrentRow( 1 );
+            rules->setCurrentRow( 1 );
+            editField( dialog, "ruleRegex", QStringLiteral( "id=\\d+" ) );
             auto* combo = qobject_cast<QComboBox*>( captureGroups->cellWidget( 0, 1 ) );
             REQUIRE( combo != nullptr );
             REQUIRE( captureGroups->item( 0, 0 )->text() == QStringLiteral( "whole match" ) );
@@ -650,9 +671,11 @@ SCENARIO( "The Value Names dialog edits the Naming Groups", "[ui][valuenames][va
             REQUIRE( dialog.groups()[ 0 ].rules()[ 1 ].groupTables
                      == QList<GroupTable>{ { QStringLiteral( "0" ), QStringLiteral( "Ids" ) } } );
 
-            rules->item( 1, 1 )->setText( QStringLiteral( "id=(?<id>\\d+)" ) );
+            rules->setCurrentRow( 1 );
+            editField( dialog, "ruleRegex", QStringLiteral( "id=(?<id>\\d+)" ) );
             const auto withGroup = dialog.groups()[ 0 ].rules()[ 1 ].groupTables;
-            rules->item( 1, 1 )->setText( QStringLiteral( "id=(?<number>\\d+)" ) );
+            rules->setCurrentRow( 1 );
+            editField( dialog, "ruleRegex", QStringLiteral( "id=(?<number>\\d+)" ) );
 
             THEN( "the whole match's table goes to the group, and follows it under its new name" )
             {
@@ -669,7 +692,7 @@ SCENARIO( "The Value Names dialog edits the Naming Groups", "[ui][valuenames][va
         WHEN( "the table Function is removed" )
         {
             tables->setCurrentRow( 1 );
-            toolButtonOf( dialog, QStringLiteral( "Remove the Name Table" ) )->click();
+            toolButtonOf( dialog, QStringLiteral( "Remove Name Table" ) )->click();
 
             THEN( "the rule that used it uses no table for that capture group" )
             {
@@ -885,7 +908,10 @@ QStringList cutOffTexts( QWidget& dialog )
 
 } // namespace
 
-SCENARIO( "The Value Names dialog shows its parts in the order they are filled in",
+// Group List, the two Entry Lists with their Button Bars, and the Entry
+// Editor side by side, built by the shared builder (#1015).
+SCENARIO( "The Value Names dialog shows Group List, its Entry Lists and the Entry Editor side "
+          "by side",
           "[ui][valuenames][valuenamesdialog]" )
 {
     const StoredValueNamesGuard guard;
@@ -894,21 +920,137 @@ SCENARIO( "The Value Names dialog shows its parts in the order they are filled i
     GIVEN( "the dialog showing the example group" )
     {
         ValueNamesDialog dialog;
-        auto* tablesBox = dialog.findChild<QGroupBox*>( QStringLiteral( "tablesBox" ) );
-        auto* rulesBox = dialog.findChild<QGroupBox*>( QStringLiteral( "rulesBox" ) );
-        REQUIRE( tablesBox != nullptr );
-        REQUIRE( rulesBox != nullptr );
+        showUntilExposed( dialog );
+        auto* rules = dialog.findChild<QListWidget*>( QStringLiteral( "rulesList" ) );
+        auto* tables = dialog.findChild<QListWidget*>( QStringLiteral( "tablesList" ) );
+        auto* editors = dialog.findChild<QStackedWidget*>( QStringLiteral( "entryEditors" ) );
+        auto* preview = dialog.findChild<QLineEdit*>( QStringLiteral( "previewInput" ) );
+        REQUIRE( rules != nullptr );
+        REQUIRE( tables != nullptr );
+        REQUIRE( editors != nullptr );
+        REQUIRE( preview != nullptr );
+        const auto rect = [ &dialog ]( const QWidget& widget ) {
+            return QRect( widget.mapTo( &dialog, QPoint( 0, 0 ) ), widget.size() );
+        };
 
-        THEN( "the Name Tables come before the Naming Rules" )
+        THEN( "the Group List, the two Entry Lists and the Entry Editor are columns, left to "
+              "right, the Naming Rules above the Name Tables" )
         {
-            auto* parts = qobject_cast<QSplitter*>( tablesBox->parentWidget() );
-            REQUIRE( parts != nullptr );
-            REQUIRE( rulesBox->parentWidget() == parts );
-            REQUIRE( parts->indexOf( tablesBox ) < parts->indexOf( rulesBox ) );
-            showUntilExposed( dialog );
-            REQUIRE( tablesBox->geometry().bottom() < rulesBox->geometry().top() );
+            CHECK( rect( *dialog.groupList() ).right() < rect( *rules ).left() );
+            CHECK( rect( *rules ).right() < rect( *editors ).left() );
+            CHECK( rect( *rules ).bottom() < rect( *tables ).top() );
+            CHECK( rect( *tables ).right() < rect( *editors ).left() );
+            CHECK( entrybuttonbar::barUnder( *rules ) != nullptr );
+            CHECK( entrybuttonbar::barUnder( *tables ) != nullptr );
+            const auto* panel = dialog.findChild<QFrame*>( QStringLiteral( "entryEditorPanel" ) );
+            REQUIRE( panel != nullptr );
+            CHECK( panel->isAncestorOf( editors ) );
+            CHECK( panel->isAncestorOf( preview ) );
+        }
+
+        THEN( "a rule's row shows its name and its regex, a table's its name and row count" )
+        {
+            const auto group = exampleGroup();
+            REQUIRE( rules->count() == group.rules().size() );
+            CHECK( rules->item( 0 )->text() == group.rules()[ 0 ].name );
+            CHECK( rules->item( 0 )->data( EntryListDelegate::PatternRole ).toString()
+                   == group.rules()[ 0 ].pattern );
+            REQUIRE( tables->count() == group.tables().size() );
+            CHECK( tables->item( 0 )->text() == group.tables()[ 0 ].name );
+            CHECK( tables->item( 0 )->data( EntryListDelegate::DetailRole ).toString()
+                   == QStringLiteral( "%1 row(s)" ).arg( group.tables()[ 0 ].rows.size() ) );
+        }
+
+        THEN( "the first rule is edited, and no table is selected" )
+        {
+            CHECK( rules->currentRow() == 0 );
+            CHECK( tables->currentRow() == -1 );
+            CHECK( editors->currentWidget()->objectName() == "ruleEditor" );
+        }
+
+        WHEN( "a table is selected" )
+        {
+            tables->setCurrentRow( 1 );
+
+            THEN( "the table editor is shown, never with the rule's, and the rule is no longer "
+                  "selected" )
+            {
+                CHECK( editors->currentWidget()->objectName() == "tableEditor" );
+                CHECK( rules->currentRow() == -1 );
+                CHECK( preview->isVisibleTo( &dialog ) );
+            }
+
+            AND_WHEN( "a rule is selected again" )
+            {
+                rules->setCurrentRow( 1 );
+
+                THEN( "the rule editor is shown, and no table is selected" )
+                {
+                    CHECK( editors->currentWidget()->objectName() == "ruleEditor" );
+                    CHECK( tables->currentRow() == -1 );
+                    CHECK( preview->isVisibleTo( &dialog ) );
+                }
+            }
         }
     }
+}
+
+// Every field of a rule and of a table is shown once (#1015).
+SCENARIO( "Every Naming Rule and Name Table field exists once in the Value Names dialog",
+          "[ui][valuenames][valuenamesdialog]" )
+{
+    const StoredValueNamesGuard guard;
+    storeGroups( { exampleGroup() } );
+    ValueNamesDialog dialog;
+
+    for ( const auto* name :
+          { "ruleName", "ruleRegex", "ruleTemplate", "tableName", "previewInput" } ) {
+        INFO( name );
+        CHECK( dialog.findChildren<QLineEdit*>( QString::fromLatin1( name ) ).size() == 1 );
+    }
+    CHECK( dialog.findChildren<QTableWidget*>().size() == 2 );
+    CHECK( dialog.findChild<QTableWidget*>( QStringLiteral( "rulesTable" ) ) == nullptr );
+    for ( auto* list : { dialog.findChild<QListWidget*>( QStringLiteral( "rulesList" ) ),
+                         dialog.findChild<QListWidget*>( QStringLiteral( "tablesList" ) ) } ) {
+        REQUIRE( list != nullptr );
+        for ( int row = 0; row < list->count(); ++row ) {
+            CHECK_FALSE( list->item( row )->flags().testFlag( Qt::ItemIsEditable ) );
+        }
+    }
+}
+
+// The rows of a Name Table have a Button Bar: Add, Remove, and More with
+// Paste rows and the CSV files (#1015).
+SCENARIO( "The rows of a Name Table have a Button Bar with a More menu",
+          "[ui][valuenames][valuenamesdialog][entrybar]" )
+{
+    const StoredValueNamesGuard guard;
+    storeGroups( { exampleGroup() } );
+    ValueNamesDialog dialog;
+    showUntilExposed( dialog );
+    dialog.findChild<QListWidget*>( QStringLiteral( "tablesList" ) )->setCurrentRow( 0 );
+    auto* rows = dialog.findChild<QTableWidget*>( QStringLiteral( "rowsTable" ) );
+    REQUIRE( rows != nullptr );
+    auto* bar = entrybuttonbar::barUnder( *rows );
+    REQUIRE( bar != nullptr );
+    auto* more = dialog.findChild<QToolButton*>( QStringLiteral( "rowsMore" ) );
+    REQUIRE( more != nullptr );
+    CHECK( bar->isAncestorOf( more ) );
+    REQUIRE( more->menu() != nullptr );
+    QStringList entries;
+    for ( const auto* action : more->menu()->actions() ) {
+        if ( !action->isSeparator() ) {
+            entries.append( action->text() );
+        }
+    }
+    CHECK( entries == QStringList{ "Paste rows", "Import CSV...", "Export CSV..." } );
+    const auto before = rows->rowCount();
+    toolButtonOf( dialog, QStringLiteral( "Add a row" ) )->click();
+    CHECK( rows->rowCount() == before + 1 );
+    CHECK( dialog.groups()[ 0 ].tables()[ 0 ].rows.size() == before + 1 );
+    rows->selectRow( 0 );
+    toolButtonOf( dialog, QStringLiteral( "Remove the selected rows" ) )->click();
+    CHECK( dialog.groups()[ 0 ].tables()[ 0 ].rows.size() == before );
 }
 
 SCENARIO( "The Value Names dialog names a Name Table in a field of its own",
@@ -922,10 +1064,11 @@ SCENARIO( "The Value Names dialog names a Name Table in a field of its own",
         ValueNamesDialog dialog;
         auto* tables = dialog.findChild<QListWidget*>( QStringLiteral( "tablesList" ) );
         auto* tableName = dialog.findChild<QLineEdit*>( QStringLiteral( "tableName" ) );
-        auto* rules = dialog.findChild<QTableWidget*>( QStringLiteral( "rulesTable" ) );
+        auto* rules = dialog.findChild<QListWidget*>( QStringLiteral( "rulesList" ) );
         auto* captureGroups = dialog.findChild<QTableWidget*>( QStringLiteral( "captureGroups" ) );
         REQUIRE( tables != nullptr );
         REQUIRE( tableName != nullptr );
+        tables->setCurrentRow( 0 );
         REQUIRE( tableName->text() == QStringLiteral( "ECU" ) );
         tables->setCurrentRow( 2 );
         REQUIRE( tableName->text() == QStringLiteral( "Ids" ) );
@@ -942,10 +1085,10 @@ SCENARIO( "The Value Names dialog names a Name Table in a field of its own",
                 REQUIRE( tables->item( 2 )->text() == QStringLiteral( "Numbers" ) );
                 REQUIRE( group.rules()[ 1 ].tableFor( QStringLiteral( "1" ) )
                          == QStringLiteral( "Numbers" ) );
-                // The rule BAP ECU is selected; its tables are still ECU and Function.
+                // The rule BAP ECU keeps its tables ECU and Function.
                 REQUIRE( group.rules()[ 0 ].tableFor( QStringLiteral( "1" ) )
                          == QStringLiteral( "ECU" ) );
-                rules->selectRow( 1 );
+                rules->setCurrentRow( 1 );
                 auto* combo = qobject_cast<QComboBox*>( captureGroups->cellWidget( 0, 1 ) );
                 REQUIRE( combo != nullptr );
                 REQUIRE( combo->currentText() == QStringLiteral( "Numbers" ) );
@@ -972,22 +1115,12 @@ SCENARIO( "The Value Names dialog names a Name Table in a field of its own",
             }
         }
 
-        WHEN( "a table is renamed in the list" )
-        {
-            tables->item( 2 )->setText( QStringLiteral( "Codes" ) );
-
-            THEN( "its field shows the new name" )
-            {
-                REQUIRE( tableName->text() == QStringLiteral( "Codes" ) );
-            }
-        }
-
         WHEN( "two Name Tables are added" )
         {
             showUntilExposed( dialog );
-            toolButtonOf( dialog, QStringLiteral( "Add a Name Table" ) )->click();
+            toolButtonOf( dialog, QStringLiteral( "Add Name Table" ) )->click();
             const auto first = tableName->text();
-            toolButtonOf( dialog, QStringLiteral( "Add a Name Table" ) )->click();
+            toolButtonOf( dialog, QStringLiteral( "Add Name Table" ) )->click();
 
             THEN( "each gets a name of its own, and its name field the focus" )
             {
@@ -1007,7 +1140,7 @@ SCENARIO( "The Value Names dialog names a Name Table in a field of its own",
         {
             toolButtonOf( dialog, QStringLiteral( "New Naming Group" ) )->click();
             dialog.pasteRows( QStringLiteral( "1\tone\n" ) );
-            toolButtonOf( dialog, QStringLiteral( "Add a Name Table" ) )->click();
+            toolButtonOf( dialog, QStringLiteral( "Add Name Table" ) )->click();
 
             THEN( "they are Name Table 1 and Name Table 2" )
             {
@@ -1044,10 +1177,15 @@ SCENARIO( "A Name Table is created while choosing it for a capture group",
     {
         ValueNamesDialog dialog;
         QSignalSpy changed( &dialog, &ValueNamesDialog::valueNamesChanged );
-        auto* rules = dialog.findChild<QTableWidget*>( QStringLiteral( "rulesTable" ) );
+        auto* rules = dialog.findChild<QListWidget*>( QStringLiteral( "rulesList" ) );
         auto* tables = dialog.findChild<QListWidget*>( QStringLiteral( "tablesList" ) );
         auto* tableName = dialog.findChild<QLineEdit*>( QStringLiteral( "tableName" ) );
+        auto* ruleRegex = dialog.findChild<QLineEdit*>( QStringLiteral( "ruleRegex" ) );
         auto* rows = dialog.findChild<QTableWidget*>( QStringLiteral( "rowsTable" ) );
+        const auto typeRegex = [ ruleRegex ]( const QString& text ) {
+            ruleRegex->setText( text );
+            Q_EMIT ruleRegex->textEdited( text );
+        };
         auto* captureGroups = dialog.findChild<QTableWidget*>( QStringLiteral( "captureGroups" ) );
         REQUIRE( rules != nullptr );
         REQUIRE( tables != nullptr );
@@ -1100,6 +1238,7 @@ SCENARIO( "A Name Table is created while choosing it for a capture group",
                 REQUIRE( tableName->text() == QStringLiteral( "Name Table 1" ) );
                 REQUIRE( dialog.focusWidget() == tableName );
                 REQUIRE( rows->rowCount() == 0 );
+                rules->setCurrentRow( 0 );
                 REQUIRE( choice( 1 )->currentText() == QStringLiteral( "Name Table 1" ) );
                 REQUIRE( choice( 0 )->currentText() == QStringLiteral( "ECU" ) );
             }
@@ -1107,8 +1246,8 @@ SCENARIO( "A Name Table is created while choosing it for a capture group",
 
         WHEN( "a rule with the named capture group state chooses New Name Table..." )
         {
-            rules->selectRow( 1 );
-            rules->item( 1, 1 )->setText( QStringLiteral( "state=(?<state>\\d+)" ) );
+            rules->setCurrentRow( 1 );
+            typeRegex( QStringLiteral( "state=(?<state>\\d+)" ) );
             REQUIRE( captureGroups->rowCount() == 1 );
             chooseNewTable( 0 );
 
@@ -1121,15 +1260,18 @@ SCENARIO( "A Name Table is created while choosing it for a capture group",
                          == QList<GroupTable>{
                              { QStringLiteral( "state" ), QStringLiteral( "state" ) } } );
                 REQUIRE( tables->currentRow() == 3 );
+                rules->setCurrentRow( 1 );
                 REQUIRE( choice( 0 )->currentText() == QStringLiteral( "state" ) );
             }
         }
 
         WHEN( "the name state is taken when the capture group state chooses New Name Table..." )
         {
-            tables->item( 2 )->setText( QStringLiteral( "state" ) );
-            rules->selectRow( 1 );
-            rules->item( 1, 1 )->setText( QStringLiteral( "state=(?<state>\\d+)" ) );
+            tables->setCurrentRow( 2 );
+            tableName->setText( QStringLiteral( "state" ) );
+            Q_EMIT tableName->textEdited( tableName->text() );
+            rules->setCurrentRow( 1 );
+            typeRegex( QStringLiteral( "state=(?<state>\\d+)" ) );
             chooseNewTable( 0 );
 
             THEN( "the new table gets a name of its own" )
@@ -1168,9 +1310,9 @@ SCENARIO( "The Naming Rules of a group have a Button Bar under them",
 
     ValueNamesDialog dialog;
     showUntilExposed( dialog );
-    auto* rules = dialog.findChild<QTableWidget*>( QStringLiteral( "rulesTable" ) );
+    auto* rules = dialog.findChild<QListWidget*>( QStringLiteral( "rulesList" ) );
     REQUIRE( rules != nullptr );
-    REQUIRE( rules->rowCount() == 3 );
+    REQUIRE( rules->count() == 3 );
     const auto button = [ &dialog ]( const char* name ) {
         return dialog.findChild<QToolButton*>( QString::fromLatin1( name ) );
     };
@@ -1186,15 +1328,15 @@ SCENARIO( "The Naming Rules of a group have a Button Bar under them",
 
     THEN( "the buttons are enabled by the selected rule" )
     {
-        rules->selectRow( 0 );
+        rules->setCurrentRow( 0 );
         CHECK( buttons[ 0 ]->isEnabled() );
         CHECK( buttons[ 1 ]->isEnabled() );
         CHECK_FALSE( buttons[ 2 ]->isEnabled() );
         CHECK( buttons[ 3 ]->isEnabled() );
-        rules->selectRow( 2 );
+        rules->setCurrentRow( 2 );
         CHECK( buttons[ 2 ]->isEnabled() );
         CHECK_FALSE( buttons[ 3 ]->isEnabled() );
-        rules->clearSelection();
+        rules->setCurrentRow( -1 );
         CHECK( buttons[ 0 ]->isEnabled() );
         CHECK_FALSE( buttons[ 1 ]->isEnabled() );
         CHECK_FALSE( buttons[ 2 ]->isEnabled() );
@@ -1203,7 +1345,7 @@ SCENARIO( "The Naming Rules of a group have a Button Bar under them",
 
     WHEN( "the buttons are clicked" )
     {
-        rules->selectRow( 0 );
+        rules->setCurrentRow( 0 );
         buttons[ 3 ]->click();
         buttons[ 1 ]->click();
         buttons[ 0 ]->click();
@@ -1227,7 +1369,7 @@ SCENARIO( "The Value Names dialog edits the selected Naming Rule in fields of it
     GIVEN( "the dialog showing the example group, the rule BAP ECU selected" )
     {
         ValueNamesDialog dialog;
-        auto* rules = dialog.findChild<QTableWidget*>( QStringLiteral( "rulesTable" ) );
+        auto* rules = dialog.findChild<QListWidget*>( QStringLiteral( "rulesList" ) );
         auto* ruleName = dialog.findChild<QLineEdit*>( QStringLiteral( "ruleName" ) );
         auto* ruleRegex = dialog.findChild<QLineEdit*>( QStringLiteral( "ruleRegex" ) );
         auto* ruleTemplate = dialog.findChild<QLineEdit*>( QStringLiteral( "ruleTemplate" ) );
@@ -1248,7 +1390,7 @@ SCENARIO( "The Value Names dialog edits the selected Naming Rule in fields of it
 
         WHEN( "the rule Id is selected" )
         {
-            rules->selectRow( 1 );
+            rules->setCurrentRow( 1 );
 
             THEN( "its fields show it" )
             {
@@ -1263,13 +1405,12 @@ SCENARIO( "The Value Names dialog edits the selected Naming Rule in fields of it
             edit( ruleTemplate, QStringLiteral( "{name}" ) );
             Q_EMIT ruleName->editingFinished();
 
-            THEN( "the rule and its row in the table change, its name made unique" )
+            THEN( "the rule and its row in the Entry List change, its name made unique" )
             {
                 const auto& changed = dialog.groups()[ 0 ].rules()[ 0 ];
                 REQUIRE( changed.name == QStringLiteral( "Id (2)" ) );
                 REQUIRE( changed.displayTemplate == QStringLiteral( "{name}" ) );
-                REQUIRE( rules->item( 0, 0 )->text() == QStringLiteral( "Id (2)" ) );
-                REQUIRE( rules->item( 0, 2 )->text() == QStringLiteral( "{name}" ) );
+                REQUIRE( rules->item( 0 )->text() == QStringLiteral( "Id (2)" ) );
                 REQUIRE( ruleName->text() == QStringLiteral( "Id (2)" ) );
             }
         }
@@ -1285,7 +1426,8 @@ SCENARIO( "The Value Names dialog edits the selected Naming Rule in fields of it
             {
                 REQUIRE( dialog.groups()[ 0 ].rules()[ 0 ].groupTables == ecu.groupTables );
                 REQUIRE( captureGroups->rowCount() == 2 );
-                REQUIRE( rules->item( 0, 1 )->text() == ruleRegex->text() );
+                REQUIRE( rules->item( 0 )->data( EntryListDelegate::PatternRole ).toString()
+                         == ruleRegex->text() );
             }
 
             AND_WHEN( "a capture group goes once editing ended" )
@@ -1304,20 +1446,33 @@ SCENARIO( "The Value Names dialog edits the selected Naming Rule in fields of it
             }
         }
 
-        WHEN( "the rule is edited in the table" )
+        WHEN( "Test... is clicked and the regex applied in the Regex Lab" )
         {
-            rules->item( 0, 0 )->setText( QStringLiteral( "Ecu" ) );
+            showUntilExposed( dialog );
+            auto* test = dialog.findChild<QPushButton*>( QStringLiteral( "testRuleButton" ) );
+            REQUIRE( test != nullptr );
+            REQUIRE( test->isEnabled() );
+            CHECK( test->geometry().left() > ruleRegex->geometry().right() );
+            test->click();
+            auto* lab = dialog.findChild<RegexLabWindow*>();
+            REQUIRE( lab != nullptr );
+            CHECK( lab->pattern().pattern == ecu.pattern );
+            CHECK_FALSE( lab->pattern().isPlainText );
+            CHECK( lab->engine() == RegexpEngine::QRegularExpression );
+            lab->setPattern( RegularExpressionPattern(
+                QStringLiteral( "BAP << ECU (0x[0-9A-F]{2})" ), true, false, false, false ) );
+            Q_EMIT lab->applied( lab->pattern() );
+            lab->close();
 
-            THEN( "its field follows" )
+            THEN( "the rule, its field and its row take the regex" )
             {
-                REQUIRE( ruleName->text() == QStringLiteral( "Ecu" ) );
+                const auto& changed = dialog.groups()[ 0 ].rules()[ 0 ];
+                CHECK( changed.pattern == QStringLiteral( "BAP << ECU (0x[0-9A-F]{2})" ) );
+                CHECK( ruleRegex->text() == changed.pattern );
+                CHECK( rules->item( 0 )->data( EntryListDelegate::PatternRole ).toString()
+                       == changed.pattern );
+                CHECK( captureGroups->rowCount() == 1 );
             }
-        }
-
-        THEN( "a click on the selected rule edits it, as a double-click does" )
-        {
-            REQUIRE( rules->editTriggers().testFlag( QAbstractItemView::SelectedClicked ) );
-            REQUIRE( rules->editTriggers().testFlag( QAbstractItemView::DoubleClicked ) );
         }
     }
 }
@@ -1336,7 +1491,7 @@ SCENARIO( "The Value Names dialog fits its texts at its default size",
         ValueNamesDialog dialog;
         const auto defaultSize = dialog.size();
         showUntilExposed( dialog );
-        auto* rules = dialog.findChild<QTableWidget*>( QStringLiteral( "rulesTable" ) );
+        auto* rules = dialog.findChild<QListWidget*>( QStringLiteral( "rulesList" ) );
         REQUIRE( rules != nullptr );
 
         THEN( "it keeps its default size, and no label or check box is cut off" )
@@ -1346,26 +1501,6 @@ SCENARIO( "The Value Names dialog fits its texts at its default size",
                               << dialog.minimumSizeHint().height() );
             REQUIRE( dialog.size() == defaultSize );
             REQUIRE( cutOffTexts( dialog ) == QStringList{} );
-        }
-
-        THEN( "the Template column shows the default template in full" )
-        {
-            const auto needed
-                = rules->fontMetrics().horizontalAdvance( NamingRule::defaultTemplate() );
-            REQUIRE( rules->columnWidth( 2 ) >= needed + 12 );
-            const auto cell = rules->visualRect( rules->model()->index( 0, 2 ) );
-            // Inside the view, not scrolled out of it.
-            REQUIRE( cell.left() + needed + 12 <= rules->viewport()->width() );
-        }
-
-        THEN( "the user can resize the Regex and the Template columns" )
-        {
-            auto* header = rules->horizontalHeader();
-            REQUIRE( header->sectionResizeMode( 1 ) == QHeaderView::Interactive );
-            REQUIRE( header->sectionResizeMode( 2 ) == QHeaderView::Interactive );
-            const auto before = header->sectionSize( 1 );
-            header->resizeSection( 1, before + 40 );
-            REQUIRE( header->sectionSize( 1 ) == before + 40 );
         }
     }
 }
@@ -1489,7 +1624,6 @@ SCENARIO( "The Value Names dialog shows the Team groups below the user's own",
                       [ &requests ]( const auto& published ) { requests = published; } );
     auto* groups = dialog.groupList();
     auto* name = dialog.findChild<QLineEdit*>( QStringLiteral( "groupName" ) );
-    auto* rules = dialog.findChild<QTableWidget*>( QStringLiteral( "rulesTable" ) );
     auto* caseSensitive = dialog.findChild<QCheckBox*>( QStringLiteral( "caseSensitive" ) );
     auto* preview = dialog.findChild<QLineEdit*>( QStringLiteral( "previewInput" ) );
     auto* apply = dialog.findChild<QDialogButtonBox*>()->button( QDialogButtonBox::Apply );
@@ -1512,11 +1646,12 @@ SCENARIO( "The Value Names dialog shows the Team groups below the user's own",
             REQUIRE( groups->currentSection() == GroupList::Section::Team );
             REQUIRE( name->text() == QStringLiteral( "Shared" ) );
             REQUIRE( name->isReadOnly() );
-            REQUIRE( rules->editTriggers() == QAbstractItemView::NoEditTriggers );
+            REQUIRE( dialog.findChild<QLineEdit*>( QStringLiteral( "ruleName" ) )->isReadOnly() );
+            REQUIRE( dialog.findChild<QLineEdit*>( QStringLiteral( "ruleRegex" ) )->isReadOnly() );
             REQUIRE_FALSE(
                 toolButtonOf( dialog, QStringLiteral( "Add Naming Rule" ) )->isEnabled() );
             REQUIRE_FALSE(
-                toolButtonOf( dialog, QStringLiteral( "Add a Name Table" ) )->isEnabled() );
+                toolButtonOf( dialog, QStringLiteral( "Add Name Table" ) )->isEnabled() );
             REQUIRE_FALSE( caseSensitive->isEnabled() );
             auto* captureGroups
                 = dialog.findChild<QTableWidget*>( QStringLiteral( "captureGroups" ) );

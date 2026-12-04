@@ -20,6 +20,7 @@
 #ifndef LOGSQUIRL_GROUPDIALOGCOLUMNS_H
 #define LOGSQUIRL_GROUPDIALOGCOLUMNS_H
 
+#include <QList>
 #include <QString>
 
 class QFrame;
@@ -46,10 +47,26 @@ struct Group {
     QWidget* entryEditor = nullptr;
 };
 
+// One of the Entry Lists of a group that has more than one kind of entry, as
+// a Naming Group has Naming Rules and Name Tables (#1015).
+struct EntryList {
+    QString title;
+    // The list with its Button Bar attached.
+    QWidget* list = nullptr;
+    // Its share of the middle column's height.
+    int stretch = 1;
+};
+
 // Lays out groupWidget, the editor of the selected group, as the middle and
 // the right column, and returns the framed panel of the Entry Editor. The
 // Entry Editor takes the width the Entry List leaves.
 QFrame* layOutGroup( QWidget& groupWidget, const Group& group );
+
+// The same for a group with several Entry Lists, one above the other under
+// the group's name, and one Entry Editor for the entry selected in any of
+// them.
+QFrame* layOutGroup( QWidget& groupWidget, QLabel* nameLabel, QLineEdit* nameEdit,
+                     const QList<EntryList>& entryLists, QWidget* entryEditor );
 
 // Puts groupList and groupWidget side by side in splitter, the Group List on
 // the left; neither collapses, and the group's columns take the width the
