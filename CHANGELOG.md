@@ -67,6 +67,18 @@
   Sidebar and the toolbar button stay in step, and the sidebar keeps its
   width. (#1010)
 
+## Bug fixes
+
+- **A long command name in the Command Palette ends with "..." before its
+  category and shortcut**: it ran under the category badge and through the
+  shortcut. It now ends before the leftmost of the two, with the gap that lies
+  between them, or at the row's edge in a row with neither. (#1042)
+- **A disabled icon is clearly dimmer than an enabled one in every Theme**:
+  in a dark Theme a disabled button's white icon stayed almost white, so the
+  disabled Delete and Move Up of the Predefined Filters dialog looked like the
+  enabled New and Move Down. Every icon is now drawn in the Theme's disabled
+  button text color when disabled, as the button's text is. (#1043)
+
 ## Build and packaging
 
 - **The APT and DNF repositories get 26.12.1**: Publish Packages checked the
@@ -74,6 +86,15 @@
   6.11.3 and does not install there, so the whole package site stayed at
   26.10.0. The check now upgrades from the oldest older release that
   installs, and installs the newest when none does.
+
+## Internal
+
+- **The instruction counts comment no longer reports a fourfold peak heap
+  rise by chance**: the session restore benchmark that stops once the current
+  tab has loaded counts 1,441,408 or 6,210,216 bytes peak heap for the same
+  code, as the other tabs' indexing happens to go. Its allocations and peak
+  heap are now marked noisy in the whole table and not listed as a
+  difference. (#1049)
 
 # v26.12.1 (2026-12-03)
 

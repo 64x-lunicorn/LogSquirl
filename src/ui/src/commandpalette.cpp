@@ -22,6 +22,7 @@
 #include "theme.h"
 
 #include <algorithm>
+#include <optional>
 
 #include <QApplication>
 #include <QFont>
@@ -29,10 +30,66 @@
 #include <QHBoxLayout>
 #include <QPainter>
 #include <QScreen>
+#include <QStyle>
 #include <QStyledItemDelegate>
 #include <QVBoxLayout>
 
 namespace {
+
+/// Where the parts of a palette row go. The shortcut is right-aligned 8px
+/// from the row's right edge and the category badge sits left of it; the
+/// command name ends before the leftmost of the two, with the same gap as
+/// between them, so a long name is elided instead of running under them.
+struct RowLayout {
+    static constexpr int EdgeMargin = 8;
+    static constexpr int Gap = 16;
+
+    RowLayout( const QStyleOptionViewItem& option, const QString& category,
+               const QString& shortcut )
+    {
+        const auto& rect = option.rect;
+        const int anchor = rect.right() + 1 - EdgeMargin;
+        // The left edge of the leftmost of badge and shortcut.
+        int left = anchor;
+
+        // The shortcut's width is measured in the font it is drawn in, so the
+        // gap left of it is the same with any font.
+        shortcutFont = option.font;
+        shortcutFont.setPointSizeF( shortcutFont.pointSizeF() * 0.9 );
+        if ( !shortcut.isEmpty() ) {
+            shortcutRect = rect;
+            shortcutRect.setRight( anchor - 1 );
+            left -= QFontMetrics( shortcutFont ).horizontalAdvance( shortcut );
+        }
+
+        badgeFont = option.font;
+        badgeFont.setPointSizeF( badgeFont.pointSizeF() * 0.85 );
+        if ( !category.isEmpty() ) {
+            const QFontMetrics fm( badgeFont );
+            const int pad = 4;
+            const int badgeW = fm.boundingRect( category ).width() + 2 * pad;
+            const int badgeH = fm.height() + 2;
+            const int badgeY = rect.top() + ( rect.height() - badgeH ) / 2;
+            const int badgeRight = shortcut.isEmpty() ? anchor : left - Gap;
+            badge = QRect( badgeRight - badgeW, badgeY, badgeW, badgeH );
+            left = badge.left();
+        }
+
+        if ( !category.isEmpty() || !shortcut.isEmpty() ) {
+            nameEnd = left - Gap;
+        }
+    }
+
+    QFont badgeFont;
+    QFont shortcutFont;
+    /// Empty for a row without a category.
+    QRect badge;
+    /// The area the shortcut is right-aligned in; empty without a shortcut.
+    QRect shortcutRect;
+    /// The x the name's text stays left of; unset when the row has neither
+    /// badge nor shortcut, where the name ends at the row's edge.
+    std::optional<int> nameEnd;
+};
 
 /// Custom delegate that renders the category badge, command name,
 /// and keyboard shortcut in a single row. Its colors are read from the
@@ -44,60 +101,55 @@ public:
     void paint( QPainter* painter, const QStyleOptionViewItem& option,
                 const QModelIndex& index ) const override
     {
-        QStyledItemDelegate::paint( painter, option, index );
+        const auto category = index.data( Qt::UserRole + 1 ).toString();
+        const auto shortcut = index.data( Qt::UserRole + 2 ).toString();
+        const RowLayout layout( option, category, shortcut );
+
+        // The item is drawn as QStyledItemDelegate::paint() draws it, but
+        // with the name elided to end before badge and shortcut. A name that
+        // fits is passed on unchanged and looks as before.
+        QStyleOptionViewItem item = option;
+        initStyleOption( &item, index );
+        const auto* widget = option.widget;
+        auto* style = widget ? widget->style() : QApplication::style();
+        if ( layout.nameEnd ) {
+            const auto textRect
+                = style->subElementRect( QStyle::SE_ItemViewItemText, &item, widget );
+            // The style insets the text by this margin within its rectangle.
+            const int textMargin
+                = style->pixelMetric( QStyle::PM_FocusFrameHMargin, nullptr, widget ) + 1;
+            const int available = *layout.nameEnd - textRect.left() - textMargin;
+            item.text = QFontMetrics( item.font )
+                            .elidedText( item.text, Qt::ElideRight, std::max( available, 0 ) );
+        }
+        style->drawControl( QStyle::CE_ItemViewItem, &item, painter, widget );
 
         painter->save();
 
-        const auto category = index.data( Qt::UserRole + 1 ).toString();
-        const auto shortcut = index.data( Qt::UserRole + 2 ).toString();
-
-        const auto rect = option.rect;
         const auto& theme = Theme::active();
         const bool selected = option.state.testFlag( QStyle::State_Selected );
 
         // Category badge
         if ( !category.isEmpty() ) {
-            auto badgeFont = option.font;
-            badgeFont.setPointSizeF( badgeFont.pointSizeF() * 0.85 );
-            painter->setFont( badgeFont );
-
-            const QFontMetrics fm( badgeFont );
-            const auto textRect = fm.boundingRect( category );
-            const int pad = 4;
-            const int badgeW = textRect.width() + 2 * pad;
-            const int badgeH = fm.height() + 2;
-            const int badgeY = rect.top() + ( rect.height() - badgeH ) / 2;
-
-            QRect badge( rect.right() - badgeW - 8, badgeY, badgeW, badgeH );
-
-            if ( !shortcut.isEmpty() ) {
-                const QFontMetrics sfm( option.font );
-                badge.moveLeft( rect.right() - badgeW - sfm.horizontalAdvance( shortcut ) - 24 );
-            }
-
+            painter->setFont( layout.badgeFont );
             painter->setRenderHint( QPainter::Antialiasing );
             painter->setBrush( theme.color( ColorToken::BadgeBackground ) );
             painter->setPen( Qt::NoPen );
-            painter->drawRoundedRect( badge, 3, 3 );
+            painter->drawRoundedRect( layout.badge, 3, 3 );
 
             painter->setPen( theme.color( ColorToken::BadgeText ) );
-            painter->drawText( badge, Qt::AlignCenter, category );
+            painter->drawText( layout.badge, Qt::AlignCenter, category );
         }
 
         // Shortcut text (right-aligned)
         if ( !shortcut.isEmpty() ) {
-            auto shortcutFont = option.font;
-            shortcutFont.setPointSizeF( shortcutFont.pointSizeF() * 0.9 );
-            painter->setFont( shortcutFont );
+            painter->setFont( layout.shortcutFont );
 
             // A selected row is drawn in Highlight, an unselected one in the
             // menu fill of the palette's frame.
             painter->setPen( theme.color( selected ? ColorToken::HighlightedSecondaryText
                                                    : ColorToken::SecondaryText ) );
-
-            QRect shortcutRect = rect;
-            shortcutRect.setRight( rect.right() - 8 );
-            painter->drawText( shortcutRect, Qt::AlignVCenter | Qt::AlignRight, shortcut );
+            painter->drawText( layout.shortcutRect, Qt::AlignVCenter | Qt::AlignRight, shortcut );
         }
 
         painter->restore();

@@ -23,7 +23,10 @@
 
 #include <array>
 
-constexpr std::array<int, 8> IconSizes{ 0, 16 };
+// The scalable file (size 0) and the 16px one. Each is loaded once: the array
+// held eight entries, six of them 0 again, so every icon was loaded, and since
+// #1043 tinted for its disabled state, seven times over for nothing.
+constexpr std::array<int, 2> IconSizes{ 0, 16 };
 
 void loadListEditIcons( QAbstractButton* add, QAbstractButton* remove, QAbstractButton* up,
                         QAbstractButton* down )
@@ -46,12 +49,15 @@ void loadListEditIcons( QAction* add, QAction* remove, QAction* up, QAction* dow
 
 QIcon IconLoader::load( QString name )
 {
-    const bool invert = Theme::active().usesInverseIcons();
+    const auto& theme = Theme::active();
+    const bool invert = theme.usesInverseIcons();
     QIcon icon;
     for ( int sz : IconSizes ) {
         QPixmap pmap( loadPixmap( name, sz, invert ) );
-        if ( !pmap.isNull() )
+        if ( !pmap.isNull() ) {
             icon.addPixmap( pmap );
+            addDisabledPixmap( icon, pmap, QIcon::Off );
+        }
     }
     return icon;
 }
@@ -62,14 +68,18 @@ QIcon IconLoader::loadCheckable( QString name )
     const bool invert = theme.usesInverseIcons();
     const bool invertWhenChecked = theme.usesInverseIconsWhenChecked();
 
+    // A disabled checked button shows the disabled On pixmap, so On gets one
+    // of its own as well: otherwise Qt derives it from the enabled On pixmap.
     QIcon icon = load( name );
-    if ( invertWhenChecked == invert ) {
-        return icon;
-    }
     for ( int sz : IconSizes ) {
         QPixmap pmap( loadPixmap( name, sz, invertWhenChecked ) );
-        if ( !pmap.isNull() )
+        if ( pmap.isNull() ) {
+            continue;
+        }
+        if ( invertWhenChecked != invert ) {
             icon.addPixmap( pmap, QIcon::Normal, QIcon::On );
+        }
+        addDisabledPixmap( icon, pmap, QIcon::On );
     }
     return icon;
 }
@@ -139,4 +149,22 @@ QPixmap IconLoader::invertPixmap( QPixmap pmap ) const
     }
     pmap = QPixmap::fromImage( img );
     return pmap;
+}
+
+void IconLoader::addDisabledPixmap( QIcon& icon, const QPixmap& pmap, QIcon::State state ) const
+{
+    const auto disabledColor = Theme::active().color( ColorToken::DisabledButtonText );
+    icon.addPixmap( tintPixmap( pmap, disabledColor ), QIcon::Disabled, state );
+}
+
+QPixmap IconLoader::tintPixmap( const QPixmap& pmap, const QColor& color ) const
+{
+    // Source In keeps each pixel's alpha and replaces its color, so the icon
+    // keeps its shape and antialiased edges whatever its own colors.
+    QImage img = pmap.toImage().convertToFormat( QImage::Format_ARGB32_Premultiplied );
+    QPainter painter( &img );
+    painter.setCompositionMode( QPainter::CompositionMode_SourceIn );
+    painter.fillRect( img.rect(), color );
+    painter.end();
+    return QPixmap::fromImage( img );
 }
