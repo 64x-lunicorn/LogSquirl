@@ -873,18 +873,24 @@ QFrame#dashboardCard {
 
 
 /* ===========================================================
- *  Small secondary text (a version, an author, a status line,
- *  a warning): smaller than the application font, which its
- *  size follows (Theme::secondaryFontSize) — requires:
- *  label->setProperty("secondary", "text");  or "warning"
+ *  Text roles (issue 1012): secondary text (a hint, a note, a
+ *  version, a status line) smaller than the application font
+ *  and in SecondaryText, a heading larger and semibold. Both
+ *  follow the application font (Theme::textRoleFontSize),
+ *  never the Log Font — requires:
+ *  Theme::setTextRole(label, TextRole::Secondary);  or Heading
+ *  label->setProperty("tone", "warning");  for a warning line
  * =========================================================== */
-QLabel[secondary="text"] {
+QLabel[textRole="secondary"] {
     color: @SecondaryText@;
     font-size: @SecondaryFontSize@;
 }
-QLabel[secondary="warning"] {
+QLabel[textRole="secondary"][tone="warning"] {
     color: @StatusWarning@;
-    font-size: @SecondaryFontSize@;
+}
+QLabel[textRole="heading"] {
+    font-size: @HeadingFontSize@;
+    font-weight: 600;
 }
 
 

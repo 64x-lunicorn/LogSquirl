@@ -20,6 +20,7 @@
 #include "firststartfileassociationsdialog.h"
 
 #include "spacing.h"
+#include "theme.h"
 
 #include <QDialogButtonBox>
 #include <QLabel>
@@ -39,10 +40,8 @@ FirstStartFileAssociationsDialog::FirstStartFileAssociationsDialog(
     Spacing::applyDialog( layout );
 
     auto* heading = new QLabel( tr( "Make LogSquirl the default app" ), this );
-    auto headingFont = heading->font();
-    headingFont.setBold( true );
-    headingFont.setPointSizeF( headingFont.pointSizeF() * 1.2 );
-    heading->setFont( headingFont );
+    heading->setObjectName( QStringLiteral( "fileAssociationsHeading" ) );
+    Theme::setTextRole( *heading, TextRole::Heading );
     layout->addWidget( heading );
 
     tree_ = new QTreeWidget( this );

@@ -76,10 +76,9 @@ ChartSeriesDialog::ChartSeriesDialog( QWidget* parent )
     auto* patternHint
         = new QLabel( tr( "Capture group 0 = count occurrences (Y=1 per match).\n"
                           "Otherwise the capture group should match a numeric value." ) );
+    patternHint->setObjectName( QStringLiteral( "seriesPatternHint" ) );
     patternHint->setWordWrap( true );
-    auto hintFont = patternHint->font();
-    hintFont.setPointSize( hintFont.pointSize() - 1 );
-    patternHint->setFont( hintFont );
+    Theme::setTextRole( *patternHint, TextRole::Secondary );
     form->addRow( QString(), patternHint );
 
     captureGroupSpin_ = new QSpinBox;
@@ -128,10 +127,9 @@ ChartSeriesDialog::ChartSeriesDialog( QWidget* parent )
     xForm->addRow( tr( "Format:" ), xTimestampFormatEdit_ );
 
     auto* xHint = new QLabel( tr( "Qt date/time tokens: yyyy, MM, dd, HH, mm, ss, zzz" ) );
+    xHint->setObjectName( QStringLiteral( "seriesTimestampHint" ) );
     xHint->setWordWrap( true );
-    auto xHintFont = xHint->font();
-    xHintFont.setPointSize( xHintFont.pointSize() - 1 );
-    xHint->setFont( xHintFont );
+    Theme::setTextRole( *xHint, TextRole::Secondary );
     xForm->addRow( QString(), xHint );
 
     connect( xTimestampCheckbox_, &QCheckBox::toggled, xTimestampFormatEdit_,

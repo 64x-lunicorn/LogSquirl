@@ -351,12 +351,10 @@ TEST_CASE( "The Team Folder tab groups the repository and the status, and the no
     CHECK( checkBoxText.contains( "Highlighter Sets" ) );
     CHECK( checkBoxText.contains( "Naming Groups" ) );
 
-    // The note is the last thing on the tab, smaller and subdued.
+    // The note is the last thing on the tab, secondary text (#1012).
     auto* layout = dialog.teamFolderLayout;
     CHECK( layout->indexOf( dialog.teamFolderNoteLabel ) == layout->count() - 1 );
-    CHECK( dialog.teamFolderNoteLabel->font().pointSizeF()
-           < dialog.teamFolderCheckBox->font().pointSizeF() );
-    CHECK( dialog.teamFolderNoteLabel->foregroundRole() == QPalette::PlaceholderText );
+    CHECK( dialog.teamFolderNoteLabel->property( "textRole" ).toString() == "secondary" );
 
     // Without a Team Folder to show, there is no status.
     CHECK_FALSE( dialog.teamFolderStatusGroup->isVisibleTo( dialog.teamFolderTab ) );

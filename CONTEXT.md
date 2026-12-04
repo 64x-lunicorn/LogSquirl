@@ -447,6 +447,18 @@ for the entry ("Add Filter", "Remove Highlighter"). A bar button outside a Butto
 and Close beside the sidebar's tabs, carries the `barButton` property and looks the same.
 _Avoid_: toolbar, button row, action strip
 
+**Text role**:
+One of the three sizes text in a dialog or panel comes in, set by the Theme: **secondary**
+(hints, notes, versions, shortcuts, chart previews and tooltips; smaller than the application
+font by one factor, in the `SecondaryText` color), **normal** (the application font, unchanged)
+and **heading** (the heading of a dialog or the Welcome dashboard; larger by one factor,
+semibold). A label takes its role from the Theme's stylesheet; painted text, such as a chart
+tooltip or a Command Palette shortcut, takes the same font from the Theme. Every role is
+relative to the application font, never in pixels, so all of them grow with a larger system
+font; none follows the Log Font of the Text View and the Filtered View or its zoom. No dialog
+or panel scales a font of its own. Group List section headings stay bold at normal size.
+_Avoid_: font size, small text, caption
+
 ### Structure
 
 **Log Format**:

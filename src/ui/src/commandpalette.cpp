@@ -53,17 +53,16 @@ struct RowLayout {
         int left = anchor;
 
         // The shortcut's width is measured in the font it is drawn in, so the
-        // gap left of it is the same with any font.
-        shortcutFont = option.font;
-        shortcutFont.setPointSizeF( shortcutFont.pointSizeF() * 0.9 );
+        // gap left of it is the same with any font. Shortcut and badge are
+        // secondary text (#1012).
+        shortcutFont = Theme::textRoleFont( TextRole::Secondary, QApplication::font() );
         if ( !shortcut.isEmpty() ) {
             shortcutRect = rect;
             shortcutRect.setRight( anchor - 1 );
             left -= QFontMetrics( shortcutFont ).horizontalAdvance( shortcut );
         }
 
-        badgeFont = option.font;
-        badgeFont.setPointSizeF( badgeFont.pointSizeF() * 0.85 );
+        badgeFont = shortcutFont;
         if ( !category.isEmpty() ) {
             const QFontMetrics fm( badgeFont );
             const int pad = 4;
@@ -196,10 +195,6 @@ CommandPalette::CommandPalette( QWidget* parent )
     input_->setPlaceholderText( tr( "Type a command..." ) );
     input_->setClearButtonEnabled( true );
     input_->setMinimumHeight( 36 );
-
-    auto inputFont = input_->font();
-    inputFont.setPointSizeF( inputFont.pointSizeF() * 1.15 );
-    input_->setFont( inputFont );
 
     list_ = new QListWidget( frame );
     list_->setObjectName( QStringLiteral( "commandPaletteList" ) );

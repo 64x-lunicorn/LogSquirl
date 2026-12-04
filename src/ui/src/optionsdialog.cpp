@@ -158,6 +158,7 @@ OptionsDialog::OptionsDialog( const LogFormatCatalog& logFormatCatalog, QWidget*
     setupUi( this );
 
     setupTabs();
+    setupTextRoles();
     setupFontList();
     setupRegexp();
     setupStyles();
@@ -368,11 +369,18 @@ void OptionsDialog::setupTeamFolder()
     updateTeamFolderStatus();
 }
 
+void OptionsDialog::setupTextRoles()
+{
+    // Hints and notes explain; they stay out of the way of the settings.
+    for ( auto* note : { showDashboardHintLabel, ansiColorSequencesNoteLabel,
+                         fileAssociationsNoteLabel, teamFolderNoteLabel } ) {
+        Theme::setTextRole( *note, TextRole::Secondary );
+    }
+}
+
 void OptionsDialog::setupTeamFolderStatus()
 {
-    auto headingFont = teamFolderStatusHeadingLabel->font();
-    headingFont.setBold( true );
-    teamFolderStatusHeadingLabel->setFont( headingFont );
+    Theme::setTextRole( *teamFolderStatusHeadingLabel, TextRole::Heading );
 
     // Git's output as Git wrote it: its own line breaks, none added.
     teamFolderDetailsEdit->setFont( QFontDatabase::systemFont( QFontDatabase::FixedFont ) );
@@ -389,13 +397,6 @@ void OptionsDialog::setupTeamFolderStatus()
             QDesktopServices::openUrl( QUrl::fromLocalFile( teamFolder_->cloneDirectory() ) );
         }
     } );
-
-    // The note explains; it stays out of the way of the settings and the
-    // status.
-    auto noteFont = teamFolderNoteLabel->font();
-    noteFont.setPointSizeF( noteFont.pointSizeF() * 0.9 );
-    teamFolderNoteLabel->setFont( noteFont );
-    teamFolderNoteLabel->setForegroundRole( QPalette::PlaceholderText );
 
     teamFolderStatusGroup->setVisible( false );
 }

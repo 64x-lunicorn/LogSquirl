@@ -843,18 +843,16 @@ SCENARIO( "The Command Palette's badges and shortcuts are readable in every Them
                         INFO( name.toStdString()
                               << ( row == 0 ? " selected" : " unselected" ) << " row" );
 
-                        // Where the delegate puts them: the shortcut, in 0.9 of the
-                        // list's font, right-aligned 8px from the edge, the badge
-                        // 16px left of it.
-                        auto shortcutFont = list->font();
-                        shortcutFont.setPointSizeF( shortcutFont.pointSizeF() * 0.9 );
+                        // Where the delegate puts them: the shortcut, in the
+                        // secondary text role, right-aligned 8px from the edge,
+                        // the badge 16px left of it.
+                        const auto shortcutFont
+                            = Theme::textRoleFont( TextRole::Secondary, QApplication::font() );
                         const auto shortcutWidth
                             = QFontMetrics( shortcutFont ).horizontalAdvance( shortcut );
                         const QRect shortcutArea( rect.right() - 7 - shortcutWidth, rect.top(),
                                                   shortcutWidth, rect.height() );
-                        auto badgeFont = list->font();
-                        badgeFont.setPointSizeF( badgeFont.pointSizeF() * 0.85 );
-                        const QFontMetrics badgeMetrics( badgeFont );
+                        const QFontMetrics badgeMetrics( shortcutFont );
                         const int badgeWidth = badgeMetrics.boundingRect( category ).width() + 8;
                         const int badgeHeight = badgeMetrics.height() + 2;
                         const QRect badge( shortcutArea.left() - 16 - badgeWidth,

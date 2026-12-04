@@ -115,10 +115,9 @@ ChartWizardDialog::ChartWizardDialog( const LogFormatDefinition* format, QWidget
 
     // Preview label showing the generated pattern
     previewLabel_ = new QLabel;
+    previewLabel_->setObjectName( QStringLiteral( "chartPreview" ) );
     previewLabel_->setWordWrap( true );
-    auto previewFont = previewLabel_->font();
-    previewFont.setPointSize( previewFont.pointSize() - 1 );
-    previewLabel_->setFont( previewFont );
+    Theme::setTextRole( *previewLabel_, TextRole::Secondary );
     layout->addWidget( previewLabel_ );
 
     // Buttons

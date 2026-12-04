@@ -128,15 +128,17 @@ SCENARIO( "The Dashboard shows its lists as cards in one column", "[ui][theme]" 
             }
         }
 
-        THEN( "a card's title is bold and a quarter larger than the application font" )
+        THEN( "a card's title is a heading, semibold and larger than the application font" )
         {
+            const auto heading = Theme::textRoleFont( TextRole::Heading, QApplication::font() );
             for ( auto* card : cards( dashboard ) ) {
                 const auto* title = cardTitle( card );
                 REQUIRE( title != nullptr );
                 INFO( title->text().toStdString() );
-                REQUIRE( title->font().bold() );
-                REQUIRE( title->font().pointSizeF()
-                         == Catch::Approx( QApplication::font().pointSizeF() * 1.25 ) );
+                REQUIRE( title->property( "textRole" ).toString() == QStringLiteral( "heading" ) );
+                REQUIRE( title->font().weight() == QFont::DemiBold );
+                REQUIRE( title->font().pointSizeF() == Catch::Approx( heading.pointSizeF() ) );
+                REQUIRE( title->font().pointSizeF() > QApplication::font().pointSizeF() );
             }
         }
 

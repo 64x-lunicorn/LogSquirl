@@ -66,6 +66,14 @@
   Dock or double-click the title to dock it where it was. Close, View >
   Sidebar and the toolbar button stay in step, and the sidebar keeps its
   width. (#1010)
+- **Hints, notes and headings have one size everywhere**: hints and notes
+  in Options, the chart dialogs, the Plugin dialog and the Command Palette
+  are drawn in one smaller size and the same subdued color, and the
+  headings of Options, the first start file associations dialog and the
+  Welcome dashboard in one larger, semibold size. Both are sized from the
+  application font, so they grow with a larger system font, and zooming
+  the Log Font leaves every dialog and the sidebar as it is. The Command
+  Palette's input is in the application font. (#1012)
 
 ## Bug fixes
 

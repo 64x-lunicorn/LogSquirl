@@ -23,6 +23,7 @@
 
 #include "scroll_position_string.h"
 #include "textencoding.h"
+#include <QApplication>
 #include <QHeaderView>
 #include <QImage>
 #include <QPointer>
@@ -51,6 +52,7 @@
 
 #include "abstractlogview.h"
 #include "chartpanel.h"
+#include "chartseriesdialog.h"
 #include "configuration.h"
 #include "crawler_children.h"
 #include "crawlerwidget.h"
@@ -62,10 +64,12 @@
 #include "logformatdefinition.h"
 #include "logtableview.h"
 #include "open_log_file_of.h"
+#include "optionsdialog.h"
 #include "quickfindmux.h"
 #include "quickfindpattern.h"
 #include "searchlinewidget_access.h"
 #include "shortcuts.h"
+#include "sidebartab.h"
 #include "source_body_format.h"
 #include "textviewscrolling.h"
 #include "viewstatecodec.h"
@@ -74,6 +78,7 @@
 #include "theme.h"
 
 #include <functional>
+#include <initializer_list>
 #include <map>
 #include <memory>
 #include <optional>
@@ -2540,6 +2545,85 @@ SCENARIO( "A zoom steps to the next offered font size from any configured size",
             }
         }
     }
+}
+
+namespace {
+
+// The font of every widget in each of widgets, the widgets themselves
+// included, by widget.
+std::map<const QWidget*, QFont> fontsOf( std::initializer_list<const QWidget*> widgets )
+{
+    std::map<const QWidget*, QFont> fonts;
+    for ( const auto* widget : widgets ) {
+        fonts.emplace( widget, widget->font() );
+        for ( const auto* child : widget->findChildren<QWidget*>() ) {
+            fonts.emplace( child, child->font() );
+        }
+    }
+    return fonts;
+}
+
+} // namespace
+
+// The text roles of dialogs and panels follow the application font, never the
+// Log Font: a zoom of the Log Font leaves them as they are (#1012).
+SCENARIO( "A zoom of the Log Font leaves every dialog and the sidebar unchanged",
+          "[ui][settings][textRoles]" )
+{
+    QTemporaryFile file{ "crawler_zoom_dialogs_XXXXXX" };
+    const auto shippedFont = Configuration{}.mainFont();
+    const ConfiguredFont configured{ QFont{ shippedFont.family(), shippedFont.pointSize() + 2 },
+                                     false, false };
+
+    Theme::apply( Theme::LightKey );
+    auto policies = testSettingsPolicies();
+    Session session{ policies, std::make_shared<LogFormatCatalog>() };
+
+    GIVEN( "a Log File, a sidebar tab and dialogs with secondary text and headings shown" )
+    {
+        REQUIRE( generateDataFiles( file ) );
+        CrawlerWidgetVisitor crawlerVisitor;
+        crawlerVisitor.crawler.reset(
+            static_cast<CrawlerWidget*>( session.open( file.fileName(), buildCrawlerWidget ) ) );
+        waitUiState( [ & ]() { return crawlerVisitor.isLoadingFinished(); } );
+        crawlerVisitor.showSized();
+
+        SidebarTab sidebar( QStringLiteral( "Search filters..." ) );
+        showUntilExposed( sidebar );
+        LogFormatCatalog catalog;
+        OptionsDialog options( catalog );
+        showUntilExposed( options );
+        ChartSeriesDialog series;
+        showUntilExposed( series );
+
+        const auto applicationFont = QApplication::font();
+        const auto before = fontsOf( { &sidebar, &options, &series } );
+        const auto logFontBefore = Configuration::get().mainFont().pointSize();
+
+        for ( const auto increase : { true, false } ) {
+            WHEN( ( increase ? "the user zooms the Log Font in"
+                             : "the user zooms the Log Font out" ) )
+            {
+                crawlerVisitor.zoom( increase );
+                REQUIRE( Configuration::get().mainFont().pointSize() != logFontBefore );
+
+                THEN( "the application font and every font of the dialogs and the sidebar "
+                      "stay as they were" )
+                {
+                    REQUIRE( QApplication::font() == applicationFont );
+                    const auto after = fontsOf( { &sidebar, &options, &series } );
+                    REQUIRE( after.size() == before.size() );
+                    for ( const auto& [ widget, font ] : before ) {
+                        INFO( widget->metaObject()->className()
+                              << " " << widget->objectName().toStdString() );
+                        CHECK( after.at( widget ) == font );
+                    }
+                }
+            }
+        }
+    }
+
+    Theme::apply( Theme::defaultTheme() );
 }
 
 namespace {

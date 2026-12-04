@@ -138,6 +138,7 @@ private:
     void setupArchives();
     void setupIndexCache();
     void setupTeamFolder();
+    void setupTextRoles();
     void setupTeamFolderStatus();
     void updateTeamFolderStatus();
     // The Team Folder as its fields show it, applied or not.
