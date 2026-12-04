@@ -33,6 +33,7 @@
 
 #include "plugingroup.h"
 #include "soloselection.h"
+#include "spacing.h"
 
 namespace {
 
@@ -116,8 +117,10 @@ bool expandedByRule( const QTreeWidgetItem* item )
 SidebarTab::SidebarTab( const QString& searchPlaceholder, QWidget* parent )
     : QWidget( parent )
 {
+    // Margins and spacings on the spacing scale (ADR 0030, #1005).
     auto* mainLayout = new QVBoxLayout( this );
-    mainLayout->setContentsMargins( 6, 6, 6, 6 );
+    Spacing::applyMargins( mainLayout, Spacing::Small );
+    mainLayout->setSpacing( Spacing::ControlSpacing );
 
     searchBox_ = new QLineEdit( this );
     searchBox_->setPlaceholderText( searchPlaceholder );
@@ -147,7 +150,9 @@ SidebarTab::SidebarTab( const QString& searchPlaceholder, QWidget* parent )
     emptyHint_->hide();
     mainLayout->addWidget( emptyHint_ );
 
+    // Uncheck All and Edit..., plain push buttons of the standard height.
     auto* buttonsLayout = new QHBoxLayout;
+    buttonsLayout->setSpacing( Spacing::ControlSpacing );
     uncheckAllButton_ = new QPushButton( tr( "Uncheck All" ), this );
     uncheckAllButton_->setEnabled( false );
     editButton_ = new QPushButton( tr( "Edit..." ), this );

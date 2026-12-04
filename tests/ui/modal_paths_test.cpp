@@ -186,11 +186,12 @@ QAction* actionNamed( const MainWindow& window, const char* text )
     return nullptr;
 }
 
-QPushButton* buttonNamed( QWidget& parent, const QString& text )
+// The action of that text in parent, such as an item of a More menu.
+QAction* menuActionNamed( QWidget& parent, const QString& text )
 {
-    for ( auto* button : parent.findChildren<QPushButton*>() ) {
-        if ( button->text() == text ) {
-            return button;
+    for ( auto* action : parent.findChildren<QAction*>() ) {
+        if ( action->text() == text ) {
+            return action;
         }
     }
     return nullptr;
@@ -1286,8 +1287,8 @@ TEST_CASE( "The Highlighters dialog shares and copies and deletes Team sets",
         const auto ownBefore = HighlighterSetCollection::get().highlighterSets().size();
         modals.answerWith( [ & ]( QDialog& dialog ) {
             auto& highlighters = static_cast<HighlightersDialog&>( dialog );
-            auto* share = buttonNamed( dialog, "Share with team" );
-            auto* copy = buttonNamed( dialog, "Copy to my groups" );
+            auto* share = menuActionNamed( dialog, "Share with team" );
+            auto* copy = menuActionNamed( dialog, "Copy to my groups" );
             REQUIRE( share != nullptr );
             REQUIRE( copy != nullptr );
 
@@ -1297,12 +1298,12 @@ TEST_CASE( "The Highlighters dialog shares and copies and deletes Team sets",
             QCoreApplication::processEvents();
             CHECK( share->isEnabled() );
             REQUIRE( sets->count( GroupList::Section::Team ) == 1 );
-            share->click();
+            share->trigger();
             CHECK( sets->count( GroupList::Section::Team ) == 2 );
 
             sets->setCurrent( GroupList::Section::Team, 0 );
             CHECK( copy->isEnabled() );
-            copy->click();
+            copy->trigger();
             highlighters.buttonBox->button( QDialogButtonBox::Ok )->click();
         } );
 

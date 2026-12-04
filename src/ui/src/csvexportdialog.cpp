@@ -37,6 +37,19 @@
 
 #include "configuration.h"
 #include "plaintext.h"
+#include "spacing.h"
+
+namespace {
+
+// The layout of a group box: its controls a control spacing apart, inside the
+// group's margins (ADR 0030).
+void spaceGroup( QLayout* layout )
+{
+    Spacing::applyMargins( layout, Spacing::Medium );
+    layout->setSpacing( Spacing::ControlSpacing );
+}
+
+} // namespace
 
 CsvExportDialog::CsvExportDialog( Setup setup, QWidget* parent )
     : QDialog( parent )
@@ -59,6 +72,7 @@ CsvExportDialog::CsvExportDialog( Setup setup, QWidget* parent )
 
     auto* rowsBox = new QGroupBox( tr( "Rows" ) );
     auto* rowsLayout = new QVBoxLayout( rowsBox );
+    spaceGroup( rowsLayout );
     allRows_
         = new QRadioButton( setup_.allRowsText.isEmpty() ? tr( "All rows" ) : setup_.allRowsText );
     selectedRows_ = new QRadioButton( setup_.selectedRowsText.isEmpty() ? tr( "Selected rows" )
@@ -77,6 +91,7 @@ CsvExportDialog::CsvExportDialog( Setup setup, QWidget* parent )
 
     auto* columnsBox = new QGroupBox( tr( "Columns" ) );
     auto* columnsLayout = new QVBoxLayout( columnsBox );
+    spaceGroup( columnsLayout );
     columns_ = new QListWidget;
     for ( const auto& column : setup_.columns ) {
         auto* item = new QListWidgetItem( column.name, columns_ );
@@ -89,6 +104,7 @@ CsvExportDialog::CsvExportDialog( Setup setup, QWidget* parent )
 
     auto* separatorBox = new QGroupBox( tr( "Separator" ) );
     auto* separatorLayout = new QHBoxLayout( separatorBox );
+    spaceGroup( separatorLayout );
     comma_ = new QRadioButton( tr( "Comma" ) );
     semicolon_ = new QRadioButton( tr( "Semicolon" ) );
     tab_ = new QRadioButton( tr( "Tab" ) );
@@ -115,11 +131,13 @@ CsvExportDialog::CsvExportDialog( Setup setup, QWidget* parent )
 
     auto* buttons = new QDialogButtonBox;
     export_ = buttons->addButton( tr( "Export..." ), QDialogButtonBox::AcceptRole );
+    export_->setDefault( true );
     buttons->addButton( QDialogButtonBox::Cancel );
     connect( export_, &QPushButton::clicked, this, [ this ]() { exportChosen(); } );
     connect( buttons, &QDialogButtonBox::rejected, this, &QDialog::reject );
 
     auto* layout = new QVBoxLayout( this );
+    Spacing::applyDialog( layout );
     layout->addWidget( rowsBox );
     layout->addWidget( columnsBox );
     layout->addWidget( separatorBox );

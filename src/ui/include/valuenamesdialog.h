@@ -38,6 +38,7 @@
 #include "valuenamer.h"
 
 class QAbstractButton;
+class QAction;
 class QCheckBox;
 class QComboBox;
 class QDialogButtonBox;
@@ -312,6 +313,11 @@ private:
     QLineEdit* groupName_ = nullptr;
 
     QTableWidget* rulesTable_ = nullptr;
+    // The Button Bar under the rules (#1004): its buttons trigger these.
+    QAction* addRuleAction_ = nullptr;
+    QAction* removeRuleAction_ = nullptr;
+    QAction* upRuleAction_ = nullptr;
+    QAction* downRuleAction_ = nullptr;
     QToolButton* addRuleButton_ = nullptr;
     QToolButton* removeRuleButton_ = nullptr;
     QToolButton* upRuleButton_ = nullptr;

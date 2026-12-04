@@ -129,7 +129,9 @@ struct ChartSeriesDefinition {
         ChartSeriesDefinition def;
         def.id = obj[ "id" ].toString( QUuid::createUuid().toString() );
         def.name = obj[ "name" ].toString();
-        def.color = QColor( obj[ "color" ].toString( "#2196F3" ) );
+        // Invalid when none is stored: the Chart Panel gives such a series a
+        // color of the Theme's series palette (#1009).
+        def.color = QColor( obj[ "color" ].toString() );
         def.pattern = obj[ "pattern" ].toString();
         def.captureGroup = obj[ "captureGroup" ].toInt( 1 );
         def.visible = obj[ "visible" ].toBool( true );

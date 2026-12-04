@@ -33,6 +33,7 @@
 #include <QString>
 #include <QStringList>
 
+class QFont;
 class QObject;
 
 // The Tokens of a Theme. Each entry is one name: the enumerator, the
@@ -124,7 +125,29 @@ class QObject;
     X( DefaultButtonBorder )                                                                       \
     X( DefaultButtonHover )                                                                        \
     X( DefaultButtonFocusBorder )                                                                  \
-    X( DisabledButtonBorder )
+    X( DisabledButtonBorder )                                                                      \
+    /* The Regex Lab's four match colors, each a background with the text */                       \
+    /* on it, for the sub-patterns of a logical combination in turn (#1008). */                    \
+    X( RegexMatch1 )                                                                               \
+    X( RegexMatch1Text )                                                                           \
+    X( RegexMatch2 )                                                                               \
+    X( RegexMatch2Text )                                                                           \
+    X( RegexMatch3 )                                                                               \
+    X( RegexMatch3Text )                                                                           \
+    X( RegexMatch4 )                                                                               \
+    X( RegexMatch4Text )                                                                           \
+    /* The series palette of charts: the colors a new series gets in turn, */                      \
+    /* each showing on the Base a chart is drawn on (#1009). */                                    \
+    X( Series1 )                                                                                   \
+    X( Series2 )                                                                                   \
+    X( Series3 )                                                                                   \
+    X( Series4 )                                                                                   \
+    X( Series5 )                                                                                   \
+    X( Series6 )                                                                                   \
+    X( Series7 )                                                                                   \
+    X( Series8 )                                                                                   \
+    X( Series9 )                                                                                   \
+    X( Series10 )
 
 // Non-color Tokens: sizes, paddings, border styles and icon images, as
 // stylesheet values.
@@ -184,6 +207,19 @@ struct ColorLabelColors {
     QColor foreColor;
     QColor backColor;
 };
+
+// The number of match colors a Theme gives the Regex Lab (#1008).
+inline constexpr std::size_t RegexMatchColorCount = 4;
+
+// One match color of the Regex Lab: the background a match is marked in and
+// the text on it.
+struct RegexMatchColors {
+    QColor text;
+    QColor background;
+};
+
+// The number of colors in a Theme's series palette of charts (#1009).
+inline constexpr std::size_t SeriesColorCount = 10;
 
 // The number of basic ANSI colors a Theme gives: 8 normal and 8 bright.
 inline constexpr std::size_t AnsiBasicColorCount = 16;
@@ -249,6 +285,14 @@ public:
     // no length in px counts as 26px, and the result is never negative.
     static QString controlContentHeight( const QString& controlHeight, const QString& borderWidth );
 
+    // The size of small secondary text, such as a version or a status line,
+    // next to text in applicationFont: the stylesheet template's
+    // @SecondaryFontSize@, as a stylesheet cannot size one font relative to
+    // another (#1006). Not a Token: it follows from the application font when
+    // the Theme is applied. In pt for a font sized in points, in px for one
+    // sized in pixels.
+    static QString secondaryFontSize( const QFont& applicationFont );
+
     // The colors this Theme gives the Color Labels, in slot order. Unlike a
     // Token, these color Log Lines: a Color Label follows the Theme unless
     // the user chose its colors (ADR-0006).
@@ -258,6 +302,18 @@ public:
     // color sequences are shown as colors: black, red, green, yellow, blue,
     // magenta, cyan and white, then their bright variants (#573).
     const std::array<QColor, AnsiBasicColorCount>& ansiColors() const;
+
+    // The colors the Regex Lab marks the matches of a logical combination's
+    // sub-pattern in, numbered from 0 as written: the RegexMatch Tokens, the
+    // four in turn, so that a fifth sub-pattern and beyond reuse them
+    // (#1008).
+    RegexMatchColors regexMatchColors( std::size_t subPattern ) const;
+
+    // The color a chart series gets when it is added after seriesBefore
+    // others: the Series Tokens, the ten in turn, so that an eleventh series
+    // and beyond reuse them. Only a new series asks: a series keeps the color
+    // it was given, across a Theme switch too (#1009).
+    QColor seriesColor( std::size_t seriesBefore ) const;
 
     // Whether these are the colors a built-in Theme gives the Color Label of
     // slot, and the Color Label may therefore follow the Theme. Colors the

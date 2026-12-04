@@ -1,5 +1,72 @@
 # Unreleased
 
+## Changes
+
+- **The Predefined Filters, Highlighters and Value Names dialogs have one
+  bar under the group list instead of four rows of buttons**: New, with an
+  arrow for *New Team ...* while the Team groups can be changed, Delete,
+  Move Up, Move Down and, at the right end, More. More opens a menu with
+  *Share with team*, *Copy to my groups*, *Export...* and *Import...*; each
+  item is enabled and shown as its button was. Every bar button names its
+  action in a tooltip. A right-click on a group offers all of these, and off
+  the groups only New and *Import...*. (#1003)
+- **The filters, Highlighters and Naming Rules of a group get the same bar**:
+  under the list of the selected group's entries sit Add, Remove, Move Up
+  and Move Down as icon buttons, each naming the entry it acts on ("Add
+  Filter", "Remove Highlighter", "Move Naming Rule Up"). A filter's *Test...*
+  is now a push button below the filters instead of sitting among the list
+  buttons. (#1004)
+- **Every dialog uses only the four button kinds and one spacing scale**:
+  dialogs have 16 px margins, 12 px between groups and 8 px between
+  controls. Merge's Move Up / Move Down, Name This Value's Add Row / Remove
+  Row and Manage Tab Groups' Rename and Delete are icon buttons in a bar
+  under their list; Manage Tab Groups has *Change Color...* in that bar's
+  More menu, the same actions in the table's context menu, and Close at the
+  bottom right. The Highlighter editor's color buttons read *Text...* and
+  *Background...* with the color as their icon. The Plugin dialog's All,
+  Installed and Updates are tabs, Close is its one default button, and its
+  cards' buttons no longer cut off a longer translation. The chart panel has
+  Add, Edit and Remove Series as icon buttons beside the series list, with
+  the presets, Export and Import in their More menu, and *Wizard...*,
+  *Templates* and *Fit* as plain buttons, so nothing hides in an overflow
+  menu any more. The color button of the Chart Wizard and the Chart Series
+  dialog shows the color as a swatch. The Dashboard's file links take their
+  look from the Theme. (#1005)
+- **The Plugin dialog takes its look from the Theme and the font size**: its
+  cards, status badges, secondary text and warnings change color at once
+  when the Theme is switched with the dialog open. Version, author, license
+  and the status line are drawn smaller than the application font and grow
+  with it, and a card is exactly as tall as its content. Every badge text
+  reaches 4.5:1 on its badge in every Theme, and so do the warnings: Light
+  has darker status colors, Dark has dark text on its badges, and Smyck
+  Light has dark badges with light text. (#1006)
+- **The Command Palette looks like a popup of the Theme**: its frame has the
+  popup border, rounded corners and menu fill of the active Theme, its input
+  and list draw no frame of their own, a line in the Theme's border color
+  sits under the input, and the selected command is highlighted like a menu
+  item. A Theme switch recolors an open palette. (#1007)
+- **The Regex Lab marks sub-pattern matches in colors of the Theme**: Light
+  keeps its four colors, while Dark, High Contrast, Smyck and Smyck Light
+  mark matches in colors of their own, each with its text readable at
+  4.5:1, in the sample, the numbered slots and the legend. The error text
+  takes the Theme's error color, and a Theme switch recolors an open Lab at
+  once. (#1008)
+- **A new chart series gets its color from the Theme's series palette**:
+  every Theme carries ten series colors that show on its chart background,
+  instead of one fixed list where some colors hardly showed on a light chart
+  and others on a dark one. A series added after n others gets color n,
+  starting again after ten. A series keeps the color it was given or that
+  you picked: switching the Theme or opening a saved chart under another
+  Theme does not change it. (#1009)
+- **The docked sidebar has no title row**: its tabs start at the top of the
+  dock, and Float and Close are two bar buttons right of the tabs, after the
+  tab bar's scroll arrows, so they stay in view however many tabs there
+  are. Floating, the sidebar is a window titled "Sidebar"; drag it by its
+  title onto the left or the right of the window to dock it there, or click
+  Dock or double-click the title to dock it where it was. Close, View >
+  Sidebar and the toolbar button stay in step, and the sidebar keeps its
+  width. (#1010)
+
 ## Build and packaging
 
 - **The APT and DNF repositories get 26.12.1**: Publish Packages checked the

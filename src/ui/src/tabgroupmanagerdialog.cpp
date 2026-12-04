@@ -19,16 +19,21 @@
 
 #include "tabgroupmanagerdialog.h"
 
+#include <QAction>
 #include <QColorDialog>
-#include <QHBoxLayout>
+#include <QDialogButtonBox>
 #include <QHeaderView>
 #include <QInputDialog>
+#include <QMenu>
 #include <QMessageBox>
-#include <QPushButton>
 #include <QTableWidget>
+#include <QToolButton>
 #include <QVBoxLayout>
 
+#include "buttonbar.h"
+#include "iconloader.h"
 #include "plaintext.h"
+#include "spacing.h"
 #include "tabgroupinfo.h"
 
 TabGroupManagerDialog::TabGroupManagerDialog( QWidget* parent )
@@ -38,6 +43,7 @@ TabGroupManagerDialog::TabGroupManagerDialog( QWidget* parent )
     setMinimumSize( 450, 300 );
 
     auto* mainLayout = new QVBoxLayout( this );
+    Spacing::applyDialog( mainLayout );
 
     // -- Table --
     table_ = new QTableWidget( this );
@@ -51,30 +57,50 @@ TabGroupManagerDialog::TabGroupManagerDialog( QWidget* parent )
     table_->horizontalHeader()->setSectionResizeMode( 0, QHeaderView::ResizeToContents );
     table_->horizontalHeader()->setSectionResizeMode( 1, QHeaderView::Stretch );
     table_->horizontalHeader()->setSectionResizeMode( 2, QHeaderView::ResizeToContents );
-    mainLayout->addWidget( table_ );
+    // -- The actions on the selected group: Rename and Delete as bar buttons
+    // in the Button Bar under the table, Change Color in its More menu, all
+    // three in the table's context menu (ADR 0030). A double click renames a
+    // group or, on its color, changes the color. --
+    renameAction_ = new QAction( tr( "Rename Tab Group..." ), this );
+    changeColorAction_ = new QAction( tr( "Change Color..." ), this );
+    deleteAction_ = new QAction( tr( "Delete Tab Group" ), this );
+    IconLoader iconLoader;
+    renameAction_->setIcon( iconLoader.load( QStringLiteral( "icons8-create-16" ) ) );
+    deleteAction_->setIcon( iconLoader.load( QStringLiteral( "icons8-minus-16" ) ) );
 
-    // -- Button row --
-    auto* buttonLayout = new QHBoxLayout();
-    renameButton_ = new QPushButton( tr( "Rename..." ), this );
-    changeColorButton_ = new QPushButton( tr( "Change Color..." ), this );
-    deleteButton_ = new QPushButton( tr( "Delete" ), this );
-    auto* closeButton = new QPushButton( tr( "Close" ), this );
+    auto* bar = new ButtonBar;
+    bar->addButton( renameAction_ )->setObjectName( QStringLiteral( "renameTabGroup" ) );
+    bar->addSeparator();
+    bar->addButton( deleteAction_ )->setObjectName( QStringLiteral( "deleteTabGroup" ) );
+    bar->addStretch();
+    auto* moreMenu = new QMenu( this );
+    moreMenu->addAction( changeColorAction_ );
+    bar->addMenuButton( iconLoader.load( QStringLiteral( "more-16" ) ), tr( "More" ), moreMenu )
+        ->setObjectName( QStringLiteral( "tabGroupMore" ) );
+    mainLayout->addWidget( ButtonBar::attach( table_, bar, this ) );
 
-    buttonLayout->addWidget( renameButton_ );
-    buttonLayout->addWidget( changeColorButton_ );
-    buttonLayout->addWidget( deleteButton_ );
-    buttonLayout->addStretch();
-    buttonLayout->addWidget( closeButton );
-    mainLayout->addLayout( buttonLayout );
+    table_->setContextMenuPolicy( Qt::ActionsContextMenu );
+    table_->addActions( { renameAction_, changeColorAction_, deleteAction_ } );
+
+    auto* buttons = new QDialogButtonBox( QDialogButtonBox::Close, this );
+    mainLayout->addWidget( buttons );
 
     // -- Connections --
-    connect( renameButton_, &QPushButton::clicked, this,
+    connect( renameAction_, &QAction::triggered, this,
              &TabGroupManagerDialog::renameSelectedGroup );
-    connect( changeColorButton_, &QPushButton::clicked, this,
+    connect( changeColorAction_, &QAction::triggered, this,
              &TabGroupManagerDialog::changeSelectedGroupColor );
-    connect( deleteButton_, &QPushButton::clicked, this,
+    connect( deleteAction_, &QAction::triggered, this,
              &TabGroupManagerDialog::deleteSelectedGroup );
-    connect( closeButton, &QPushButton::clicked, this, &QDialog::accept );
+    connect( buttons, &QDialogButtonBox::rejected, this, &QDialog::accept );
+    connect( table_, &QTableWidget::cellDoubleClicked, this, [ this ]( int, int column ) {
+        if ( column == 0 ) {
+            changeSelectedGroupColor();
+        }
+        else {
+            renameSelectedGroup();
+        }
+    } );
 
     connect( table_, &QTableWidget::itemSelectionChanged, this,
              &TabGroupManagerDialog::updateButtonStates );
@@ -125,9 +151,9 @@ QString TabGroupManagerDialog::selectedGroupId() const
 void TabGroupManagerDialog::updateButtonStates()
 {
     const bool hasSelection = !selectedGroupId().isEmpty();
-    renameButton_->setEnabled( hasSelection );
-    changeColorButton_->setEnabled( hasSelection );
-    deleteButton_->setEnabled( hasSelection );
+    renameAction_->setEnabled( hasSelection );
+    changeColorAction_->setEnabled( hasSelection );
+    deleteAction_->setEnabled( hasSelection );
 }
 
 void TabGroupManagerDialog::renameSelectedGroup()

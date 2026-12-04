@@ -27,7 +27,6 @@
 #include <QRegularExpression>
 #include <QTabWidget>
 #include <QTimer>
-#include <QToolBar>
 #include <QToolButton>
 #include <QVBoxLayout>
 #include <QWidget>
@@ -41,9 +40,10 @@ class LogData;
 class LogFormatDefinition;
 class QAction;
 class QComboBox;
+class QPushButton;
 
-// Container panel housing the ChartWidget and a toolbar for managing
-// chart series.  The panel scans log lines with the user-defined regex
+// Container panel housing the ChartWidget and a row of controls for
+// managing chart series.  The panel scans log lines with the user-defined regex
 // patterns and feeds extracted numeric values into the chart.
 //
 // Intended to be embedded as a third pane in the CrawlerWidget QSplitter
@@ -89,7 +89,7 @@ public:
     void addFilterFrequencySeries( const QStringList& patterns, bool matchCase );
 
     // Opens the Chart Series dialog with the series name and the pattern
-    // proposed, its capture group 1 the value, the X axis as for + Add Series;
+    // proposed, its capture group 1 the value, the X axis as for Add Series;
     // OK adds the series (#898). Whether it was added.
     bool addProposedSeries( const QString& name, const QString& pattern );
 
@@ -130,6 +130,8 @@ private:
     void closeValueCountTab( int index );
     void rebuildSeriesCombo();
     void rebuildTemplatesMenu();
+    // The icons of the bar buttons, from the Theme.
+    void loadIcons();
     void addTemplateSeries( const QVector<ChartSeriesDefinition>& defs );
 
     // Opens the Chart Series dialog filled with the series proposed, in the
@@ -145,15 +147,20 @@ private:
 
     QTabWidget* tabs_;
     ChartWidget* chartWidget_;
-    QToolBar* toolBar_;
     QProgressBar* progressBar_;
     QComboBox* seriesCombo_;
 
+    // The actions on the series of the series list, bar buttons beside it;
+    // the presets in their More menu. Wizard, Templates and Fit are push
+    // buttons (ADR 0030, #1005).
     QAction* addAction_;
-    QAction* wizardAction_;
     QAction* editAction_;
     QAction* removeAction_;
-    QAction* fitAction_;
+    QToolButton* addButton_ = nullptr;
+    QToolButton* editButton_ = nullptr;
+    QToolButton* removeButton_ = nullptr;
+    QToolButton* moreButton_ = nullptr;
+    QPushButton* wizardButton_ = nullptr;
 
     QAction* savePresetAction_;
     QAction* loadPresetAction_;
@@ -162,7 +169,7 @@ private:
     QAction* importPresetAction_;
 
     // Format-aware templates
-    QToolButton* templatesButton_ = nullptr;
+    QPushButton* templatesButton_ = nullptr;
     QMenu* templatesMenu_ = nullptr;
 
     QVector<ChartSeriesDefinition> series_;

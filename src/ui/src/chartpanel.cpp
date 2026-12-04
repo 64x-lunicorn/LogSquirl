@@ -21,6 +21,7 @@
 
 #include <algorithm>
 
+#include <QAction>
 #include <QComboBox>
 #include <QFileDialog>
 #include <QInputDialog>
@@ -29,23 +30,31 @@
 #include <QLabel>
 #include <QMenu>
 #include <QMessageBox>
+#include <QPushButton>
 #include <QTabBar>
 #include <QTimer>
 
+#include "buttonbar.h"
 #include "chartseriesdialog.h"
 #include "charttemplategenerator.h"
 #include "chartwizarddialog.h"
 #include "configuration.h"
+#include "iconloader.h"
 #include "logdata.h"
 #include "logformatdefinition.h"
 #include "plaintext.h"
+#include "spacing.h"
+#include "theme.h"
 
 ChartPanel::ChartPanel( QWidget* parent )
     : QWidget( parent )
 {
     // The chart is the first tab; a Value Count is a tab of its own.
+    // Margins and spacings on the spacing scale (ADR 0030, #1005): the panel
+    // fills its place to the edges.
     auto* panelLayout = new QVBoxLayout( this );
     panelLayout->setContentsMargins( 0, 0, 0, 0 );
+    panelLayout->setSpacing( 0 );
     tabs_ = new QTabWidget;
     tabs_->setDocumentMode( true );
     tabs_->setTabsClosable( true );
@@ -57,79 +66,119 @@ ChartPanel::ChartPanel( QWidget* parent )
     layout->setContentsMargins( 0, 0, 0, 0 );
     layout->setSpacing( 0 );
 
-    // Toolbar with series management actions.
-    toolBar_ = new QToolBar;
-    toolBar_->setIconSize( QSize( 16, 16 ) );
-
-    addAction_ = toolBar_->addAction( tr( "+ Add Series" ) );
-    addAction_->setToolTip( tr( "Add a new chart series" ) );
-    connect( addAction_, &QAction::triggered, this, &ChartPanel::addSeries );
-
-    wizardAction_ = toolBar_->addAction( tr( "Wizard" ) );
-    wizardAction_->setToolTip(
-        tr( "Guided chart builder — pick fields from the detected log format" ) );
-    wizardAction_->setVisible( false );
-    connect( wizardAction_, &QAction::triggered, this, &ChartPanel::addSeriesWizard );
-
-    // Format-aware quick-add templates (hidden until a format is set).
-    templatesMenu_ = new QMenu( this );
-    templatesButton_ = new QToolButton;
-    templatesButton_->setText( tr( "Templates" ) );
-    templatesButton_->setToolTip(
-        tr( "Add pre-configured chart series from the detected log format" ) );
-    templatesButton_->setPopupMode( QToolButton::InstantPopup );
-    templatesButton_->setMenu( templatesMenu_ );
-    templatesButton_->setVisible( false );
-    toolBar_->addWidget( templatesButton_ );
+    // The row of controls above the chart (ADR 0030, #1005): the series list
+    // with the actions on its series as bar buttons beside it, the rarely
+    // used presets in their More menu; Wizard, Templates and Fit are push
+    // buttons. A row, not a tool bar: nothing goes into an overflow menu.
+    auto* controls = new QWidget;
+    controls->setObjectName( QStringLiteral( "chartControls" ) );
+    auto* row = new QHBoxLayout( controls );
+    row->setContentsMargins( Spacing::Small, Spacing::XSmall, Spacing::Small, Spacing::XSmall );
+    row->setSpacing( Spacing::ControlSpacing );
 
     seriesCombo_ = new QComboBox;
+    seriesCombo_->setObjectName( QStringLiteral( "chartSeriesCombo" ) );
     seriesCombo_->setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Fixed );
     seriesCombo_->setToolTip( tr( "Select series to edit or remove" ) );
     connect( seriesCombo_, QOverload<int>::of( &QComboBox::currentIndexChanged ), this,
              &ChartPanel::onSeriesComboChanged );
-    toolBar_->addWidget( seriesCombo_ );
+    row->addWidget( seriesCombo_, 1 );
 
-    editAction_ = toolBar_->addAction( tr( "Edit" ) );
-    editAction_->setToolTip( tr( "Edit selected series" ) );
+    // A bar button outside a Button Bar, as Float and Close beside the
+    // sidebar's tabs: a Button Bar is attached under a list, and this list
+    // is a combo box.
+    auto* barButtons = new QHBoxLayout;
+    barButtons->setSpacing( Spacing::ButtonBarSpacing );
+    const auto barButton = [ controls, barButtons ]( QAction* action, const QString& name ) {
+        auto* button = ButtonBar::makeBarButton( action->icon(), action->text(), controls );
+        button->setObjectName( name );
+        button->setProperty( "barButton", true );
+        button->setDefaultAction( action );
+        connect( action, &QAction::changed, button,
+                 [ button, action ] { button->setAccessibleName( action->text() ); } );
+        barButtons->addWidget( button );
+        return button;
+    };
+
+    addAction_ = new QAction( tr( "Add Series" ), this );
+    connect( addAction_, &QAction::triggered, this, &ChartPanel::addSeries );
+    addButton_ = barButton( addAction_, QStringLiteral( "chartAddSeries" ) );
+
+    editAction_ = new QAction( tr( "Edit Series" ), this );
     editAction_->setEnabled( false );
     connect( editAction_, &QAction::triggered, this, &ChartPanel::editSeries );
+    editButton_ = barButton( editAction_, QStringLiteral( "chartEditSeries" ) );
 
-    removeAction_ = toolBar_->addAction( tr( "Remove" ) );
-    removeAction_->setToolTip( tr( "Remove selected series" ) );
+    removeAction_ = new QAction( tr( "Remove Series" ), this );
     removeAction_->setEnabled( false );
     connect( removeAction_, &QAction::triggered, this, &ChartPanel::removeSeries );
+    removeButton_ = barButton( removeAction_, QStringLiteral( "chartRemoveSeries" ) );
 
-    toolBar_->addSeparator();
-
-    fitAction_ = toolBar_->addAction( tr( "Fit" ) );
-    fitAction_->setToolTip( tr( "Fit chart to data bounds" ) );
-    connect( fitAction_, &QAction::triggered, this, &ChartPanel::fitView );
-
-    toolBar_->addSeparator();
-
-    savePresetAction_ = toolBar_->addAction( tr( "Save Preset" ) );
+    auto* moreMenu = new QMenu( this );
+    moreMenu->setToolTipsVisible( true );
+    savePresetAction_ = moreMenu->addAction( tr( "Save Preset..." ) );
     savePresetAction_->setToolTip( tr( "Save current series as a reusable preset" ) );
     connect( savePresetAction_, &QAction::triggered, this, &ChartPanel::savePreset );
 
-    loadPresetAction_ = toolBar_->addAction( tr( "Load Preset" ) );
+    loadPresetAction_ = moreMenu->addAction( tr( "Load Preset..." ) );
     loadPresetAction_->setToolTip( tr( "Load a saved preset" ) );
     connect( loadPresetAction_, &QAction::triggered, this, &ChartPanel::loadPreset );
 
-    deletePresetAction_ = toolBar_->addAction( tr( "Delete Preset" ) );
+    deletePresetAction_ = moreMenu->addAction( tr( "Delete Preset..." ) );
     deletePresetAction_->setToolTip( tr( "Delete a saved preset" ) );
     connect( deletePresetAction_, &QAction::triggered, this, &ChartPanel::deletePreset );
 
-    toolBar_->addSeparator();
+    moreMenu->addSeparator();
 
-    exportPresetAction_ = toolBar_->addAction( tr( "Export..." ) );
+    exportPresetAction_ = moreMenu->addAction( tr( "Export..." ) );
     exportPresetAction_->setToolTip( tr( "Export current series to a JSON file" ) );
     connect( exportPresetAction_, &QAction::triggered, this, &ChartPanel::exportPreset );
 
-    importPresetAction_ = toolBar_->addAction( tr( "Import..." ) );
+    importPresetAction_ = moreMenu->addAction( tr( "Import..." ) );
     importPresetAction_->setToolTip( tr( "Import series from a JSON file" ) );
     connect( importPresetAction_, &QAction::triggered, this, &ChartPanel::importPreset );
 
-    layout->addWidget( toolBar_ );
+    moreButton_ = ButtonBar::makeBarButton( QIcon(), tr( "More" ), controls );
+    moreButton_->setObjectName( QStringLiteral( "chartMore" ) );
+    moreButton_->setProperty( "barButton", true );
+    moreButton_->setMenu( moreMenu );
+    moreButton_->setPopupMode( QToolButton::InstantPopup );
+    barButtons->addWidget( moreButton_ );
+    row->addLayout( barButtons );
+
+    row->addSpacing( Spacing::GroupSpacing );
+
+    wizardButton_ = new QPushButton( tr( "Wizard..." ), controls );
+    wizardButton_->setObjectName( QStringLiteral( "chartWizardButton" ) );
+    wizardButton_->setAutoDefault( false );
+    wizardButton_->setToolTip(
+        tr( "Guided chart builder — pick fields from the detected log format" ) );
+    wizardButton_->setVisible( false );
+    connect( wizardButton_, &QPushButton::clicked, this, &ChartPanel::addSeriesWizard );
+    row->addWidget( wizardButton_ );
+
+    // Format-aware quick-add templates (hidden until a format is set): a
+    // push button that opens its menu.
+    templatesMenu_ = new QMenu( this );
+    templatesButton_ = new QPushButton( tr( "Templates" ), controls );
+    templatesButton_->setObjectName( QStringLiteral( "chartTemplatesButton" ) );
+    templatesButton_->setAutoDefault( false );
+    templatesButton_->setToolTip(
+        tr( "Add pre-configured chart series from the detected log format" ) );
+    templatesButton_->setMenu( templatesMenu_ );
+    templatesButton_->setVisible( false );
+    row->addWidget( templatesButton_ );
+
+    auto* fitButton = new QPushButton( tr( "Fit" ), controls );
+    fitButton->setObjectName( QStringLiteral( "chartFitButton" ) );
+    fitButton->setAutoDefault( false );
+    fitButton->setToolTip( tr( "Fit chart to data bounds" ) );
+    connect( fitButton, &QPushButton::clicked, this, &ChartPanel::fitView );
+    row->addWidget( fitButton );
+
+    layout->addWidget( controls );
+    loadIcons();
+    Theme::whenApplied( this, [ this ] { loadIcons(); } );
 
     // Progress bar shown during async extraction.
     progressBar_ = new QProgressBar;
@@ -213,7 +262,7 @@ void ChartPanel::setLogFormat( const LogFormatDefinition* format )
     // on its worker thread.
     extraction_.setLogFormat( format_ ? std::make_shared<const LogFormatDefinition>( *format_ )
                                       : nullptr );
-    wizardAction_->setVisible( format_ != nullptr );
+    wizardButton_->setVisible( format_ != nullptr );
     rebuildTemplatesMenu();
 }
 
@@ -294,31 +343,39 @@ QVector<ChartSeriesDefinition> ChartPanel::seriesDefinitions() const
     return series_;
 }
 
+namespace {
+
+// The color a series added with others before it gets: from the series
+// palette of the Theme applied now. The series keeps it (#1009).
+QColor seriesColor( qsizetype seriesBefore )
+{
+    return Theme::active().seriesColor( static_cast<std::size_t>( seriesBefore ) );
+}
+
+// Gives each of defs that was stored without a color the color it gets as a
+// series added after seriesBefore others and those of defs before it. A
+// stored color is kept, whatever the Theme.
+void colorUncolored( QVector<ChartSeriesDefinition>& defs, qsizetype seriesBefore )
+{
+    for ( qsizetype i = 0; i < defs.size(); ++i ) {
+        if ( !defs[ i ].color.isValid() ) {
+            defs[ i ].color = seriesColor( seriesBefore + i );
+        }
+    }
+}
+
+} // namespace
+
 void ChartPanel::setSeriesDefinitions( const QVector<ChartSeriesDefinition>& defs )
 {
     series_ = defs;
+    colorUncolored( series_, 0 );
     for ( auto& s : series_ ) {
         s.compilePattern();
     }
     rebuildSeriesCombo();
     extraction_.setSeries( series_ );
 }
-
-namespace {
-
-// The color a series added with others before it gets, from a palette.
-QColor seriesColor( qsizetype seriesBefore )
-{
-    static const QColor palette[] = {
-        QColor( "#e6194b" ), QColor( "#3cb44b" ), QColor( "#4363d8" ), QColor( "#f58231" ),
-        QColor( "#911eb4" ), QColor( "#42d4f4" ), QColor( "#f032e6" ), QColor( "#bfef45" ),
-        QColor( "#fabebe" ), QColor( "#469990" ),
-    };
-    constexpr qsizetype paletteSize = sizeof( palette ) / sizeof( palette[ 0 ] );
-    return palette[ seriesBefore % paletteSize ];
-}
-
-} // namespace
 
 bool ChartPanel::addProposedSeries( const QString& name, const QString& pattern )
 {
@@ -385,6 +442,7 @@ void ChartPanel::addSeriesWizard()
     }
 
     ChartWizardDialog dlg( format_, this );
+    dlg.setProposedColor( seriesColor( series_.size() ) );
     if ( dlg.exec() == QDialog::Accepted ) {
         series_.append( dlg.series() );
         rebuildSeriesCombo();
@@ -523,6 +581,7 @@ void ChartPanel::loadPreset()
     if ( defs.isEmpty() ) {
         return;
     }
+    colorUncolored( defs, 0 );
     series_ = defs;
     rebuildSeriesCombo();
     seriesChanged();
@@ -599,6 +658,7 @@ void ChartPanel::importPreset()
         return;
     }
 
+    colorUncolored( defs, series_.size() );
     series_.append( defs );
     rebuildSeriesCombo();
     seriesChanged();
@@ -607,6 +667,15 @@ void ChartPanel::importPreset()
 // ---------------------------------------------------------------------------
 // Format-aware templates
 // ---------------------------------------------------------------------------
+
+void ChartPanel::loadIcons()
+{
+    IconLoader iconLoader;
+    addAction_->setIcon( iconLoader.load( QStringLiteral( "icons8-plus-16" ) ) );
+    editAction_->setIcon( iconLoader.load( QStringLiteral( "icons8-create-16" ) ) );
+    removeAction_->setIcon( iconLoader.load( QStringLiteral( "icons8-minus-16" ) ) );
+    moreButton_->setIcon( iconLoader.load( QStringLiteral( "more-16" ) ) );
+}
 
 void ChartPanel::rebuildTemplatesMenu()
 {

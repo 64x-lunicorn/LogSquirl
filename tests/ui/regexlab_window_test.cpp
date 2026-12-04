@@ -33,6 +33,8 @@
 #include <QComboBox>
 #include <QDialog>
 #include <QDialogButtonBox>
+#include <QDir>
+#include <QImage>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPlainTextEdit>
@@ -47,6 +49,7 @@
 
 #include <algorithm>
 #include <memory>
+#include <vector>
 
 #include "abstractlogview.h"
 #include "applicationplugins.h"
@@ -66,6 +69,8 @@
 #include "tabbedcrawlerwidget.h"
 #include "test_policies.h"
 #include "test_utils.h"
+#include "theme.h"
+#include "theme_lists.h"
 
 namespace {
 
@@ -749,4 +754,135 @@ SCENARIO( "A Regex Lab opened from a modal dialog answers once, also when destro
             CHECK( cancelled.size() == 1 );
         }
     }
+}
+
+namespace {
+
+// Five lines, each matched by one sub-pattern of LogicalCombination: line n
+// by sub-pattern n, so the fifth reuses the first match color.
+const QString SubPatternSample = QStringLiteral(
+    "alpha request\nbeta request\ngamma request\ndelta request\nepsilon request" );
+
+RegularExpressionPattern logicalCombination()
+{
+    return RegularExpressionPattern( R"("alpha" or "beta" or "gamma" or "delta" or "epsilon")",
+                                     true, false, true, false );
+}
+
+struct ColoredMark {
+    int line = 0;
+    QColor background;
+    QColor foreground;
+};
+
+// What the Lab marks in its sample, with the colors it is marked in.
+std::vector<ColoredMark> coloredMarks( const RegexLabWindow& lab )
+{
+    const auto* sample = lab.findChild<QPlainTextEdit*>( QStringLiteral( "sampleText" ) );
+    std::vector<ColoredMark> marked;
+    for ( auto block = sample->document()->firstBlock(); block.isValid(); block = block.next() ) {
+        for ( const auto& range : block.layout()->formats() ) {
+            if ( range.format.boolProperty( QTextFormat::UserProperty + 1 ) ) {
+                marked.push_back( { block.blockNumber(), range.format.background().color(),
+                                    range.format.foreground().color() } );
+            }
+        }
+    }
+    return marked;
+}
+
+bool imageHasColor( const QImage& image, const QColor& color )
+{
+    for ( int y = 0; y < image.height(); ++y ) {
+        for ( int x = 0; x < image.width(); ++x ) {
+            if ( image.pixelColor( x, y ).rgb() == color.rgb() ) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+} // namespace
+
+SCENARIO( "The Regex Lab marks sub-patterns in the Theme's match colors and follows a Theme switch",
+          "[ui][regexlab][theme]" )
+{
+    GIVEN( "a Regex Lab showing a logical combination of five sub-patterns under Light" )
+    {
+        Theme::apply( Theme::LightKey );
+        RegexLabWindow lab( RegexpEngine::Vectorscan );
+        showUntilExposed( lab );
+        pasteSample( lab, SubPatternSample );
+        setPattern( lab, logicalCombination() );
+        REQUIRE( lab.result().subPatterns.size() == 5 );
+        REQUIRE( coloredMarks( lab ).size() == 5 );
+
+        WHEN( "each Theme is applied in turn" )
+        {
+            THEN( "marks slots legend and error text take that Theme's colors" )
+            {
+                for ( const auto& name : themeRoundTripFrom( Theme::LightKey ) ) {
+                    Theme::apply( name );
+                    QCoreApplication::processEvents();
+                    const auto& theme = Theme::active();
+                    INFO( name.toStdString() );
+
+                    for ( const auto& mark : coloredMarks( lab ) ) {
+                        INFO( "line " << mark.line );
+                        const auto colors
+                            = theme.regexMatchColors( static_cast<std::size_t>( mark.line ) );
+                        CHECK( mark.background == colors.background );
+                        CHECK( mark.foreground == colors.text );
+                    }
+
+                    const auto legend = part<QLabel>( lab, "subPatterns" )->text();
+                    for ( std::size_t index = 0; index < 5; ++index ) {
+                        const auto colors = theme.regexMatchColors( index );
+                        CHECK( legend.contains(
+                            QStringLiteral( "background-color:%1; color:%2" )
+                                .arg( colors.background.name(), colors.text.name() ) ) );
+                    }
+
+                    const auto slots = part<QWidget>( lab, "subPatternColumn" )->grab().toImage();
+                    for ( std::size_t index = 0; index < RegexMatchColorCount; ++index ) {
+                        INFO( "slot " << index + 1 );
+                        CHECK( imageHasColor( slots, theme.regexMatchColors( index ).background ) );
+                    }
+
+                    CHECK( part<QLabel>( lab, "error" )->palette().color( QPalette::WindowText )
+                           == theme.color( ColorToken::ErrorText ) );
+                }
+            }
+        }
+
+        Theme::apply( Theme::defaultTheme() );
+    }
+}
+
+// Images of the Regex Lab marking a logical combination in every Theme, for
+// the pull request (#1008). Hidden; run it by its tag
+// [regexlab-screenshots] with LOGSQUIRL_SCREENSHOT_DIR set.
+SCENARIO( "The Regex Lab is rendered to screenshots", "[.screenshots][regexlab-screenshots]" )
+{
+    const auto directory = qEnvironmentVariable( "LOGSQUIRL_SCREENSHOT_DIR" );
+    if ( directory.isEmpty() ) {
+        FAIL( "Set LOGSQUIRL_SCREENSHOT_DIR to the directory the images are written to" );
+    }
+    REQUIRE( QDir().mkpath( directory ) );
+
+    for ( const auto& name : Theme::builtInThemes() ) {
+        Theme::apply( name );
+        RegexLabWindow lab( RegexpEngine::Vectorscan );
+        lab.resize( 720, 420 );
+        showUntilExposed( lab );
+        pasteSample( lab, SubPatternSample );
+        setPattern( lab, logicalCombination() );
+        QTest::qWait( 100 );
+        const auto file = QDir( directory )
+                              .filePath( QStringLiteral( "regex-lab-%1.png" )
+                                             .arg( name.toLower().replace( ' ', '-' ) ) );
+        CHECK( lab.grab().save( file ) );
+    }
+    Theme::apply( Theme::defaultTheme() );
 }

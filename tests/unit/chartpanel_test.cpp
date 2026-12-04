@@ -20,6 +20,7 @@
 // The Chart Panel's series and its Value Count tabs, without a Log File (#444).
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <functional>
 
@@ -36,6 +37,9 @@
 #include "chartpanel.h"
 #include "chartseries.h"
 #include "chartseriesdialog.h"
+#include "chartwizarddialog.h"
+#include "logformatdefinition.h"
+#include "theme.h"
 
 namespace {
 
@@ -93,16 +97,62 @@ Shown inChartSeriesDialog( const std::function<void()>& opening, const QString& 
     return shown;
 }
 
-QAction* addSeriesAction( ChartPanel& panel )
+QAction* actionNamed( ChartPanel& panel, const QString& text )
 {
     for ( auto* action : panel.findChildren<QAction*>() ) {
-        if ( action->text() == QStringLiteral( "+ Add Series" ) ) {
+        if ( action->text() == text ) {
             return action;
         }
     }
-    FAIL( "no + Add Series" );
+    FAIL( "no " << text.toStdString() );
     return nullptr;
 }
+
+QAction* addSeriesAction( ChartPanel& panel )
+{
+    return actionNamed( panel, QStringLiteral( "Add Series" ) );
+}
+
+// The colors of the series of panel, in order.
+QVector<QColor> colorsOf( const ChartPanel& panel )
+{
+    QVector<QColor> colors;
+    for ( const auto& definition : panel.seriesDefinitions() ) {
+        colors.append( definition.color );
+    }
+    return colors;
+}
+
+// A Log Format with one pattern, so that the chart wizard has fields.
+LogFormatDefinition wizardFormat()
+{
+    LogFormatDefinition format;
+    format.setName( "took" );
+    format.setTitle( "Took" );
+    format.setRegexPatterns( { { "basic", R"(^(?<level>\w+) took (?<ms>\d+) ms$)" } } );
+    QHash<QString, LogFormatValueDef> values;
+    values[ "level" ] = { "string", false, false };
+    values[ "ms" ] = { "integer", false, false };
+    format.setValueDefinitions( values );
+    format.setValueFieldOrder( { "level", "ms" } );
+    return format;
+}
+
+// Applies a Theme for the life of the guard, and the default Theme after.
+struct AppliedTheme {
+    explicit AppliedTheme( const QString& name )
+    {
+        Theme::apply( name );
+    }
+    ~AppliedTheme()
+    {
+        Theme::apply( Theme::defaultTheme() );
+    }
+    AppliedTheme( const AppliedTheme& ) = delete;
+    AppliedTheme& operator=( const AppliedTheme& ) = delete;
+    AppliedTheme( AppliedTheme&& ) = delete;
+    AppliedTheme& operator=( AppliedTheme&& ) = delete;
+};
 
 } // namespace
 
@@ -193,4 +243,127 @@ TEST_CASE( "+ Add Series and a proposed series open the Chart Series dialog, and
         CHECK_FALSE( added );
         CHECK( panel.seriesDefinitions().isEmpty() );
     }
+}
+
+// A new series gets its color from the series palette of the Theme (#1009).
+TEST_CASE( "A series added after n others gets color n of the active Theme's series palette",
+           "[chartpanel][theme]" )
+{
+    const QString name = GENERATE( as<QString>{}, Theme::LightKey, Theme::DarkKey );
+    {
+        INFO( name.toStdString() );
+        const AppliedTheme applied( name );
+        const auto& theme = Theme::active();
+        ChartPanel panel;
+
+        SECTION( "Filter frequency series take the colors in turn" )
+        {
+            panel.addFilterFrequencySeries( { "a", "b", "c" }, true );
+            CHECK( colorsOf( panel )
+                   == QVector<QColor>{ theme.seriesColor( 0 ), theme.seriesColor( 1 ),
+                                       theme.seriesColor( 2 ) } );
+        }
+
+        SECTION( "the colors wrap after ten" )
+        {
+            QStringList patterns;
+            for ( int index = 0; index < 12; ++index ) {
+                patterns.append( QStringLiteral( "p%1" ).arg( index ) );
+            }
+            panel.addFilterFrequencySeries( patterns, true );
+            const auto colors = colorsOf( panel );
+            REQUIRE( colors.size() == 12 );
+            CHECK( colors[ 10 ] == theme.seriesColor( 0 ) );
+            CHECK( colors[ 11 ] == theme.seriesColor( 1 ) );
+        }
+
+        SECTION( "+ Add Series proposes the color after the series before it" )
+        {
+            panel.setSeriesDefinitions( { seriesNamed( "a", "First" ), seriesNamed( "b", "Second" ),
+                                          seriesNamed( "c", "Third" ) } );
+            inChartSeriesDialog( [ & ] { addSeriesAction( panel )->trigger(); }, "Took",
+                                 R"(took (\d+) ms)", true );
+            const auto colors = colorsOf( panel );
+            REQUIRE( colors.size() == 4 );
+            CHECK( colors[ 3 ] == theme.seriesColor( 3 ) );
+        }
+
+        SECTION( "the chart wizard proposes the same color as + Add Series" )
+        {
+            const auto format = wizardFormat();
+            panel.setLogFormat( &format );
+            panel.setSeriesDefinitions(
+                { seriesNamed( "a", "First" ), seriesNamed( "b", "Second" ) } );
+            bool opened = false;
+            QColor proposed;
+            QTimer::singleShot( 0, [ & ] {
+                auto* dialog
+                    = qobject_cast<ChartWizardDialog*>( QApplication::activeModalWidget() );
+                REQUIRE( dialog != nullptr );
+                opened = true;
+                proposed = dialog->series().color;
+                dialog->reject();
+            } );
+            panel.findChild<QPushButton*>( QStringLiteral( "chartWizardButton" ) )->click();
+            REQUIRE( opened );
+            CHECK( proposed == theme.seriesColor( 2 ) );
+            panel.setLogFormat( nullptr );
+        }
+    }
+}
+
+TEST_CASE( "A series keeps its color across a Theme switch and in a saved chart opened under "
+           "another Theme",
+           "[chartpanel][theme]" )
+{
+    QVector<ChartSeriesDefinition> saved;
+    QVector<QColor> lightColors;
+    {
+        const AppliedTheme light( Theme::LightKey );
+        ChartPanel panel;
+        panel.addFilterFrequencySeries( { "error", "warn" }, true );
+        lightColors = colorsOf( panel );
+        REQUIRE( lightColors
+                 == QVector<QColor>{ Theme::active().seriesColor( 0 ),
+                                     Theme::active().seriesColor( 1 ) } );
+
+        Theme::apply( Theme::DarkKey );
+        CHECK( colorsOf( panel ) == lightColors );
+
+        // A series added now takes Dark's palette, the others keep theirs.
+        panel.addFilterFrequencySeries( { "info" }, true );
+        const auto colors = colorsOf( panel );
+        REQUIRE( colors.size() == 3 );
+        CHECK( colors[ 0 ] == lightColors[ 0 ] );
+        CHECK( colors[ 1 ] == lightColors[ 1 ] );
+        CHECK( colors[ 2 ] == Theme::active().seriesColor( 2 ) );
+
+        for ( const auto& definition : panel.seriesDefinitions() ) {
+            saved.append( ChartSeriesDefinition::fromJson( definition.toJson() ) );
+        }
+    }
+
+    const AppliedTheme dark( Theme::DarkKey );
+    ChartPanel opened;
+    opened.setSeriesDefinitions( saved );
+    const auto colors = colorsOf( opened );
+    REQUIRE( colors.size() == 3 );
+    CHECK( colors[ 0 ] == lightColors[ 0 ] );
+    CHECK( colors[ 1 ] == lightColors[ 1 ] );
+    CHECK( colors[ 0 ] != Theme::active().seriesColor( 0 ) );
+}
+
+TEST_CASE( "A series stored without a color gets one of the active Theme's series palette",
+           "[chartpanel][theme]" )
+{
+    const AppliedTheme dark( Theme::DarkKey );
+    auto colored = seriesNamed( "a", "Colored" );
+    colored.color = QColor( "#123456" );
+    const auto uncolored = seriesNamed( "b", "Uncolored" );
+    REQUIRE_FALSE( uncolored.color.isValid() );
+
+    ChartPanel panel;
+    panel.setSeriesDefinitions( { colored, uncolored } );
+    CHECK( colorsOf( panel )
+           == QVector<QColor>{ QColor( "#123456" ), Theme::active().seriesColor( 1 ) } );
 }

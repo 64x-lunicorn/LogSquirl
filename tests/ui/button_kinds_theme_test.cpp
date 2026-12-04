@@ -21,6 +21,7 @@
 #include "shown_widget.h"
 #include "theme.h"
 
+#include <QAction>
 #include <QApplication>
 #include <QComboBox>
 #include <QHBoxLayout>
@@ -31,6 +32,7 @@
 #include <QListWidget>
 #include <QMenu>
 #include <QPushButton>
+#include <QSignalSpy>
 #include <QTest>
 #include <QToolButton>
 #include <QVBoxLayout>
@@ -347,4 +349,121 @@ SCENARIO( "The Button Bar joins the list above it", "[ui][theme]" )
             Theme::apply( Theme::defaultTheme() );
         }
     }
+}
+
+SCENARIO( "A bar button with variants and the More button stay bar buttons", "[ui][theme]" )
+{
+    for ( const auto& name : builtInThemes() ) {
+        GIVEN( "a Button Bar with New and its arrow, and More, under " + name.toStdString() )
+        {
+            Theme::apply( name );
+            QWidget window;
+            auto* column = new QVBoxLayout( &window );
+            auto* list = new QListWidget;
+            auto* bar = new ButtonBar;
+            auto* add = bar->addButton( QIcon(), QStringLiteral( "New" ) );
+            auto* variants = new QMenu( add );
+            variants->addAction( QStringLiteral( "New Team" ) );
+            ButtonBar::setSplitMenu( add, variants );
+            bar->addStretch();
+            auto* moreMenu = new QMenu( bar );
+            moreMenu->addAction( QStringLiteral( "Export..." ) );
+            auto* more = bar->addMenuButton( QIcon(), QStringLiteral( "More" ), moreMenu );
+            column->addWidget( ButtonBar::attach( list, bar ) );
+            window.resize( 300, 220 );
+            showUntilExposed( window );
+            moveMouseAway( window );
+
+            const auto image = bar->grab().toImage();
+            const auto ratio = image.devicePixelRatio();
+            const auto at = [ & ]( int x, int y ) {
+                return image
+                    .pixelColor( static_cast<int>( x * ratio ), static_cast<int>( y * ratio ) )
+                    .name()
+                    .toStdString();
+            };
+            const auto panel = Theme::active().color( ColorToken::Panel ).name().toStdString();
+
+            THEN( "New grows by its arrow, with no frame and no divider: only the arrow is drawn" )
+            {
+                REQUIRE( add->popupMode() == QToolButton::MenuButtonPopup );
+                REQUIRE( add->size()
+                         == QSize( ButtonBar::ButtonSize.width() + ButtonBar::SplitArrowWidth,
+                                   ButtonBar::ButtonSize.height() ) );
+                const auto box = add->geometry();
+                // Its frame's edges and the line between icon and arrow show
+                // the bar's fill.
+                for ( int y = box.top() + 2; y < box.bottom() - 2; ++y ) {
+                    CHECK( at( box.left(), y ) == panel );
+                    CHECK( at( box.right(), y ) == panel );
+                    for ( int x = box.left() + ButtonBar::ButtonSize.width() - 4;
+                          x < box.left() + ButtonBar::ButtonSize.width(); ++x ) {
+                        CHECK( at( x, y ) == panel );
+                    }
+                }
+                CHECK( at( box.center().x(), box.top() ) == panel );
+            }
+
+            THEN( "More is a bar button that opens its menu at once, with no arrow of its own" )
+            {
+                REQUIRE( more->size() == ButtonBar::ButtonSize );
+                REQUIRE( more->popupMode() == QToolButton::InstantPopup );
+                REQUIRE( more->menu() == moreMenu );
+                CHECK( more->toolTip() == QStringLiteral( "More" ) );
+                CHECK( more->accessibleName() == QStringLiteral( "More" ) );
+                // No icon set: the whole button shows the bar's fill.
+                const auto box = more->geometry();
+                for ( int y = box.top(); y <= box.bottom(); ++y ) {
+                    for ( int x = box.left(); x <= box.right(); ++x ) {
+                        INFO( "at " << x << ", " << y );
+                        REQUIRE( at( x, y ) == panel );
+                    }
+                }
+            }
+
+            THEN( "the Theme applied again leaves New at its size" )
+            {
+                Theme::apply( Theme::defaultTheme() == name ? QString( Theme::LightKey )
+                                                            : Theme::defaultTheme() );
+                Theme::apply( name );
+                QCoreApplication::processEvents();
+                CHECK( add->size()
+                       == QSize( ButtonBar::ButtonSize.width() + ButtonBar::SplitArrowWidth,
+                                 ButtonBar::ButtonSize.height() ) );
+            }
+
+            THEN( "the arrow goes again with its menu" )
+            {
+                ButtonBar::setSplitMenu( add, nullptr );
+                CHECK( add->menu() == nullptr );
+                CHECK( add->popupMode() != QToolButton::MenuButtonPopup );
+                CHECK( add->size() == ButtonBar::ButtonSize );
+            }
+
+            Theme::apply( Theme::defaultTheme() );
+        }
+    }
+}
+
+SCENARIO( "A bar button for an action follows the action", "[ui][theme]" )
+{
+    ButtonBar bar;
+    QAction action( QStringLiteral( "Delete Filter Group" ) );
+    auto* button = bar.addButton( &action );
+
+    CHECK( button->size() == ButtonBar::ButtonSize );
+    CHECK( button->toolButtonStyle() == Qt::ToolButtonIconOnly );
+    CHECK( button->toolTip() == QStringLiteral( "Delete Filter Group" ) );
+    CHECK( button->accessibleName() == QStringLiteral( "Delete Filter Group" ) );
+
+    action.setEnabled( false );
+    CHECK_FALSE( button->isEnabled() );
+    action.setText( QStringLiteral( "Delete Highlighter Set" ) );
+    CHECK( button->toolTip() == QStringLiteral( "Delete Highlighter Set" ) );
+    CHECK( button->accessibleName() == QStringLiteral( "Delete Highlighter Set" ) );
+
+    QSignalSpy triggered( &action, &QAction::triggered );
+    action.setEnabled( true );
+    button->click();
+    CHECK( triggered.count() == 1 );
 }
