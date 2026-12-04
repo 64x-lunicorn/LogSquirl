@@ -1,5 +1,12 @@
 # Unreleased
 
+## Bug fixes
+
+- **A long command name in the Command Palette ends with "..." before its
+  category and shortcut**: it ran under the category badge and through the
+  shortcut. It now ends before the leftmost of the two, with the gap that lies
+  between them, or at the row's edge in a row with neither. (#1042)
+
 ## Build and packaging
 
 - **The APT and DNF repositories get 26.12.1**: Publish Packages checked the
