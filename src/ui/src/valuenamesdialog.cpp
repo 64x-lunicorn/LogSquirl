@@ -451,8 +451,8 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     // Between a field with its label and the next: the group spacing, of
     // which the layout's control spacing is already there.
     constexpr int BetweenFieldGroups = Spacing::GroupSpacing - Spacing::ControlSpacing;
-    const auto labeled = []( const QString& text, QWidget* field, QWidget* parent ) {
-        auto* label = new QLabel( text, parent );
+    const auto labeled = []( const QString& text, QWidget* field, QWidget* owner ) {
+        auto* label = new QLabel( text, owner );
         label->setBuddy( field );
         return label;
     };
