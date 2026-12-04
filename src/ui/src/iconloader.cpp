@@ -36,12 +36,16 @@ void loadListEditIcons( QAbstractButton* add, QAbstractButton* remove, QAbstract
 
 QIcon IconLoader::load( QString name )
 {
-    const bool invert = Theme::active().usesInverseIcons();
+    const auto& theme = Theme::active();
+    const bool invert = theme.usesInverseIcons();
+    const auto disabledColor = theme.color( ColorToken::DisabledButtonText );
     QIcon icon;
     for ( int sz : IconSizes ) {
         QPixmap pmap( loadPixmap( name, sz, invert ) );
-        if ( !pmap.isNull() )
+        if ( !pmap.isNull() ) {
             icon.addPixmap( pmap );
+            icon.addPixmap( tintPixmap( pmap, disabledColor ), QIcon::Disabled );
+        }
     }
     return icon;
 }
@@ -51,15 +55,20 @@ QIcon IconLoader::loadCheckable( QString name )
     const auto& theme = Theme::active();
     const bool invert = theme.usesInverseIcons();
     const bool invertWhenChecked = theme.usesInverseIconsWhenChecked();
+    const auto disabledColor = theme.color( ColorToken::DisabledButtonText );
 
+    // A disabled checked button shows the disabled On pixmap, so On gets one
+    // of its own as well: otherwise Qt derives it from the enabled On pixmap.
     QIcon icon = load( name );
-    if ( invertWhenChecked == invert ) {
-        return icon;
-    }
     for ( int sz : IconSizes ) {
         QPixmap pmap( loadPixmap( name, sz, invertWhenChecked ) );
-        if ( !pmap.isNull() )
+        if ( pmap.isNull() ) {
+            continue;
+        }
+        if ( invertWhenChecked != invert ) {
             icon.addPixmap( pmap, QIcon::Normal, QIcon::On );
+        }
+        icon.addPixmap( tintPixmap( pmap, disabledColor ), QIcon::Disabled, QIcon::On );
     }
     return icon;
 }
@@ -129,4 +138,16 @@ QPixmap IconLoader::invertPixmap( QPixmap pmap ) const
     }
     pmap = QPixmap::fromImage( img );
     return pmap;
+}
+
+QPixmap IconLoader::tintPixmap( const QPixmap& pmap, const QColor& color ) const
+{
+    // Source In keeps each pixel's alpha and replaces its color, so the icon
+    // keeps its shape and antialiased edges whatever its own colors.
+    QImage img = pmap.toImage().convertToFormat( QImage::Format_ARGB32_Premultiplied );
+    QPainter painter( &img );
+    painter.setCompositionMode( QPainter::CompositionMode_SourceIn );
+    painter.fillRect( img.rect(), color );
+    painter.end();
+    return QPixmap::fromImage( img );
 }

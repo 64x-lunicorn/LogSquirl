@@ -19,7 +19,10 @@
 class QAbstractButton;
 
 // Loads an icon from the resources in the variant the active Theme asks for:
-// the inverse variant when Theme::usesInverseIcons().
+// the inverse variant when Theme::usesInverseIcons(). Its disabled pixmaps are
+// its shape filled with the Theme's DisabledButtonText, as ADR 0030 draws a
+// disabled button's icon, rather than the lighter pixmap Qt derives, which
+// barely differs from the white icon of a dark Theme (#1043).
 class IconLoader {
 public:
     QIcon load( QString name );
@@ -37,6 +40,8 @@ private:
     QPixmap loadPixmap( QString, int, bool invert ) const;
 
     QPixmap invertPixmap( QPixmap ) const;
+
+    QPixmap tintPixmap( const QPixmap&, const QColor& ) const;
 
     QString makeNonScalableFilename( QString, int, bool ) const;
 };

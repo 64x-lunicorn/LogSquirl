@@ -273,6 +273,36 @@ double textContrast( const QImage& image, const QRect& area, const QColor& backg
     return best;
 }
 
+// The pixmap of icon in mode and state at size, at a device pixel ratio of 1
+// whatever the screen's, as an image whose pixels compare by value.
+QImage iconImage( const QIcon& icon, QSize size, QIcon::Mode mode, QIcon::State state = QIcon::Off )
+{
+    return icon.pixmap( size, 1.0, mode, state ).toImage().convertToFormat( QImage::Format_ARGB32 );
+}
+
+// The icon resource as IconLoader shows it enabled: as it is, or with its
+// gray pixels inverted for a Theme that uses the inverse icons and has no
+// inverse variant of it.
+QImage enabledIconImage( const QString& resource, bool inverse )
+{
+    auto image = QImage( resource ).convertToFormat( QImage::Format_ARGB32 );
+    if ( !inverse ) {
+        return image;
+    }
+    for ( int y = 0; y < image.height(); ++y ) {
+        for ( int x = 0; x < image.width(); ++x ) {
+            auto color = image.pixelColor( x, y );
+            if ( color.hsvSaturation() < 5 && color.alpha() > 10 ) {
+                const auto alpha = color.alpha();
+                color.setHsv( color.hsvHue(), color.hsvSaturation(), 255 - color.value() );
+                color.setAlpha( alpha );
+                image.setPixelColor( x, y, color );
+            }
+        }
+    }
+    return image;
+}
+
 } // namespace
 
 SCENARIO( "Switching the Theme with Log Files, Filtered Views, the Table View, a floating sidebar "
@@ -950,5 +980,98 @@ SCENARIO( "High Contrast shows checked, hovered, disabled and progress states le
         }
 
         Theme::apply( Theme::defaultTheme() );
+    }
+}
+
+SCENARIO( "A disabled icon is drawn in the Theme's DisabledButtonText", "[ui][theme]" )
+{
+    // Qt would derive the disabled pixmap itself by lightening the enabled
+    // one, which leaves the white icon of a dark Theme almost white (#1043).
+    // IconLoader gives each icon a disabled pixmap of its own instead, in the
+    // color ADR 0030 gives a disabled button's text and icon.
+    const auto resource = QStringLiteral( ":/images/icons8-minus-16.png" );
+    const auto source = QImage( resource ).convertToFormat( QImage::Format_ARGB32 );
+    REQUIRE_FALSE( source.isNull() );
+    const auto size = source.size();
+
+    for ( const auto& name : Theme::builtInThemes() ) {
+        GIVEN( "the minus icon loaded under " + name.toStdString() )
+        {
+            Theme::apply( name );
+            const auto& theme = Theme::active();
+            const auto disabledColor = theme.color( ColorToken::DisabledButtonText );
+            const auto icon = IconLoader{}.load( QStringLiteral( "icons8-minus-16" ) );
+            const auto normal = iconImage( icon, size, QIcon::Normal );
+            const auto disabled = iconImage( icon, size, QIcon::Disabled );
+
+            THEN( "the enabled icon is the resource, inverted where the Theme asks for it" )
+            {
+                REQUIRE( normal == enabledIconImage( resource, theme.usesInverseIcons() ) );
+            }
+
+            THEN( "the disabled icon keeps the shape and fills it with DisabledButtonText, "
+                  "clearly lighter or darker than the enabled one" )
+            {
+                REQUIRE( icon.availableSizes( QIcon::Disabled ).contains( size ) );
+                double normalLightness = 0;
+                double disabledLightness = 0;
+                int opaque = 0;
+                for ( int y = 0; y < size.height(); ++y ) {
+                    for ( int x = 0; x < size.width(); ++x ) {
+                        REQUIRE( disabled.pixelColor( x, y ).alpha()
+                                 == source.pixelColor( x, y ).alpha() );
+                        if ( source.pixelColor( x, y ).alpha() != 255 ) {
+                            continue;
+                        }
+                        REQUIRE( disabled.pixelColor( x, y ).rgb() == disabledColor.rgb() );
+                        normalLightness
+                            += static_cast<double>( normal.pixelColor( x, y ).lightnessF() );
+                        disabledLightness
+                            += static_cast<double>( disabled.pixelColor( x, y ).lightnessF() );
+                        ++opaque;
+                    }
+                }
+                REQUIRE( opaque > 0 );
+                normalLightness /= opaque;
+                disabledLightness /= opaque;
+                CAPTURE( normalLightness, disabledLightness );
+                REQUIRE( std::abs( normalLightness - disabledLightness ) >= 0.25 );
+            }
+
+            Theme::apply( Theme::defaultTheme() );
+        }
+
+        GIVEN( "a checkable button's icon loaded under " + name.toStdString() )
+        {
+            Theme::apply( name );
+            const auto disabledColor = Theme::active().color( ColorToken::DisabledButtonText );
+            const auto icon = IconLoader{}.loadCheckable( QStringLiteral( "regex" ) );
+            const auto checkableSource = QImage( QStringLiteral( ":/images/regex.png" ) )
+                                             .convertToFormat( QImage::Format_ARGB32 );
+            const auto checkableSize = checkableSource.size();
+
+            THEN( "its unchecked and its checked state are both drawn in DisabledButtonText "
+                  "when disabled" )
+            {
+                for ( auto state : { QIcon::Off, QIcon::On } ) {
+                    CAPTURE( state );
+                    REQUIRE(
+                        icon.availableSizes( QIcon::Disabled, state ).contains( checkableSize ) );
+                    const auto disabled = iconImage( icon, checkableSize, QIcon::Disabled, state );
+                    int opaque = 0;
+                    for ( int y = 0; y < checkableSize.height(); ++y ) {
+                        for ( int x = 0; x < checkableSize.width(); ++x ) {
+                            if ( checkableSource.pixelColor( x, y ).alpha() == 255 ) {
+                                REQUIRE( disabled.pixelColor( x, y ).rgb() == disabledColor.rgb() );
+                                ++opaque;
+                            }
+                        }
+                    }
+                    REQUIRE( opaque > 0 );
+                }
+            }
+
+            Theme::apply( Theme::defaultTheme() );
+        }
     }
 }

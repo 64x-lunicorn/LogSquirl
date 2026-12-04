@@ -18,6 +18,7 @@
  */
 
 #include "buttonbar.h"
+#include "iconloader.h"
 #include "shown_widget.h"
 #include "theme.h"
 
@@ -346,5 +347,48 @@ SCENARIO( "The Button Bar joins the list above it", "[ui][theme]" )
 
             Theme::apply( Theme::defaultTheme() );
         }
+    }
+}
+
+SCENARIO( "A disabled bar button dims its icon in the Dark Theme", "[ui][theme]" )
+{
+    GIVEN( "an enabled and a disabled bar button with the same icon under Dark" )
+    {
+        Theme::apply( Theme::DarkKey );
+        QWidget window;
+        auto* column = new QVBoxLayout( &window );
+        auto* list = new QListWidget;
+        auto* bar = new ButtonBar;
+        const auto icon = IconLoader{}.load( QStringLiteral( "icons8-minus-16" ) );
+        auto* enabled = bar->addButton( icon, QStringLiteral( "Delete" ) );
+        auto* disabled = bar->addButton( icon, QStringLiteral( "Delete" ) );
+        disabled->setEnabled( false );
+        bar->addStretch();
+        column->addWidget( ButtonBar::attach( list, bar ) );
+        window.resize( 300, 220 );
+        showUntilExposed( window );
+        moveMouseAway( window );
+
+        THEN( "the disabled icon is clearly darker than the enabled one" )
+        {
+            // The lightest pixel of a button stands for its icon, white on the
+            // dark bar: Qt's own disabled icon was still at 0.87 (#1043).
+            const auto lightest = []( const QImage& image ) {
+                double best = 0;
+                for ( int y = 0; y < image.height(); ++y ) {
+                    for ( int x = 0; x < image.width(); ++x ) {
+                        best = std::max(
+                            best, static_cast<double>( image.pixelColor( x, y ).lightnessF() ) );
+                    }
+                }
+                return best;
+            };
+            const auto enabledLightness = lightest( enabled->grab().toImage() );
+            const auto disabledLightness = lightest( disabled->grab().toImage() );
+            CAPTURE( enabledLightness, disabledLightness );
+            REQUIRE( enabledLightness - disabledLightness >= 0.25 );
+        }
+
+        Theme::apply( Theme::defaultTheme() );
     }
 }
