@@ -688,25 +688,45 @@ SCENARIO( "The Plugin dialog's status badges and warnings are readable in every 
     }
 }
 
-SCENARIO( "Small secondary text is smaller than the application font and grows with it", "[theme]" )
+// Text in dialogs and panels comes in three text roles, each sized relative to
+// the application font (#1012).
+SCENARIO( "The text roles are sized relative to the application font and grow with it", "[theme]" )
 {
     GIVEN( "an application font sized in points" )
     {
         QFont font;
         font.setPointSizeF( 13 );
 
-        THEN( "secondary text is 11 of its 13 points" )
+        THEN( "secondary text is 11 of its 13 points, a heading 16 of them" )
         {
-            REQUIRE( Theme::secondaryFontSize( font ) == QStringLiteral( "11.0pt" ) );
+            REQUIRE( Theme::textRoleFontSize( TextRole::Secondary, font )
+                     == QStringLiteral( "11.0pt" ) );
+            REQUIRE( Theme::textRoleFontSize( TextRole::Heading, font )
+                     == QStringLiteral( "16.0pt" ) );
+            REQUIRE( Theme::textRoleFontSize( TextRole::Normal, font )
+                     == QStringLiteral( "13.0pt" ) );
+        }
+
+        THEN( "painted text in a role has the same size, and a heading is semibold" )
+        {
+            REQUIRE( Theme::textRoleFont( TextRole::Secondary, font ).pointSizeF() == 11.0 );
+            REQUIRE( Theme::textRoleFont( TextRole::Heading, font ).pointSizeF() == 16.0 );
+            REQUIRE( Theme::textRoleFont( TextRole::Heading, font ).weight() == QFont::DemiBold );
+            REQUIRE( Theme::textRoleFont( TextRole::Normal, font ) == font );
         }
 
         WHEN( "the font is twice as large" )
         {
             font.setPointSizeF( 26 );
 
-            THEN( "so is secondary text" )
+            THEN( "so is text in every role" )
             {
-                REQUIRE( Theme::secondaryFontSize( font ) == QStringLiteral( "22.0pt" ) );
+                REQUIRE( Theme::textRoleFontSize( TextRole::Secondary, font )
+                         == QStringLiteral( "22.0pt" ) );
+                REQUIRE( Theme::textRoleFontSize( TextRole::Heading, font )
+                         == QStringLiteral( "32.0pt" ) );
+                REQUIRE( Theme::textRoleFont( TextRole::Secondary, font ).pointSizeF() == 22.0 );
+                REQUIRE( Theme::textRoleFont( TextRole::Heading, font ).pointSizeF() == 32.0 );
             }
         }
     }
@@ -716,20 +736,30 @@ SCENARIO( "Small secondary text is smaller than the application font and grows w
         QFont font;
         font.setPixelSize( 26 );
 
-        THEN( "secondary text is sized in pixels too" )
+        THEN( "text roles are sized in pixels too" )
         {
-            REQUIRE( Theme::secondaryFontSize( font ) == QStringLiteral( "22px" ) );
+            REQUIRE( Theme::textRoleFontSize( TextRole::Secondary, font )
+                     == QStringLiteral( "22px" ) );
+            REQUIRE( Theme::textRoleFontSize( TextRole::Heading, font )
+                     == QStringLiteral( "32px" ) );
+            REQUIRE( Theme::textRoleFont( TextRole::Secondary, font ).pixelSize() == 22 );
+            REQUIRE( Theme::textRoleFont( TextRole::Heading, font ).pixelSize() == 32 );
         }
     }
 
     GIVEN( "the stylesheet of a Theme" )
     {
-        THEN( "it sizes secondary text from the application font" )
+        const auto theme = Theme::fromName( Theme::LightKey, Qt::ColorScheme::Light );
+        const auto styleSheet = theme.styleSheet();
+
+        THEN( "it sizes secondary text and headings from the application font" )
         {
-            const auto theme = Theme::fromName( Theme::LightKey, Qt::ColorScheme::Light );
-            REQUIRE( theme.styleSheet().contains(
+            REQUIRE( styleSheet.contains( QStringLiteral( "font-size: %1;" )
+                                              .arg( Theme::textRoleFontSize(
+                                                  TextRole::Secondary, QApplication::font() ) ) ) );
+            REQUIRE( styleSheet.contains(
                 QStringLiteral( "font-size: %1;" )
-                    .arg( Theme::secondaryFontSize( QApplication::font() ) ) ) );
+                    .arg( Theme::textRoleFontSize( TextRole::Heading, QApplication::font() ) ) ) );
         }
     }
 }

@@ -99,10 +99,6 @@ private:
     /// Build the full widget layout (called once from constructor).
     void buildUi();
 
-    /// Gives the section titles the application font, bold and a quarter
-    /// larger.
-    void updateTitleFonts();
-
     /// Write every text of the Dashboard in the current language (#935).
     void retranslate();
 

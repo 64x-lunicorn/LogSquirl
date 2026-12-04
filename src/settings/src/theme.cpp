@@ -25,16 +25,21 @@
 
 #include <QApplication>
 #include <QDir>
+#include <QEvent>
 #include <QFile>
 #include <QFont>
+#include <QMetaObject>
 #include <QPointer>
 #include <QRegularExpression>
 #include <QStyle>
 #include <QStyleFactory>
 #include <QStyleHints>
 #include <QTextStream>
+#include <QVariant>
+#include <QWidget>
 
 #include <algorithm>
+#include <cmath>
 #include <optional>
 #include <vector>
 
@@ -1367,7 +1372,10 @@ QString Theme::styleSheet() const
                                          value( StyleToken::BorderWidth ) );
         }
         if ( name == QLatin1String( "SecondaryFontSize" ) ) {
-            return secondaryFontSize( QApplication::font() );
+            return textRoleFontSize( TextRole::Secondary, QApplication::font() );
+        }
+        if ( name == QLatin1String( "HeadingFontSize" ) ) {
+            return textRoleFontSize( TextRole::Heading, QApplication::font() );
         }
         const auto& colorNames = colorTokenNames();
         if ( const auto it = std::find( colorNames.begin(), colorNames.end(), name );
@@ -1419,17 +1427,92 @@ QString Theme::controlContentHeight( const QString& controlHeight, const QString
     return QStringLiteral( "%1px" ).arg( std::max( 0, height - 2 * border ) );
 }
 
-QString Theme::secondaryFontSize( const QFont& applicationFont )
+namespace {
+
+// How much larger than the application font text in role is. On the 13
+// points of the macOS application font, secondary text has the 11 points it
+// had in pixels before it followed the font, and a heading 16.
+double textRoleScale( TextRole role )
 {
-    // 11 of the 13 points of the macOS application font, the size secondary
-    // text had in pixels before it followed the font.
-    constexpr double Scale = 11.0 / 13.0;
-    if ( applicationFont.pointSizeF() > 0 ) {
-        const auto points = std::max( 1.0, applicationFont.pointSizeF() * Scale );
-        return QStringLiteral( "%1pt" ).arg( points, 0, 'f', 1 );
+    switch ( role ) {
+    case TextRole::Secondary:
+        return 11.0 / 13.0;
+    case TextRole::Heading:
+        return 16.0 / 13.0;
+    case TextRole::Normal:
+        break;
     }
-    const auto pixels = std::max( 1, qRound( applicationFont.pixelSize() * Scale ) );
-    return QStringLiteral( "%1px" ).arg( pixels );
+    return 1.0;
+}
+
+// The point size of text in role, or nullopt for a font sized in pixels.
+// Rounded to the tenth of a point the stylesheet writes, so that painted text
+// and a label in the same role have the same size.
+std::optional<double> textRolePoints( TextRole role, const QFont& applicationFont )
+{
+    if ( applicationFont.pointSizeF() <= 0 ) {
+        return std::nullopt;
+    }
+    const auto points = applicationFont.pointSizeF() * textRoleScale( role );
+    return std::max( 1.0, std::round( points * 10 ) / 10 );
+}
+
+int textRolePixels( TextRole role, const QFont& applicationFont )
+{
+    return std::max( 1, qRound( applicationFont.pixelSize() * textRoleScale( role ) ) );
+}
+
+QLatin1String textRoleName( TextRole role )
+{
+    switch ( role ) {
+    case TextRole::Secondary:
+        return QLatin1String( "secondary" );
+    case TextRole::Heading:
+        return QLatin1String( "heading" );
+    case TextRole::Normal:
+        break;
+    }
+    return QLatin1String{};
+}
+
+} // namespace
+
+QString Theme::textRoleFontSize( TextRole role, const QFont& applicationFont )
+{
+    if ( const auto points = textRolePoints( role, applicationFont ) ) {
+        return QStringLiteral( "%1pt" ).arg( *points, 0, 'f', 1 );
+    }
+    return QStringLiteral( "%1px" ).arg( textRolePixels( role, applicationFont ) );
+}
+
+QFont Theme::textRoleFont( TextRole role, const QFont& applicationFont )
+{
+    if ( role == TextRole::Normal ) {
+        return applicationFont;
+    }
+    auto font = applicationFont;
+    if ( const auto points = textRolePoints( role, applicationFont ) ) {
+        font.setPointSizeF( *points );
+    }
+    else {
+        font.setPixelSize( textRolePixels( role, applicationFont ) );
+    }
+    if ( role == TextRole::Heading ) {
+        font.setWeight( QFont::DemiBold );
+    }
+    return font;
+}
+
+void Theme::setTextRole( QWidget& label, TextRole role )
+{
+    const auto name = textRoleName( role );
+    label.setProperty( "textRole", name.isEmpty() ? QVariant{} : QVariant{ QString{ name } } );
+    // A label already polished takes a changed property only when polished
+    // again.
+    if ( label.testAttribute( Qt::WA_WState_Polished ) ) {
+        label.style()->unpolish( &label );
+        label.style()->polish( &label );
+    }
 }
 
 QString Theme::userThemesDirectory()
@@ -1480,6 +1563,45 @@ void runRefreshes()
     }
 }
 
+// Sets the active Theme's stylesheet again when the application font changes
+// at runtime, so that secondary text and headings, which the stylesheet sizes
+// from the application font, follow it (#1012). Queued: the font change is
+// still being sent to every widget when the filter sees it.
+class ApplicationFontFollower : public QObject {
+public:
+    using QObject::QObject;
+
+protected:
+    bool eventFilter( QObject* watched, QEvent* event ) override
+    {
+        if ( watched == qApp && event->type() == QEvent::ApplicationFontChange ) {
+            QMetaObject::invokeMethod( this, &ApplicationFontFollower::followFont,
+                                       Qt::QueuedConnection );
+        }
+        return QObject::eventFilter( watched, event );
+    }
+
+private:
+    static void followFont()
+    {
+        const auto styleSheet
+            = activeTheme().styleSheetWithUserFile( Theme::userThemesDirectory() );
+        if ( styleSheet != qApp->styleSheet() ) {
+            qApp->setStyleSheet( styleSheet );
+            runRefreshes();
+        }
+    }
+};
+
+void followApplicationFont()
+{
+    static QPointer<ApplicationFontFollower> follower;
+    if ( follower.isNull() ) {
+        follower = new ApplicationFontFollower( qApp );
+        qApp->installEventFilter( follower );
+    }
+}
+
 void applyResolved( const QString& name, Qt::ColorScheme systemScheme )
 {
     LOG_INFO << "Setting theme to " << name;
@@ -1504,6 +1626,7 @@ void applyResolved( const QString& name, Qt::ColorScheme systemScheme )
 
     qApp->setPalette( theme.palette() );
     qApp->setStyleSheet( theme.styleSheetWithUserFile( Theme::userThemesDirectory() ) );
+    followApplicationFont();
 
     // Only now, with Qt's repolish over, may widgets touch their styles.
     runRefreshes();

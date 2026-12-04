@@ -24,6 +24,7 @@ A single row of a LogSquirl dialog could mix framed push buttons, frameless tool
   - the buttons of a Button Bar are 0 px apart (`Spacing::ButtonBarSpacing`), parted by separators.
 
   A layout takes its margins and spacings from these constants, not from a number of its own.
+- **The form style of an Entry Editor** (#1013), the panel of a group dialog that edits the selected entry: a label ends with a colon; a pattern field has its label above it and *Test...* beside it as a push button; options and their values sit in two equal columns (a check box beside a check box, a label beside its control); its spacings are those of the scale above, the panel itself 16 px inside its frame. A hint in it is secondary text, the text role of #1012. `GroupDialogColumns` (`src/ui/include/groupdialogcolumns.h`) lays out the three columns of a group dialog around it: the Group List, the group's name above its Entry List with its Button Bar, and the Entry Editor in a frame filled with `Panel`.
 
 ## Considered Options
 

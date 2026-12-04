@@ -25,6 +25,7 @@
 #include <cmath>
 #include <limits>
 
+#include <QApplication>
 #include <QDateTime>
 #include <QPainter>
 #include <QTimeZone>
@@ -290,9 +291,7 @@ void ChartWidget::drawTooltip( QPainter& painter ) const
         = pt.xLabel.isEmpty() ? QString( "Line %1" ).arg( pt.line.get() + 1 ) : pt.xLabel;
     const QString text = QString( "%1\n%2: %3" ).arg( s.name, xText ).arg( pt.value );
 
-    QFont tooltipFont = painter.font();
-    tooltipFont.setPointSize( tooltipFont.pointSize() - 1 );
-    painter.setFont( tooltipFont );
+    painter.setFont( Theme::textRoleFont( TextRole::Secondary, QApplication::font() ) );
 
     const QRectF textRect = painter.fontMetrics().boundingRect(
         QRect( 0, 0, 200, 200 ), Qt::AlignLeft | Qt::TextWordWrap, text );

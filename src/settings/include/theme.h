@@ -35,6 +35,7 @@
 
 class QFont;
 class QObject;
+class QWidget;
 
 // The Tokens of a Theme. Each entry is one name: the enumerator, the
 // placeholder @Name@ in the stylesheet template, and the key under which a
@@ -224,6 +225,16 @@ inline constexpr std::size_t SeriesColorCount = 10;
 // The number of basic ANSI colors a Theme gives: 8 normal and 8 bright.
 inline constexpr std::size_t AnsiBasicColorCount = 16;
 
+// The text roles of dialogs and panels (#1012). Each is sized relative to the
+// application font, never in pixels, so that all text grows with a larger
+// system font; none follows the Log Font or its zoom.
+// - Secondary: hints, notes, versions, shortcuts, chart previews and
+//   tooltips; smaller, in the SecondaryText color.
+// - Normal: the application font, unchanged.
+// - Heading: the heading of a dialog or the Welcome dashboard; larger and
+//   semibold.
+enum class TextRole { Secondary, Normal, Heading };
+
 // The look of the application: one set of Tokens, from which both the
 // QPalette and the application stylesheet are derived.
 class Theme {
@@ -285,13 +296,22 @@ public:
     // no length in px counts as 26px, and the result is never negative.
     static QString controlContentHeight( const QString& controlHeight, const QString& borderWidth );
 
-    // The size of small secondary text, such as a version or a status line,
-    // next to text in applicationFont: the stylesheet template's
-    // @SecondaryFontSize@, as a stylesheet cannot size one font relative to
-    // another (#1006). Not a Token: it follows from the application font when
-    // the Theme is applied. In pt for a font sized in points, in px for one
-    // sized in pixels.
-    static QString secondaryFontSize( const QFont& applicationFont );
+    // The size of text in role next to text in applicationFont: the
+    // stylesheet template's @SecondaryFontSize@ and @HeadingFontSize@, as a
+    // stylesheet cannot size one font relative to another (#1006, #1012).
+    // Not a Token: it follows from the application font when the Theme is
+    // applied. In pt for a font sized in points, in px for one sized in
+    // pixels.
+    static QString textRoleFontSize( TextRole role, const QFont& applicationFont );
+
+    // The font of text in role that is painted rather than shown in a label,
+    // such as a tooltip or the shortcut in a list row: the size of
+    // textRoleFontSize(), and semibold for a heading.
+    static QFont textRoleFont( TextRole role, const QFont& applicationFont );
+
+    // Gives label its text role in the stylesheet, which sizes it and colors
+    // secondary text. Normal takes back a role given before.
+    static void setTextRole( QWidget& label, TextRole role );
 
     // The colors this Theme gives the Color Labels, in slot order. Unlike a
     // Token, these color Log Lines: a Color Label follows the Theme unless

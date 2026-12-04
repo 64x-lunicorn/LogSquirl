@@ -272,6 +272,19 @@ Import.... It needs no more width than its widest group name or the bar. The dia
 hands the list their names; the list says what the user asked for and changes no group itself.
 _Avoid_: set list, group panel
 
+**Entry List**:
+The list of a group's entries in a group dialog: the filters of a Filter Group, the
+Highlighters of a Highlighter Set, the Naming Rules of a Naming Group. It stands in the middle
+column, under the group's name, with a Button Bar of its own (Add, Remove, Move Up, Move Down).
+_Avoid_: item list, rule list
+
+**Entry Editor**:
+The panel of a group dialog that edits the one entry selected in the Entry List, in a frame of
+its own on the right, beside the Entry List; with no entry selected it is empty and disabled. Its
+form follows one style (ADR 0030): labels end with a colon, a pattern field has its label above
+it and *Test...* beside it, options and their values sit in two equal columns.
+_Avoid_: property pane, details form
+
 **Group Chooser**:
 Where a dialog that adds one thing from the Log Line to a group, Add as Predefined Filter...
 and Name This Value, lets the user choose that group; Add as Predefined Filter's Also highlight
@@ -446,6 +459,18 @@ beside it (its filters, Highlighters or Naming Rules): Add, Remove, Move Up, Mov
 for the entry ("Add Filter", "Remove Highlighter"). A bar button outside a Button Bar, such as Float
 and Close beside the sidebar's tabs, carries the `barButton` property and looks the same.
 _Avoid_: toolbar, button row, action strip
+
+**Text role**:
+One of the three sizes text in a dialog or panel comes in, set by the Theme: **secondary**
+(hints, notes, versions, shortcuts, chart previews and tooltips; smaller than the application
+font by one factor, in the `SecondaryText` color), **normal** (the application font, unchanged)
+and **heading** (the heading of a dialog or the Welcome dashboard; larger by one factor,
+semibold). A label takes its role from the Theme's stylesheet; painted text, such as a chart
+tooltip or a Command Palette shortcut, takes the same font from the Theme. Every role is
+relative to the application font, never in pixels, so all of them grow with a larger system
+font; none follows the Log Font of the Text View and the Filtered View or its zoom. No dialog
+or panel scales a font of its own. Group List section headings stay bold at normal size.
+_Avoid_: font size, small text, caption
 
 ### Structure
 

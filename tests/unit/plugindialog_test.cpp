@@ -740,7 +740,8 @@ SCENARIO( "Plugin Management takes the look of its cards and texts from the Them
 
                     auto secondary = 0;
                     for ( const auto* label : dialog.findChildren<QLabel*>() ) {
-                        if ( label->property( "secondary" ).toString() == "text" ) {
+                        if ( label->property( "textRole" ).toString() == "secondary"
+                             && !label->property( "tone" ).isValid() ) {
                             ++secondary;
                             INFO( label->text().toStdString() );
                             CHECK( label->palette().color( QPalette::WindowText )
@@ -783,7 +784,8 @@ SCENARIO( "A Plugin Management card grows with a larger application font",
     // The size of the secondary text of the dialog's cards.
     const auto secondarySize = []( const PluginDialog& dialog ) {
         for ( const auto* label : dialog.findChildren<QLabel*>() ) {
-            if ( label->property( "secondary" ).toString() == "text" ) {
+            if ( label->property( "textRole" ).toString() == "secondary"
+                 && !label->property( "tone" ).isValid() ) {
                 return fontSize( label->font() );
             }
         }

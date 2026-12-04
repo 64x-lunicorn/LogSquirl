@@ -1149,3 +1149,65 @@ SCENARIO( "The dialogs of the button rules are rendered to screenshots",
 
     Theme::apply( Theme::defaultTheme() );
 }
+
+// The text roles of #1012 in the Light and the Dark Theme: the Options dialog,
+// whose tabs show notes and the Team Folder's heading, and the Welcome
+// dashboard with its headings. Hidden as the other screenshot runs are; run it
+// by its tag [text-roles-screenshots] with LOGSQUIRL_SCREENSHOT_DIR set.
+SCENARIO( "The places of the text roles are rendered to screenshots",
+          "[.screenshots][text-roles-screenshots]" )
+{
+    const auto directory = qEnvironmentVariable( "LOGSQUIRL_SCREENSHOT_DIR" );
+    if ( directory.isEmpty() ) {
+        FAIL( "Set LOGSQUIRL_SCREENSHOT_DIR to the directory the images are written to" );
+    }
+    REQUIRE( QDir().mkpath( directory ) );
+
+    QTemporaryDir logDirectory;
+    const auto file = logDirectory.filePath( QStringLiteral( "app.log" ) );
+    {
+        QFile log( file );
+        REQUIRE( log.open( QIODevice::WriteOnly ) );
+    }
+    auto& recentFiles = RecentFiles::getSynced();
+    const auto storedRecent = recentFiles.recentFiles();
+    recentFiles.addRecent( file );
+    recentFiles.save();
+
+    Screenshots screenshots( directory );
+    for ( const auto& theme : QStringList{ Theme::LightKey, Theme::DarkKey } ) {
+        INFO( theme.toStdString() );
+        Theme::apply( theme );
+        screenshots.setTheme( theme );
+        settle();
+
+        {
+            LogFormatCatalog catalog;
+            OptionsDialog dialog( catalog );
+            showUntilExposed( dialog );
+            auto* tabs = dialog.findChild<QTabWidget*>();
+            REQUIRE( tabs != nullptr );
+            for ( int i = 0; i < tabs->count(); ++i ) {
+                tabs->setCurrentIndex( i );
+                settle( 50 );
+                screenshots.save( &dialog, "text-roles-options-" + slug( tabs->tabText( i ) ) );
+            }
+        }
+        {
+            WelcomeDashboard dashboard;
+            dashboard.resize( 900, 760 );
+            dashboard.refresh();
+            showUntilExposed( dashboard );
+            settle();
+            screenshots.save( &dashboard, QStringLiteral( "text-roles-dashboard" ) );
+        }
+    }
+
+    recentFiles.removeAll();
+    for ( auto path = storedRecent.crbegin(); path != storedRecent.crend(); ++path ) {
+        recentFiles.addRecent( *path );
+    }
+    recentFiles.save();
+
+    Theme::apply( Theme::defaultTheme() );
+}

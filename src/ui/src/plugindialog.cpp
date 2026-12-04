@@ -24,6 +24,7 @@
 #include "openfilehelper.h"
 #include "plaintext.h"
 #include "spacing.h"
+#include "theme.h"
 
 #include <QButtonGroup>
 #include <QDialogButtonBox>
@@ -48,10 +49,10 @@ namespace {
 // The least width of a card's action buttons, the same on every card.
 constexpr int ActionButtonMinimumWidth = 90;
 
-// Makes label small secondary text, its look the Theme's (#1006).
+// Makes label secondary text, its look the Theme's (#1006, #1012).
 void markAsSecondary( QLabel* label )
 {
-    label->setProperty( "secondary", QStringLiteral( "text" ) );
+    Theme::setTextRole( *label, TextRole::Secondary );
 }
 
 // A hidden label of card for one of its warnings, small secondary text in the
@@ -62,7 +63,8 @@ QLabel* addWarningLabel( QWidget* card, QVBoxLayout* layout, const char* objectN
     label->setTextFormat( Qt::PlainText );
     label->setObjectName( objectName );
     label->setWordWrap( true );
-    label->setProperty( "secondary", QStringLiteral( "warning" ) );
+    label->setProperty( "tone", QStringLiteral( "warning" ) );
+    Theme::setTextRole( *label, TextRole::Secondary );
     label->setVisible( false );
     layout->addWidget( label );
     return label;

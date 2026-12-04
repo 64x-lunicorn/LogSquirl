@@ -49,6 +49,7 @@
 
 #include "buttonbar.h"
 #include "containers.h"
+#include "groupdialogcolumns.h"
 #include "iconloader.h"
 #include "log.h"
 #include "theme.h"
@@ -80,7 +81,6 @@ HighlighterSetEdit::HighlighterSetEdit( QWidget* parent )
                                             defaultPreset.foreColor, defaultPreset.backColor },
                                this );
     highlighterEdit_->setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Expanding );
-    highlighterLayout->addWidget( highlighterEdit_ );
 
     // The Button Bar under the Highlighters, the same as under the Group List
     // (#1004).
@@ -99,8 +99,13 @@ HighlighterSetEdit::HighlighterSetEdit( QWidget* parent )
     upHighlighterButton->setObjectName( QStringLiteral( "upHighlighterButton" ) );
     downHighlighterButton = buttons[ 3 ];
     downHighlighterButton->setObjectName( QStringLiteral( "downHighlighterButton" ) );
-    verticalLayout->removeWidget( highlighterListWidget );
-    verticalLayout->addWidget( ButtonBar::attach( highlighterListWidget, bar, this ) );
+
+    // The set's name and its Highlighters in the middle column, the
+    // Highlighter editor as the Entry Editor on the right (#1013).
+    nameLabel->setBuddy( nameEdit );
+    GroupDialogColumns::layOutGroup( *this, { nameLabel, nameEdit, tr( "Highlighters" ),
+                                              ButtonBar::attach( highlighterListWidget, bar, this ),
+                                              highlighterEdit_ } );
 
     connect( nameEdit, &QLineEdit::textEdited, this, &HighlighterSetEdit::setName );
 

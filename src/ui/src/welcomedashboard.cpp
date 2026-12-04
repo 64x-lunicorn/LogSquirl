@@ -64,9 +64,6 @@ constexpr int kMaxListEntries = 8;
 /// Width of the column the logo, actions and cards are laid out in.
 constexpr int kColumnWidth = 560;
 
-/// How much larger than the application font a card's title is.
-constexpr double kTitleScale = 1.25;
-
 /// The targets of the footer's links that the main window acts on: they are
 /// handled in code, never opened as URLs.
 const QString kReportIssueLink = QStringLiteral( "logsquirl:report-issue" );
@@ -308,7 +305,11 @@ void WelcomeDashboard::buildUi()
     buildStarRequest();
 
     retranslate();
-    updateTitleFonts();
+    // The logo's text, where it has no image, and the cards' titles are
+    // headings (#1012).
+    for ( auto* title : std::as_const( titleLabels_ ) ) {
+        Theme::setTextRole( *title, TextRole::Heading );
+    }
 }
 
 void WelcomeDashboard::retranslate()
@@ -456,31 +457,12 @@ void WelcomeDashboard::updateShortcutHints()
     shortcutHints_->setVisible( !hints.isEmpty() );
 }
 
-void WelcomeDashboard::updateTitleFonts()
-{
-    auto titleFont = font();
-    titleFont.setBold( true );
-    if ( titleFont.pointSizeF() > 0 ) {
-        titleFont.setPointSizeF( titleFont.pointSizeF() * kTitleScale );
-    }
-    else {
-        titleFont.setPixelSize( qRound( titleFont.pixelSize() * kTitleScale ) );
-    }
-    for ( auto* title : titleLabels_ ) {
-        title->setFont( titleFont );
-    }
-}
-
 void WelcomeDashboard::changeEvent( QEvent* event )
 {
     QWidget::changeEvent( event );
-    // The titles follow a changed application font.
-    if ( event->type() == QEvent::FontChange ) {
-        updateTitleFonts();
-    }
     // Every text follows a changed language (#935); the lists' empty texts
     // are in the entries written anew.
-    else if ( event->type() == QEvent::LanguageChange ) {
+    if ( event->type() == QEvent::LanguageChange ) {
         retranslate();
         refreshRecentFiles();
         refreshFavorites();

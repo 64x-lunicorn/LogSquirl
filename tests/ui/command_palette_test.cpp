@@ -267,8 +267,8 @@ QImage paintedList( QListWidget& list )
     return image;
 }
 
-/// Where the delegate puts the parts of a row: the shortcut, in 0.9 of the
-/// list's font, right-aligned 8px from the row's edge, the badge 16px left of
+/// Where the delegate puts the parts of a row: the shortcut, in the secondary
+/// text role (#1012), right-aligned 8px from the row's edge, the badge 16px left of
 /// it, and the name's end 16px left of the leftmost of the two.
 struct RowParts {
     QRect badge;
@@ -276,19 +276,16 @@ struct RowParts {
     int nameEnd = 0;
 };
 
-RowParts expectedParts( const QListWidget& list, const QRect& rect, const QString& category,
+RowParts expectedParts( const QListWidget& /*list*/, const QRect& rect, const QString& category,
                         const QString& shortcut )
 {
     RowParts parts;
     const int anchor = rect.right() + 1 - 8;
-    auto shortcutFont = list.font();
-    shortcutFont.setPointSizeF( shortcutFont.pointSizeF() * 0.9 );
+    const auto shortcutFont = Theme::textRoleFont( TextRole::Secondary, QApplication::font() );
     parts.shortcutLeft = anchor - QFontMetrics( shortcutFont ).horizontalAdvance( shortcut );
     int left = parts.shortcutLeft;
     if ( !category.isEmpty() ) {
-        auto badgeFont = list.font();
-        badgeFont.setPointSizeF( badgeFont.pointSizeF() * 0.85 );
-        const QFontMetrics badgeMetrics( badgeFont );
+        const QFontMetrics badgeMetrics( shortcutFont );
         const int width = badgeMetrics.boundingRect( category ).width() + 8;
         const int height = badgeMetrics.height() + 2;
         parts.badge = QRect( parts.shortcutLeft - 16 - width,

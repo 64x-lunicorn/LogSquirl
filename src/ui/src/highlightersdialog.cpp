@@ -50,6 +50,7 @@
 #include <utility>
 
 #include "containers.h"
+#include "groupdialogcolumns.h"
 #include "groupexchange.h"
 #include "groupimportprompt.h"
 #include "highlightersdialog.h"
@@ -66,15 +67,11 @@ HighlightersDialog::HighlightersDialog( QWidget* parent )
 {
     setupUi( this );
 
-    groupList_ = new GroupList( logsquirl::groupexchange::GroupKind::Highlighter, layoutWidget );
-    verticalLayout->addWidget( groupList_ );
-
-    highlighterSetEdit_ = new HighlighterSetEdit( this );
+    // Group List, Entry List and Entry Editor side by side (#1013).
+    groupList_ = new GroupList( logsquirl::groupexchange::GroupKind::Highlighter );
+    highlighterSetEdit_ = new HighlighterSetEdit;
     highlighterSetEdit_->setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Expanding );
-    highlighterLayout->addWidget( highlighterSetEdit_ );
-
-    splitter->setStretchFactor( 0, 0 );
-    splitter->setStretchFactor( 1, 1 );
+    GroupDialogColumns::layOutDialog( *splitter, *groupList_, *highlighterSetEdit_ );
 
     // Reload the highlighter list from disk (in case it has been changed
     // by another glogg instance) and copy it to here.

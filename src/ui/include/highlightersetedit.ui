@@ -2,47 +2,16 @@
 <ui version="4.0">
  <class>HighlighterSetEdit</class>
  <widget class="QWidget" name="HighlighterSetEdit">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>722</width>
-    <height>410</height>
-   </rect>
-  </property>
   <property name="windowTitle">
    <string>Highlighters</string>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout_2">
-   <item>
-    <layout class="QHBoxLayout" name="horizontalLayout">
-     <item>
-      <widget class="QLabel" name="nameLabel">
-       <property name="text">
-        <string>Set name:</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLineEdit" name="nameEdit"/>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="listAndFormLayout" stretch="2,3">
-     <item>
-      <layout class="QVBoxLayout" name="verticalLayout">
-       <item>
-        <widget class="QListWidget" name="highlighterListWidget"/>
-       </item>
-      </layout>
-     </item>
-     <item>
-      <layout class="QVBoxLayout" name="highlighterLayout"/>
-     </item>
-    </layout>
-   </item>
-  </layout>
+  <widget class="QLabel" name="nameLabel">
+   <property name="text">
+    <string>Set name:</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="nameEdit"/>
+  <widget class="QListWidget" name="highlighterListWidget"/>
  </widget>
  <resources/>
  <connections/>

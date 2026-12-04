@@ -1,0 +1,83 @@
+/*
+ * Copyright (C) 2026 LogSquirl Contributors
+ *
+ * This file is part of LogSquirl.
+ *
+ * LogSquirl is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * LogSquirl is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with LogSquirl.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#include "groupdialogcolumns.h"
+
+#include "spacing.h"
+
+#include <QFrame>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QLineEdit>
+#include <QSplitter>
+#include <QVBoxLayout>
+
+namespace GroupDialogColumns {
+
+QFrame* layOutGroup( QWidget& groupWidget, const Group& group )
+{
+    delete groupWidget.layout();
+    auto* columns = new QHBoxLayout( &groupWidget );
+    columns->setContentsMargins( 0, 0, 0, 0 );
+    columns->setSpacing( Spacing::GroupSpacing );
+
+    // The middle column: the name, its label above it, then the Entry List
+    // under its title.
+    auto* middle = new QVBoxLayout;
+    middle->setSpacing( Spacing::GroupSpacing );
+    auto* name = new QVBoxLayout;
+    name->setSpacing( Spacing::XSmall );
+    name->addWidget( group.nameLabel );
+    name->addWidget( group.nameEdit );
+    middle->addLayout( name );
+
+    auto* entries = new QVBoxLayout;
+    entries->setSpacing( Spacing::XSmall );
+    auto* title = new QLabel( group.entryListTitle, &groupWidget );
+    title->setObjectName( QStringLiteral( "entryListTitle" ) );
+    title->setBuddy( group.entryList );
+    entries->addWidget( title );
+    entries->addWidget( group.entryList, 1 );
+    middle->addLayout( entries, 1 );
+    columns->addLayout( middle, 1 );
+
+    // The right column: the Entry Editor in its panel, the Theme's frame
+    // around it (QFrame#entryEditorPanel).
+    auto* panel = new QFrame( &groupWidget );
+    panel->setObjectName( QStringLiteral( "entryEditorPanel" ) );
+    auto* panelLayout = new QVBoxLayout( panel );
+    Spacing::applyMargins( panelLayout, Spacing::Large );
+    panelLayout->setSpacing( Spacing::GroupSpacing );
+    panelLayout->addWidget( group.entryEditor );
+    columns->addWidget( panel, 2 );
+
+    return panel;
+}
+
+void layOutDialog( QSplitter& splitter, QWidget& groupList, QWidget& groupWidget )
+{
+    splitter.setOrientation( Qt::Horizontal );
+    splitter.setChildrenCollapsible( false );
+    splitter.insertWidget( 0, &groupList );
+    splitter.insertWidget( 1, &groupWidget );
+    splitter.setStretchFactor( 0, 0 );
+    splitter.setStretchFactor( 1, 1 );
+}
+
+} // namespace GroupDialogColumns
