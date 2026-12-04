@@ -43,6 +43,10 @@ private:
 
     QPixmap tintPixmap( const QPixmap&, const QColor& ) const;
 
+    // Adds the disabled pixmap of the given state: the pixmap tinted in the
+    // active Theme's DisabledButtonText.
+    void addDisabledPixmap( QIcon&, const QPixmap&, QIcon::State ) const;
+
     QString makeNonScalableFilename( QString, int, bool ) const;
 };
 

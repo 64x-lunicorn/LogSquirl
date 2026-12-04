@@ -398,7 +398,7 @@ def test_the_benchmarks_listed_as_noisy_name_benchmark_binaries_and_heap_metrics
 def test_noisy_heap_entries_of_benchmarks_that_no_longer_exist_are_reported():
     data = comparison(side({("b", "case / x"): 1}), side({("b", "case / x"): 1}))
     noisy = {("b", "case / x"): ic.HEAP_METRICS, ("b", "renamed"): ic.HEAP_METRICS}
-    assert ic.unused_noisy_heap_metrics(data, noisy) == [("b", "renamed")]
+    assert ic.unused_entries(data, noisy) == [("b", "renamed")]
 
 
 def test_without_any_heap_counts_the_report_has_no_heap_section():
@@ -651,7 +651,7 @@ def test_the_gate_names_the_pull_request_and_commit_it_judged():
 
 def test_thresholds_of_benchmarks_that_no_longer_exist_are_reported():
     data = comparison(side({("b", "case / x"): 1}), side({("b", "case / x"): 1}))
-    assert ic.unused_thresholds(data, {("b", "case / x"): 3.0, ("b", "renamed"): 3.0}) == [("b", "renamed")]
+    assert ic.unused_entries(data, {("b", "case / x"): 3.0, ("b", "renamed"): 3.0}) == [("b", "renamed")]
 
 
 # ---------------------------------------------------------------------------

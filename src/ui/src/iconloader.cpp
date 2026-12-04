@@ -38,13 +38,12 @@ QIcon IconLoader::load( QString name )
 {
     const auto& theme = Theme::active();
     const bool invert = theme.usesInverseIcons();
-    const auto disabledColor = theme.color( ColorToken::DisabledButtonText );
     QIcon icon;
     for ( int sz : IconSizes ) {
         QPixmap pmap( loadPixmap( name, sz, invert ) );
         if ( !pmap.isNull() ) {
             icon.addPixmap( pmap );
-            icon.addPixmap( tintPixmap( pmap, disabledColor ), QIcon::Disabled );
+            addDisabledPixmap( icon, pmap, QIcon::Off );
         }
     }
     return icon;
@@ -55,7 +54,6 @@ QIcon IconLoader::loadCheckable( QString name )
     const auto& theme = Theme::active();
     const bool invert = theme.usesInverseIcons();
     const bool invertWhenChecked = theme.usesInverseIconsWhenChecked();
-    const auto disabledColor = theme.color( ColorToken::DisabledButtonText );
 
     // A disabled checked button shows the disabled On pixmap, so On gets one
     // of its own as well: otherwise Qt derives it from the enabled On pixmap.
@@ -68,7 +66,7 @@ QIcon IconLoader::loadCheckable( QString name )
         if ( invertWhenChecked != invert ) {
             icon.addPixmap( pmap, QIcon::Normal, QIcon::On );
         }
-        icon.addPixmap( tintPixmap( pmap, disabledColor ), QIcon::Disabled, QIcon::On );
+        addDisabledPixmap( icon, pmap, QIcon::On );
     }
     return icon;
 }
@@ -138,6 +136,12 @@ QPixmap IconLoader::invertPixmap( QPixmap pmap ) const
     }
     pmap = QPixmap::fromImage( img );
     return pmap;
+}
+
+void IconLoader::addDisabledPixmap( QIcon& icon, const QPixmap& pmap, QIcon::State state ) const
+{
+    const auto disabledColor = Theme::active().color( ColorToken::DisabledButtonText );
+    icon.addPixmap( tintPixmap( pmap, disabledColor ), QIcon::Disabled, state );
 }
 
 QPixmap IconLoader::tintPixmap( const QPixmap& pmap, const QColor& color ) const

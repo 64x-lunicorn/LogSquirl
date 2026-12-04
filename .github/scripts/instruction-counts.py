@@ -181,7 +181,8 @@ HEAP_METRICS = ("allocations", "peak_heap_bytes")
 # the report shows its values in the whole table only, marked noisy. Keyed by
 # binary and "<test case> / <benchmark>", as THRESHOLD_PERCENT is; the gate
 # warns about an entry that names no benchmark any more.
-NOISY_HEAP_METRICS: dict[tuple[str, str], tuple[str, ...]] = {
+NoisyHeapMetrics = dict[tuple[str, str], tuple[str, ...]]
+NOISY_HEAP_METRICS: NoisyHeapMetrics = {
     # Stops once the current tab has loaded, while the other tabs keep indexing
     # on worker threads; whether one of them has allocated its block buffers
     # (about 4.7 MB) by then depends on thread timing. Counted at either 1,006
@@ -194,7 +195,6 @@ NOISY_HEAP_METRICS: dict[tuple[str, str], tuple[str, ...]] = {
      "Restoring a Session of several large Log Files / "
      "large Log Files: restore until the current tab has loaded"): HEAP_METRICS,
 }
-NoisyHeapMetrics = dict[tuple[str, str], tuple[str, ...]]
 
 
 # ---------------------------------------------------------------------------
@@ -407,17 +407,9 @@ def merge_recount(first: dict[str, Any], recount: dict[str, Any]) -> dict[str, A
     return {**first, "benchmarks": benchmarks}
 
 
-def unused_thresholds(data: dict[str, Any], thresholds: Thresholds | None = None) -> list[tuple[str, str]]:
-    """The threshold entries that name no benchmark of the comparison."""
-    table = THRESHOLD_PERCENT if thresholds is None else thresholds
-    names = {(b["binary"], b["name"]) for b in data["benchmarks"]}
-    return [key for key in table if key not in names]
-
-
-def unused_noisy_heap_metrics(data: dict[str, Any],
-                              noisy: NoisyHeapMetrics | None = None) -> list[tuple[str, str]]:
-    """The NOISY_HEAP_METRICS entries that name no benchmark of the comparison."""
-    table = NOISY_HEAP_METRICS if noisy is None else noisy
+def unused_entries(data: dict[str, Any], table: dict[tuple[str, str], Any]) -> list[tuple[str, str]]:
+    """The entries of a table keyed by (binary, name), such as THRESHOLD_PERCENT
+    or NOISY_HEAP_METRICS, that name no benchmark of the comparison."""
     names = {(b["binary"], b["name"]) for b in data["benchmarks"]}
     return [key for key in table if key not in names]
 
@@ -921,12 +913,11 @@ def run_gate(args: argparse.Namespace) -> int:
     if not isinstance(labels, list) or not all(isinstance(label, str) for label in labels):
         print("::error::The pull request's labels are not a list of names")
         return 1
-    for binary, name in unused_thresholds(data):
-        print(f"::warning::THRESHOLD_PERCENT names {binary}: {name}, which was not counted; "
-              "rename or remove its entry")
-    for binary, name in unused_noisy_heap_metrics(data):
-        print(f"::warning::NOISY_HEAP_METRICS names {binary}: {name}, which was not counted; "
-              "rename or remove its entry")
+    stale_checked = (("THRESHOLD_PERCENT", THRESHOLD_PERCENT), ("NOISY_HEAP_METRICS", NOISY_HEAP_METRICS))
+    for table_name, table in stale_checked:
+        for binary, name in unused_entries(data, table):
+            print(f"::warning::{table_name} names {binary}: {name}, which was not counted; "
+                  "rename or remove its entry")
     gate = evaluate_gate(data, labels=labels)
     if args.json:
         args.json.write_text(json.dumps(gate, indent=2) + "\n", encoding="utf-8")
