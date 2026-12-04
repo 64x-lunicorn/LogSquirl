@@ -41,6 +41,7 @@ class QLineEdit;
 class QPushButton;
 class QTableWidget;
 class QTableWidgetItem;
+class QToolButton;
 
 // What "Name this value..." of the context menu of the Text View and the
 // Filtered View opens (#883): a compact dialog naming one value of a Log
@@ -229,6 +230,6 @@ private:
     // The rows of the Name Table, with Add Row and Remove Row.
     QWidget* rowsBox_ = nullptr;
     QTableWidget* rows_ = nullptr;
-    QPushButton* addRowButton_ = nullptr;
-    QPushButton* removeRowButton_ = nullptr;
+    QToolButton* addRowButton_ = nullptr;
+    QToolButton* removeRowButton_ = nullptr;
 };

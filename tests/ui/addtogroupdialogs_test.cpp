@@ -36,6 +36,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 #include <QTimer>
+#include <QToolButton>
 #include <QVBoxLayout>
 
 #include <algorithm>
@@ -415,7 +416,7 @@ SCENARIO( "Name This Value shows one row for the value, and More rows... the Nam
             REQUIRE( dialog.focusWidget() == name );
             REQUIRE_FALSE( rows->isVisible() );
             REQUIRE_FALSE(
-                childOf<QPushButton>( dialog, QStringLiteral( "addRow" ) )->isVisible() );
+                childOf<QToolButton>( dialog, QStringLiteral( "addRow" ) )->isVisible() );
         }
 
         WHEN( "a name is typed" )
@@ -443,8 +444,8 @@ SCENARIO( "Name This Value shows one row for the value, and More rows... the Nam
                     REQUIRE( dialog.showsRows() );
                     REQUIRE( rows->isVisible() );
                     REQUIRE(
-                        childOf<QPushButton>( dialog, QStringLiteral( "addRow" ) )->isVisible() );
-                    REQUIRE( childOf<QPushButton>( dialog, QStringLiteral( "removeRow" ) )
+                        childOf<QToolButton>( dialog, QStringLiteral( "addRow" ) )->isVisible() );
+                    REQUIRE( childOf<QToolButton>( dialog, QStringLiteral( "removeRow" ) )
                                  ->isVisible() );
                     REQUIRE_FALSE( name->isVisible() );
                     REQUIRE( rows->rowCount() == 1 );

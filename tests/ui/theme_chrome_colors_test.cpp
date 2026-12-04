@@ -26,16 +26,20 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
+#include <cstdlib>
 #include <map>
 #include <memory>
 
 #include <QCoreApplication>
+#include <QDir>
 #include <QImage>
 #include <QMouseEvent>
 #include <QTabWidget>
 #include <QWheelEvent>
 
 #include "abstractlogview.h"
+#include "chartpanel.h"
 #include "chartseries.h"
 #include "chartwidget.h"
 #include "configuration.h"
@@ -108,6 +112,47 @@ double highestContrast( const QImage& image, const QRect& area, const QColor& ba
 }
 
 const QStringList BuiltInThemes = Theme::builtInThemes();
+
+// Whether some pixel of image is color, give or take tolerance in each
+// channel: a series' dots are antialiased at their edge only.
+bool imageHasColorNear( const QImage& image, const QColor& color, int tolerance = 8 )
+{
+    for ( const auto& [ rgb, count ] : colorCounts( image, image.rect() ) ) {
+        const QColor pixel( rgb );
+        if ( std::abs( pixel.red() - color.red() ) <= tolerance
+             && std::abs( pixel.green() - color.green() ) <= tolerance
+             && std::abs( pixel.blue() - color.blue() ) <= tolerance ) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// A chart of ten series, each added to a Chart Panel after the ones before
+// it, so that each has the color a new series gets, with a few points each.
+std::unique_ptr<ChartWidget> chartOfTenNewSeries()
+{
+    ChartPanel panel;
+    QStringList patterns;
+    for ( std::size_t index = 0; index < SeriesColorCount; ++index ) {
+        patterns.append( QStringLiteral( "series%1" ).arg( index + 1 ) );
+    }
+    panel.addFilterFrequencySeries( patterns, true );
+
+    auto series = panel.seriesDefinitions();
+    for ( qsizetype index = 0; index < series.size(); ++index ) {
+        series[ index ].name = QStringLiteral( "Series %1" ).arg( index + 1 );
+        for ( qsizetype x = 0; x < 8; ++x ) {
+            const auto y = static_cast<double>( index * 10 + ( ( x + index ) % 3 ) * 4 );
+            series[ index ].points.append( ChartPoint{
+                LineNumber( static_cast<std::uint64_t>( x ) ), static_cast<double>( x ), y, {} } );
+        }
+    }
+    auto chart = std::make_unique<ChartWidget>();
+    chart->setSeriesList( series, ChartWidget::Change::Series );
+    chart->resize( 640, 360 );
+    return chart;
+}
 
 class PullLogView : public AbstractLogView {
 public:
@@ -359,5 +404,59 @@ SCENARIO( "A conflicting shortcut is marked in the Theme's error colors", "[ui][
     }
 
     config.setShortcuts( storedShortcuts );
+    Theme::apply( Theme::defaultTheme() );
+}
+
+// Ten new chart series are drawn in the ten colors of the Theme's series
+// palette, each showing on the chart's background (#1009).
+SCENARIO( "Ten new chart series are drawn in the series palette of every Theme",
+          "[ui][theme][chart]" )
+{
+    for ( const auto& name : BuiltInThemes ) {
+        GIVEN( "ten series added under the " << name.toStdString() << " Theme" )
+        {
+            Theme::apply( name );
+            const auto& theme = Theme::active();
+            const auto chart = chartOfTenNewSeries();
+            showUntilExposed( *chart );
+            QCoreApplication::processEvents();
+            const auto image = chart->grab().toImage().convertToFormat( QImage::Format_RGB32 );
+
+            THEN( "each is drawn in its palette color on the Base of the chart" )
+            {
+                REQUIRE( mostFrequentColor( image, image.rect() ).rgb()
+                         == theme.color( ColorToken::Base ).rgb() );
+                for ( std::size_t index = 0; index < SeriesColorCount; ++index ) {
+                    INFO( "series " << index + 1 );
+                    REQUIRE( imageHasColorNear( image, theme.seriesColor( index ) ) );
+                }
+            }
+        }
+    }
+    Theme::apply( Theme::defaultTheme() );
+}
+
+// Images of a chart of ten new series in Light and Dark, for the pull request
+// (#1009). Hidden; run it by its tag [chart-series-screenshots] with
+// LOGSQUIRL_SCREENSHOT_DIR set.
+SCENARIO( "A chart of ten new series is rendered to screenshots",
+          "[.screenshots][chart-series-screenshots]" )
+{
+    const auto directory = qEnvironmentVariable( "LOGSQUIRL_SCREENSHOT_DIR" );
+    if ( directory.isEmpty() ) {
+        FAIL( "Set LOGSQUIRL_SCREENSHOT_DIR to the directory the images are written to" );
+    }
+    REQUIRE( QDir().mkpath( directory ) );
+
+    for ( const auto& name : BuiltInThemes ) {
+        Theme::apply( name );
+        const auto chart = chartOfTenNewSeries();
+        showUntilExposed( *chart );
+        QCoreApplication::processEvents();
+        const auto file = QDir( directory )
+                              .filePath( QStringLiteral( "chart-series-%1.png" )
+                                             .arg( name.toLower().replace( ' ', '-' ) ) );
+        CHECK( chart->grab().save( file ) );
+    }
     Theme::apply( Theme::defaultTheme() );
 }

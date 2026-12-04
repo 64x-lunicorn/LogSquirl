@@ -29,6 +29,7 @@ class QColorDialog;
 class QComboBox;
 class QGroupBox;
 class QLineEdit;
+class QPushButton;
 class QSpinBox;
 
 // Dialog for adding or editing a single chart series definition.
@@ -50,6 +51,13 @@ public:
     // Return the configured series definition.
     ChartSeriesDefinition series() const;
 
+    // A push button of the standard kind that picks a series color, showing
+    // the color as a swatch in its icon: the Theme draws the button itself,
+    // it sets no style sheet of its own (ADR 0030, #1005). The Chart Wizard
+    // has one too.
+    static QPushButton* newColorButton( QWidget* parent );
+    static void showColor( QPushButton* button, const QColor& color );
+
 private Q_SLOTS:
     void chooseColor();
     void validateAndAccept();
@@ -61,7 +69,8 @@ private:
     QLineEdit* patternEdit_;
     QSpinBox* captureGroupSpin_;
     QPushButton* colorButton_;
-    QColor selectedColor_{ "#2196F3" };
+    // The palette's first color until setSeries() sets the series' own.
+    QColor selectedColor_;
 
     // X-axis configuration.
     QGroupBox* xAxisGroup_;

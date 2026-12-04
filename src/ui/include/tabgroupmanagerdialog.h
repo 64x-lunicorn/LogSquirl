@@ -22,7 +22,7 @@
 #include <QDialog>
 
 class QTableWidget;
-class QPushButton;
+class QAction;
 
 // Dialog for managing tab groups: rename, recolor, and delete operations.
 // Opened from Tools → "Manage Tab Groups…".
@@ -53,7 +53,7 @@ private:
     void updateButtonStates();
 
     QTableWidget* table_ = nullptr;
-    QPushButton* renameButton_ = nullptr;
-    QPushButton* changeColorButton_ = nullptr;
-    QPushButton* deleteButton_ = nullptr;
+    QAction* renameAction_ = nullptr;
+    QAction* changeColorAction_ = nullptr;
+    QAction* deleteAction_ = nullptr;
 };

@@ -32,17 +32,22 @@
 #include <QUuid>
 #include <QVBoxLayout>
 
+#include "chartseriesdialog.h"
 #include "charttemplategenerator.h"
 #include "logformatdefinition.h"
+#include "spacing.h"
+#include "theme.h"
 
 ChartWizardDialog::ChartWizardDialog( const LogFormatDefinition* format, QWidget* parent )
     : QDialog( parent )
     , format_( format )
+    , selectedColor_( Theme::active().seriesColor( 0 ) )
 {
     setWindowTitle( tr( "Chart Wizard — %1" ).arg( format->title() ) );
     setMinimumWidth( 450 );
 
     auto* layout = new QVBoxLayout( this );
+    Spacing::applyDialog( layout );
 
     auto* introLabel
         = new QLabel( tr( "Build a chart from the detected log format fields.\n"
@@ -51,9 +56,8 @@ ChartWizardDialog::ChartWizardDialog( const LogFormatDefinition* format, QWidget
     introLabel->setWordWrap( true );
     layout->addWidget( introLabel );
 
-    layout->addSpacing( 8 );
-
     auto* form = new QFormLayout;
+    Spacing::applyForm( form );
 
     // Name
     nameEdit_ = new QLineEdit;
@@ -102,8 +106,7 @@ ChartWizardDialog::ChartWizardDialog( const LogFormatDefinition* format, QWidget
     form->addRow( tr( "Filter (optional):" ), filterEdit_ );
 
     // Color
-    colorButton_ = new QPushButton;
-    colorButton_->setFixedSize( 60, 24 );
+    colorButton_ = ChartSeriesDialog::newColorButton( this );
     updateColorButton();
     connect( colorButton_, &QPushButton::clicked, this, &ChartWizardDialog::chooseColor );
     form->addRow( tr( "Color:" ), colorButton_ );
@@ -111,7 +114,6 @@ ChartWizardDialog::ChartWizardDialog( const LogFormatDefinition* format, QWidget
     layout->addLayout( form );
 
     // Preview label showing the generated pattern
-    layout->addSpacing( 8 );
     previewLabel_ = new QLabel;
     previewLabel_->setWordWrap( true );
     auto previewFont = previewLabel_->font();
@@ -322,6 +324,12 @@ ChartSeriesDefinition ChartWizardDialog::series() const
     return def;
 }
 
+void ChartWizardDialog::setProposedColor( const QColor& color )
+{
+    selectedColor_ = color;
+    updateColorButton();
+}
+
 void ChartWizardDialog::chooseColor()
 {
     const QColor c = QColorDialog::getColor( selectedColor_, this, tr( "Series Color" ) );
@@ -333,10 +341,7 @@ void ChartWizardDialog::chooseColor()
 
 void ChartWizardDialog::updateColorButton()
 {
-    // Qt resolves palette(mid) again whenever it repolishes the button, which
-    // every Theme switch does, so only a color change sets the stylesheet.
-    colorButton_->setStyleSheet( QString( "background-color: %1; border: 1px solid palette(mid);" )
-                                     .arg( selectedColor_.name() ) );
+    ChartSeriesDialog::showColor( colorButton_, selectedColor_ );
 }
 
 void ChartWizardDialog::validateAndAccept()

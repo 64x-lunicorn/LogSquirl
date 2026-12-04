@@ -45,6 +45,7 @@ set(UI_TEST_SOURCES
 
     ${CMAKE_CURRENT_SOURCE_DIR}/theme_screenshots_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/sidebar_layout_test.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/sidebar_dock_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/overviewwidget_theme_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/viewportmargins_theme_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/radiobutton_slider_theme_test.cpp
@@ -54,6 +55,7 @@ set(UI_TEST_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/theme_color_labels_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/theme_geometry_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/button_kinds_theme_test.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/dialog_button_rules_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/welcomedashboard_layout_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/starrequest_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/modal_paths_test.cpp

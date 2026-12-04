@@ -19,6 +19,8 @@
 
 #include "commandoutputdialog.h"
 
+#include "spacing.h"
+
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDialogButtonBox>
@@ -52,20 +54,24 @@ CommandOutputDialog::CommandOutputDialog( std::vector<RecentCommand> recentComma
     workingFolderEdit_->setPlaceholderText( QDir::toNativeSeparators( QDir::homePath() ) );
     auto* browseButton = new QPushButton( tr( "Browse..." ), this );
     auto* folderRow = new QHBoxLayout;
+    folderRow->setSpacing( Spacing::ControlSpacing );
     folderRow->addWidget( workingFolderEdit_, 1 );
     folderRow->addWidget( browseButton );
 
     standardErrorBox_->setChecked( true );
 
     auto* form = new QFormLayout;
+    Spacing::applyForm( form );
     form->addRow( tr( "Command:" ), commandBox_ );
     form->addRow( tr( "Working folder:" ), folderRow );
     form->addRow( QString{}, standardErrorBox_ );
 
     auto* buttons = new QDialogButtonBox( QDialogButtonBox::Open | QDialogButtonBox::Cancel, this );
     openButton_ = buttons->button( QDialogButtonBox::Open );
+    openButton_->setDefault( true );
 
     auto* layout = new QVBoxLayout( this );
+    Spacing::applyDialog( layout );
     layout->addLayout( form );
     layout->addWidget( buttons );
 

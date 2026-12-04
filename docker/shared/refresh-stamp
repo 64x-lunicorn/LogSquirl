@@ -6,4 +6,4 @@
 # opens a pull request; nothing CI uses changes until that PR is merged.
 # The Ubuntu images run apt-get upgrade, as the Fedora and Oracle ones run
 # dnf update, so a refresh also updates the base image's own packages.
-2026-11-01
+2026-12-01

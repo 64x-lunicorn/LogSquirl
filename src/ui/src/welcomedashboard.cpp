@@ -28,6 +28,7 @@
 #include "pluginhost.h"
 #include "recentfiles.h"
 #include "releasepages.h"
+#include "spacing.h"
 #include "starrequest.h"
 #include "theme.h"
 
@@ -65,13 +66,6 @@ constexpr int kColumnWidth = 560;
 
 /// How much larger than the application font a card's title is.
 constexpr double kTitleScale = 1.25;
-
-/// Stylesheet for clickable file-link buttons (uses palette for theme awareness).
-/// The text keeps the application font.
-const QString kLinkButtonStyle
-    = QStringLiteral( "QPushButton { color: palette(link); background: transparent; border: none;"
-                      " text-align: left; padding: 3px 0px; }"
-                      "QPushButton:hover { text-decoration: underline; }" );
 
 /// The targets of the footer's links that the main window acts on: they are
 /// handled in code, never opened as URLs.
@@ -119,8 +113,9 @@ QVBoxLayout* addCard( QWidget* parent, QVBoxLayout* column, QList<QLabel*>& titl
     card->setObjectName( QStringLiteral( "dashboardCard" ) );
     card->setSizePolicy( QSizePolicy::Preferred, QSizePolicy::Maximum );
     auto* cardLayout = new QVBoxLayout( card );
-    cardLayout->setContentsMargins( 16, 12, 16, 12 );
-    cardLayout->setSpacing( 6 );
+    cardLayout->setContentsMargins( Spacing::Large, Spacing::Medium, Spacing::Large,
+                                    Spacing::Medium );
+    cardLayout->setSpacing( Spacing::ControlSpacing );
 
     auto* heading = new QLabel( card );
     heading->setObjectName( QStringLiteral( "dashboardCardTitle" ) );
@@ -141,7 +136,8 @@ QPushButton* createFileLink( const QString& displayText, const QString& fullPath
                              WelcomeDashboard* dashboard )
 {
     auto* btn = new QPushButton( displayText, dashboard );
-    btn->setStyleSheet( kLinkButtonStyle );
+    // A link, drawn by the Theme (QPushButton[linkButton="true"]).
+    btn->setProperty( "linkButton", true );
     btn->setCursor( Qt::PointingHandCursor );
     btn->setToolTip( logsquirl::plaintext::toolTip( fullPath ) );
     btn->setFlat( true );
@@ -186,6 +182,7 @@ void WelcomeDashboard::buildUi()
     // ---- Root scroll area so the dashboard works on small screens ----
     auto* outerLayout = new QVBoxLayout( this );
     outerLayout->setContentsMargins( 0, 0, 0, 0 );
+    outerLayout->setSpacing( 0 );
 
     auto* scrollArea = new QScrollArea( this );
     scrollArea->setWidgetResizable( true );
@@ -197,7 +194,8 @@ void WelcomeDashboard::buildUi()
 
     // One centered column: everything is laid out in its width.
     auto* rootLayout = new QHBoxLayout( content );
-    rootLayout->setContentsMargins( 24, 30, 24, 30 );
+    Spacing::applyMargins( rootLayout, Spacing::XLarge );
+    rootLayout->setSpacing( 0 );
     rootLayout->addStretch();
     auto* columnWidget = new QWidget( content );
     columnWidget->setMaximumWidth( kColumnWidth );
@@ -207,7 +205,7 @@ void WelcomeDashboard::buildUi()
 
     auto* column = new QVBoxLayout( columnWidget );
     column->setContentsMargins( 0, 0, 0, 0 );
-    column->setSpacing( 12 );
+    column->setSpacing( Spacing::GroupSpacing );
 
     // ---- Logo ----
     logoLabel_ = new QLabel( columnWidget );
@@ -236,7 +234,7 @@ void WelcomeDashboard::buildUi()
     // ---- Quick Actions ----
     auto* actionsLayout = new QHBoxLayout();
     actionsLayout->setAlignment( Qt::AlignCenter );
-    actionsLayout->setSpacing( 12 );
+    actionsLayout->setSpacing( Spacing::ControlSpacing );
 
     openFileButton_ = new QPushButton( columnWidget );
     openFileButton_->setMinimumWidth( 110 );
@@ -253,7 +251,7 @@ void WelcomeDashboard::buildUi()
     actionsLayout->addWidget( loadSessionButton_ );
 
     column->addLayout( actionsLayout );
-    column->addSpacing( 6 );
+    column->addSpacing( Spacing::XSmall );
 
     // ---- Cards: Recent Files, Favorites, Plugins ----
     // Their titles are written by retranslate().
@@ -263,9 +261,9 @@ void WelcomeDashboard::buildUi()
     favoritesTitle_ = titleLabels_.back();
     pluginStatusLayout_ = addCard( columnWidget, column, titleLabels_ );
     pluginsTitle_ = titleLabels_.back();
-    pluginStatusLayout_->setSpacing( 2 );
+    pluginStatusLayout_->setSpacing( Spacing::XSmall );
 
-    column->addSpacing( 6 );
+    column->addSpacing( Spacing::XSmall );
 
     // ---- Keyboard shortcut hints: written from the window's actions ----
     shortcutHints_ = new QLabel( columnWidget );
@@ -292,8 +290,9 @@ void WelcomeDashboard::buildUi()
     auto* footer = new QWidget( this );
     footer->setObjectName( QStringLiteral( "dashboardFooter" ) );
     footerLayout_ = new QVBoxLayout( footer );
-    footerLayout_->setContentsMargins( 24, 6, 24, 10 );
-    footerLayout_->setSpacing( 4 );
+    footerLayout_->setContentsMargins( Spacing::XLarge, Spacing::XSmall, Spacing::XLarge,
+                                       Spacing::Small );
+    footerLayout_->setSpacing( Spacing::XSmall );
 
     footerLinks_ = new QLabel( footer );
     footerLinks_->setObjectName( QStringLiteral( "dashboardFooterLinks" ) );
@@ -365,7 +364,7 @@ void WelcomeDashboard::buildStarRequest()
     starRequest_->setObjectName( QStringLiteral( "dashboardStarRequest" ) );
     auto* line = new QHBoxLayout( starRequest_ );
     line->setContentsMargins( 0, 0, 0, 0 );
-    line->setSpacing( 6 );
+    line->setSpacing( Spacing::ControlSpacing );
     line->addStretch();
 
     starRequestText_ = new QLabel( starRequest_ );

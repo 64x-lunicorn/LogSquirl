@@ -22,6 +22,9 @@
 
 #include "charttemplategenerator.h"
 #include "logformatdefinition.h"
+#include "theme.h"
+
+#include <set>
 
 #include <QRegularExpression>
 
@@ -501,6 +504,49 @@ SCENARIO( "levelFrequencyTemplates generates per-level count series", "[charttem
             }
         }
     }
+}
+
+// The series of a template take their colors from the series palette of the
+// Theme applied now (#1009).
+SCENARIO( "Template series are colored from the active Theme's series palette",
+          "[charttemplategenerator][theme]" )
+{
+    const auto fmt = makeAndroidFormat();
+
+    for ( const auto& name : { Theme::LightKey, Theme::DarkKey } ) {
+        Theme::apply( name );
+        const auto& theme = Theme::active();
+        INFO( QString( name ).toStdString() );
+
+        std::set<QRgb> palette;
+        for ( std::size_t index = 0; index < SeriesColorCount; ++index ) {
+            palette.insert( theme.seriesColor( index ).rgb() );
+        }
+
+        const auto levels = ChartTemplateGenerator::levelFrequencyTemplates( fmt );
+        REQUIRE_FALSE( levels.isEmpty() );
+        for ( const auto& series : levels ) {
+            INFO( series.name.toStdString() );
+            REQUIRE( palette.count( series.color.rgb() ) == 1 );
+            if ( series.name == "Level: error" ) {
+                REQUIRE( series.color == theme.seriesColor( 0 ) );
+            }
+            if ( series.name == "Level: info" ) {
+                REQUIRE( series.color == theme.seriesColor( 1 ) );
+            }
+        }
+
+        const auto rate = ChartTemplateGenerator::messageRateTemplates( fmt );
+        REQUIRE( rate.size() == 1 );
+        REQUIRE( rate[ 0 ].color == theme.seriesColor( 0 ) );
+
+        const auto fields = ChartTemplateGenerator::fieldOccurrenceTemplates( fmt );
+        for ( qsizetype index = 0; index < fields.size(); ++index ) {
+            REQUIRE( fields[ index ].color
+                     == theme.seriesColor( static_cast<std::size_t>( index ) ) );
+        }
+    }
+    Theme::apply( Theme::defaultTheme() );
 }
 
 // ===========================================================================

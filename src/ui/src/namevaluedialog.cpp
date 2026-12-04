@@ -19,6 +19,7 @@
 
 #include "namevaluedialog.h"
 
+#include <QAction>
 #include <QComboBox>
 #include <QDialogButtonBox>
 #include <QHBoxLayout>
@@ -28,13 +29,17 @@
 #include <QRegularExpression>
 #include <QSignalBlocker>
 #include <QTableWidget>
+#include <QToolButton>
 #include <QVBoxLayout>
 
 #include <algorithm>
 #include <utility>
 
 #include "addtogrouplayout.h"
+#include "buttonbar.h"
 #include "groupchooser.h"
+#include "iconloader.h"
+#include "spacing.h"
 #include "valuenamer.h"
 #include "valuenamescollection.h"
 
@@ -139,6 +144,7 @@ void NameValueDialog::build( QList<NamingGroup> own )
     valueRow_ = new QWidget( this );
     auto* valueRow = new QHBoxLayout( valueRow_ );
     valueRow->setContentsMargins( 0, 0, 0, 0 );
+    valueRow->setSpacing( Spacing::ControlSpacing );
     valueRow->addWidget( valueKey_, 1 );
     valueRow->addWidget( valueName_, 2 );
     valueRow->addWidget( moreRows_ );
@@ -151,23 +157,31 @@ void NameValueDialog::build( QList<NamingGroup> own )
     rows_->setEditTriggers( QAbstractItemView::DoubleClicked | QAbstractItemView::EditKeyPressed
                             | QAbstractItemView::AnyKeyPressed
                             | QAbstractItemView::SelectedClicked );
-    addRowButton_ = new QPushButton( tr( "Add Row" ), this );
-    removeRowButton_ = new QPushButton( tr( "Remove Row" ), this );
+    // Add Row and Remove Row are bar buttons in the Button Bar under the rows
+    // (ADR 0030).
+    auto* addRowAction = new QAction( tr( "Add Row" ), this );
+    auto* removeRowAction = new QAction( tr( "Remove Row" ), this );
+    IconLoader iconLoader;
+    addRowAction->setIcon( iconLoader.load( QStringLiteral( "icons8-plus-16" ) ) );
+    removeRowAction->setIcon( iconLoader.load( QStringLiteral( "icons8-minus-16" ) ) );
+    auto* rowBar = new ButtonBar;
+    addRowButton_ = rowBar->addButton( addRowAction );
+    rowBar->addSeparator();
+    removeRowButton_ = rowBar->addButton( removeRowAction );
+    rowBar->addStretch();
     addRowButton_->setObjectName( QStringLiteral( "addRow" ) );
     removeRowButton_->setObjectName( QStringLiteral( "removeRow" ) );
     rowsBox_ = new QWidget( this );
     rowsBox_->setObjectName( QStringLiteral( "rowsBox" ) );
-    auto* rowButtons = new QHBoxLayout;
-    rowButtons->addWidget( addRowButton_ );
-    rowButtons->addWidget( removeRowButton_ );
-    rowButtons->addStretch( 1 );
     auto* rowsColumn = new QVBoxLayout( rowsBox_ );
     rowsColumn->setContentsMargins( 0, 0, 0, 0 );
-    rowsColumn->addWidget( rows_ );
-    rowsColumn->addLayout( rowButtons );
+    rowsColumn->setSpacing( 0 );
+    rowsColumn->addWidget( ButtonBar::attach( rows_, rowBar, rowsBox_ ) );
     rowsBox_->hide();
 
     auto* valueColumn = new QVBoxLayout;
+    valueColumn->setContentsMargins( 0, 0, 0, 0 );
+    valueColumn->setSpacing( Spacing::ControlSpacing );
     valueColumn->addWidget( valueRow_ );
     valueColumn->addWidget( rowsBox_ );
     layout_->addRow( Section::What, tr( "Value:" ), valueColumn );
@@ -208,6 +222,7 @@ void NameValueDialog::build( QList<NamingGroup> own )
     newTableName_ = new QLineEdit( proposal_.tableName, this );
     newTableName_->setObjectName( QStringLiteral( "newTableName" ) );
     auto* tableRow = new QHBoxLayout;
+    tableRow->setSpacing( Spacing::ControlSpacing );
     tableRow->addWidget( table_, 1 );
     tableRow->addWidget( newTableName_, 1 );
     layout_->addRow( Section::Where, tr( "Name Table:" ), tableRow );
@@ -238,8 +253,8 @@ void NameValueDialog::build( QList<NamingGroup> own )
     connect( valueKey_, &QLineEdit::textChanged, this, &NameValueDialog::valueRowEdited );
     connect( valueName_, &QLineEdit::textChanged, this, &NameValueDialog::valueRowEdited );
     connect( moreRows_, &QPushButton::clicked, this, &NameValueDialog::showRows );
-    connect( addRowButton_, &QPushButton::clicked, this, &NameValueDialog::addRow );
-    connect( removeRowButton_, &QPushButton::clicked, this, &NameValueDialog::removeRow );
+    connect( addRowAction, &QAction::triggered, this, &NameValueDialog::addRow );
+    connect( removeRowAction, &QAction::triggered, this, &NameValueDialog::removeRow );
 
     layout_->fitDialog();
     focusName();

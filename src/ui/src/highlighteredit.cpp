@@ -32,6 +32,7 @@
 #include <qcolor.h>
 
 #include "highlighterpresets.h"
+#include "spacing.h"
 
 namespace {
 // What the Highlighter, with the pattern and options tested in the Regex Lab,
@@ -76,6 +77,17 @@ HighlighterEdit::HighlighterEdit( Highlighter defaultHighlighter, QWidget* paren
     patternTypeComboBox->addItems( regexpTypes );
 
     addColorPresetButtons();
+
+    // On the spacing scale (ADR 0030): the editor sits in the margins of the
+    // dialog that shows it, its rows a control spacing apart; the swatches
+    // sit closer.
+    verticalLayout->setContentsMargins( 0, 0, 0, 0 );
+    for ( auto* layout : findChildren<QLayout*>() ) {
+        if ( layout->parentWidget() == this
+             && layout->objectName() != QLatin1String( "colorPresetsLayout" ) ) {
+            layout->setSpacing( Spacing::ControlSpacing );
+        }
+    }
 
     reset();
 
@@ -229,7 +241,8 @@ void HighlighterEdit::applyColorPreset( int index )
 void HighlighterEdit::addColorPresetButtons()
 {
     auto* grid = new QGridLayout;
-    grid->setSpacing( 4 );
+    grid->setObjectName( QStringLiteral( "colorPresetsLayout" ) );
+    grid->setSpacing( Spacing::XSmall );
 
     const auto& presets = highlighterColorPresets();
     for ( int i = 0; i < HighlighterColorPresetCount; ++i ) {
@@ -249,7 +262,7 @@ void HighlighterEdit::addColorPresetButtons()
     grid->setColumnStretch( SoftHighlighterColorPresetCount, 1 );
 
     auto* presetsLabel = new QLabel( tr( "Color presets:" ), this );
-    const int textColorRow = verticalLayout->indexOf( horizontalLayout_3 );
+    const int textColorRow = verticalLayout->indexOf( colorButtonsLayout );
     verticalLayout->insertWidget( textColorRow, presetsLabel );
     verticalLayout->insertLayout( textColorRow + 1, grid );
 }

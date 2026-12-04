@@ -23,21 +23,15 @@
 #include <QUuid>
 
 #include "logformatdefinition.h"
+#include "theme.h"
 
 namespace {
 
-// Predefined palette for auto-assigned series colors (same as in ChartPanel).
-const QColor kPalette[] = {
-    QColor( "#e6194b" ), QColor( "#3cb44b" ), QColor( "#4363d8" ), QColor( "#f58231" ),
-    QColor( "#911eb4" ), QColor( "#42d4f4" ), QColor( "#f032e6" ), QColor( "#bfef45" ),
-    QColor( "#fabebe" ), QColor( "#469990" ),
-};
-constexpr int kPaletteSize = sizeof( kPalette ) / sizeof( kPalette[ 0 ] );
-
-// Assign a color from the palette based on a running index.
+// The color of a template's series from a running index: from the series
+// palette of the Theme applied now, as ChartPanel gives one (#1009).
 QColor colorForIndex( int idx )
 {
-    return kPalette[ idx % kPaletteSize ];
+    return Theme::active().seriesColor( static_cast<std::size_t>( idx ) );
 }
 
 // Build the X-axis fields for a series definition using the format's
@@ -216,12 +210,12 @@ ChartTemplateGenerator::levelFrequencyTemplates( const LogFormatDefinition& form
     static const QStringList kLevelOrder
         = { "fatal", "critical", "error", "warning", "notice", "info", "debug", "trace" };
 
-    // Specific colors for well-known levels.
-    static const QHash<QString, QColor> kLevelColors = {
-        { "fatal", QColor( "#b71c1c" ) },  { "critical", QColor( "#c62828" ) },
-        { "error", QColor( "#e6194b" ) },  { "warning", QColor( "#f58231" ) },
-        { "notice", QColor( "#4363d8" ) }, { "info", QColor( "#3cb44b" ) },
-        { "debug", QColor( "#42d4f4" ) },  { "trace", QColor( "#9e9e9e" ) },
+    // The color of the series palette a well-known level gets, by its hue in
+    // the palette's order: error red, info green, notice blue, warning
+    // orange, critical purple, debug cyan, fatal crimson, trace teal (#1009).
+    static const QHash<QString, int> kLevelColors = {
+        { "fatal", 6 },  { "critical", 4 }, { "error", 0 }, { "warning", 3 },
+        { "notice", 2 }, { "info", 1 },     { "debug", 5 }, { "trace", 9 },
     };
 
     QVector<ChartSeriesDefinition> result;
@@ -236,7 +230,7 @@ ChartTemplateGenerator::levelFrequencyTemplates( const LogFormatDefinition& form
         ChartSeriesDefinition def;
         def.id = QUuid::createUuid().toString( QUuid::WithoutBraces );
         def.name = QObject::tr( "Level: %1" ).arg( level );
-        def.color = kLevelColors.value( level, colorForIndex( colorIdx ) );
+        def.color = colorForIndex( kLevelColors.value( level, colorIdx ) );
         def.pattern = levelRegex;
         def.captureGroup = 0; // count mode
         configureTimestampXAxis( def, format, bucketMs );
@@ -286,7 +280,7 @@ ChartTemplateGenerator::messageRateTemplates( const LogFormatDefinition& format,
     ChartSeriesDefinition def;
     def.id = QUuid::createUuid().toString( QUuid::WithoutBraces );
     def.name = QObject::tr( "Message Rate" );
-    def.color = QColor( "#2196F3" );
+    def.color = colorForIndex( 0 );
     def.pattern = firstPattern;
     def.captureGroup = 0; // count mode
     configureTimestampXAxis( def, format, bucketMs );

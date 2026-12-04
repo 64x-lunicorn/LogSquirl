@@ -28,6 +28,7 @@
 #include <QDialogButtonBox>
 #include <QListWidget>
 #include <QPushButton>
+#include <QToolButton>
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -49,8 +50,8 @@ struct DialogParts {
         : list( dialog.findChild<QListWidget*>() )
         , dropDuplicates( dialog.findChild<QCheckBox*>() )
         , merge( buttonWithText( dialog, "Merge" ) )
-        , moveUp( buttonWithText( dialog, "Move Up" ) )
-        , moveDown( buttonWithText( dialog, "Move Down" ) )
+        , moveUp( dialog.findChild<QToolButton*>( QStringLiteral( "moveUpButton" ) ) )
+        , moveDown( dialog.findChild<QToolButton*>( QStringLiteral( "moveDownButton" ) ) )
     {
         REQUIRE( list != nullptr );
         REQUIRE( dropDuplicates != nullptr );
@@ -76,8 +77,8 @@ struct DialogParts {
     QListWidget* list;
     QCheckBox* dropDuplicates;
     QPushButton* merge;
-    QPushButton* moveUp;
-    QPushButton* moveDown;
+    QToolButton* moveUp;
+    QToolButton* moveDown;
 };
 
 std::vector<MergeCandidate> threeCandidates()

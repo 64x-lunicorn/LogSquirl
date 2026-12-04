@@ -56,6 +56,7 @@
 #include <QImage>
 #include <QLabel>
 #include <QMessageBox>
+#include <QPainter>
 #include <QProgressBar>
 #include <QPushButton>
 #include <QRegularExpression>
@@ -818,8 +819,19 @@ SCENARIO( "The Command Palette's badges and shortcuts are readable in every Them
                 for ( const auto& name : themeRoundTripFrom( Theme::LightKey ) ) {
                     Theme::apply( name );
                     QCoreApplication::processEvents();
-                    const auto image = list->viewport()->grab().toImage();
                     const auto& theme = Theme::active();
+                    // The list is transparent over the frame's menu fill (#1007);
+                    // a grab of the viewport alone keeps it transparent, and how
+                    // text is blended into transparent pixels differs between
+                    // platforms. Measure what is seen: the grab over the fill.
+                    const auto grabbed = list->viewport()->grab().toImage();
+                    QImage image( grabbed.size(), QImage::Format_RGB32 );
+                    image.setDevicePixelRatio( grabbed.devicePixelRatio() );
+                    image.fill( theme.color( ColorToken::Menu ) );
+                    {
+                        QPainter painter( &image );
+                        painter.drawImage( QPoint( 0, 0 ), grabbed );
+                    }
 
                     for ( int row = 0; row < list->count(); ++row ) {
                         const auto* item = list->item( row );
@@ -864,6 +876,115 @@ SCENARIO( "The Command Palette's badges and shortcuts are readable in every Them
 
         Theme::apply( Theme::defaultTheme() );
     }
+}
+
+SCENARIO( "The Command Palette is a popup of the Theme and follows a Theme switch", "[ui][theme]" )
+{
+    GIVEN( "an open Command Palette under the Light Theme" )
+    {
+        Theme::apply( Theme::LightKey );
+        CommandPalette palette;
+        palette.setCommands( {
+            { QStringLiteral( "Open File" ),
+              QStringLiteral( "File" ),
+              QStringLiteral( "Ctrl+O" ),
+              {} },
+            { QStringLiteral( "Find" ), QStringLiteral( "Edit" ), QStringLiteral( "Ctrl+F" ), {} },
+        } );
+        showUntilExposed( palette );
+        QTest::qWait( 20 );
+        auto* input = palette.findChild<QLineEdit*>();
+        auto* list = palette.findChild<QListWidget*>();
+        REQUIRE( input != nullptr );
+        REQUIRE( list != nullptr );
+        REQUIRE( list->count() == 2 );
+        REQUIRE( list->currentRow() == 0 );
+
+        THEN( "neither the palette nor any of its widgets has a style sheet of its own" )
+        {
+            REQUIRE( palette.styleSheet().isEmpty() );
+            for ( const auto* widget : palette.findChildren<QWidget*>() ) {
+                INFO( widget->metaObject()->className()
+                      << " " << widget->objectName().toStdString() );
+                REQUIRE( widget->styleSheet().isEmpty() );
+            }
+        }
+
+        WHEN( "each Theme is applied in turn" )
+        {
+            THEN( "the frame is in the popup border, the fill is the menu fill, the line under "
+                  "the input is the border and the selected row is highlighted" )
+            {
+                for ( const auto& name : themeRoundTripFrom( Theme::LightKey ) ) {
+                    Theme::apply( name );
+                    QCoreApplication::processEvents();
+                    const auto image = palette.grab().toImage();
+                    const auto& theme = Theme::active();
+                    INFO( name.toStdString() );
+
+                    const auto at = [ & ]( const QWidget* widget, QPoint point ) {
+                        return image.pixelColor( widget->mapTo( &palette, point ) ).rgb();
+                    };
+
+                    CHECK( image.pixelColor( image.width() / 2, 0 ).rgb()
+                           == theme.color( ColorToken::PopupBorder ).rgb() );
+                    CHECK( at( input, QPoint( input->width() / 2, 4 ) )
+                           == theme.color( ColorToken::Menu ).rgb() );
+                    CHECK( at( input, QPoint( input->width() / 2, input->height() - 1 ) )
+                           == theme.color( ColorToken::Border ).rgb() );
+
+                    const auto selected = list->visualItemRect( list->item( 0 ) );
+                    const auto unselected = list->visualItemRect( list->item( 1 ) );
+                    CHECK( at( list->viewport(), selected.topLeft() + QPoint( 2, 1 ) )
+                           == theme.color( ColorToken::Highlight ).rgb() );
+                    CHECK( at( list->viewport(), unselected.topLeft() + QPoint( 2, 1 ) )
+                           == theme.color( ColorToken::Menu ).rgb() );
+                    CHECK( at( list->viewport(), QPoint( list->viewport()->width() / 2,
+                                                         list->viewport()->height() - 4 ) )
+                           == theme.color( ColorToken::Menu ).rgb() );
+                }
+            }
+        }
+
+        Theme::apply( Theme::defaultTheme() );
+    }
+}
+
+// Images of the Command Palette in every Theme, for the pull request (#1007).
+// Hidden; run it by its tag [command-palette-screenshots] with
+// LOGSQUIRL_SCREENSHOT_DIR set.
+SCENARIO( "The Command Palette is rendered to screenshots",
+          "[.screenshots][command-palette-screenshots]" )
+{
+    const auto directory = qEnvironmentVariable( "LOGSQUIRL_SCREENSHOT_DIR" );
+    if ( directory.isEmpty() ) {
+        FAIL( "Set LOGSQUIRL_SCREENSHOT_DIR to the directory the images are written to" );
+    }
+    REQUIRE( QDir().mkpath( directory ) );
+
+    for ( const auto& name : Theme::builtInThemes() ) {
+        Theme::apply( name );
+        CommandPalette palette;
+        palette.setCommands( {
+            { QStringLiteral( "Open File" ),
+              QStringLiteral( "File" ),
+              QStringLiteral( "Ctrl+O" ),
+              {} },
+            { QStringLiteral( "Find" ), QStringLiteral( "Edit" ), QStringLiteral( "Ctrl+F" ), {} },
+            { QStringLiteral( "Follow File" ),
+              QStringLiteral( "View" ),
+              QStringLiteral( "F" ),
+              {} },
+            { QStringLiteral( "Options..." ), QStringLiteral( "Tools" ), {}, {} },
+        } );
+        showUntilExposed( palette );
+        QTest::qWait( 100 );
+        const auto file = QDir( directory )
+                              .filePath( QStringLiteral( "command-palette-%1.png" )
+                                             .arg( name.toLower().replace( ' ', '-' ) ) );
+        CHECK( palette.grab().save( file ) );
+    }
+    Theme::apply( Theme::defaultTheme() );
 }
 
 SCENARIO( "High Contrast shows checked, hovered, disabled and progress states legibly",

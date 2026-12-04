@@ -242,7 +242,7 @@
 <context>
     <name>AddToGroupLayout</name>
     <message>
-        <location filename="../../ui/src/addtogrouplayout.cpp" line="287"/>
+        <location filename="../../ui/src/addtogrouplayout.cpp" line="289"/>
         <source>Preview:</source>
         <translation>Vorschau:</translation>
     </message>
@@ -250,305 +250,307 @@
 <context>
     <name>ChartPanel</name>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="64"/>
-        <source>+ Add Series</source>
-        <translation>+ Serie hinzufügen</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="65"/>
-        <source>Add a new chart series</source>
-        <translation>Neue Diagrammserie hinzufügen</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="68"/>
-        <source>Wizard</source>
-        <translation>Assistent</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="70"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="155"/>
         <source>Guided chart builder — pick fields from the detected log format</source>
         <translation>Geführter Diagrammaufbau — Felder aus dem erkannten Logformat auswählen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="77"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="163"/>
         <source>Templates</source>
         <translation>Vorlagen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="79"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="167"/>
         <source>Add pre-configured chart series from the detected log format</source>
         <translation>Vorkonfigurierte Diagrammserien aus dem erkannten Logformat hinzufügen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="87"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="82"/>
         <source>Select series to edit or remove</source>
         <translation>Serie zum Bearbeiten oder Entfernen auswählen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="92"/>
-        <source>Edit</source>
-        <translation>Bearbeiten</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="93"/>
-        <source>Edit selected series</source>
-        <translation>Ausgewählte Serie bearbeiten</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="97"/>
-        <source>Remove</source>
-        <translation>Entfernen</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="98"/>
-        <source>Remove selected series</source>
-        <translation>Ausgewählte Serie entfernen</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="104"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="172"/>
         <source>Fit</source>
         <translation>Einpassen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="105"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="175"/>
         <source>Fit chart to data bounds</source>
         <translation>Diagramm an die Datengrenzen anpassen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="110"/>
-        <location filename="../../ui/src/chartpanel.cpp" line="490"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="548"/>
         <source>Save Preset</source>
         <translation>Voreinstellung speichern</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="111"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="120"/>
         <source>Save current series as a reusable preset</source>
         <translation>Aktuelle Serien als wiederverwendbare Voreinstellung speichern</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="114"/>
-        <location filename="../../ui/src/chartpanel.cpp" line="511"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="569"/>
         <source>Load Preset</source>
         <translation>Voreinstellung laden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="115"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="124"/>
         <source>Load a saved preset</source>
         <translation>Gespeicherte Voreinstellung laden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="118"/>
-        <location filename="../../ui/src/chartpanel.cpp" line="536"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="595"/>
         <source>Delete Preset</source>
         <translation>Voreinstellung löschen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="119"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="128"/>
         <source>Delete a saved preset</source>
         <translation>Gespeicherte Voreinstellung löschen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="125"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="134"/>
         <source>Export current series to a JSON file</source>
         <translation>Aktuelle Serien in eine JSON-Datei exportieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="124"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="133"/>
         <source>Export...</source>
         <translation>Exportieren...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="128"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="103"/>
+        <source>Add Series</source>
+        <translation>Serie hinzufügen</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartpanel.cpp" line="107"/>
+        <source>Edit Series</source>
+        <translation>Serie bearbeiten</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartpanel.cpp" line="112"/>
+        <source>Remove Series</source>
+        <translation>Serie entfernen</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartpanel.cpp" line="119"/>
+        <source>Save Preset...</source>
+        <translation>Voreinstellung speichern...</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartpanel.cpp" line="123"/>
+        <source>Load Preset...</source>
+        <translation>Voreinstellung laden...</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartpanel.cpp" line="127"/>
+        <source>Delete Preset...</source>
+        <translation>Voreinstellung löschen...</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartpanel.cpp" line="137"/>
         <source>Import...</source>
         <translation>Importieren...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="129"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="138"/>
         <source>Import series from a JSON file</source>
         <translation>Serien aus einer JSON-Datei importieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="137"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="141"/>
+        <source>More</source>
+        <translation>Mehr</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartpanel.cpp" line="151"/>
+        <source>Wizard...</source>
+        <translation>Assistent...</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartpanel.cpp" line="186"/>
         <source>Extracting chart data… %p%</source>
         <translation>Diagrammdaten werden extrahiert… %p%</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="147"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="196"/>
         <source>Chart</source>
         <translation>Diagramm</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="173"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="222"/>
         <source>field %1</source>
         <translation>Feld %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="193"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="242"/>
         <source>Values of %1</source>
         <translation>Werte von %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="357"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="414"/>
         <source>Filter: %1</source>
         <translation>Filter: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="490"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="548"/>
         <source>No series defined to save.</source>
         <translation>Keine Serien zum Speichern definiert.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="495"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="553"/>
         <source>Save Chart Preset</source>
         <translation>Diagramm-Voreinstellung speichern</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="495"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="553"/>
         <source>Preset name:</source>
         <translation>Name der Voreinstellung:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="511"/>
-        <location filename="../../ui/src/chartpanel.cpp" line="536"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="569"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="595"/>
         <source>No presets saved yet.</source>
         <translation>Noch keine Voreinstellungen gespeichert.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="517"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="575"/>
         <source>Load Chart Preset</source>
         <translation>Diagramm-Voreinstellung laden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="517"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="575"/>
         <source>Select preset:</source>
         <translation>Voreinstellung auswählen:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="542"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="601"/>
         <source>Delete Chart Preset</source>
         <translation>Diagramm-Voreinstellung löschen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="543"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="602"/>
         <source>Select preset to delete:</source>
         <translation>Zu löschende Voreinstellung auswählen:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="555"/>
-        <location filename="../../ui/src/chartpanel.cpp" line="567"/>
-        <location filename="../../ui/src/chartpanel.cpp" line="575"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="614"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="626"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="634"/>
         <source>Export</source>
         <translation>Exportieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="555"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="614"/>
         <source>No series defined to export.</source>
         <translation>Keine Serien zum Exportieren definiert.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="559"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="618"/>
         <source>Export Chart Preset</source>
         <translation>Diagramm-Voreinstellung exportieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="560"/>
-        <location filename="../../ui/src/chartpanel.cpp" line="583"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="619"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="642"/>
         <source>JSON files (*.json)</source>
         <translation>JSON-Dateien (*.json)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="568"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="627"/>
         <source>Cannot write to %1</source>
         <translation>In %1 kann nicht geschrieben werden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="576"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="635"/>
         <source>Failed to write all data to %1</source>
         <translation>Nicht alle Daten konnten in %1 geschrieben werden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="582"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="641"/>
         <source>Import Chart Preset</source>
         <translation>Diagramm-Voreinstellung importieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="590"/>
-        <location filename="../../ui/src/chartpanel.cpp" line="597"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="649"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="656"/>
         <source>Import</source>
         <translation>Importieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="590"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="649"/>
         <source>Cannot read %1</source>
         <translation>%1 kann nicht gelesen werden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="598"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="657"/>
         <source>No valid series found in %1</source>
         <translation>Keine gültigen Serien in %1 gefunden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="621"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="690"/>
         <source>Templates (%1)</source>
         <translation>Vorlagen (%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="626"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="695"/>
         <source>Log Level Distribution</source>
         <translation>Verteilung der Log-Level</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="628"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="697"/>
         <source>All Levels (1 s buckets)</source>
         <translation>Alle Level (1-s-Intervalle)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="631"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="700"/>
         <source>All Levels (5 s buckets)</source>
         <translation>Alle Level (5-s-Intervalle)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="634"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="703"/>
         <source>All Levels (1 min buckets)</source>
         <translation>Alle Level (1-min-Intervalle)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="648"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="717"/>
         <source>%1 only</source>
         <translation>Nur %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="664"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="733"/>
         <source>Message Rate</source>
         <translation>Nachrichtenrate</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="665"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="734"/>
         <source>per Second</source>
         <translation>pro Sekunde</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="668"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="737"/>
         <source>per 5 Seconds</source>
         <translation>pro 5 Sekunden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="671"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="740"/>
         <source>per 10 Seconds</source>
         <translation>pro 10 Sekunden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="674"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="743"/>
         <source>per Minute</source>
         <translation>pro Minute</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="683"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="752"/>
         <source>Numeric Fields</source>
         <translation>Numerische Felder</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="695"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="764"/>
         <source>Field Occurrence</source>
         <translation>Feldvorkommen</translation>
     </message>
@@ -556,214 +558,224 @@
 <context>
     <name>ChartSeriesDialog</name>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="43"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="57"/>
         <source>Chart Series</source>
         <translation>Diagrammserie</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="52"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="68"/>
         <source>e.g. Response Time</source>
         <translation>z. B. Antwortzeit</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="53"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="69"/>
         <source>Name:</source>
         <translation>Name:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="57"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="73"/>
         <source>e.g. duration=(\d+\.?\d*)ms</source>
         <translation>z. B. duration=(\d+\.?\d*)ms</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="58"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="74"/>
         <source>Regex pattern (Y):</source>
         <translation>Regex-Muster (Y):</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="61"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="77"/>
         <source>Capture group 0 = count occurrences (Y=1 per match).
 Otherwise the capture group should match a numeric value.</source>
         <translation>Erfassungsgruppe 0 = Vorkommen zählen (Y=1 pro Treffer).
 Andernfalls sollte die Erfassungsgruppe einen numerischen Wert erfassen.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="75"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="91"/>
         <source>0 = count occurrences (Y=1 per match); 1+ = extract numeric value</source>
         <translation>0 = Vorkommen zählen (Y=1 pro Treffer); 1+ = numerischen Wert extrahieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="76"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="92"/>
         <source>Capture group (Y):</source>
         <translation>Erfassungsgruppe (Y):</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="82"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="97"/>
         <source>Color:</source>
         <translation>Farbe:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="87"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="102"/>
         <source>X-Axis (custom)</source>
         <translation>X-Achse (benutzerdefiniert)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="91"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="106"/>
         <source>Extract X-axis values from log lines instead of using line numbers</source>
         <translation>X-Achsen-Werte aus den Logzeilen extrahieren statt Zeilennummern zu verwenden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="96"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="113"/>
         <source>e.g. (\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3})</source>
         <translation>z. B. (\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3})</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="97"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="114"/>
         <source>Pattern:</source>
         <translation>Muster:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="103"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="120"/>
         <source>Capture group:</source>
         <translation>Erfassungsgruppe:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="105"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="122"/>
         <source>Parse as timestamp</source>
         <translation>Als Zeitstempel auswerten</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="109"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="126"/>
         <source>MM-dd HH:mm:ss.zzz</source>
         <translation>MM-dd HH:mm:ss.zzz</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="111"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="128"/>
         <source>Format:</source>
         <translation>Format:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="113"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="130"/>
         <source>Qt date/time tokens: yyyy, MM, dd, HH, mm, ss, zzz</source>
         <translation>Qt-Datums-/Zeit-Tokens: yyyy, MM, dd, HH, mm, ss, zzz</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="124"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="141"/>
         <source>No aggregation</source>
         <translation>Keine Aggregation</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="125"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="142"/>
         <source>100 ms</source>
         <translation>100 ms</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="126"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="143"/>
         <source>500 ms</source>
         <translation>500 ms</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="127"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="144"/>
         <source>1 second</source>
         <translation>1 Sekunde</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="128"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="145"/>
         <source>5 seconds</source>
         <translation>5 Sekunden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="129"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="146"/>
         <source>10 seconds</source>
         <translation>10 Sekunden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="130"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="147"/>
         <source>30 seconds</source>
         <translation>30 Sekunden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="131"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="148"/>
         <source>1 minute</source>
         <translation>1 Minute</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="132"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="149"/>
         <source>5 minutes</source>
         <translation>5 Minuten</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="135"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="152"/>
         <source>Group data points into time buckets and sum Y values.
 Useful with count mode (Y capture group = 0) to see activity peaks.</source>
         <translation>Datenpunkte in Zeitintervalle gruppieren und Y-Werte summieren.
 Nützlich im Zählmodus (Y-Erfassungsgruppe = 0), um Aktivitätsspitzen zu erkennen.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="137"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="154"/>
         <source>Aggregate:</source>
         <translation>Aggregieren:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="248"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="265"/>
         <source>Series Color</source>
         <translation>Serienfarbe</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="266"/>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="272"/>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="280"/>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="288"/>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="298"/>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="305"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="279"/>
+        <source>Choose...</source>
+        <translation>Auswählen...</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="281"/>
+        <source>Series color</source>
+        <translation>Serienfarbe</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="306"/>
         <location filename="../../ui/src/chartseriesdialog.cpp" line="312"/>
         <location filename="../../ui/src/chartseriesdialog.cpp" line="320"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="328"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="338"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="345"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="352"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="360"/>
         <source>Validation</source>
         <translation>Überprüfung</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="266"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="306"/>
         <source>Please enter a series name.</source>
         <translation>Bitte einen Seriennamen eingeben.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="273"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="313"/>
         <source>Invalid regex pattern:
 %1</source>
         <translation>Ungültiges Regex-Muster:
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="281"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="321"/>
         <source>The pattern needs at least one capture group () for Y values.
 Set capture group to 0 for count mode.</source>
         <translation>Das Muster benötigt mindestens eine Erfassungsgruppe () für die Y-Werte.
 Für den Zählmodus die Erfassungsgruppe auf 0 setzen.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="289"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="329"/>
         <source>Capture group %1 does not exist. The pattern has %2 group(s).</source>
         <translation>Erfassungsgruppe %1 existiert nicht. Das Muster hat %2 Gruppe(n).</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="299"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="339"/>
         <source>Please enter an X-axis regex pattern.</source>
         <translation>Bitte ein Regex-Muster für die X-Achse eingeben.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="306"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="346"/>
         <source>Invalid X-axis regex:
 %1</source>
         <translation>Ungültige Regex für die X-Achse:
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="313"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="353"/>
         <source>X-axis capture group %1 does not exist. Pattern has %2 group(s).</source>
         <translation>X-Achsen-Erfassungsgruppe %1 existiert nicht. Das Muster hat %2 Gruppe(n).</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartseriesdialog.cpp" line="321"/>
+        <location filename="../../ui/src/chartseriesdialog.cpp" line="361"/>
         <source>Please enter a timestamp format.</source>
         <translation>Bitte ein Zeitstempelformat eingeben.</translation>
     </message>
@@ -771,12 +783,12 @@ Für den Zählmodus die Erfassungsgruppe auf 0 setzen.</translation>
 <context>
     <name>ChartWizardDialog</name>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="42"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="46"/>
         <source>Chart Wizard — %1</source>
         <translation>Diagramm-Assistent — %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="48"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="53"/>
         <source>Build a chart from the detected log format fields.
 Select what to measure (Y-Axis), what to plot against (X-Axis),
 and optionally add a filter to narrow down matching lines.</source>
@@ -785,17 +797,17 @@ Wählen Sie, was gemessen wird (Y-Achse), wogegen es aufgetragen wird (X-Achse),
 und fügen Sie optional einen Filter hinzu, um die passenden Zeilen einzugrenzen.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="60"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="64"/>
         <source>e.g. Error Rate, Response Time</source>
         <translation>z. B. Fehlerrate, Antwortzeit</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="61"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="65"/>
         <source>Name:</source>
         <translation>Name:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="65"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="69"/>
         <source>Select the field to chart.
 &quot;Count occurrences&quot; counts how often lines match.
 Numeric fields extract their value.</source>
@@ -804,12 +816,12 @@ Numeric fields extract their value.</source>
 Numerische Felder liefern ihren Wert.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="70"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="74"/>
         <source>Y-Axis (measure):</source>
         <translation>Y-Achse (Messgröße):</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="74"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="78"/>
         <source>Select the X-Axis.
 &quot;Timestamp&quot; uses the log&apos;s time field.
 &quot;Line Number&quot; uses sequential ordering.</source>
@@ -818,171 +830,171 @@ Numerische Felder liefern ihren Wert.</translation>
 &quot;Zeilennummer&quot; verwendet die fortlaufende Reihenfolge.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="77"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="81"/>
         <source>X-Axis (over):</source>
         <translation>X-Achse (über):</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="81"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="85"/>
         <source>No aggregation</source>
         <translation>Keine Aggregation</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="82"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="86"/>
         <source>100 ms</source>
         <translation>100 ms</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="83"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="87"/>
         <source>500 ms</source>
         <translation>500 ms</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="84"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="88"/>
         <source>1 second</source>
         <translation>1 Sekunde</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="85"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="89"/>
         <source>5 seconds</source>
         <translation>5 Sekunden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="86"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="90"/>
         <source>10 seconds</source>
         <translation>10 Sekunden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="87"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="91"/>
         <source>30 seconds</source>
         <translation>30 Sekunden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="88"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="92"/>
         <source>1 minute</source>
         <translation>1 Minute</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="89"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="93"/>
         <source>5 minutes</source>
         <translation>5 Minuten</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="91"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="95"/>
         <source>Group data points into time buckets and sum Y values.
 Only applies when X-Axis is Timestamp.</source>
         <translation>Datenpunkte in Zeitintervalle gruppieren und Y-Werte summieren.
 Gilt nur, wenn die X-Achse der Zeitstempel ist.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="93"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="97"/>
         <source>Bucket size:</source>
         <translation>Intervallgröße:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="98"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="102"/>
         <source>Optional: e.g. error|warning (leave empty for all lines)</source>
         <translation>Optional: z. B. error|warning (leer lassen für alle Zeilen)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="100"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="104"/>
         <source>Additional regex filter applied before extraction.
 Only lines matching BOTH the field pattern AND this filter are counted.</source>
         <translation>Zusätzlicher Regex-Filter, der vor der Extraktion angewendet wird.
 Nur Zeilen, die SOWOHL das Feldmuster ALS AUCH diesen Filter erfüllen, werden gezählt.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="102"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="106"/>
         <source>Filter (optional):</source>
         <translation>Filter (optional):</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="109"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="112"/>
         <source>Color:</source>
         <translation>Farbe:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="135"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="137"/>
         <source>Count occurrences (all matching lines)</source>
         <translation>Vorkommen zählen (alle passenden Zeilen)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="147"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="149"/>
         <source>%1 (numeric value)</source>
         <translation>%1 (numerischer Wert)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="161"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="163"/>
         <source>Count by field: %1</source>
         <translation>Nach Feld zählen: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="166"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="168"/>
         <source>Timestamp (%1)</source>
         <translation>Zeitstempel (%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="168"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="170"/>
         <source>Line Number</source>
         <translation>Zeilennummer</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="186"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="188"/>
         <source>Will count all lines matching the log format pattern.</source>
         <translation>Zählt alle Zeilen, die zum Muster des Logformats passen.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="190"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="192"/>
         <source>Will count lines matching: %1</source>
         <translation>Zählt Zeilen, die passen auf: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="196"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="198"/>
         <source>Will extract numeric value from field &quot;%1&quot;.</source>
         <translation>Extrahiert den numerischen Wert aus Feld &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="200"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="202"/>
         <source>Will count occurrences where field &quot;%1&quot; is present.</source>
         <translation>Zählt Vorkommen, in denen Feld &quot;%1&quot; vorhanden ist.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="207"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="209"/>
         <source>Line Count</source>
         <translation>Zeilenanzahl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="327"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="335"/>
         <source>Series Color</source>
         <translation>Serienfarbe</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="345"/>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="354"/>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="363"/>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="370"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="350"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="359"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="368"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="375"/>
         <source>Validation</source>
         <translation>Überprüfung</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="345"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="350"/>
         <source>Please enter a series name.</source>
         <translation>Bitte einen Seriennamen eingeben.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="355"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="360"/>
         <source>Invalid filter regex:
 %1</source>
         <translation>Ungültige Filter-Regex:
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="364"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="369"/>
         <source>Could not build a valid pattern from the selected fields.</source>
         <translation>Aus den ausgewählten Feldern konnte kein gültiges Muster erstellt werden.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartwizarddialog.cpp" line="371"/>
+        <location filename="../../ui/src/chartwizarddialog.cpp" line="376"/>
         <source>The generated regex pattern is invalid:
 %1
 
@@ -996,37 +1008,37 @@ Muster: %2</translation>
 <context>
     <name>CommandOutputDialog</name>
     <message>
-        <location filename="../../ui/src/commandoutputdialog.cpp" line="39"/>
+        <location filename="../../ui/src/commandoutputdialog.cpp" line="41"/>
         <source>Include standard error</source>
         <translation>Standardfehler einbeziehen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/commandoutputdialog.cpp" line="41"/>
+        <location filename="../../ui/src/commandoutputdialog.cpp" line="43"/>
         <source>Open Command Output</source>
         <translation>Befehlsausgabe öffnen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/commandoutputdialog.cpp" line="47"/>
+        <location filename="../../ui/src/commandoutputdialog.cpp" line="49"/>
         <source>e.g. journalctl -f</source>
         <translation>z. B. journalctl -f</translation>
     </message>
     <message>
-        <location filename="../../ui/src/commandoutputdialog.cpp" line="53"/>
+        <location filename="../../ui/src/commandoutputdialog.cpp" line="55"/>
         <source>Browse...</source>
         <translation>Durchsuchen...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/commandoutputdialog.cpp" line="61"/>
+        <location filename="../../ui/src/commandoutputdialog.cpp" line="65"/>
         <source>Command:</source>
         <translation>Befehl:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/commandoutputdialog.cpp" line="62"/>
+        <location filename="../../ui/src/commandoutputdialog.cpp" line="66"/>
         <source>Working folder:</source>
         <translation>Arbeitsordner:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/commandoutputdialog.cpp" line="111"/>
+        <location filename="../../ui/src/commandoutputdialog.cpp" line="117"/>
         <source>Working folder</source>
         <translation>Arbeitsordner</translation>
     </message>
@@ -1034,7 +1046,7 @@ Muster: %2</translation>
 <context>
     <name>CommandPalette</name>
     <message>
-        <location filename="../../ui/src/commandpalette.cpp" line="125"/>
+        <location filename="../../ui/src/commandpalette.cpp" line="144"/>
         <source>Type a command...</source>
         <translation>Befehl eingeben...</translation>
     </message>
@@ -1376,76 +1388,76 @@ Muster: %2</translation>
 <context>
     <name>CsvExportDialog</name>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="45"/>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="51"/>
         <location filename="../../ui/src/csvexportdialog.cpp" line="58"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="64"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="71"/>
         <source>Export as CSV</source>
         <translation>Als CSV exportieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="46"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="59"/>
         <source>CSV files (*.csv)</source>
         <translation>CSV-Dateien (*.csv)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="52"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="65"/>
         <source>%1 already exists.
 Do you want to replace it?</source>
         <translation>%1 existiert bereits.
 Möchten Sie die Datei ersetzen?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="60"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="73"/>
         <source>Rows</source>
         <translation>Zeilen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="63"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="77"/>
         <source>All rows</source>
         <translation>Alle Zeilen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="64"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="78"/>
         <source>Selected rows</source>
         <translation>Ausgewählte Zeilen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="78"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="92"/>
         <source>Columns</source>
         <translation>Spalten</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="90"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="105"/>
         <source>Separator</source>
         <translation>Trennzeichen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="92"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="108"/>
         <source>Comma</source>
         <translation>Komma</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="93"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="109"/>
         <source>Semicolon</source>
         <translation>Semikolon</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="94"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="110"/>
         <source>Tab</source>
         <translation>Tabulator</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="107"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="123"/>
         <source>Write column names as the first row</source>
         <translation>Spaltennamen als erste Zeile schreiben</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="111"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="127"/>
         <source>A field starting with =, +, - or @ is written with an apostrophe before it, so that a spreadsheet shows it as text.</source>
         <translation>Ein Feld, das mit =, +, - oder @ beginnt, wird mit vorangestelltem Apostroph geschrieben, damit eine Tabellenkalkulation es als Text zeigt.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/csvexportdialog.cpp" line="117"/>
+        <location filename="../../ui/src/csvexportdialog.cpp" line="133"/>
         <source>Export...</source>
         <translation>Exportieren...</translation>
     </message>
@@ -1615,12 +1627,12 @@ Möchten Sie die Datei ersetzen?</translation>
 <context>
     <name>FiltersPanel</name>
     <message>
-        <location filename="../../ui/src/filterspanel.cpp" line="33"/>
+        <location filename="../../ui/src/filterspanel.cpp" line="41"/>
         <source>Search filters...</source>
         <translation>Filter durchsuchen...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/filterspanel.cpp" line="162"/>
+        <location filename="../../ui/src/filterspanel.cpp" line="191"/>
         <source>Hidden (%1)</source>
         <translation>Ausgeblendet (%1)</translation>
     </message>
@@ -1628,33 +1640,33 @@ Möchten Sie die Datei ersetzen?</translation>
 <context>
     <name>FirstStartFileAssociationsDialog</name>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="34"/>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="137"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="36"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="140"/>
         <source>File Associations</source>
         <translation>Dateizuordnungen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="38"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="41"/>
         <source>Make LogSquirl the default app</source>
         <translation>LogSquirl zur Standard-App machen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="67"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="70"/>
         <source>You can change this later on the File Associations page of the Options.</source>
         <translation>Sie können dies später auf der Seite Dateizuordnungen der Einstellungen ändern.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="72"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="75"/>
         <source>Later</source>
         <translation>Später</translation>
     </message>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="74"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="77"/>
         <source>Don&apos;t ask again</source>
         <translation>Nicht mehr fragen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="75"/>
+        <location filename="../../ui/src/firststartfileassociationsdialog.cpp" line="78"/>
         <source>Apply</source>
         <translation>Anwenden</translation>
     </message>
@@ -1728,212 +1740,217 @@ Möchten Sie die Datei ersetzen?</translation>
 <context>
     <name>GroupList</name>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="61"/>
+        <location filename="../../ui/src/grouplist.cpp" line="60"/>
         <source>My Filter Groups</source>
         <translation>Meine Filtergruppen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="62"/>
+        <location filename="../../ui/src/grouplist.cpp" line="61"/>
         <source>Team Filter Groups</source>
         <translation>Team-Filtergruppen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="63"/>
+        <location filename="../../ui/src/grouplist.cpp" line="62"/>
         <source>Plugin Filter Groups</source>
         <translation>Plugin-Filtergruppen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="64"/>
+        <location filename="../../ui/src/grouplist.cpp" line="63"/>
         <source>New Filter Group</source>
         <translation>Neue Filtergruppe</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="65"/>
+        <location filename="../../ui/src/grouplist.cpp" line="64"/>
         <source>New Team Filter Group</source>
         <translation>Neue Team-Filtergruppe</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="66"/>
+        <location filename="../../ui/src/grouplist.cpp" line="65"/>
         <source>Delete Filter Group</source>
         <translation>Filtergruppe löschen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="67"/>
+        <location filename="../../ui/src/grouplist.cpp" line="66"/>
         <source>Move Filter Group Up</source>
         <translation>Filtergruppe nach oben</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="68"/>
+        <location filename="../../ui/src/grouplist.cpp" line="67"/>
         <source>Move Filter Group Down</source>
         <translation>Filtergruppe nach unten</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="69"/>
+        <location filename="../../ui/src/grouplist.cpp" line="68"/>
         <source>Delete Team Filter Group</source>
         <translation>Team-Filtergruppe löschen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="70"/>
+        <location filename="../../ui/src/grouplist.cpp" line="69"/>
         <source>Writes the selected Filter Group to a file of its own.</source>
         <translation>Schreibt die ausgewählte Filtergruppe in eine eigene Datei.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="71"/>
+        <location filename="../../ui/src/grouplist.cpp" line="70"/>
         <source>Adds the Filter Groups of files to your own.</source>
         <translation>Fügt die Filtergruppen von Dateien zu Ihren eigenen hinzu.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="74"/>
+        <location filename="../../ui/src/grouplist.cpp" line="73"/>
         <source>My Highlighter Sets</source>
         <translation>Meine Hervorhebungssätze</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="75"/>
+        <location filename="../../ui/src/grouplist.cpp" line="74"/>
         <source>Team Highlighter Sets</source>
         <translation>Team-Hervorhebungssätze</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="76"/>
+        <location filename="../../ui/src/grouplist.cpp" line="75"/>
         <source>Plugin Highlighter Sets</source>
         <translation>Plugin-Hervorhebungssätze</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="77"/>
+        <location filename="../../ui/src/grouplist.cpp" line="76"/>
         <source>New Highlighter Set</source>
         <translation>Neuer Hervorhebungssatz</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="78"/>
+        <location filename="../../ui/src/grouplist.cpp" line="77"/>
         <source>New Team Highlighter Set</source>
         <translation>Neuer Team-Hervorhebungssatz</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="79"/>
+        <location filename="../../ui/src/grouplist.cpp" line="78"/>
         <source>Delete Highlighter Set</source>
         <translation>Hervorhebungssatz löschen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="80"/>
+        <location filename="../../ui/src/grouplist.cpp" line="79"/>
         <source>Move Highlighter Set Up</source>
         <translation>Hervorhebungssatz nach oben</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="81"/>
+        <location filename="../../ui/src/grouplist.cpp" line="80"/>
         <source>Move Highlighter Set Down</source>
         <translation>Hervorhebungssatz nach unten</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="82"/>
+        <location filename="../../ui/src/grouplist.cpp" line="81"/>
         <source>Delete Team Highlighter Set</source>
         <translation>Team-Hervorhebungssatz löschen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="84"/>
+        <location filename="../../ui/src/grouplist.cpp" line="83"/>
         <source>Writes the selected Highlighter Set to a file of its own.</source>
         <translation>Schreibt den ausgewählten Hervorhebungssatz in eine eigene Datei.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="85"/>
+        <location filename="../../ui/src/grouplist.cpp" line="84"/>
         <source>Adds the Highlighter Sets of files to your own.</source>
         <translation>Fügt die Hervorhebungssätze von Dateien zu Ihren eigenen hinzu.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="88"/>
+        <location filename="../../ui/src/grouplist.cpp" line="87"/>
         <source>My Naming Groups</source>
         <translation>Meine Namensgruppen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="89"/>
+        <location filename="../../ui/src/grouplist.cpp" line="88"/>
         <source>Team Naming Groups</source>
         <translation>Team-Namensgruppen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="90"/>
+        <location filename="../../ui/src/grouplist.cpp" line="89"/>
         <source>Plugin Naming Groups</source>
         <translation>Plugin-Namensgruppen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="91"/>
+        <location filename="../../ui/src/grouplist.cpp" line="90"/>
         <source>New Naming Group</source>
         <translation>Neue Namensgruppe</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="92"/>
+        <location filename="../../ui/src/grouplist.cpp" line="91"/>
         <source>New Team Naming Group</source>
         <translation>Neue Team-Namensgruppe</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="93"/>
+        <location filename="../../ui/src/grouplist.cpp" line="92"/>
         <source>Delete Naming Group</source>
         <translation>Namensgruppe löschen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="94"/>
+        <location filename="../../ui/src/grouplist.cpp" line="93"/>
         <source>Move Naming Group Up</source>
         <translation>Namensgruppe nach oben</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="95"/>
+        <location filename="../../ui/src/grouplist.cpp" line="94"/>
         <source>Move Naming Group Down</source>
         <translation>Namensgruppe nach unten</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="96"/>
+        <location filename="../../ui/src/grouplist.cpp" line="95"/>
         <source>Delete Team Naming Group</source>
         <translation>Team-Namensgruppe löschen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="97"/>
+        <location filename="../../ui/src/grouplist.cpp" line="96"/>
         <source>Writes the selected Naming Group to a file of its own.</source>
         <translation>Schreibt die ausgewählte Namensgruppe in eine eigene Datei.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="98"/>
+        <location filename="../../ui/src/grouplist.cpp" line="97"/>
         <source>Adds the Naming Groups of files to your own.</source>
         <translation>Fügt die Namensgruppen von Dateien zu Ihren eigenen hinzu.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="156"/>
+        <location filename="../../ui/src/grouplist.cpp" line="139"/>
         <source>Share with team</source>
         <translation>Mit Team teilen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="158"/>
+        <location filename="../../ui/src/grouplist.cpp" line="141"/>
         <source>Adds a Team copy of the selected group of your own.</source>
         <translation>Fügt eine Team-Kopie der ausgewählten eigenen Gruppe hinzu.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="159"/>
+        <location filename="../../ui/src/grouplist.cpp" line="142"/>
         <source>Copy to my groups</source>
         <translation>In meine Gruppen kopieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="161"/>
+        <location filename="../../ui/src/grouplist.cpp" line="144"/>
         <source>Adds a copy of the selected group to your own.</source>
         <translation>Fügt eine Kopie der ausgewählten Gruppe zu Ihren eigenen hinzu.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="177"/>
+        <location filename="../../ui/src/grouplist.cpp" line="145"/>
         <source>Export...</source>
         <translation>Exportieren...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="180"/>
+        <location filename="../../ui/src/grouplist.cpp" line="148"/>
         <source>Import...</source>
         <translation>Importieren...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="275"/>
+        <location filename="../../ui/src/grouplist.cpp" line="178"/>
+        <source>More</source>
+        <translation>Mehr</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/grouplist.cpp" line="309"/>
         <source>Shared through the Team Folder: they change when the team changes them.</source>
         <translation>Über den Team-Ordner geteilt: Sie ändern sich, wenn das Team sie ändert.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="278"/>
+        <location filename="../../ui/src/grouplist.cpp" line="312"/>
         <source>Shipped by the enabled plugins: read-only, and gone when the plugin is disabled.</source>
         <translation>Von den aktivierten Plugins mitgeliefert: schreibgeschützt und weg, sobald das Plugin deaktiviert wird.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/grouplist.cpp" line="482"/>
+        <location filename="../../ui/src/grouplist.cpp" line="508"/>
         <source>This deletes the group for the whole team.</source>
         <translation>Dies löscht die Gruppe für das ganze Team.</translation>
     </message>
@@ -1941,63 +1958,63 @@ Möchten Sie die Datei ersetzen?</translation>
 <context>
     <name>HighlightThisDialog</name>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="71"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="72"/>
         <source>Highlight This</source>
         <translation>Hervorheben</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="77"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="79"/>
         <source>The regex of the Highlighter; proposed from the selection, it matches the selected text as it is</source>
         <translation>Der reguläre Ausdruck der Hervorhebung; aus der Auswahl vorgeschlagen, trifft er den ausgewählten Text genau so, wie er ist</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="79"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="81"/>
         <source>Pattern:</source>
         <translation>Muster:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="84"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="86"/>
         <source>Colors:</source>
         <translation>Farben:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="85"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="87"/>
         <source>Highlight:</source>
         <translation>Hervorheben:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="100"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="102"/>
         <source>New Highlighter Set</source>
         <translation>Neuer Hervorhebungssatz</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="101"/>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="238"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="103"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="243"/>
         <source>Highlighter Set</source>
         <translation>Hervorhebungssatz</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="106"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="109"/>
         <source>Highlighter Set:</source>
         <translation>Hervorhebungssatz:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="119"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="123"/>
         <source>Preview:</source>
         <translation>Vorschau:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="175"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="180"/>
         <source>The pattern is empty.</source>
         <translation>Das Muster ist leer.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="178"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="183"/>
         <source>The regex is not valid: %1</source>
         <translation>Der reguläre Ausdruck ist ungültig: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightthisdialog.cpp" line="181"/>
+        <location filename="../../ui/src/highlightthisdialog.cpp" line="186"/>
         <source>The regex does not match this Log Line, so it colors nothing here.</source>
         <translation>Der reguläre Ausdruck trifft diese Logzeile nicht und färbt hier nichts.</translation>
     </message>
@@ -2108,22 +2125,22 @@ Möchten Sie die Datei ersetzen?</translation>
 <context>
     <name>HighlighterColoring</name>
     <message>
-        <location filename="../../ui/src/highlightercoloring.cpp" line="58"/>
+        <location filename="../../ui/src/highlightercoloring.cpp" line="59"/>
         <source>Text...</source>
         <translation>Text...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightercoloring.cpp" line="60"/>
+        <location filename="../../ui/src/highlightercoloring.cpp" line="61"/>
         <source>Background...</source>
         <translation>Hintergrund...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightercoloring.cpp" line="71"/>
+        <location filename="../../ui/src/highlightercoloring.cpp" line="74"/>
         <source>The whole Log Line</source>
         <translation>Die ganze Logzeile</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightercoloring.cpp" line="73"/>
+        <location filename="../../ui/src/highlightercoloring.cpp" line="76"/>
         <source>Only the matched text</source>
         <translation>Nur den getroffenen Text</translation>
     </message>
@@ -2171,27 +2188,37 @@ Möchten Sie die Datei ersetzen?</translation>
         <translation>Farben variieren</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlighteredit.ui" line="121"/>
-        <source>Text Color: </source>
-        <translation>Textfarbe: </translation>
+        <location filename="../../ui/include/highlighteredit.ui" line="124"/>
+        <source>Pick the color of the text</source>
+        <translation>Die Farbe des Texts wählen</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlighteredit.ui" line="142"/>
-        <source>Background Color: </source>
-        <translation>Hintergrundfarbe: </translation>
+        <location filename="../../ui/include/highlighteredit.ui" line="127"/>
+        <source>Text...</source>
+        <translation>Text...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlighteredit.cpp" line="75"/>
+        <location filename="../../ui/include/highlighteredit.ui" line="137"/>
+        <source>Pick the color of the background</source>
+        <translation>Die Farbe des Hintergrunds wählen</translation>
+    </message>
+    <message>
+        <location filename="../../ui/include/highlighteredit.ui" line="140"/>
+        <source>Background...</source>
+        <translation>Hintergrund...</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/highlighteredit.cpp" line="76"/>
         <source>Extended Regexp</source>
         <translation>Erweiterter Regexp</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlighteredit.cpp" line="75"/>
+        <location filename="../../ui/src/highlighteredit.cpp" line="76"/>
         <source>Fixed Strings</source>
         <translation>Feste Zeichenketten</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlighteredit.cpp" line="251"/>
+        <location filename="../../ui/src/highlighteredit.cpp" line="264"/>
         <source>Color presets:</source>
         <translation>Farbvorlagen:</translation>
     </message>
@@ -2209,22 +2236,22 @@ Möchten Sie die Datei ersetzen?</translation>
         <translation>Satzname:</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlightersetedit.ui" line="43"/>
-        <source>New Highlighter</source>
-        <translation>Neue Hervorhebung</translation>
+        <location filename="../../ui/src/highlightersetedit.cpp" line="87"/>
+        <source>Add Highlighter</source>
+        <translation>Hervorhebung hinzufügen</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlightersetedit.ui" line="57"/>
-        <source>Delete Highlighter</source>
-        <translation>Hervorhebung löschen</translation>
+        <location filename="../../ui/src/highlightersetedit.cpp" line="88"/>
+        <source>Remove Highlighter</source>
+        <translation>Hervorhebung entfernen</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlightersetedit.ui" line="84"/>
+        <location filename="../../ui/src/highlightersetedit.cpp" line="89"/>
         <source>Move Highlighter Up</source>
         <translation>Hervorhebung nach oben</translation>
     </message>
     <message>
-        <location filename="../../ui/include/highlightersetedit.ui" line="98"/>
+        <location filename="../../ui/src/highlightersetedit.cpp" line="90"/>
         <source>Move Highlighter Down</source>
         <translation>Hervorhebung nach unten</translation>
     </message>
@@ -2365,42 +2392,42 @@ Möchten Sie die Datei ersetzen?</translation>
 <context>
     <name>LostFileAssociationsHint</name>
     <message>
-        <location filename="../../ui/src/lostfileassociationshint.cpp" line="56"/>
+        <location filename="../../ui/src/lostfileassociationshint.cpp" line="57"/>
         <source>LogSquirl no longer opens %1 files.</source>
         <translation>LogSquirl öffnet Dateien vom Typ %1 nicht mehr.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/lostfileassociationshint.cpp" line="59"/>
+        <location filename="../../ui/src/lostfileassociationshint.cpp" line="60"/>
         <source>The associations of %1 point at the old location of LogSquirl, %2.</source>
         <translation>Die Zuordnungen von %1 verweisen auf den alten Speicherort von LogSquirl, %2.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/lostfileassociationshint.cpp" line="63"/>
+        <location filename="../../ui/src/lostfileassociationshint.cpp" line="64"/>
         <source>You can choose the file types LogSquirl opens on the File Associations page of the Options.</source>
         <translation>Auf der Seite Dateizuordnungen der Einstellungen können Sie wählen, welche Dateitypen LogSquirl öffnet.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/lostfileassociationshint.cpp" line="66"/>
+        <location filename="../../ui/src/lostfileassociationshint.cpp" line="67"/>
         <source>Restore</source>
         <translation>Wiederherstellen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/lostfileassociationshint.cpp" line="67"/>
+        <location filename="../../ui/src/lostfileassociationshint.cpp" line="68"/>
         <source>Make LogSquirl open these files again.</source>
         <translation>Diese Dateien wieder mit LogSquirl öffnen lassen.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/lostfileassociationshint.cpp" line="68"/>
+        <location filename="../../ui/src/lostfileassociationshint.cpp" line="69"/>
         <source>Dismiss</source>
         <translation>Verwerfen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/lostfileassociationshint.cpp" line="69"/>
+        <location filename="../../ui/src/lostfileassociationshint.cpp" line="70"/>
         <source>Do not tell again until you choose the file types again.</source>
         <translation>Nicht mehr darauf hinweisen, bis Sie die Dateitypen erneut wählen.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/lostfileassociationshint.cpp" line="91"/>
+        <location filename="../../ui/src/lostfileassociationshint.cpp" line="93"/>
         <source>File Associations</source>
         <translation>Dateizuordnungen</translation>
     </message>
@@ -2426,93 +2453,77 @@ Möchten Sie die Datei ersetzen?</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1880"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1844"/>
         <source>Open URL as log file</source>
         <translation>URL als Logdatei öffnen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1570"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1534"/>
         <source>Open window</source>
         <translation>Fenster öffnen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1571"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1535"/>
         <source>Quit</source>
         <translation>Beenden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1632"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1596"/>
         <source>Open file</source>
         <translation>Datei öffnen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1627"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3445"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1591"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3409"/>
         <source>All files (*)</source>
         <translation>Alle Dateien (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="262"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="278"/>
-        <source>Sidebar</source>
-        <translation>Seitenleiste</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="267"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="266"/>
         <source>Filters</source>
         <translation>Filter</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="268"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="267"/>
         <source>Scratchpad</source>
         <translation>Notizblock</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="291"/>
-        <source>Float</source>
-        <translation>Abdocken</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="299"/>
-        <source>Close</source>
-        <translation>Schließen</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="418"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3145"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="382"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3109"/>
         <source>Dashboard</source>
         <translation>Dashboard</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="511"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="475"/>
         <source>LogSquirl main window</source>
         <translation>LogSquirl-Hauptfenster</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="512"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="476"/>
         <source>Open files</source>
         <translation>Geöffnete Dateien</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="714"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="678"/>
         <source>Standard input</source>
         <translation>Standardeingabe</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="738"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="702"/>
         <source>Standard input
 %1</source>
         <translation>Standardeingabe
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="718"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="730"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="682"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="694"/>
         <source>stdin</source>
         <translation>stdin</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="744"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="708"/>
         <source>%1
 Working folder: %2
 %3</source>
@@ -2521,269 +2532,269 @@ Arbeitsordner: %2
 %3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="754"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="718"/>
         <source>Open Command Output</source>
         <translation>Befehlsausgabe öffnen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="788"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="752"/>
         <source>Standard input closed</source>
         <translation>Standardeingabe geschlossen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1655"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1619"/>
         <source>Downloading %1</source>
         <translation>Herunterladen von %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1676"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="1681"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1640"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1645"/>
         <source>LogSquirl - File download</source>
         <translation>LogSquirl - Dateidownload</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1682"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1646"/>
         <source>Failed to create temp file</source>
         <translation>Temporäre Datei konnte nicht erstellt werden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1707"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1671"/>
         <source>logsquirl - remove from recent</source>
         <translation>logsquirl - Aus Verlauf entfernen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1708"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1672"/>
         <source>Could not read file %1. Remove it from recent files?</source>
         <translation>Datei %1 konnte nicht gelesen werden. Aus den zuletzt geöffneten Dateien entfernen?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1729"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1693"/>
         <source>logsquirl - remove from favorites</source>
         <translation>logsquirl - Aus Favoriten entfernen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1730"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1694"/>
         <source>Could not read file %1. Remove it from favorites?</source>
         <translation>Datei %1 konnte nicht gelesen werden. Aus den Favoriten entfernen?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1821"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1785"/>
         <source>logsquirl - clear file</source>
         <translation>logsquirl - Datei leeren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1822"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1786"/>
         <source>Clear file %1? File content will be removed from disk, this is irreversible</source>
         <translation>Datei %1 leeren? Der Dateiinhalt wird von der Festplatte entfernt, dies kann nicht rückgängig gemacht werden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1880"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1844"/>
         <source>URL to download:</source>
         <translation>URL zum Herunterladen:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2361"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2325"/>
         <source>Team group changed</source>
         <translation>Team-Gruppe geändert</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2362"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2326"/>
         <source>Somebody else changed the Team group &quot;%1&quot; since you started editing it.</source>
         <translation>Jemand anderes hat die Team-Gruppe &quot;%1&quot; geändert, seit Sie mit dem Bearbeiten begonnen haben.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2369"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2333"/>
         <source>Keep your version and replace theirs, take theirs and drop your change, or save yours as a copy next to theirs?</source>
         <translation>Ihre Version behalten und die andere ersetzen, die andere übernehmen und Ihre Änderung verwerfen, oder Ihre als Kopie neben der anderen speichern?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2371"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2335"/>
         <source>Somebody deleted it. Keep your version to publish it again, or take the deletion and drop your change?</source>
         <translation>Jemand hat sie gelöscht. Ihre Version behalten und erneut veröffentlichen, oder die Löschung übernehmen und Ihre Änderung verwerfen?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2373"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2337"/>
         <source>Keep mine</source>
         <translation>Meine behalten</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2374"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2338"/>
         <source>Take theirs</source>
         <translation>Andere übernehmen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2375"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2339"/>
         <source>Save mine as a copy</source>
         <translation>Meine als Kopie speichern</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2404"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2368"/>
         <source>Click to sync now.</source>
         <translation>Klicken, um jetzt zu synchronisieren.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2432"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2396"/>
         <source>Start %1 data source</source>
         <translation>Datenquelle %1 starten</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2440"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2404"/>
         <source>(no data source plugins)</source>
         <translation>(keine Datenquellen-Plugins)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2483"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2447"/>
         <source>Plugin Error</source>
         <translation>Plugin-Fehler</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2484"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2448"/>
         <source>Failed to load plugin:
 %1</source>
         <translation>Plugin konnte nicht geladen werden:
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2496"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2460"/>
         <source>DataSource Error</source>
         <translation>Datenquellen-Fehler</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2511"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2475"/>
         <source>DataSource: %1
 %2</source>
         <translation>Datenquelle: %1
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2518"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2482"/>
         <source>About LogSquirl</source>
         <translation>Über LogSquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2519"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2483"/>
         <source>&lt;h2&gt;LogSquirl %1&lt;/h2&gt;&lt;p&gt;A fast, advanced log explorer.&lt;/p&gt;&lt;p&gt;Built %2 from %3&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/64x-lunicorn/LogSquirl&quot;&gt;https://github.com/64x-lunicorn/LogSquirl&lt;/a&gt;&lt;/p&gt;&lt;p&gt;This is a fork of &lt;a href=&quot;https://github.com/variar/klogg&quot;&gt;klogg&lt;/a&gt; by Anton Filimonov, which is a fork of &lt;a href=&quot;https://github.com/nickbnf/glogg&quot;&gt;glogg&lt;/a&gt; by Nicolas Bonnefon.&lt;/p&gt;&lt;p&gt;Using icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt; project&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2020 Nicolas Bonnefon, Anton Filimonov and other contributors&lt;/p&gt;&lt;p&gt;You may modify and redistribute the program under the terms of the GPL (version 3 or later).&lt;/p&gt;</source>
         <translation>&lt;h2&gt;LogSquirl %1&lt;/h2&gt;&lt;p&gt;Ein schneller, fortschrittlicher Log-Explorer.&lt;/p&gt;&lt;p&gt;Erstellt am %2 aus %3&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/64x-lunicorn/LogSquirl&quot;&gt;https://github.com/64x-lunicorn/LogSquirl&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Dies ist ein Fork von &lt;a href=&quot;https://github.com/variar/klogg&quot;&gt;klogg&lt;/a&gt; von Anton Filimonov, welcher ein Fork von &lt;a href=&quot;https://github.com/nickbnf/glogg&quot;&gt;glogg&lt;/a&gt; von Nicolas Bonnefon ist.&lt;/p&gt;&lt;p&gt;Verwendet Icons vom &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt; Projekt&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2020 Nicolas Bonnefon, Anton Filimonov und andere Mitwirkende&lt;/p&gt;&lt;p&gt;Sie dürfen das Programm unter den Bedingungen der GPL (Version 3 oder höher) verändern und weiterverbreiten.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2538"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2502"/>
         <source>About Qt</source>
         <translation>Über Qt</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2551"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2515"/>
         <source>logsquirl documentation</source>
         <translation>logsquirl Dokumentation</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2596"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2560"/>
         <source>Index cache cleared (%1 MB freed)</source>
         <translation>Index-Cache geleert (%1 MB freigegeben)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2665"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2629"/>
         <source>Merged (dedup)</source>
         <translation>Zusammengeführt (ohne Duplikate)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2665"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2629"/>
         <source>Merged</source>
         <translation>Zusammengeführt</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2703"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2667"/>
         <source>Import Chipmunk filters</source>
         <translation>Chipmunk-Filter importieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2704"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2668"/>
         <source>Chipmunk filters (*.json);;All files (*)</source>
         <translation>Chipmunk-Filter (*.json);;Alle Dateien (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2712"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2676"/>
         <source>Import error</source>
         <translation>Importfehler</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2713"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2677"/>
         <source>Could not open file: %1</source>
         <translation>Datei konnte nicht geöffnet werden: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2721"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="2733"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="2767"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2685"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2697"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2731"/>
         <source>Import result</source>
         <translation>Importergebnis</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2722"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2686"/>
         <source>No filters found in the selected file.</source>
         <translation>In der ausgewählten Datei wurden keine Filter gefunden.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2734"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2698"/>
         <source>A filter group named &apos;%1&apos; already exists. Skipping filter import.</source>
         <translation>Eine Filtergruppe namens &apos;%1&apos; existiert bereits. Filterimport wird übersprungen.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2768"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2732"/>
         <source>Imported %1 filter(s) and %2 highlighter set.</source>
         <translation>%1 Filter und %2 Hervorhebungs-Satz importiert.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2851"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2815"/>
         <source>Ln:%1/%2</source>
         <translation>Zl:%1/%2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2856"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2820"/>
         <source>Ln:%1/%2 Col:%3 Sel:%4|%5</source>
         <translation>Zl:%1/%2 Sp:%3 Ausw:%4|%5</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2865"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2829"/>
         <source>Ln:%1/%2 Sel:%4|%5</source>
         <translation>Zl:%1/%2 Ausw:%4|%5</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2900"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2864"/>
         <source> - Indexing lines... (%1 %)</source>
         <translation> - Zeilen indizieren... (%1 %)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2945"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2909"/>
         <source>Not enough memory.</source>
         <translation>Nicht genügend Speicher.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2947"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2911"/>
         <source>The system does not have enough memory to hold the index for this file. The file will now be closed.</source>
         <translation>Das System hat nicht genügend Speicher für den Index dieser Datei. Die Datei wird jetzt geschlossen.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3019"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2983"/>
         <source>Close Tab</source>
         <translation>Tab schließen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3020"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2984"/>
         <source>Close tab &quot;%1&quot;?</source>
         <translation>Tab &quot;%1&quot; schließen?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3029"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2993"/>
         <source>Don&apos;t ask again</source>
         <translation>Nicht mehr fragen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3023"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2987"/>
         <source>Close Tabs</source>
         <translation>Tabs schließen</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../ui/src/mainwindow.cpp" line="3024"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2988"/>
         <source>Close %n tab(s)?</source>
         <translation>
             <numerusform>%n Tab schließen?</numerusform>
@@ -2791,135 +2802,135 @@ Arbeitsordner: %2
         </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3360"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3426"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3472"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3792"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4016"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3324"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3390"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3436"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3756"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3980"/>
         <source>logsquirl</source>
         <translation>logsquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3361"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3325"/>
         <source>Extract archive to temp folder?</source>
         <translation>Archiv in temporären Ordner entpacken?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="670"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3395"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="634"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3359"/>
         <source>Extracting %1</source>
         <translation>Entpacke %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3385"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3349"/>
         <source>%1 expands past the %2 MB LogSquirl decompresses at most, so it was not opened. Raise the limit on the File page of the Preferences, under Archives.</source>
         <translation>%1 wird größer als die %2 MB, die LogSquirl höchstens entpackt, und wurde daher nicht geöffnet. Erhöhen Sie die Grenze in den Einstellungen auf der Seite Datei unter Archive.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3427"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3391"/>
         <source>Failed to decompress %1</source>
         <translation>Dekomprimierung von %1 fehlgeschlagen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3444"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3408"/>
         <source>Open file from archive</source>
         <translation>Datei aus Archiv öffnen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3473"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3437"/>
         <source>Failed to extract %1</source>
         <translation>Entpacken von %1 fehlgeschlagen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3793"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3757"/>
         <source>Failed to convert %1 with %2</source>
         <translation>%1 konnte nicht mit %2 konvertiert werden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3829"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3793"/>
         <source>Converting %1 with %2</source>
         <translation>%1 wird mit %2 konvertiert</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4006"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3970"/>
         <source>Untitled</source>
         <translation>Unbenannt</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4016"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3980"/>
         <source>%1 - %2%3</source>
         <translation>%1 - %2%3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4017"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3981"/>
         <source> (build </source>
         <translation> (Build </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4043"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4007"/>
         <source>&amp;%1 %2</source>
         <translation>&amp;%1 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4098"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4062"/>
         <source>modified on %1</source>
         <translation>geändert am %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4224"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4188"/>
         <source>Remove from favorites</source>
         <translation>Aus Favoriten entfernen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4225"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4189"/>
         <source>Select item to remove from favorites</source>
         <translation>Element zum Entfernen aus Favoriten auswählen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4270"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4234"/>
         <source>logsquirl -- switch to file</source>
         <translation>logsquirl -- Zu Datei wechseln</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4386"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4410"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4350"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4374"/>
         <source>Save Session As</source>
         <translation>Sitzung speichern unter</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4387"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4422"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4351"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4386"/>
         <source>LogSquirl sessions (*.%1)</source>
         <translation>LogSquirl-Sitzungen (*.%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4411"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4375"/>
         <source>The session could not be saved to %1:
 %2</source>
         <translation>Die Sitzung konnte nicht in %1 gespeichert werden:
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4421"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4431"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4484"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4385"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4395"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4448"/>
         <source>Open Session</source>
         <translation>Sitzung öffnen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4437"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4401"/>
         <source>The session file %1 could not be read:
 %2</source>
         <translation>Die Sitzungsdatei %1 konnte nicht gelesen werden:
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4458"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4422"/>
         <source>The session holds no log files.</source>
         <translation>Die Sitzung enthält keine Logdateien.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4459"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4423"/>
         <source>None of the log files of this session could be opened. They are missing or already open:
 
 %1</source>
@@ -2928,7 +2939,7 @@ Arbeitsordner: %2
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4485"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4449"/>
         <source>These log files of the session were left out. They are missing or already open in another window:
 
 %1</source>
@@ -2937,12 +2948,12 @@ Arbeitsordner: %2
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4550"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4514"/>
         <source>logsquirl - generate crash dump</source>
         <translation>logsquirl - Absturzbericht erstellen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4551"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4515"/>
         <source>This will shutdown logsquirl and generate diagnostic crash dump. Continue?</source>
         <translation>LogSquirl wird beendet und ein diagnostischer Absturzbericht erstellt. Fortfahren?</translation>
     </message>
@@ -2965,37 +2976,37 @@ Arbeitsordner: %2
 <context>
     <name>MergeDialog</name>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="40"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="44"/>
         <source>Merge Log Files</source>
         <translation>Logdateien zusammenführen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="43"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="47"/>
         <source>Check the Log Files to merge and put them in the order they are written in.</source>
         <translation>Wählen Sie die Logdateien zum Zusammenführen und bringen Sie sie in die Reihenfolge, in der sie geschrieben werden.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="59"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="65"/>
         <source>Move Up</source>
         <translation>Nach oben</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="60"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="66"/>
         <source>Move Down</source>
         <translation>Nach unten</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="74"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="75"/>
         <source>Drop duplicate lines</source>
         <translation>Doppelte Zeilen weglassen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="75"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="76"/>
         <source>Leaves out a line identical to one already written, from any of the files.</source>
         <translation>Lässt eine Zeile weg, die einer bereits geschriebenen gleicht, aus welcher Datei auch immer.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="79"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="80"/>
         <source>Merge</source>
         <translation>Zusammenführen</translation>
     </message>
@@ -3003,52 +3014,52 @@ Arbeitsordner: %2
 <context>
     <name>NameTableCsvImportDialog</name>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="282"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="284"/>
         <source>Import CSV</source>
         <translation>CSV importieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="291"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="293"/>
         <source>Separator detected: %1</source>
         <translation>Erkanntes Trennzeichen: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="301"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="303"/>
         <source>Key column:</source>
         <translation>Schlüsselspalte:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="302"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="304"/>
         <source>Name column:</source>
         <translation>Namensspalte:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="304"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="306"/>
         <source>New table (named after the file)</source>
         <translation>Neue Tabelle (nach der Datei benannt)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="307"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="309"/>
         <source>Replace the rows of &quot;%1&quot;</source>
         <translation>Die Zeilen von „%1“ ersetzen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="309"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="311"/>
         <source>Append to &quot;%1&quot;</source>
         <translation>An „%1“ anhängen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="312"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="314"/>
         <source>Import into:</source>
         <translation>Importieren in:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="315"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="317"/>
         <source>The key and the name need different columns.</source>
         <translation>Schlüssel und Name brauchen verschiedene Spalten.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="318"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="320"/>
         <source>The first line is a header</source>
         <translation>Die erste Zeile ist eine Kopfzeile</translation>
     </message>
@@ -3056,157 +3067,157 @@ Arbeitsordner: %2
 <context>
     <name>NameValueDialog</name>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="113"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="118"/>
         <source>Name This Value</source>
         <translation>Diesen Wert benennen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="116"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="121"/>
         <source>Rename %1 %2</source>
         <translation>%1 %2 umbenennen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="119"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="124"/>
         <source>Name %1 in %2</source>
         <translation>%1 in %2 benennen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="195"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="209"/>
         <source>Value Names</source>
         <translation>Wertnamen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="196"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="210"/>
         <source>OK shares this Naming Group with the team.</source>
         <translation>Mit OK wird diese Namensgruppe mit dem Team geteilt.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="197"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="211"/>
         <source>The new Naming Group has no name.</source>
         <translation>Die neue Namensgruppe hat keinen Namen.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="198"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="212"/>
         <source>A Naming Group named &quot;%1&quot; exists already.</source>
         <translation>Eine Namensgruppe namens &quot;%1&quot; existiert bereits.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="201"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="215"/>
         <source>Naming Group:</source>
         <translation>Namensgruppe:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="213"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="228"/>
         <source>Name Table:</source>
         <translation>Namenstabelle:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="177"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="191"/>
         <source>The regex of the Naming Rule; its first capture group is the value looked up in the Name Table</source>
         <translation>Der reguläre Ausdruck der Namensregel; seine erste Erfassungsgruppe ist der Wert, der in der Namenstabelle nachgeschlagen wird</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="131"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="136"/>
         <source>The key of the value in the Name Table</source>
         <translation>Der Schlüssel des Werts in der Namenstabelle</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="134"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="139"/>
         <source>Its name</source>
         <translation>Sein Name</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="135"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="140"/>
         <source>The name the value is shown with</source>
         <translation>Der Name, mit dem der Wert angezeigt wird</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="136"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="141"/>
         <source>More rows...</source>
         <translation>Weitere Zeilen...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="138"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="143"/>
         <source>Show every row of the Name Table, to add and remove rows</source>
         <translation>Alle Zeilen der Namenstabelle anzeigen, um Zeilen hinzuzufügen und zu entfernen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="173"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="187"/>
         <source>Value:</source>
         <translation>Wert:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="179"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="193"/>
         <source>Naming Rule:</source>
         <translation>Namensregel:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="183"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="197"/>
         <source>How a named value is shown: {name} is its name, {value} the value itself</source>
         <translation>Wie ein benannter Wert angezeigt wird: {name} ist sein Name, {value} der Wert selbst</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="185"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="199"/>
         <source>Template:</source>
         <translation>Vorlage:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="191"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="205"/>
         <source>My Naming Groups</source>
         <translation>Meine Namensgruppen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="192"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="206"/>
         <source>Team Naming Groups</source>
         <translation>Team-Namensgruppen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="193"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="207"/>
         <source>New Naming Group...</source>
         <translation>Neue Namensgruppe...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="194"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="208"/>
         <source>New Team Naming Group...</source>
         <translation>Neue Team-Namensgruppe...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="148"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="154"/>
         <source>Key</source>
         <translation>Schlüssel</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="148"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="154"/>
         <source>Name</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="154"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="162"/>
         <source>Add Row</source>
         <translation>Zeile hinzufügen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="155"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="163"/>
         <source>Remove Row</source>
         <translation>Zeile entfernen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="382"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="397"/>
         <source>New Name Table</source>
         <translation>Neue Namenstabelle</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="548"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="563"/>
         <source>Rule</source>
         <translation>Regel</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="562"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="577"/>
         <source>The regex is not valid: %1</source>
         <translation>Der reguläre Ausdruck ist ungültig: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/namevaluedialog.cpp" line="565"/>
+        <location filename="../../ui/src/namevaluedialog.cpp" line="580"/>
         <source>The regex does not match this Log Line, so it names nothing here.</source>
         <translation>Der reguläre Ausdruck passt nicht auf diese Logzeile und benennt hier daher nichts.</translation>
     </message>
@@ -3570,7 +3581,7 @@ Arbeitsordner: %2
     </message>
     <message>
         <location filename="../../ui/include/optionsdialog.ui" line="1195"/>
-        <location filename="../../ui/src/optionsdialog.cpp" line="616"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="703"/>
         <source>File Associations</source>
         <translation>Dateizuordnungen</translation>
     </message>
@@ -3851,42 +3862,42 @@ Arbeitsordner: %2
         <translation>Detailgrad</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="192"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="279"/>
         <source>Extended Regexp</source>
         <translation>Erweiterter Regexp</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="192"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="279"/>
         <source>Fixed Strings</source>
         <translation>Feste Zeichenketten</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="198"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="285"/>
         <source>Qt</source>
         <translation>Qt</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="198"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="285"/>
         <source>Vectorscan</source>
         <translation>Vectorscan</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="416"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="503"/>
         <source>Last synced: %1</source>
         <translation>Zuletzt synchronisiert: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="419"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="506"/>
         <source>never</source>
         <translation>nie</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="442"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="529"/>
         <source>Built-in</source>
         <translation>Integriert</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="444"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="531"/>
         <source>User</source>
         <translation>Benutzer</translation>
     </message>
@@ -3931,34 +3942,34 @@ Arbeitsordner: %2
         <translation>LogSquirl wird für diese Dateien nicht angeboten.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="798"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="885"/>
         <source>Turned off when LogSquirl was installed. Run the installer again to turn it back on.</source>
         <translation>Bei der Installation von LogSquirl ausgeschaltet. Führen Sie das Installationsprogramm erneut aus, um sie wieder einzuschalten.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1071"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1158"/>
         <source>LogSquirl needs to be restarted to apply some changes. </source>
         <translation>LogSquirl muss neu gestartet werden, um einige Änderungen zu übernehmen. </translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1260"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1347"/>
         <source>Click or press Enter to record a shortcut, Escape cancels.
 Backspace or Delete clears the shortcut.</source>
         <translation>Klicken oder Enter drücken, um ein Tastenkürzel aufzunehmen, Escape bricht ab.
 Rücktaste oder Entf löscht das Tastenkürzel.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1275"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1362"/>
         <source>Action</source>
         <translation>Aktion</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1276"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1363"/>
         <source>Primary shortcut</source>
         <translation>Primäres Tastenkürzel</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1278"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1365"/>
         <source>Secondary shortcut</source>
         <translation>Sekundäres Tastenkürzel</translation>
     </message>
@@ -3994,130 +4005,125 @@ Rücktaste oder Entf löscht das Tastenkürzel.</translation>
 <context>
     <name>PluginDialog</name>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="164"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="172"/>
         <source>Configure...</source>
         <translation>Konfigurieren...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="201"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="206"/>
         <source>License: %1</source>
         <translation>Lizenz: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="227"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="233"/>
         <source>Install</source>
         <translation>Installieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="234"/>
-        <location filename="../../ui/src/plugindialog.cpp" line="248"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="240"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="254"/>
         <source>Disable</source>
         <translation>Deaktivieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="240"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="246"/>
         <source>Enable</source>
         <translation>Aktivieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="245"/>
-        <location filename="../../ui/src/plugindialog.cpp" line="951"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="251"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="939"/>
         <source>Update</source>
         <translation>Aktualisieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="259"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="265"/>
         <source>Open the configuration of this plugin</source>
         <translation>Die Konfiguration dieses Plugins öffnen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="262"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="268"/>
         <source>This plugin has no configuration</source>
         <translation>Dieses Plugin hat keine Konfiguration</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="265"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="271"/>
         <source>Enable the plugin to open its configuration</source>
         <translation>Aktivieren Sie das Plugin, um seine Konfiguration zu öffnen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="291"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="297"/>
         <source>Plugin Management</source>
         <translation>Plugin-Verwaltung</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="300"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="306"/>
         <source>Search plugins...</source>
         <translation>Plugins durchsuchen...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="309"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="319"/>
         <source>All</source>
         <translation>Alle</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="317"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="320"/>
         <source>Installed</source>
         <translation>Installiert</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="324"/>
-        <location filename="../../ui/src/plugindialog.cpp" line="728"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="321"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="724"/>
         <source>Updates</source>
         <translation>Updates</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="353"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="344"/>
         <source>Fetching plugin catalog...</source>
         <translation>Plugin-Katalog wird abgerufen...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="363"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="355"/>
         <source>Auto-load enabled plugins on startup</source>
         <translation>Aktivierte Plugins beim Start automatisch laden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="373"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="369"/>
         <source>Plugin Folder</source>
         <translation>Plugin-Ordner</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="374"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="372"/>
         <source>Open the user plugin directory in the file manager</source>
         <translation>Benutzer-Plugin-Verzeichnis im Dateimanager öffnen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="382"/>
-        <source>Close</source>
-        <translation>Schließen</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="437"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="433"/>
         <source>%1 plugins available</source>
         <translation>%1 Plugins verfügbar</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="452"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="448"/>
         <source>Error: %1</source>
         <translation>Fehler: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="474"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="470"/>
         <source>Downloaded to %1</source>
         <translation>Heruntergeladen nach %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="496"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="492"/>
         <source>%1 installed and activated.</source>
         <translation>%1 installiert und aktiviert.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="497"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="493"/>
         <source>Plugin Installed</source>
         <translation>Plugin installiert</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="498"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="494"/>
         <source>%1 has been installed and activated.
 
 You can now use it from the Plugins menu.</source>
@@ -4126,113 +4132,113 @@ You can now use it from the Plugins menu.</source>
 Sie können es jetzt über das Menü Plugins verwenden.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="510"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="506"/>
         <source>Download failed: %1</source>
         <translation>Download fehlgeschlagen: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="511"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="507"/>
         <source>Download Error</source>
         <translation>Downloadfehler</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="520"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="516"/>
         <source>No compatible download available on this platform.</source>
         <translation>Auf dieser Plattform ist kein kompatibler Download verfügbar.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="725"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="721"/>
         <source>All (%1)</source>
         <translation>Alle (%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="726"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="722"/>
         <source>Installed (%1)</source>
         <translation>Installiert (%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="727"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="723"/>
         <source>Updates (%1)</source>
         <translation>Updates (%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="738"/>
-        <location filename="../../ui/src/plugindialog.cpp" line="854"/>
-        <location filename="../../ui/src/plugindialog.cpp" line="884"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="734"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="850"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="880"/>
         <source>Install Error</source>
         <translation>Installationsfehler</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="739"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="735"/>
         <source>No compatible download available for %1 on this platform.</source>
         <translation>Für %1 ist auf dieser Plattform kein kompatibler Download verfügbar.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="754"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="750"/>
         <source>Downloading %1...</source>
         <translation>%1 wird heruntergeladen...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="760"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="756"/>
         <source>Installing...</source>
         <translation>Wird installiert...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="797"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="793"/>
         <source>Plugin disabled.</source>
         <translation>Plugin deaktiviert.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="807"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="803"/>
         <source>Plugin Error</source>
         <translation>Plugin-Fehler</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="808"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="804"/>
         <source>Failed to load %1:
 %2</source>
         <translation>%1 konnte nicht geladen werden:
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="811"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="807"/>
         <source>Plugin enabled.</source>
         <translation>Plugin aktiviert.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="852"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="848"/>
         <source>Installation refused.</source>
         <translation>Installation abgelehnt.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="855"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="851"/>
         <source>The plugin id %1 is not a plain name and names no folder in the plugin folder.</source>
         <translation>Die Plugin-ID %1 ist kein einfacher Name und benennt keinen Ordner im Plugin-Ordner.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="882"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="878"/>
         <source>Installation failed.</source>
         <translation>Installation fehlgeschlagen.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="885"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="881"/>
         <source>Failed to extract plugin archive:
 %1</source>
         <translation>Plugin-Archiv konnte nicht entpackt werden:
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="899"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="895"/>
         <source>Extracted but failed to load.</source>
         <translation>Entpackt, aber Laden fehlgeschlagen.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="900"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="896"/>
         <source>Load Error</source>
         <translation>Ladefehler</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="901"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="897"/>
         <source>Plugin was extracted but could not be loaded:
 %1
 
@@ -4243,17 +4249,17 @@ Restart LogSquirl to try again.</source>
 Starten Sie LogSquirl neu, um es erneut zu versuchen.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="949"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="937"/>
         <source>Active</source>
         <translation>Aktiv</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="953"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="941"/>
         <source>Disabled</source>
         <translation>Deaktiviert</translation>
     </message>
     <message>
-        <location filename="../../ui/src/plugindialog.cpp" line="955"/>
+        <location filename="../../ui/src/plugindialog.cpp" line="943"/>
         <source>Available</source>
         <translation>Verfügbar</translation>
     </message>
@@ -4287,47 +4293,47 @@ Starten Sie LogSquirl neu, um es erneut zu versuchen.</translation>
         <translation>Name der Filtergruppe:</translation>
     </message>
     <message>
-        <location filename="../../ui/include/predefinedfiltersetedit.ui" line="39"/>
-        <source>New Filter</source>
-        <translation>Neuer Filter</translation>
-    </message>
-    <message>
-        <location filename="../../ui/include/predefinedfiltersetedit.ui" line="53"/>
-        <source>Delete Filter</source>
-        <translation>Filter löschen</translation>
-    </message>
-    <message>
-        <location filename="../../ui/include/predefinedfiltersetedit.ui" line="70"/>
+        <location filename="../../ui/include/predefinedfiltersetedit.ui" line="62"/>
         <source>Test the pattern of the selected filter on Log Lines in the Regex Lab</source>
         <translation>Das Muster des gewählten Filters im Regex-Labor an Logzeilen testen</translation>
     </message>
     <message>
-        <location filename="../../ui/include/predefinedfiltersetedit.ui" line="73"/>
+        <location filename="../../ui/include/predefinedfiltersetedit.ui" line="65"/>
         <source>Test...</source>
         <translation>Testen...</translation>
     </message>
     <message>
-        <location filename="../../ui/include/predefinedfiltersetedit.ui" line="93"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="87"/>
+        <source>Add Filter</source>
+        <translation>Filter hinzufügen</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="88"/>
+        <source>Remove Filter</source>
+        <translation>Filter entfernen</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="89"/>
         <source>Move Filter Up</source>
         <translation>Filter nach oben</translation>
     </message>
     <message>
-        <location filename="../../ui/include/predefinedfiltersetedit.ui" line="107"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="90"/>
         <source>Move Filter Down</source>
         <translation>Filter nach unten</translation>
     </message>
     <message>
-        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="171"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="196"/>
         <source>Name</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="171"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="196"/>
         <source>Pattern</source>
         <translation>Muster</translation>
     </message>
     <message>
-        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="172"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="197"/>
         <source>Regex</source>
         <translation>Regex</translation>
     </message>
@@ -5258,24 +5264,24 @@ Starten Sie LogSquirl neu, um es erneut zu versuchen.</translation>
         <translation>Sitzung wird wiederhergestellt...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/chartpanel.cpp" line="651"/>
-        <location filename="../../ui/src/charttemplategenerator.cpp" line="238"/>
-        <location filename="../../ui/src/charttemplategenerator.cpp" line="258"/>
+        <location filename="../../ui/src/chartpanel.cpp" line="720"/>
+        <location filename="../../ui/src/charttemplategenerator.cpp" line="232"/>
+        <location filename="../../ui/src/charttemplategenerator.cpp" line="252"/>
         <source>Level: %1</source>
         <translation>Level: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/charttemplategenerator.cpp" line="288"/>
+        <location filename="../../ui/src/charttemplategenerator.cpp" line="282"/>
         <source>Message Rate</source>
         <translation>Nachrichtenrate</translation>
     </message>
     <message>
-        <location filename="../../ui/src/charttemplategenerator.cpp" line="336"/>
+        <location filename="../../ui/src/charttemplategenerator.cpp" line="330"/>
         <source>%1 (value)</source>
         <translation>%1 (Wert)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/charttemplategenerator.cpp" line="385"/>
+        <location filename="../../ui/src/charttemplategenerator.cpp" line="379"/>
         <source>Field: %1</source>
         <translation>Feld: %1</translation>
     </message>
@@ -5288,167 +5294,167 @@ Starten Sie LogSquirl neu, um es erneut zu versuchen.</translation>
 <context>
     <name>RegexLabWindow</name>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="289"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="292"/>
         <source>Pattern</source>
         <translation>Muster</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="291"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="294"/>
         <source>Copy pattern</source>
         <translation>Muster kopieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="294"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="297"/>
         <source>&amp;Pattern:</source>
         <translation>&amp;Muster:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="339"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="340"/>
         <source>Selected Log Lines</source>
         <translation>Ausgewählte Logzeilen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="340"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="341"/>
         <source>Lines around the current line</source>
         <translation>Zeilen um die aktuelle Zeile</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="342"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="343"/>
         <source>Pasted text</source>
         <translation>Eingefügter Text</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="343"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="344"/>
         <source>Refresh sample</source>
         <translation>Stichprobe aktualisieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="345"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="346"/>
         <source>&amp;Sample:</source>
         <translation>&amp;Stichprobe:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="357"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="359"/>
         <source>Paste or type sample lines here.</source>
         <translation>Beispielzeilen hier einfügen oder eingeben.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="358"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="360"/>
         <source>Sample lines</source>
         <translation>Beispielzeilen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="365"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="367"/>
         <source>The sub-patterns that match the line</source>
         <translation>Die Teilmuster, die auf die Zeile passen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="385"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="387"/>
         <source>Group</source>
         <translation>Gruppe</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="385"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="387"/>
         <source>Name</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="385"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="387"/>
         <source>Text</source>
         <translation>Text</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="390"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="392"/>
         <source>Capture groups of the line with the cursor</source>
         <translation>Gruppen der Zeile mit dem Cursor</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="588"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="594"/>
         <source>Regex Lab</source>
         <translation>Regex-Labor</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="589"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="595"/>
         <source>Regex Lab - %1</source>
         <translation>Regex-Labor - %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="794"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="818"/>
         <source>(no part in the match)</source>
         <translation>(nicht am Treffer beteiligt)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="833"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="857"/>
         <source>Sub-patterns: %1</source>
         <translation>Teilmuster: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="852"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="876"/>
         <source>Line %1: no sub-pattern matches</source>
         <translation>Zeile %1: kein Teilmuster passt</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="853"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="877"/>
         <source>Line %1: sub-patterns %2 match</source>
         <translation>Zeile %1: Teilmuster %2 passen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="876"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="900"/>
         <source>Error at character %1 of the pattern: %2</source>
         <translation>Fehler bei Zeichen %1 des Musters: %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="917"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="941"/>
         <source>Lines longer than %1 characters are shown and marked only up to there; whether they match is decided on the whole line.</source>
         <translation>Zeilen mit mehr als %1 Zeichen werden nur bis dorthin angezeigt und markiert; ob sie passen, wird an der ganzen Zeile entschieden.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="922"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="946"/>
         <source>Not every match is marked: at most %1 in a line and %2 in all.</source>
         <translation>Nicht jeder Treffer ist markiert: höchstens %1 in einer Zeile und %2 insgesamt.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="940"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="964"/>
         <source>%1 lines took more than %2 ms each. On such a line the engine may have given up and reported no match, as a Search would.</source>
         <translation>%1 Zeilen dauerten jeweils länger als %2 ms. Bei einer solchen Zeile hat die Engine womöglich aufgegeben und keinen Treffer gemeldet, wie es auch eine Suche täte.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="870"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="894"/>
         <source>Error in the pattern: %1</source>
         <translation>Fehler im Muster: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="899"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="923"/>
         <source>No Log Lines are selected in the tab.</source>
         <translation>Im Tab sind keine Logzeilen ausgewählt.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="900"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="924"/>
         <source>The tab shows no Log Lines.</source>
         <translation>Der Tab zeigt keine Logzeilen.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="903"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="927"/>
         <source>Type a pattern to see what it matches in the sample.</source>
         <translation>Muster eingeben, um zu sehen, was es in der Stichprobe findet.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="906"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="930"/>
         <source>%1 of %2 sample lines match.</source>
         <translation>%1 von %2 Beispielzeilen passen.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="910"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="934"/>
         <source>The evaluation stopped after %1 ms, at line %2 of %3.</source>
         <translation>Die Auswertung wurde nach %1 ms bei Zeile %2 von %3 angehalten.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="929"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="953"/>
         <source>Only the first %1 lines of the sample are evaluated.</source>
         <translation>Nur die ersten %1 Zeilen der Stichprobe werden ausgewertet.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/regexlabwindow.cpp" line="935"/>
+        <location filename="../../ui/src/regexlabwindow.cpp" line="959"/>
         <source>Evaluating the sample took %1 ms: the pattern may backtrack excessively on some lines.</source>
         <translation>Die Auswertung der Stichprobe dauerte %1 ms: Das Muster greift in manchen Zeilen womöglich übermäßig zurück (Backtracking).</translation>
     </message>
@@ -5563,34 +5569,58 @@ Starten Sie LogSquirl neu, um es erneut zu versuchen.</translation>
     </message>
 </context>
 <context>
+    <name>SidebarDock</name>
+    <message>
+        <location filename="../../ui/src/sidebardock.cpp" line="47"/>
+        <source>Sidebar</source>
+        <translation>Seitenleiste</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/sidebardock.cpp" line="66"/>
+        <location filename="../../ui/src/sidebardock.cpp" line="105"/>
+        <source>Float</source>
+        <translation>Abdocken</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/sidebardock.cpp" line="67"/>
+        <source>Close</source>
+        <translation>Schließen</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/sidebardock.cpp" line="105"/>
+        <source>Dock</source>
+        <translation>Andocken</translation>
+    </message>
+</context>
+<context>
     <name>SidebarTab</name>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="155"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="156"/>
         <source>Uncheck All</source>
         <translation>Alle abwählen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="157"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="158"/>
         <source>Edit...</source>
         <translation>Bearbeiten...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="225"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="226"/>
         <source>Shipped by the plugin %1</source>
         <translation>Mitgeliefert vom Plugin %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="230"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="231"/>
         <source>A Team group, shared through the Team Folder</source>
         <translation>Eine Team-Gruppe, geteilt über den Team-Ordner</translation>
     </message>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="509"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="517"/>
         <source>Show in sidebar</source>
         <translation>In der Seitenleiste zeigen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/sidebartab.cpp" line="513"/>
+        <location filename="../../ui/src/sidebartab.cpp" line="521"/>
         <source>Hide from sidebar</source>
         <translation>In der Seitenleiste ausblenden</translation>
     </message>
@@ -5598,17 +5628,17 @@ Starten Sie LogSquirl neu, um es erneut zu versuchen.</translation>
 <context>
     <name>SoloSelection</name>
     <message>
-        <location filename="../../ui/src/soloselection.cpp" line="137"/>
+        <location filename="../../ui/src/soloselection.cpp" line="143"/>
         <source>Show only this</source>
         <translation>Nur dies anzeigen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/soloselection.cpp" line="149"/>
+        <location filename="../../ui/src/soloselection.cpp" line="155"/>
         <source>Restore previous selection</source>
         <translation>Vorherige Auswahl wiederherstellen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/soloselection.cpp" line="171"/>
+        <location filename="../../ui/src/soloselection.cpp" line="177"/>
         <source>Double-click: show only this</source>
         <translation>Doppelklick: nur dies anzeigen</translation>
     </message>
@@ -5616,67 +5646,67 @@ Starten Sie LogSquirl neu, um es erneut zu versuchen.</translation>
 <context>
     <name>TabGroupManagerDialog</name>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="37"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="42"/>
         <source>Manage Tab Groups</source>
         <translation>Tab-Gruppen verwalten</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="45"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="51"/>
         <source>Color</source>
         <translation>Farbe</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="45"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="51"/>
         <source>Name</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="45"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="51"/>
         <source>Tabs</source>
         <translation>Tabs</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="58"/>
-        <source>Rename...</source>
-        <translation>Umbenennen...</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="59"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="65"/>
         <source>Change Color...</source>
         <translation>Farbe ändern...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="60"/>
-        <source>Delete</source>
-        <translation>Löschen</translation>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="64"/>
+        <source>Rename Tab Group...</source>
+        <translation>Tab-Gruppe umbenennen...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="61"/>
-        <source>Close</source>
-        <translation>Schließen</translation>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="66"/>
+        <source>Delete Tab Group</source>
+        <translation>Tab-Gruppe löschen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="144"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="78"/>
+        <source>More</source>
+        <translation>Mehr</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="170"/>
         <source>Rename Group</source>
         <translation>Gruppe umbenennen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="144"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="170"/>
         <source>Group name:</source>
         <translation>Gruppenname:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="162"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="188"/>
         <source>Group Color</source>
         <translation>Gruppenfarbe</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="180"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="206"/>
         <source>Delete Group</source>
         <translation>Gruppe löschen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="181"/>
+        <location filename="../../ui/src/tabgroupmanagerdialog.cpp" line="207"/>
         <source>Delete group &quot;%1&quot;? Tabs will be ungrouped.</source>
         <translation>Gruppe &quot;%1&quot; löschen? Die Tabs werden aus der Gruppe gelöst.</translation>
     </message>
@@ -6243,314 +6273,314 @@ Ohne Datum wird %1 verwendet.</translation>
 <context>
     <name>ValueNamesDialog</name>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="93"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="95"/>
         <source>tab</source>
         <translation>Tabulator</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="96"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="98"/>
         <source>semicolon</source>
         <translation>Semikolon</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="98"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="100"/>
         <source>comma</source>
         <translation>Komma</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="108"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="110"/>
         <source>Rule &quot;%1&quot;: the regex is not valid: %2</source>
         <translation>Regel „%1“: Der reguläre Ausdruck ist ungültig: %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="111"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="113"/>
         <source>Table &quot;%1&quot;, row %2: the key is not a valid regex: %3</source>
         <translation>Tabelle „%1“, Zeile %2: Der Schlüssel ist kein gültiger regulärer Ausdruck: %3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="114"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="116"/>
         <source>Table &quot;%1&quot;, row %2: the key &quot;%3&quot; is already in row %4, so this row is never used</source>
         <translation>Tabelle „%1“, Zeile %2: Der Schlüssel „%3“ steht schon in Zeile %4, diese Zeile wird daher nie verwendet</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="120"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="122"/>
         <source>Table &quot;%1&quot;, row %2: the name uses %3, but the key has no such group</source>
         <translation>Tabelle „%1“, Zeile %2: Der Name verwendet %3, aber der Schlüssel hat keine solche Gruppe</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="124"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="126"/>
         <source>Rule &quot;%1&quot;: this group has no Name Table &quot;%2&quot;</source>
         <translation>Regel „%1“: Diese Gruppe hat keine Namenstabelle „%2“</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="127"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="129"/>
         <source>Rule &quot;%1&quot;: the regex has no capture group %2</source>
         <translation>Regel „%1“: Der reguläre Ausdruck hat keine Erfassungsgruppe %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="130"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="132"/>
         <source>Rule &quot;%1&quot;: capture group %2 is given a Name Table more than once; only the first is used</source>
         <translation>Regel „%1“: Der Erfassungsgruppe %2 ist mehr als eine Namenstabelle zugewiesen; nur die erste wird verwendet</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="134"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="136"/>
         <source>Rule &quot;%1&quot;: another rule of the group has this name</source>
         <translation>Regel „%1“: Eine andere Regel der Gruppe hat diesen Namen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="137"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="139"/>
         <source>Rule &quot;%1&quot;: the template holds a line break or control character, which is shown as a space</source>
         <translation>Regel „%1“: Die Vorlage enthält einen Zeilenumbruch oder ein Steuerzeichen, das als Leerzeichen angezeigt wird</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="141"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="143"/>
         <source>Table &quot;%1&quot;, row %2: the name holds a line break or control character, which is shown as a space</source>
         <translation>Tabelle „%1“, Zeile %2: Der Name enthält einen Zeilenumbruch oder ein Steuerzeichen, das als Leerzeichen angezeigt wird</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="152"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="154"/>
         <source>CSV line %1: the key &quot;%2&quot; was already read on line %3; the first wins</source>
         <translation>CSV-Zeile %1: Der Schlüssel „%2“ wurde schon in Zeile %3 gelesen; der erste gilt</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="157"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="159"/>
         <source>CSV line %1: no key or no name; the line is skipped</source>
         <translation>CSV-Zeile %1: Kein Schlüssel oder kein Name; die Zeile wird übersprungen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="160"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="162"/>
         <source>CSV line %1: the name of &quot;%2&quot; is empty</source>
         <translation>CSV-Zeile %1: Der Name von „%2“ ist leer</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="163"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="165"/>
         <source>CSV line %1: the name of &quot;%2&quot; holds a line break or control character, which is shown as a space</source>
         <translation>CSV-Zeile %1: Der Name von „%2“ enthält einen Zeilenumbruch oder ein Steuerzeichen, das als Leerzeichen angezeigt wird</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="379"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="381"/>
         <source>Value Names</source>
         <translation>Wertnamen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="487"/>
-        <source>Move up</source>
-        <translation>Nach oben</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="488"/>
-        <source>Move down</source>
-        <translation>Nach unten</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="399"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="418"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="510"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="401"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="420"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="519"/>
         <source>Name:</source>
         <translation>Name:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="460"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="462"/>
         <source>Naming Rules</source>
         <translation>Namensregeln</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="437"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="466"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="439"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="468"/>
         <source>Name</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="466"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="468"/>
         <source>Regex</source>
         <translation>Regex</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="466"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="468"/>
         <source>Template</source>
         <translation>Vorlage</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="485"/>
-        <source>Add a Naming Rule</source>
-        <translation>Namensregel hinzufügen</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="486"/>
-        <source>Remove the Naming Rule</source>
-        <translation>Namensregel entfernen</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="529"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="538"/>
         <source>Capture group</source>
         <translation>Erfassungsgruppe</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="529"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="538"/>
         <source>Name Table</source>
         <translation>Namenstabelle</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="407"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="409"/>
         <source>Name Tables</source>
         <translation>Namenstabellen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="421"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="423"/>
         <source>Add a Name Table</source>
         <translation>Namenstabelle hinzufügen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="422"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="424"/>
         <source>Remove the Name Table</source>
         <translation>Namenstabelle entfernen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="432"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="434"/>
         <source>Keys are case-sensitive</source>
         <translation>Groß-/Kleinschreibung der Schlüssel beachten</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="437"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="439"/>
         <source>Key regex</source>
         <translation>Schlüssel-Regex</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="442"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="444"/>
         <source>Add a row</source>
         <translation>Zeile hinzufügen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="443"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="445"/>
         <source>Remove the selected rows</source>
         <translation>Ausgewählte Zeilen entfernen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="444"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="446"/>
         <source>Import CSV...</source>
         <translation>CSV importieren...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="445"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="447"/>
         <source>Export CSV...</source>
         <translation>CSV exportieren...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="446"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="448"/>
         <source>Paste</source>
         <translation>Einfügen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="447"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="449"/>
         <source>Adds the rows copied from a spreadsheet: key, then name.</source>
         <translation>Fügt die aus einer Tabellenkalkulation kopierten Zeilen hinzu: Schlüssel, dann Name.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="512"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="487"/>
+        <source>Add Naming Rule</source>
+        <translation>Namensregel hinzufügen</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="488"/>
+        <source>Remove Naming Rule</source>
+        <translation>Namensregel entfernen</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="489"/>
+        <source>Move Naming Rule Up</source>
+        <translation>Namensregel nach oben</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="490"/>
+        <source>Move Naming Rule Down</source>
+        <translation>Namensregel nach unten</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="521"/>
         <source>Template:</source>
         <translation>Vorlage:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="514"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="523"/>
         <source>Regex:</source>
         <translation>Regex:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="524"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="533"/>
         <source>Choose the Name Table of each capture group:</source>
         <translation>Namenstabelle für jede Erfassungsgruppe wählen:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="541"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="550"/>
         <source>Preview</source>
         <translation>Vorschau</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="546"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="555"/>
         <source>Paste a sample Log Line here: all rules of the group run on it, checked or not</source>
         <translation>Beispiel-Logzeile hier einfügen: alle Regeln der Gruppe laufen darauf, ob ausgewählt oder nicht</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="763"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="787"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="797"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="772"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="796"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="806"/>
         <source>New Naming Group</source>
         <translation>Neue Namensgruppe</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="956"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="992"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="965"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1001"/>
         <source>Rule</source>
         <translation>Regel</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1057"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1066"/>
         <source>whole match</source>
         <translation>gesamter Treffer</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1079"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1088"/>
         <source>(none)</source>
         <translation>(keine)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1095"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1104"/>
         <source>New Name Table...</source>
         <translation>Neue Namenstabelle...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1478"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1484"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1487"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1493"/>
         <source>Import CSV</source>
         <translation>CSV importieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1478"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1487"/>
         <source>CSV files (*.csv *.tsv *.txt);;All files (*)</source>
         <translation>CSV-Dateien (*.csv *.tsv *.txt);;Alle Dateien (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1485"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1494"/>
         <source>The file %1 could not be read.</source>
         <translation>Die Datei %1 konnte nicht gelesen werden.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1506"/>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1515"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1524"/>
         <source>Export CSV</source>
         <translation>CSV exportieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1508"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1517"/>
         <source>CSV files (*.csv);;All files (*)</source>
         <translation>CSV-Dateien (*.csv);;Alle Dateien (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1516"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1694"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1525"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1703"/>
         <source>The file %1 could not be written.</source>
         <translation>Die Datei %1 konnte nicht geschrieben werden.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1685"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1693"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1694"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1702"/>
         <source>Export Naming Group</source>
         <translation>Namensgruppe exportieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1686"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1724"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1695"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1733"/>
         <source>Value Names (*.conf)</source>
         <translation>Wertnamen (*.conf)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1705"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1729"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1714"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1738"/>
         <source>Import Naming Groups</source>
         <translation>Namensgruppen importieren</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1724"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1733"/>
         <source>Select one or more files to open</source>
         <translation>Eine oder mehrere Dateien zum Öffnen auswählen</translation>
     </message>
@@ -6576,77 +6606,77 @@ Ohne Datum wird %1 verwendet.</translation>
 <context>
     <name>WelcomeDashboard</name>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="317"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="316"/>
         <source>Open File</source>
         <translation>Datei öffnen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="318"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="317"/>
         <source>Load Session</source>
         <translation>Sitzung laden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="319"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="318"/>
         <source>Recent Files</source>
         <translation>Zuletzt geöffnete Dateien</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="320"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="319"/>
         <source>Favorites</source>
         <translation>Favoriten</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="321"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="320"/>
         <source>Plugins</source>
         <translation>Plugins</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="322"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="321"/>
         <source>Drop log files here to open them</source>
         <translation>Logdateien hierher ziehen, um sie zu öffnen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="340"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="339"/>
         <source>LogSquirl is open source</source>
         <translation>LogSquirl ist Open Source</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="342"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="341"/>
         <source>Report an Issue</source>
         <translation>Problem melden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="343"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="342"/>
         <source>Documentation</source>
         <translation>Dokumentation</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="406"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="405"/>
         <source>Find LogSquirl useful? Leave a star on GitHub.</source>
         <translation>Finden Sie LogSquirl nützlich? Geben Sie ihm einen Stern auf GitHub.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="408"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="407"/>
         <source>Dismiss</source>
         <translation>Verwerfen</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="515"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="514"/>
         <source>No recent files</source>
         <translation>Keine zuletzt geöffneten Dateien</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="541"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="540"/>
         <source>No favorites</source>
         <translation>Keine Favoriten</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="563"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="562"/>
         <source>No plugins available</source>
         <translation>Keine Plugins verfügbar</translation>
     </message>
     <message>
-        <location filename="../../ui/src/welcomedashboard.cpp" line="573"/>
+        <location filename="../../ui/src/welcomedashboard.cpp" line="572"/>
         <source>No plugins installed</source>
         <translation>Keine Plugins installiert</translation>
     </message>

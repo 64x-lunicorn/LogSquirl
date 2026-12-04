@@ -23,7 +23,7 @@
 #include "log.h"
 #include "openfilehelper.h"
 #include "plaintext.h"
-#include "theme.h"
+#include "spacing.h"
 
 #include <QButtonGroup>
 #include <QDialogButtonBox>
@@ -32,6 +32,7 @@
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QMessageBox>
+#include <QStyle>
 
 #include <algorithm>
 #include <utility>
@@ -44,19 +45,24 @@ using logsquirl::plugins::ReleaseEntry;
 
 namespace {
 
-// The height of a card without Log Format warnings.
-constexpr int CardHeight = 135;
+// The least width of a card's action buttons, the same on every card.
+constexpr int ActionButtonMinimumWidth = 90;
 
-// A hidden label of card for one of its warnings, in the warning colour.
+// Makes label small secondary text, its look the Theme's (#1006).
+void markAsSecondary( QLabel* label )
+{
+    label->setProperty( "secondary", QStringLiteral( "text" ) );
+}
+
+// A hidden label of card for one of its warnings, small secondary text in the
+// Theme's warning color.
 QLabel* addWarningLabel( QWidget* card, QVBoxLayout* layout, const char* objectName )
 {
     auto* label = new QLabel( card );
     label->setTextFormat( Qt::PlainText );
     label->setObjectName( objectName );
     label->setWordWrap( true );
-    label->setStyleSheet(
-        QStringLiteral( "font-size: 11px; color: %1;" )
-            .arg( Theme::active().color( ColorToken::StatusWarning ).name( QColor::HexRgb ) ) );
+    label->setProperty( "secondary", QStringLiteral( "warning" ) );
     label->setVisible( false );
     layout->addWidget( label );
     return label;
@@ -70,17 +76,16 @@ PluginDialog::PluginCard::PluginCard( const MergedPlugin& plugin, PluginDialog* 
     : QFrame( parent )
     , pluginId_( plugin.id )
 {
+    // Frame, fill and corners are the Theme's (QFrame#PluginCard), and the
+    // card is as tall as its content, whatever the font (#1006).
     setFrameShape( QFrame::StyledPanel );
     setLineWidth( 1 );
-    setMinimumHeight( CardHeight );
-    setMaximumHeight( CardHeight );
     setObjectName( "PluginCard" );
-    setStyleSheet( "#PluginCard { background: palette(base); border: 1px solid palette(mid); "
-                   "border-radius: 8px; }" );
 
+    // Margins and spacings on the spacing scale (ADR 0030, #1005).
     auto* mainLayout = new QHBoxLayout( this );
-    mainLayout->setContentsMargins( 12, 10, 12, 10 );
-    mainLayout->setSpacing( 12 );
+    Spacing::applyMargins( mainLayout, Spacing::Medium );
+    mainLayout->setSpacing( Spacing::GroupSpacing );
 
     // Every label reads what the catalog says of the plugin literally (#830).
     // Icon
@@ -94,24 +99,24 @@ PluginDialog::PluginCard::PluginCard( const MergedPlugin& plugin, PluginDialog* 
 
     // Center column: name, author, description
     auto* centerLayout = new QVBoxLayout();
-    centerLayout->setSpacing( 2 );
+    centerLayout->setSpacing( Spacing::XSmall );
 
     auto* topRow = new QHBoxLayout();
+    topRow->setSpacing( Spacing::ControlSpacing );
     nameLabel = new QLabel( plugin.name, this );
     nameLabel->setTextFormat( Qt::PlainText );
-    nameLabel->setStyleSheet( "font-weight: bold; font-size: 13px;" );
+    nameLabel->setObjectName( "pluginName" );
     topRow->addWidget( nameLabel );
 
     versionLabel = new QLabel( this );
     versionLabel->setTextFormat( Qt::PlainText );
-    versionLabel->setProperty( "secondaryText", true );
-    versionLabel->setStyleSheet( "font-size: 11px;" );
+    markAsSecondary( versionLabel );
     topRow->addWidget( versionLabel );
 
     statusBadge = new QLabel( this );
+    statusBadge->setObjectName( "statusBadge" );
     statusBadge->setTextFormat( Qt::PlainText );
     statusBadge->setAlignment( Qt::AlignCenter );
-    statusBadge->setFixedHeight( 20 );
     topRow->addWidget( statusBadge );
 
     topRow->addStretch();
@@ -119,21 +124,18 @@ PluginDialog::PluginCard::PluginCard( const MergedPlugin& plugin, PluginDialog* 
 
     authorLabel = new QLabel( this );
     authorLabel->setTextFormat( Qt::PlainText );
-    authorLabel->setProperty( "secondaryText", true );
-    authorLabel->setStyleSheet( "font-size: 11px;" );
+    markAsSecondary( authorLabel );
     centerLayout->addWidget( authorLabel );
 
     licenseLabel = new QLabel( this );
     licenseLabel->setTextFormat( Qt::PlainText );
-    licenseLabel->setProperty( "secondaryText", true );
-    licenseLabel->setStyleSheet( "font-size: 11px;" );
+    markAsSecondary( licenseLabel );
     centerLayout->addWidget( licenseLabel );
 
     descriptionLabel = new QLabel( plugin.description, this );
+    descriptionLabel->setObjectName( "descriptionLabel" );
     descriptionLabel->setTextFormat( Qt::PlainText );
     descriptionLabel->setWordWrap( true );
-    descriptionLabel->setStyleSheet( "font-size: 12px;" );
-    descriptionLabel->setMaximumHeight( 40 );
     centerLayout->addWidget( descriptionLabel );
 
     // What the Log Format Catalog could not read of the plugin's Log Format
@@ -144,30 +146,33 @@ PluginDialog::PluginCard::PluginCard( const MergedPlugin& plugin, PluginDialog* 
     installRefusalLabel = addWarningLabel( this, centerLayout, "installRefusalLabel" );
     qtRefusalLabel = addWarningLabel( this, centerLayout, "qtRefusalLabel" );
 
-    centerLayout->addStretch();
+    // Top-aligned rather than stretched: a stretch would make the card
+    // vertically expandable, and a lone card would take the room the list
+    // leaves below it (#1006).
     mainLayout->addLayout( centerLayout, 1 );
+    mainLayout->setAlignment( centerLayout, Qt::AlignTop );
 
-    // Right column: action buttons
+    // Right column: action buttons, plain push buttons of the standard height
+    // (ADR 0030). The column is at least as wide on every card, so the cards'
+    // buttons line up, and grows with a longer translation. None of them is
+    // a default button: Close is the dialog's one (#1005).
     auto* rightLayout = new QVBoxLayout();
-    rightLayout->setSpacing( 6 );
+    rightLayout->setSpacing( Spacing::ControlSpacing );
+    const auto addActionButton
+        = [ this, rightLayout ]( const QString& text, const char* objectName ) {
+              auto* button = new QPushButton( text, this );
+              button->setObjectName( objectName );
+              button->setAutoDefault( false );
+              button->setMinimumWidth( ActionButtonMinimumWidth );
+              rightLayout->addWidget( button );
+              return button;
+          };
+    actionButton = addActionButton( QString(), "actionButton" );
+    toggleButton = addActionButton( QString(), "toggleButton" );
+    configureButton = addActionButton( tr( "Configure..." ), "configureButton" );
 
-    actionButton = new QPushButton( this );
-    actionButton->setObjectName( "actionButton" );
-    actionButton->setFixedWidth( 90 );
-    rightLayout->addWidget( actionButton );
-
-    toggleButton = new QPushButton( this );
-    toggleButton->setObjectName( "toggleButton" );
-    toggleButton->setFixedWidth( 90 );
-    rightLayout->addWidget( toggleButton );
-
-    configureButton = new QPushButton( tr( "Configure..." ), this );
-    configureButton->setObjectName( "configureButton" );
-    configureButton->setFixedWidth( 90 );
-    rightLayout->addWidget( configureButton );
-
-    rightLayout->addStretch();
     mainLayout->addLayout( rightLayout );
+    mainLayout->setAlignment( rightLayout, Qt::AlignTop );
 
     updateState( plugin );
 }
@@ -209,14 +214,15 @@ void PluginDialog::PluginCard::updateState( const MergedPlugin& plugin )
     installRefusalLabel->setVisible( !plugin.installRefusal.isEmpty() );
     qtRefusalLabel->setText( plugin.qtRefusal );
     qtRefusalLabel->setVisible( !plugin.qtRefusal.isEmpty() );
-    setMaximumHeight( plugin.formatWarnings.isEmpty() && plugin.installRefusal.isEmpty()
-                              && plugin.qtRefusal.isEmpty()
-                          ? CardHeight
-                          : QWIDGETSIZE_MAX );
 
-    // Status badge
+    // Status badge: the Theme colors it by its state (QLabel[statusBadge]).
     statusBadge->setText( badgeText( plugin.state ) );
-    statusBadge->setStyleSheet( badgeStyleSheet( plugin.state ) );
+    const auto badgeState = badgeStyle( plugin.state );
+    if ( statusBadge->property( "statusBadge" ).toString() != badgeState ) {
+        statusBadge->setProperty( "statusBadge", badgeState );
+        statusBadge->style()->unpolish( statusBadge );
+        statusBadge->style()->polish( statusBadge );
+    }
     statusBadge->setVisible( true );
 
     // Action button: a release that could not be verified is not offered (#818).
@@ -291,9 +297,9 @@ PluginDialog::PluginDialog( ApplicationPlugins& plugins, QNetworkAccessManager* 
     setWindowTitle( tr( "Plugin Management" ) );
     resize( 750, 550 );
 
+    // Margins and spacings on the spacing scale (ADR 0030, #1005).
     auto* mainLayout = new QVBoxLayout( this );
-    mainLayout->setContentsMargins( 16, 16, 16, 12 );
-    mainLayout->setSpacing( 10 );
+    Spacing::applyDialog( mainLayout );
 
     // ── Search bar ───────────────────────────────────────────────────
     searchEdit_ = new QLineEdit( this );
@@ -302,33 +308,18 @@ PluginDialog::PluginDialog( ApplicationPlugins& plugins, QNetworkAccessManager* 
     mainLayout->addWidget( searchEdit_ );
 
     // ── Tab bar ──────────────────────────────────────────────────────
-    auto* tabLayout = new QHBoxLayout();
-    tabLayout->setSpacing( 4 );
-
-    tabAll_ = new QToolButton( this );
-    tabAll_->setText( tr( "All" ) );
-    tabAll_->setCheckable( true );
-    tabAll_->setChecked( true );
-    tabAll_->setAutoExclusive( true );
-    tabAll_->setToolButtonStyle( Qt::ToolButtonTextOnly );
-    tabLayout->addWidget( tabAll_ );
-
-    tabInstalled_ = new QToolButton( this );
-    tabInstalled_->setText( tr( "Installed" ) );
-    tabInstalled_->setCheckable( true );
-    tabInstalled_->setAutoExclusive( true );
-    tabInstalled_->setToolButtonStyle( Qt::ToolButtonTextOnly );
-    tabLayout->addWidget( tabInstalled_ );
-
-    tabUpdates_ = new QToolButton( this );
-    tabUpdates_->setText( tr( "Updates" ) );
-    tabUpdates_->setCheckable( true );
-    tabUpdates_->setAutoExclusive( true );
-    tabUpdates_->setToolButtonStyle( Qt::ToolButtonTextOnly );
-    tabLayout->addWidget( tabUpdates_ );
-
-    tabLayout->addStretch();
-    mainLayout->addLayout( tabLayout );
+    // All, Installed and Updates choose which cards are shown: the tabs of a
+    // tab bar the Theme draws, not checkable buttons of a kind of their own
+    // (ADR 0030, #1005).
+    tabs_ = new QTabBar( this );
+    tabs_->setObjectName( QStringLiteral( "pluginTabs" ) );
+    tabs_->setDocumentMode( true );
+    tabs_->setExpanding( false );
+    tabs_->setDrawBase( false );
+    tabs_->addTab( tr( "All" ) );
+    tabs_->addTab( tr( "Installed" ) );
+    tabs_->addTab( tr( "Updates" ) );
+    mainLayout->addWidget( tabs_ );
 
     // ── Scrollable card area ─────────────────────────────────────────
     scrollArea_ = new QScrollArea( this );
@@ -338,7 +329,7 @@ PluginDialog::PluginDialog( ApplicationPlugins& plugins, QNetworkAccessManager* 
     cardContainer_ = new QWidget();
     cardLayout_ = new QVBoxLayout( cardContainer_ );
     cardLayout_->setContentsMargins( 0, 0, 0, 0 );
-    cardLayout_->setSpacing( 8 );
+    cardLayout_->setSpacing( Spacing::ControlSpacing );
     cardLayout_->addStretch();
 
     scrollArea_->setWidget( cardContainer_ );
@@ -351,13 +342,14 @@ PluginDialog::PluginDialog( ApplicationPlugins& plugins, QNetworkAccessManager* 
 
     // ── Status label ─────────────────────────────────────────────────
     statusLabel_ = new QLabel( tr( "Fetching plugin catalog..." ), this );
+    statusLabel_->setObjectName( "statusLabel" );
     statusLabel_->setTextFormat( Qt::PlainText );
-    statusLabel_->setProperty( "secondaryText", true );
-    statusLabel_->setStyleSheet( "font-size: 11px;" );
+    markAsSecondary( statusLabel_ );
     mainLayout->addWidget( statusLabel_ );
 
     // ── Footer: auto-load + close ────────────────────────────────────
     auto* footerLayout = new QHBoxLayout();
+    footerLayout->setSpacing( Spacing::ControlSpacing );
 
     auto& config = Configuration::get();
     autoLoadCheck_ = new QCheckBox( tr( "Auto-load enabled plugins on startup" ), this );
@@ -370,27 +362,31 @@ PluginDialog::PluginDialog( ApplicationPlugins& plugins, QNetworkAccessManager* 
 
     footerLayout->addStretch();
 
-    auto* pluginFolderButton = new QPushButton( tr( "Plugin Folder" ), this );
+    // Close, the one default button, and Plugin Folder beside it, in the
+    // dialog's button box (ADR 0030, #1005).
+    auto* buttons = new QDialogButtonBox( QDialogButtonBox::Close, this );
+    auto* pluginFolderButton
+        = buttons->addButton( tr( "Plugin Folder" ), QDialogButtonBox::ActionRole );
+    pluginFolderButton->setObjectName( QStringLiteral( "pluginFolderButton" ) );
+    pluginFolderButton->setAutoDefault( false );
     pluginFolderButton->setToolTip( tr( "Open the user plugin directory in the file manager" ) );
     connect( pluginFolderButton, &QPushButton::clicked, this, []() {
         const auto dir = PluginCatalog::userPluginDirectory();
         QDir().mkpath( dir );
         showPathInFileExplorer( dir );
     } );
-    footerLayout->addWidget( pluginFolderButton );
-
-    auto* closeButton = new QPushButton( tr( "Close" ), this );
+    auto* closeButton = buttons->button( QDialogButtonBox::Close );
+    closeButton->setDefault( true );
+    // Close accepts the dialog, as its button did before it moved into the box.
     connect( closeButton, &QPushButton::clicked, this, &QDialog::accept );
-    footerLayout->addWidget( closeButton );
+    footerLayout->addWidget( buttons );
 
     mainLayout->addLayout( footerLayout );
 
     // ── Connect signals ──────────────────────────────────────────────
     connect( searchEdit_, &QLineEdit::textChanged, this, &PluginDialog::onFilterChanged );
 
-    connect( tabAll_, &QToolButton::clicked, this, [ this ]() { onTabChanged( 0 ); } );
-    connect( tabInstalled_, &QToolButton::clicked, this, [ this ]() { onTabChanged( 1 ); } );
-    connect( tabUpdates_, &QToolButton::clicked, this, [ this ]() { onTabChanged( 2 ); } );
+    connect( tabs_, &QTabBar::currentChanged, this, &PluginDialog::onTabChanged );
 
     connect( &repository_, &PluginRepository::catalogReady, this, &PluginDialog::onCatalogReady );
     connect( &repository_, &PluginRepository::fetchError, this, &PluginDialog::onFetchError );
@@ -411,8 +407,8 @@ PluginDialog::PluginDialog( ApplicationPlugins& plugins, QNetworkAccessManager* 
     rebuildMergedList();
     rebuildCards();
 
-    // A card's status badge is styled with Tokens when the card is built.
-    Theme::whenApplied( this, [ this ] { rebuildCards(); } );
+    // Cards, badges and texts take their look from the Theme's stylesheet,
+    // which Qt applies again on a Theme switch: nothing to refresh (#1006).
 }
 
 void PluginDialog::showCatalog( const QByteArray& catalogJson )
@@ -722,9 +718,9 @@ void PluginDialog::updateTabBadges()
         }
     }
 
-    tabAll_->setText( tr( "All (%1)" ).arg( mergedPlugins_.size() ) );
-    tabInstalled_->setText( tr( "Installed (%1)" ).arg( installedCount ) );
-    tabUpdates_->setText( updateCount > 0 ? tr( "Updates (%1)" ).arg( updateCount )
+    tabs_->setTabText( 0, tr( "All (%1)" ).arg( mergedPlugins_.size() ) );
+    tabs_->setTabText( 1, tr( "Installed (%1)" ).arg( installedCount ) );
+    tabs_->setTabText( 2, updateCount > 0 ? tr( "Updates (%1)" ).arg( updateCount )
                                           : tr( "Updates" ) );
 }
 
@@ -919,27 +915,19 @@ bool PluginDialog::extractAndInstall( const QString& archivePath, const QString&
 
 // ── Badge helpers ─────────────────────────────────────────────────────
 
-QString PluginDialog::badgeStyleSheet( PluginState state )
+QString PluginDialog::badgeStyle( PluginState state )
 {
-    const auto background = [ state ] {
-        switch ( state ) {
-        case PluginState::Installed:
-            return ColorToken::StatusOk;
-        case PluginState::UpdateReady:
-            return ColorToken::StatusWarning;
-        case PluginState::Disabled:
-            return ColorToken::StatusInactive;
-        case PluginState::NotInstalled:
-            return ColorToken::StatusInfo;
-        }
-        return ColorToken::StatusInactive;
-    }();
-
-    const auto& theme = Theme::active();
-    return QStringLiteral( "background-color: %1; color: %2; border-radius: 4px; "
-                           "padding: 2px 8px; font-size: 10px; font-weight: bold;" )
-        .arg( theme.color( background ).name( QColor::HexRgb ),
-              theme.color( ColorToken::StatusText ).name( QColor::HexRgb ) );
+    switch ( state ) {
+    case PluginState::Installed:
+        return QStringLiteral( "ok" );
+    case PluginState::UpdateReady:
+        return QStringLiteral( "warning" );
+    case PluginState::Disabled:
+        return QStringLiteral( "inactive" );
+    case PluginState::NotInstalled:
+        return QStringLiteral( "info" );
+    }
+    return QStringLiteral( "inactive" );
 }
 
 QString PluginDialog::badgeText( PluginState state )
