@@ -24,6 +24,8 @@
 #include <QAbstractButton>
 #include <QCoreApplication>
 #include <QDialogButtonBox>
+#include <QFrame>
+#include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
 #include <QMap>
@@ -42,6 +44,7 @@
 #include "highlighterset.h"
 #include "highlightersetedit.h"
 #include "shown_widget.h"
+#include "spacing.h"
 
 namespace {
 
@@ -74,9 +77,11 @@ QRect geometryIn( const QWidget& ancestor, const QWidget& widget )
 
 } // namespace
 
-// The right pane shows the Highlighter list and the selected Highlighter's
-// form side by side, under the set name (#895).
-SCENARIO( "The Highlighters dialog shows the Highlighter list beside its form",
+// Group List, Entry List and Entry Editor side by side (#1013): the set's name
+// above its Highlighters in the middle, the selected Highlighter's form in a
+// framed panel on the right, as tall as the middle column (#895).
+SCENARIO( "The Highlighters dialog shows Group List, Highlighters and the Highlighter's form "
+          "side by side",
           "[ui][highlighters]" )
 {
     const KeepHighlighterSets keep;
@@ -100,17 +105,56 @@ SCENARIO( "The Highlighters dialog shows the Highlighter list beside its form",
         REQUIRE( form != nullptr );
         const QWidget& list = *setEdit->highlighterListWidget;
 
+        const auto groupListRect = geometryIn( dialog, *dialog.groupList() );
         const auto nameRect = geometryIn( dialog, *setEdit->nameEdit );
         const auto listRect = geometryIn( dialog, list );
         const auto formRect = geometryIn( dialog, *form );
 
-        THEN( "the list is left of the form, in the same row, below the set name" )
+        THEN( "the Group List, the Highlighters and the form are three columns, left to right" )
         {
+            CHECK( groupListRect.right() < listRect.left() );
             CHECK( listRect.right() < formRect.left() );
             CHECK( listRect.top() < formRect.bottom() );
             CHECK( formRect.top() < listRect.bottom() );
+        }
+
+        THEN( "the set's name is above its Highlighters, its label above the field" )
+        {
+            CHECK( geometryIn( dialog, *setEdit->nameLabel ).bottom() < nameRect.top() );
             CHECK( nameRect.bottom() < listRect.top() );
-            CHECK( nameRect.bottom() < formRect.top() );
+            CHECK( nameRect.right() < formRect.left() );
+        }
+
+        THEN( "the form is the Entry Editor, in a framed panel beside the set's name" )
+        {
+            const auto* panel = setEdit->findChild<QFrame*>( QStringLiteral( "entryEditorPanel" ) );
+            REQUIRE( panel != nullptr );
+            CHECK( panel->isAncestorOf( form ) );
+            CHECK( geometryIn( dialog, *panel ).top() <= nameRect.top() );
+        }
+
+        THEN( "the form's pattern has its label above it and Test... beside it" )
+        {
+            const auto patternRect = geometryIn( dialog, *form->patternEdit );
+            const auto testRect = geometryIn( dialog, *form->testPatternButton );
+            CHECK( geometryIn( dialog, *form->label ).bottom() < patternRect.top() );
+            CHECK( patternRect.right() < testRect.left() );
+            CHECK( testRect.top() < patternRect.bottom() );
+        }
+
+        THEN( "the form's options and their values sit in two equal columns" )
+        {
+            const auto left = geometryIn( dialog, *form->ignoreCaseCheckBox ).left();
+            const auto right = geometryIn( dialog, *form->onlyMatchCheckBox ).left();
+            CHECK( left < right );
+            CHECK( geometryIn( dialog, *form->label_4 ).left() == left );
+            CHECK( geometryIn( dialog, *form->variateColorsCheckBox ).left() == left );
+            CHECK( geometryIn( dialog, *form->foreColorButton ).left() == left );
+            CHECK( geometryIn( dialog, *form->patternTypeComboBox ).left() == right );
+            CHECK( geometryIn( dialog, *form->variationSpinBox ).left() == right );
+            CHECK( geometryIn( dialog, *form->backColorButton ).left() == right );
+            const auto columnWidth = right - left;
+            CHECK( std::abs( formRect.right() + 1 - right - columnWidth ) <= Spacing::Small );
         }
 
         THEN( "list and form are fully visible without scrolling" )
@@ -148,6 +192,32 @@ SCENARIO( "The Highlighters dialog shows the Highlighter list beside its form",
             THEN( "the list shows the new pattern" )
             {
                 CHECK( setEdit->highlighterListWidget->item( 0 )->text() == "ERRORS" );
+            }
+        }
+
+        WHEN( "the second Highlighter is selected" )
+        {
+            setEdit->highlighterListWidget->setCurrentRow( 1 );
+            QCoreApplication::processEvents();
+
+            THEN( "the Entry Editor shows it" )
+            {
+                CHECK( form->patternEdit->text() == "WARN" );
+                CHECK( form->patternEdit->isEnabled() );
+            }
+        }
+
+        WHEN( "no Highlighter is selected" )
+        {
+            setEdit->highlighterListWidget->clearSelection();
+            QCoreApplication::processEvents();
+
+            THEN( "the Entry Editor is empty and disabled, as before" )
+            {
+                CHECK( form->patternEdit->text().isEmpty() );
+                CHECK_FALSE( form->patternEdit->isEnabled() );
+                CHECK_FALSE( form->testPatternButton->isEnabled() );
+                CHECK_FALSE( form->foreColorButton->isEnabled() );
             }
         }
     }

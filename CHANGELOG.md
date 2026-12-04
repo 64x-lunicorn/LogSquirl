@@ -74,6 +74,12 @@
   application font, so they grow with a larger system font, and zooming
   the Log Font leaves every dialog and the sidebar as it is. The Command
   Palette's input is in the application font. (#1012)
+- **The Highlighters dialog shows three columns side by side**: the list of
+  Highlighter Sets on the left, the selected set's name above its
+  Highlighters and their bar in the middle, and the selected Highlighter's
+  settings in a framed panel on the right, as tall as the dialog. Its
+  options sit in two equal columns. Every field is there and works as
+  before. (#1013)
 
 ## Bug fixes
 

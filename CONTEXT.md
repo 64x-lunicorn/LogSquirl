@@ -272,6 +272,19 @@ Import.... It needs no more width than its widest group name or the bar. The dia
 hands the list their names; the list says what the user asked for and changes no group itself.
 _Avoid_: set list, group panel
 
+**Entry List**:
+The list of a group's entries in a group dialog: the filters of a Filter Group, the
+Highlighters of a Highlighter Set, the Naming Rules of a Naming Group. It stands in the middle
+column, under the group's name, with a Button Bar of its own (Add, Remove, Move Up, Move Down).
+_Avoid_: item list, rule list
+
+**Entry Editor**:
+The panel of a group dialog that edits the one entry selected in the Entry List, in a frame of
+its own on the right, beside the Entry List; with no entry selected it is empty and disabled. Its
+form follows one style (ADR 0030): labels end with a colon, a pattern field has its label above
+it and *Test...* beside it, options and their values sit in two equal columns.
+_Avoid_: property pane, details form
+
 **Group Chooser**:
 Where a dialog that adds one thing from the Log Line to a group, Add as Predefined Filter...
 and Name This Value, lets the user choose that group; Add as Predefined Filter's Also highlight

@@ -873,6 +873,18 @@ QFrame#dashboardCard {
 
 
 /* ===========================================================
+ *  Entry Editor of a group dialog: the panel that edits the
+ *  selected entry (GroupDialogColumns) — requires:
+ *  frame->setObjectName("entryEditorPanel");
+ * =========================================================== */
+QFrame#entryEditorPanel {
+    background-color: @Panel@;
+    border: @BorderWidth@ solid @Border@;
+    border-radius: @ControlRadius@;
+}
+
+
+/* ===========================================================
  *  Text roles (issue 1012): secondary text (a hint, a note, a
  *  version, a status line) smaller than the application font
  *  and in SecondaryText, a heading larger and semibold. Both

@@ -38,20 +38,6 @@
          <property name="childrenCollapsible">
           <bool>false</bool>
          </property>
-         <widget class="QWidget" name="layoutWidget">
-          <layout class="QVBoxLayout" name="verticalLayout">
-          </layout>
-         </widget>
-         <widget class="QGroupBox" name="groupBox">
-          <property name="title">
-           <string>Highlighter Set properties</string>
-          </property>
-          <layout class="QVBoxLayout" name="verticalLayout_2">
-           <item>
-            <layout class="QVBoxLayout" name="highlighterLayout"/>
-           </item>
-          </layout>
-         </widget>
         </widget>
        </item>
       </layout>

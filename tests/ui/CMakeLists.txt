@@ -57,6 +57,7 @@ set(UI_TEST_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/button_kinds_theme_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/dialog_button_rules_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/text_roles_test.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/groupdialogcolumns_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/welcomedashboard_layout_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/starrequest_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/modal_paths_test.cpp
