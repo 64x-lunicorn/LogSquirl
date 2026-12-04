@@ -1,0 +1,4570 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-12-04T06:29:40Z",
+  "commit": "acff6ded4aee1f225acc3d0443edbb0a45413cbb",
+  "ref": "refs/heads/master",
+  "run_id": "47277886479-1",
+  "version": "26.12.1.787",
+  "accepted": true,
+  "system": {
+    "os": "Linux 7.0.0-1018-aws",
+    "os_version": "#19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026",
+    "architecture": "x86_64",
+    "python_version": "3.12.3",
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cpu_cores": 4,
+    "ram_gb": 15.3
+  },
+  "config": {
+    "warmup": 3,
+    "runs": 21,
+    "outlier_method": "iqr_1.5"
+  },
+  "median_cv_percent": 3.95,
+  "usable": true,
+  "benchmarks": {
+    "grep_100mb_simple": {
+      "median_seconds": 0.056321068,
+      "mean_seconds": 0.056094149,
+      "std_seconds": 0.002576771,
+      "cv_percent": 4.59,
+      "p5_seconds": 0.053213271,
+      "p95_seconds": 0.060346021,
+      "iqr_seconds": 0.00343091,
+      "min_seconds": 0.050567084,
+      "max_seconds": 0.060687518,
+      "filtered_count": 21,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 104857623,
+        "file_size_mb": 100.0,
+        "mb_per_sec": 1775.53,
+        "lines_per_sec": 1776.0
+      },
+      "measures": "Simple pattern, 1 MB Log Lines: open to last match written, startup excluded"
+    },
+    "grep_10mb_regex": {
+      "median_seconds": 0.032195054,
+      "mean_seconds": 0.032441741,
+      "std_seconds": 0.002280195,
+      "cv_percent": 7.03,
+      "p5_seconds": 0.029317438,
+      "p95_seconds": 0.036155652,
+      "iqr_seconds": 0.003445358,
+      "min_seconds": 0.0287318,
+      "max_seconds": 0.036722058,
+      "filtered_count": 21,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 10485783,
+        "file_size_mb": 10.0,
+        "mb_per_sec": 310.61,
+        "lines_per_sec": 311.0
+      },
+      "measures": "Complex regex, 1 MB Log Lines: open to last match written, startup excluded"
+    },
+    "grep_10mb_simple": {
+      "median_seconds": 0.010079719,
+      "mean_seconds": 0.010354283,
+      "std_seconds": 0.001066464,
+      "cv_percent": 10.3,
+      "p5_seconds": 0.008991579,
+      "p95_seconds": 0.012742758,
+      "iqr_seconds": 0.001723619,
+      "min_seconds": 0.008814489,
+      "max_seconds": 0.012742758,
+      "filtered_count": 20,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 10485783,
+        "file_size_mb": 10.0,
+        "mb_per_sec": 992.09,
+        "lines_per_sec": 992.0
+      },
+      "measures": "Simple pattern, 1 MB Log Lines: open to last match written, startup excluded"
+    },
+    "grep_1_5mb_simple": {
+      "median_seconds": 0.007282324,
+      "mean_seconds": 0.00719828,
+      "std_seconds": 0.000611081,
+      "cv_percent": 8.49,
+      "p5_seconds": 0.006438486,
+      "p95_seconds": 0.008653797,
+      "iqr_seconds": 0.001020471,
+      "min_seconds": 0.006225414,
+      "max_seconds": 0.008653797,
+      "filtered_count": 20,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 1572864,
+        "file_size_mb": 1.5,
+        "mb_per_sec": 205.98,
+        "lines_per_sec": 275.0
+      },
+      "measures": "Simple pattern search: open to last match written, startup excluded"
+    },
+    "grep_1mb_alternation": {
+      "median_seconds": 0.003718372,
+      "mean_seconds": 0.003837632,
+      "std_seconds": 0.000367177,
+      "cv_percent": 9.57,
+      "p5_seconds": 0.003487346,
+      "p95_seconds": 0.004580703,
+      "iqr_seconds": 0.000440277,
+      "min_seconds": 0.003384667,
+      "max_seconds": 0.004677863,
+      "filtered_count": 21,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 1048576,
+        "file_size_mb": 1.0,
+        "mb_per_sec": 268.93,
+        "lines_per_sec": 269.0
+      },
+      "measures": "Regex alternation: open to last match written, startup excluded"
+    },
+    "grep_1mb_case_insensitive": {
+      "median_seconds": 0.005439982,
+      "mean_seconds": 0.005456828,
+      "std_seconds": 0.000511821,
+      "cv_percent": 9.38,
+      "p5_seconds": 0.004739302,
+      "p95_seconds": 0.006433884,
+      "iqr_seconds": 0.000571192,
+      "min_seconds": 0.004739302,
+      "max_seconds": 0.006433884,
+      "filtered_count": 19,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 1048576,
+        "file_size_mb": 1.0,
+        "mb_per_sec": 183.82,
+        "lines_per_sec": 184.0
+      },
+      "measures": "Case-insensitive regex: open to last match written, startup excluded"
+    },
+    "grep_1mb_no_match": {
+      "median_seconds": 0.003644927,
+      "mean_seconds": 0.003697529,
+      "std_seconds": 0.000455615,
+      "cv_percent": 12.32,
+      "p5_seconds": 0.00316409,
+      "p95_seconds": 0.004668435,
+      "iqr_seconds": 0.000767523,
+      "min_seconds": 0.003110214,
+      "max_seconds": 0.004668435,
+      "filtered_count": 20,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 1048576,
+        "file_size_mb": 1.0,
+        "mb_per_sec": 274.35,
+        "lines_per_sec": 274.0
+      },
+      "measures": "No-match scan-only overhead: open to last match written, startup excluded"
+    },
+    "grep_1mb_regex": {
+      "median_seconds": 0.00627775,
+      "mean_seconds": 0.006349262,
+      "std_seconds": 0.000501546,
+      "cv_percent": 7.9,
+      "p5_seconds": 0.005701594,
+      "p95_seconds": 0.007255453,
+      "iqr_seconds": 0.000844397,
+      "min_seconds": 0.005645891,
+      "max_seconds": 0.007255453,
+      "filtered_count": 20,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 1048576,
+        "file_size_mb": 1.0,
+        "mb_per_sec": 159.29,
+        "lines_per_sec": 159.0
+      },
+      "measures": "Complex regex search: open to last match written, startup excluded"
+    },
+    "grep_1mb_simple": {
+      "median_seconds": 0.003520535,
+      "mean_seconds": 0.003729052,
+      "std_seconds": 0.000638699,
+      "cv_percent": 17.13,
+      "p5_seconds": 0.003016025,
+      "p95_seconds": 0.004796584,
+      "iqr_seconds": 0.000856999,
+      "min_seconds": 0.002994225,
+      "max_seconds": 0.005366115,
+      "filtered_count": 21,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 1048576,
+        "file_size_mb": 1.0,
+        "mb_per_sec": 284.05,
+        "lines_per_sec": 284.0
+      },
+      "measures": "Simple pattern search: open to last match written, startup excluded"
+    },
+    "grep_50mb_simple": {
+      "median_seconds": 0.031573869,
+      "mean_seconds": 0.032639733,
+      "std_seconds": 0.002717019,
+      "cv_percent": 8.32,
+      "p5_seconds": 0.029695682,
+      "p95_seconds": 0.037630477,
+      "iqr_seconds": 0.003503102,
+      "min_seconds": 0.029056545,
+      "max_seconds": 0.038911322,
+      "filtered_count": 21,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 52428823,
+        "file_size_mb": 50.0,
+        "mb_per_sec": 1583.59,
+        "lines_per_sec": 1584.0
+      },
+      "measures": "Simple pattern, 1 MB Log Lines: open to last match written, startup excluded"
+    },
+    "grep_log_100mb_regex": {
+      "median_seconds": 0.093408208,
+      "mean_seconds": 0.093289421,
+      "std_seconds": 0.003620407,
+      "cv_percent": 3.88,
+      "p5_seconds": 0.088522339,
+      "p95_seconds": 0.097895702,
+      "iqr_seconds": 0.005810233,
+      "min_seconds": 0.087807607,
+      "max_seconds": 0.102017368,
+      "filtered_count": 21,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 104857579,
+        "file_size_mb": 100.0,
+        "mb_per_sec": 1070.57,
+        "lines_per_sec": 14484059.0
+      },
+      "measures": "Regex over a 100 MB Log File: open to last match written, startup excluded"
+    },
+    "grep_log_100mb_simple": {
+      "median_seconds": 0.086820354,
+      "mean_seconds": 0.088119205,
+      "std_seconds": 0.004088031,
+      "cv_percent": 4.64,
+      "p5_seconds": 0.083918076,
+      "p95_seconds": 0.093795693,
+      "iqr_seconds": 0.005907214,
+      "min_seconds": 0.078331944,
+      "max_seconds": 0.094592374,
+      "filtered_count": 21,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 104857579,
+        "file_size_mb": 100.0,
+        "mb_per_sec": 1151.8,
+        "lines_per_sec": 15583097.0
+      },
+      "measures": "The ERROR Log Lines (1 in 101) of a 100 MB Log File: open to last match written, startup excluded"
+    },
+    "grep_log_1gb_simple": {
+      "median_seconds": 0.640382494,
+      "mean_seconds": 0.640866232,
+      "std_seconds": 0.006665868,
+      "cv_percent": 1.04,
+      "p5_seconds": 0.629456086,
+      "p95_seconds": 0.650889925,
+      "iqr_seconds": 0.007802468,
+      "min_seconds": 0.629456086,
+      "max_seconds": 0.650889925,
+      "filtered_count": 7,
+      "total_count": 7,
+      "throughput": {
+        "file_size_bytes": 1073741758,
+        "file_size_mb": 1024.0,
+        "mb_per_sec": 1599.04,
+        "lines_per_sec": 21426891.0
+      },
+      "measures": "The ERROR Log Lines (1 in 101) of a 1 GB Log File: open to last match written, startup excluded"
+    },
+    "grep_utf16_10mb": {
+      "median_seconds": 0.012827247,
+      "mean_seconds": 0.01286432,
+      "std_seconds": 0.001132036,
+      "cv_percent": 8.8,
+      "p5_seconds": 0.011386683,
+      "p95_seconds": 0.015092654,
+      "iqr_seconds": 0.001791562,
+      "min_seconds": 0.010744498,
+      "max_seconds": 0.015092654,
+      "filtered_count": 20,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 10485760,
+        "file_size_mb": 10.0,
+        "mb_per_sec": 779.59,
+        "lines_per_sec": 468.0
+      },
+      "measures": "UTF-16LE encoding at scale: open to last match written, startup excluded"
+    },
+    "grep_utf16_1mb": {
+      "median_seconds": 0.005495264,
+      "mean_seconds": 0.005579933,
+      "std_seconds": 0.000442637,
+      "cv_percent": 7.93,
+      "p5_seconds": 0.004894829,
+      "p95_seconds": 0.006234932,
+      "iqr_seconds": 0.000593338,
+      "min_seconds": 0.004785887,
+      "max_seconds": 0.006465824,
+      "filtered_count": 21,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 1048576,
+        "file_size_mb": 1.0,
+        "mb_per_sec": 181.97,
+        "lines_per_sec": 364.0
+      },
+      "measures": "UTF-16LE encoding overhead: open to last match written, startup excluded"
+    },
+    "gui_follow_1000_per_s_chart_p99": {
+      "median_seconds": 0.517898927,
+      "mean_seconds": 0.517870781,
+      "std_seconds": 0.000265491,
+      "cv_percent": 0.05,
+      "p5_seconds": 0.517564379,
+      "p95_seconds": 0.518151246,
+      "iqr_seconds": 0.000586867,
+      "min_seconds": 0.517564379,
+      "max_seconds": 0.518151246,
+      "filtered_count": 5,
+      "total_count": 7,
+      "measures": "A Log File growing by 1000 Log Lines a second for 5 s, followed, with a chart: from the append of a Log Line to the chart showing it; 99th percentile of a run",
+      "chart_following": {
+        "budget_ms": 1000,
+        "kept_up_runs": 7,
+        "runs": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "behind_display_p99_ms_median": 265.125268,
+        "behind_display_p99_ms_max": 266.12001000000004
+      }
+    },
+    "gui_follow_1000_per_s_display_p50": {
+      "median_seconds": 0.134241379,
+      "mean_seconds": 0.134196123,
+      "std_seconds": 0.000190994,
+      "cv_percent": 0.14,
+      "p5_seconds": 0.13390656,
+      "p95_seconds": 0.134432429,
+      "iqr_seconds": 0.000361221,
+      "min_seconds": 0.13390656,
+      "max_seconds": 0.134432429,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "A Log File growing by 1000 Log Lines a second for 5 s, followed, with a chart: from the append of a Log Line to its display in the Text View; median of a run"
+    },
+    "gui_follow_1000_per_s_display_p99": {
+      "median_seconds": 0.258872396,
+      "mean_seconds": 0.258905747,
+      "std_seconds": 0.000157792,
+      "cv_percent": 0.06,
+      "p5_seconds": 0.258690748,
+      "p95_seconds": 0.259118313,
+      "iqr_seconds": 0.000287444,
+      "min_seconds": 0.258690748,
+      "max_seconds": 0.259118313,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "A Log File growing by 1000 Log Lines a second for 5 s, followed, with a chart: from the append of a Log Line to its display in the Text View; 99th percentile of a run"
+    },
+    "gui_follow_10_per_s_chart_p99": {
+      "median_seconds": 0.529865452,
+      "mean_seconds": 0.529831992,
+      "std_seconds": 0.00034368,
+      "cv_percent": 0.06,
+      "p5_seconds": 0.529339568,
+      "p95_seconds": 0.530284157,
+      "iqr_seconds": 0.00061737,
+      "min_seconds": 0.529339568,
+      "max_seconds": 0.530284157,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "A Log File growing by 10 Log Lines a second for 5 s, followed, with a chart: from the append of a Log Line to the chart showing it; 99th percentile of a run",
+      "chart_following": {
+        "budget_ms": 1000,
+        "kept_up_runs": 7,
+        "runs": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "behind_display_p99_ms_median": 264.659975,
+        "behind_display_p99_ms_max": 265.05778100000003
+      }
+    },
+    "gui_follow_10_per_s_display_p50": {
+      "median_seconds": 0.160158648,
+      "mean_seconds": 0.154913443,
+      "std_seconds": 0.010802174,
+      "cv_percent": 6.97,
+      "p5_seconds": 0.141276746,
+      "p95_seconds": 0.164707139,
+      "iqr_seconds": 0.022647253,
+      "min_seconds": 0.141276746,
+      "max_seconds": 0.164707139,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "A Log File growing by 10 Log Lines a second for 5 s, followed, with a chart: from the append of a Log Line to its display in the Text View; median of a run"
+    },
+    "gui_follow_10_per_s_display_p99": {
+      "median_seconds": 0.265488117,
+      "mean_seconds": 0.265634645,
+      "std_seconds": 0.000252371,
+      "cv_percent": 0.1,
+      "p5_seconds": 0.26538565,
+      "p95_seconds": 0.266041841,
+      "iqr_seconds": 0.000447952,
+      "min_seconds": 0.26538565,
+      "max_seconds": 0.266041841,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "A Log File growing by 10 Log Lines a second for 5 s, followed, with a chart: from the append of a Log Line to its display in the Text View; 99th percentile of a run"
+    },
+    "gui_open_1mb_first_line": {
+      "median_seconds": 0.032580824,
+      "mean_seconds": 0.03312698,
+      "std_seconds": 0.001465615,
+      "cv_percent": 4.42,
+      "p5_seconds": 0.031475747,
+      "p95_seconds": 0.035093129,
+      "iqr_seconds": 0.002417898,
+      "min_seconds": 0.031325042,
+      "max_seconds": 0.03621519,
+      "filtered_count": 21,
+      "total_count": 21,
+      "measures": "A 1 MB Log File of one Log Line: open to first Log Line displayed, startup excluded"
+    },
+    "gui_open_1mb_indexed": {
+      "median_seconds": 0.036189025,
+      "mean_seconds": 0.036861342,
+      "std_seconds": 0.001706068,
+      "cv_percent": 4.63,
+      "p5_seconds": 0.034911715,
+      "p95_seconds": 0.039036927,
+      "iqr_seconds": 0.003182383,
+      "min_seconds": 0.034885412,
+      "max_seconds": 0.040365582,
+      "filtered_count": 21,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 1048576,
+        "file_size_mb": 1.0,
+        "mb_per_sec": 27.63,
+        "lines_per_sec": 28.0
+      },
+      "measures": "A 1 MB Log File of one Log Line: open to Index finished, startup excluded"
+    },
+    "gui_open_log_100mb_first_line": {
+      "median_seconds": 0.037664583,
+      "mean_seconds": 0.038762157,
+      "std_seconds": 0.004782994,
+      "cv_percent": 12.34,
+      "p5_seconds": 0.033635128,
+      "p95_seconds": 0.052314061,
+      "iqr_seconds": 0.007664876,
+      "min_seconds": 0.033635128,
+      "max_seconds": 0.052314061,
+      "filtered_count": 19,
+      "total_count": 21,
+      "measures": "A 100 MB Log File: open to first Log Line displayed, startup excluded"
+    },
+    "gui_open_log_100mb_indexed": {
+      "median_seconds": 0.057072543,
+      "mean_seconds": 0.057613957,
+      "std_seconds": 0.002327725,
+      "cv_percent": 4.04,
+      "p5_seconds": 0.054146565,
+      "p95_seconds": 0.061413186,
+      "iqr_seconds": 0.003315902,
+      "min_seconds": 0.053979366,
+      "max_seconds": 0.062803601,
+      "filtered_count": 21,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 104857579,
+        "file_size_mb": 100.0,
+        "mb_per_sec": 1752.16,
+        "lines_per_sec": 23705444.0
+      },
+      "measures": "A 100 MB Log File: open to Index finished, startup excluded"
+    },
+    "gui_open_log_1gb_first_line": {
+      "median_seconds": 0.038896103,
+      "mean_seconds": 0.038014905,
+      "std_seconds": 0.002904616,
+      "cv_percent": 7.64,
+      "p5_seconds": 0.034500211,
+      "p95_seconds": 0.042576672,
+      "iqr_seconds": 0.004593297,
+      "min_seconds": 0.034500211,
+      "max_seconds": 0.042576672,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "A 1 GB Log File: open to first Log Line displayed, startup excluded"
+    },
+    "gui_open_log_1gb_indexed": {
+      "median_seconds": 0.237445109,
+      "mean_seconds": 0.238552168,
+      "std_seconds": 0.002638686,
+      "cv_percent": 1.11,
+      "p5_seconds": 0.235678593,
+      "p95_seconds": 0.242573431,
+      "iqr_seconds": 0.004830659,
+      "min_seconds": 0.235678593,
+      "max_seconds": 0.242573431,
+      "filtered_count": 7,
+      "total_count": 7,
+      "throughput": {
+        "file_size_bytes": 1073741758,
+        "file_size_mb": 1024.0,
+        "mb_per_sec": 4312.58,
+        "lines_per_sec": 57787697.0
+      },
+      "measures": "A 1 GB Log File: open to Index finished, startup excluded"
+    },
+    "gui_quickfind_log_100mb_keystroke_p50": {
+      "median_seconds": 0.002557618,
+      "mean_seconds": 0.002545347,
+      "std_seconds": 4.7408e-05,
+      "cv_percent": 1.86,
+      "p5_seconds": 0.002463651,
+      "p95_seconds": 0.002597725,
+      "iqr_seconds": 7.8138e-05,
+      "min_seconds": 0.002452187,
+      "max_seconds": 0.002614261,
+      "filtered_count": 21,
+      "total_count": 21,
+      "measures": "QuickFind typing 'slow response' in generated_100Mb.log, a keystroke to its Matches marked: the median keystroke of a run"
+    },
+    "gui_quickfind_log_100mb_keystroke_p99": {
+      "median_seconds": 0.003077473,
+      "mean_seconds": 0.003078646,
+      "std_seconds": 7.2193e-05,
+      "cv_percent": 2.34,
+      "p5_seconds": 0.002942017,
+      "p95_seconds": 0.003202618,
+      "iqr_seconds": 0.000152142,
+      "min_seconds": 0.002942017,
+      "max_seconds": 0.003202618,
+      "filtered_count": 16,
+      "total_count": 21,
+      "measures": "QuickFind typing 'slow response' in generated_100Mb.log, a keystroke to its Matches marked: the 99th percentile keystroke of a run"
+    },
+    "gui_quickfind_log_1gb_keystroke_p50": {
+      "median_seconds": 0.002423053,
+      "mean_seconds": 0.002421266,
+      "std_seconds": 1.1786e-05,
+      "cv_percent": 0.49,
+      "p5_seconds": 0.002401535,
+      "p95_seconds": 0.002436877,
+      "iqr_seconds": 1.6439e-05,
+      "min_seconds": 0.002401535,
+      "max_seconds": 0.002436877,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "QuickFind typing 'slow response' in generated_1Gb.log, a keystroke to its Matches marked: the median keystroke of a run"
+    },
+    "gui_quickfind_log_1gb_keystroke_p99": {
+      "median_seconds": 0.002876658,
+      "mean_seconds": 0.00287954,
+      "std_seconds": 1.6166e-05,
+      "cv_percent": 0.56,
+      "p5_seconds": 0.002861719,
+      "p95_seconds": 0.002902043,
+      "iqr_seconds": 3.3508e-05,
+      "min_seconds": 0.002861719,
+      "max_seconds": 0.002902043,
+      "filtered_count": 6,
+      "total_count": 7,
+      "measures": "QuickFind typing 'slow response' in generated_1Gb.log, a keystroke to its Matches marked: the 99th percentile keystroke of a run"
+    },
+    "gui_read_while_indexing_log_100mb_expanded_lines_max": {
+      "median_seconds": 2.1541e-05,
+      "mean_seconds": 2.6169e-05,
+      "std_seconds": 1.1387e-05,
+      "cv_percent": 43.51,
+      "p5_seconds": 1.5023e-05,
+      "p95_seconds": 4.8196e-05,
+      "iqr_seconds": 2.0352e-05,
+      "min_seconds": 1.5023e-05,
+      "max_seconds": 4.8196e-05,
+      "filtered_count": 19,
+      "total_count": 21,
+      "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getExpandedLines of 60 Log Lines, the longest of a run"
+    },
+    "gui_read_while_indexing_log_100mb_expanded_lines_p50": {
+      "median_seconds": 1.4498e-05,
+      "mean_seconds": 1.4588e-05,
+      "std_seconds": 7.79e-07,
+      "cv_percent": 5.34,
+      "p5_seconds": 1.3586e-05,
+      "p95_seconds": 1.6693e-05,
+      "iqr_seconds": 1.114e-06,
+      "min_seconds": 1.3586e-05,
+      "max_seconds": 1.6693e-05,
+      "filtered_count": 19,
+      "total_count": 21,
+      "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getExpandedLines of 60 Log Lines, the median of a run"
+    },
+    "gui_read_while_indexing_log_100mb_expanded_lines_p99": {
+      "median_seconds": 2.1541e-05,
+      "mean_seconds": 2.6169e-05,
+      "std_seconds": 1.1387e-05,
+      "cv_percent": 43.51,
+      "p5_seconds": 1.5023e-05,
+      "p95_seconds": 4.8196e-05,
+      "iqr_seconds": 2.0352e-05,
+      "min_seconds": 1.5023e-05,
+      "max_seconds": 4.8196e-05,
+      "filtered_count": 19,
+      "total_count": 21,
+      "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getExpandedLines of 60 Log Lines, the 99th percentile of a run"
+    },
+    "gui_read_while_indexing_log_100mb_index_cpu": {
+      "median_seconds": 0.111995888,
+      "mean_seconds": 0.111492435,
+      "std_seconds": 0.002799175,
+      "cv_percent": 2.51,
+      "p5_seconds": 0.108071171,
+      "p95_seconds": 0.114878584,
+      "iqr_seconds": 0.005157521,
+      "min_seconds": 0.105202476,
+      "max_seconds": 0.114878584,
+      "filtered_count": 20,
+      "total_count": 21,
+      "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: the process's CPU time during the indexing, every thread together"
+    },
+    "gui_read_while_indexing_log_100mb_index_wall": {
+      "median_seconds": 0.046268137,
+      "mean_seconds": 0.046341186,
+      "std_seconds": 0.002665213,
+      "cv_percent": 5.75,
+      "p5_seconds": 0.043114458,
+      "p95_seconds": 0.051400172,
+      "iqr_seconds": 0.003455044,
+      "min_seconds": 0.041001836,
+      "max_seconds": 0.051734021,
+      "filtered_count": 21,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 104857579,
+        "file_size_mb": 100.0,
+        "mb_per_sec": 2161.31,
+        "lines_per_sec": 29241074.0
+      },
+      "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: the indexing, from the request to open it to its Index finished",
+      "indexing_parallelism": {
+        "median": 2.4428980045652393,
+        "min": 2.216105877407055,
+        "max": 2.6502098832842513,
+        "runs": [
+          2.370479181861486,
+          2.5525772326473923,
+          2.632814915854077,
+          2.3181305590202586,
+          2.216105877407055,
+          2.4599280806863164,
+          2.4765813481205146,
+          2.4453392942216787,
+          2.3013735692778052,
+          2.4309864539063826,
+          2.2496028025251924,
+          2.6502098832842513,
+          2.579725641681766,
+          2.240070164500749,
+          2.5344182454989927,
+          2.228428282302246,
+          2.424111140646137,
+          2.5093627492172725,
+          2.4428980045652393,
+          2.337265470619662,
+          2.491932387440127
+        ]
+      }
+    },
+    "gui_read_while_indexing_log_100mb_line_string_max": {
+      "median_seconds": 2.7636e-05,
+      "mean_seconds": 2.7487e-05,
+      "std_seconds": 2.334e-06,
+      "cv_percent": 8.49,
+      "p5_seconds": 2.1895e-05,
+      "p95_seconds": 3.0557e-05,
+      "iqr_seconds": 3.575e-06,
+      "min_seconds": 2.1895e-05,
+      "max_seconds": 3.0557e-05,
+      "filtered_count": 18,
+      "total_count": 21,
+      "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getLineString of one Log Line, the longest of a run"
+    },
+    "gui_read_while_indexing_log_100mb_line_string_p50": {
+      "median_seconds": 1.4517e-05,
+      "mean_seconds": 1.4861e-05,
+      "std_seconds": 1.146e-06,
+      "cv_percent": 7.71,
+      "p5_seconds": 1.3407e-05,
+      "p95_seconds": 1.7498e-05,
+      "iqr_seconds": 1.673e-06,
+      "min_seconds": 1.3218e-05,
+      "max_seconds": 1.7498e-05,
+      "filtered_count": 20,
+      "total_count": 21,
+      "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getLineString of one Log Line, the median of a run"
+    },
+    "gui_read_while_indexing_log_100mb_line_string_p99": {
+      "median_seconds": 2.7636e-05,
+      "mean_seconds": 2.7487e-05,
+      "std_seconds": 2.334e-06,
+      "cv_percent": 8.49,
+      "p5_seconds": 2.1895e-05,
+      "p95_seconds": 3.0557e-05,
+      "iqr_seconds": 3.575e-06,
+      "min_seconds": 2.1895e-05,
+      "max_seconds": 3.0557e-05,
+      "filtered_count": 18,
+      "total_count": 21,
+      "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getLineString of one Log Line, the 99th percentile of a run"
+    },
+    "gui_read_while_indexing_log_100mb_nb_line_max": {
+      "median_seconds": 6.5e-07,
+      "mean_seconds": 7.11e-07,
+      "std_seconds": 1.55e-07,
+      "cv_percent": 21.79,
+      "p5_seconds": 5.65e-07,
+      "p95_seconds": 1.089e-06,
+      "iqr_seconds": 4.83e-07,
+      "min_seconds": 5.65e-07,
+      "max_seconds": 1.089e-06,
+      "filtered_count": 16,
+      "total_count": 21,
+      "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getNbLine, the longest of a run"
+    },
+    "gui_read_while_indexing_log_100mb_nb_line_p50": {
+      "median_seconds": 2.88e-07,
+      "mean_seconds": 3.31e-07,
+      "std_seconds": 1.21e-07,
+      "cv_percent": 36.54,
+      "p5_seconds": 2.19e-07,
+      "p95_seconds": 6.16e-07,
+      "iqr_seconds": 1.62e-07,
+      "min_seconds": 1.7e-07,
+      "max_seconds": 6.16e-07,
+      "filtered_count": 20,
+      "total_count": 21,
+      "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getNbLine, the median of a run"
+    },
+    "gui_read_while_indexing_log_100mb_nb_line_p99": {
+      "median_seconds": 6.5e-07,
+      "mean_seconds": 7.11e-07,
+      "std_seconds": 1.55e-07,
+      "cv_percent": 21.79,
+      "p5_seconds": 5.65e-07,
+      "p95_seconds": 1.089e-06,
+      "iqr_seconds": 4.83e-07,
+      "min_seconds": 5.65e-07,
+      "max_seconds": 1.089e-06,
+      "filtered_count": 16,
+      "total_count": 21,
+      "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getNbLine, the 99th percentile of a run"
+    },
+    "gui_read_while_indexing_log_1gb_expanded_lines_max": {
+      "median_seconds": 0.000317402,
+      "mean_seconds": 0.000589401,
+      "std_seconds": 0.000567847,
+      "cv_percent": 96.34,
+      "p5_seconds": 0.000160584,
+      "p95_seconds": 0.001568093,
+      "iqr_seconds": 0.001058478,
+      "min_seconds": 0.000160584,
+      "max_seconds": 0.001568093,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getExpandedLines of 60 Log Lines, the longest of a run"
+    },
+    "gui_read_while_indexing_log_1gb_expanded_lines_p50": {
+      "median_seconds": 1.4456e-05,
+      "mean_seconds": 1.459e-05,
+      "std_seconds": 5.87e-07,
+      "cv_percent": 4.03,
+      "p5_seconds": 1.3849e-05,
+      "p95_seconds": 1.5451e-05,
+      "iqr_seconds": 1.182e-06,
+      "min_seconds": 1.3849e-05,
+      "max_seconds": 1.5451e-05,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getExpandedLines of 60 Log Lines, the median of a run"
+    },
+    "gui_read_while_indexing_log_1gb_expanded_lines_p99": {
+      "median_seconds": 0.000317402,
+      "mean_seconds": 0.000589401,
+      "std_seconds": 0.000567847,
+      "cv_percent": 96.34,
+      "p5_seconds": 0.000160584,
+      "p95_seconds": 0.001568093,
+      "iqr_seconds": 0.001058478,
+      "min_seconds": 0.000160584,
+      "max_seconds": 0.001568093,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getExpandedLines of 60 Log Lines, the 99th percentile of a run"
+    },
+    "gui_read_while_indexing_log_1gb_index_cpu": {
+      "median_seconds": 0.743235245,
+      "mean_seconds": 0.750424441,
+      "std_seconds": 0.01521785,
+      "cv_percent": 2.03,
+      "p5_seconds": 0.735713575,
+      "p95_seconds": 0.772178481,
+      "iqr_seconds": 0.031101078,
+      "min_seconds": 0.735713575,
+      "max_seconds": 0.772178481,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: the process's CPU time during the indexing, every thread together"
+    },
+    "gui_read_while_indexing_log_1gb_index_wall": {
+      "median_seconds": 0.219986473,
+      "mean_seconds": 0.221422687,
+      "std_seconds": 0.003262245,
+      "cv_percent": 1.47,
+      "p5_seconds": 0.218477332,
+      "p95_seconds": 0.227783679,
+      "iqr_seconds": 0.004255918,
+      "min_seconds": 0.218477332,
+      "max_seconds": 0.227783679,
+      "filtered_count": 7,
+      "total_count": 7,
+      "throughput": {
+        "file_size_bytes": 1073741758,
+        "file_size_mb": 1024.0,
+        "mb_per_sec": 4654.83,
+        "lines_per_sec": 62373862.0
+      },
+      "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: the indexing, from the request to open it to its Index finished",
+      "indexing_parallelism": {
+        "median": 3.389964041277953,
+        "min": 3.3517849163389246,
+        "max": 3.441016435133407,
+        "runs": [
+          3.441016435133407,
+          3.367459535802094,
+          3.392772641398176,
+          3.389964041277953,
+          3.3517849163389246,
+          3.411192355327844,
+          3.3683708690671117
+        ]
+      }
+    },
+    "gui_read_while_indexing_log_1gb_line_string_max": {
+      "median_seconds": 0.000164809,
+      "mean_seconds": 0.000166786,
+      "std_seconds": 1.4441e-05,
+      "cv_percent": 8.66,
+      "p5_seconds": 0.000146167,
+      "p95_seconds": 0.000182864,
+      "iqr_seconds": 3.6649e-05,
+      "min_seconds": 0.000146167,
+      "max_seconds": 0.000182864,
+      "filtered_count": 6,
+      "total_count": 7,
+      "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getLineString of one Log Line, the longest of a run"
+    },
+    "gui_read_while_indexing_log_1gb_line_string_p50": {
+      "median_seconds": 1.2919e-05,
+      "mean_seconds": 1.3011e-05,
+      "std_seconds": 4.56e-07,
+      "cv_percent": 3.5,
+      "p5_seconds": 1.2435e-05,
+      "p95_seconds": 1.3522e-05,
+      "iqr_seconds": 9.32e-07,
+      "min_seconds": 1.2435e-05,
+      "max_seconds": 1.3522e-05,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getLineString of one Log Line, the median of a run"
+    },
+    "gui_read_while_indexing_log_1gb_line_string_p99": {
+      "median_seconds": 0.000164809,
+      "mean_seconds": 0.000166786,
+      "std_seconds": 1.4441e-05,
+      "cv_percent": 8.66,
+      "p5_seconds": 0.000146167,
+      "p95_seconds": 0.000182864,
+      "iqr_seconds": 3.6649e-05,
+      "min_seconds": 0.000146167,
+      "max_seconds": 0.000182864,
+      "filtered_count": 6,
+      "total_count": 7,
+      "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getLineString of one Log Line, the 99th percentile of a run"
+    },
+    "gui_read_while_indexing_log_1gb_nb_line_max": {
+      "median_seconds": 0.00220808,
+      "mean_seconds": 0.002342496,
+      "std_seconds": 0.000780102,
+      "cv_percent": 33.3,
+      "p5_seconds": 0.001320896,
+      "p95_seconds": 0.003390623,
+      "iqr_seconds": 0.001653897,
+      "min_seconds": 0.001320896,
+      "max_seconds": 0.003390623,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getNbLine, the longest of a run"
+    },
+    "gui_read_while_indexing_log_1gb_nb_line_p50": {
+      "median_seconds": 4.28e-07,
+      "mean_seconds": 4.11e-07,
+      "std_seconds": 6.2e-08,
+      "cv_percent": 15.14,
+      "p5_seconds": 3.06e-07,
+      "p95_seconds": 5.06e-07,
+      "iqr_seconds": 6.2e-08,
+      "min_seconds": 3.06e-07,
+      "max_seconds": 5.06e-07,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getNbLine, the median of a run"
+    },
+    "gui_read_while_indexing_log_1gb_nb_line_p99": {
+      "median_seconds": 0.00220808,
+      "mean_seconds": 0.002342496,
+      "std_seconds": 0.000780102,
+      "cv_percent": 33.3,
+      "p5_seconds": 0.001320896,
+      "p95_seconds": 0.003390623,
+      "iqr_seconds": 0.001653897,
+      "min_seconds": 0.001320896,
+      "max_seconds": 0.003390623,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getNbLine, the 99th percentile of a run"
+    },
+    "gui_save_log_100mb_marks_added": {
+      "median_seconds": 0.003927233,
+      "mean_seconds": 0.00407603,
+      "std_seconds": 0.000279088,
+      "cv_percent": 6.85,
+      "p5_seconds": 0.003793985,
+      "p95_seconds": 0.004679199,
+      "iqr_seconds": 0.000590078,
+      "min_seconds": 0.003793985,
+      "max_seconds": 0.004679199,
+      "filtered_count": 17,
+      "total_count": 21,
+      "measures": "Searched for 'slow response' in generated_100Mb.log, Search finished before: 200 Marks set, each with the Text View's Mark action"
+    },
+    "gui_save_log_100mb_marks_removed": {
+      "median_seconds": 0.003676917,
+      "mean_seconds": 0.00367672,
+      "std_seconds": 1.97e-05,
+      "cv_percent": 0.54,
+      "p5_seconds": 0.003644246,
+      "p95_seconds": 0.003709713,
+      "iqr_seconds": 2.9329e-05,
+      "min_seconds": 0.003636998,
+      "max_seconds": 0.003709713,
+      "filtered_count": 20,
+      "total_count": 21,
+      "measures": "Searched for 'slow response' in generated_100Mb.log, Search finished before: the 200 Marks removed again"
+    },
+    "gui_save_log_100mb_saved": {
+      "median_seconds": 0.074511134,
+      "mean_seconds": 0.075408279,
+      "std_seconds": 0.001987512,
+      "cv_percent": 2.64,
+      "p5_seconds": 0.07321765,
+      "p95_seconds": 0.078555522,
+      "iqr_seconds": 0.002706285,
+      "min_seconds": 0.0724419,
+      "max_seconds": 0.079225671,
+      "filtered_count": 21,
+      "total_count": 21,
+      "measures": "Searched for 'slow response' in generated_100Mb.log, Search finished before: the Filtered View's Matches and Marks selected and saved to a file"
+    },
+    "gui_scroll_table_frame_max": {
+      "median_seconds": 0.002166226,
+      "mean_seconds": 0.002173514,
+      "std_seconds": 0.000144758,
+      "cv_percent": 6.66,
+      "p5_seconds": 0.001965748,
+      "p95_seconds": 0.002436168,
+      "iqr_seconds": 0.000147024,
+      "min_seconds": 0.001965748,
+      "max_seconds": 0.002436168,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "The Table View (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the longest frame of a run"
+    },
+    "gui_scroll_table_frame_p50": {
+      "median_seconds": 0.001703865,
+      "mean_seconds": 0.001699451,
+      "std_seconds": 1.0806e-05,
+      "cv_percent": 0.64,
+      "p5_seconds": 0.001680309,
+      "p95_seconds": 0.0017105,
+      "iqr_seconds": 1.6861e-05,
+      "min_seconds": 0.001680309,
+      "max_seconds": 0.0017105,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "The Table View (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the median frame of a run"
+    },
+    "gui_scroll_table_frame_p99": {
+      "median_seconds": 0.001979143,
+      "mean_seconds": 0.001979478,
+      "std_seconds": 6.0358e-05,
+      "cv_percent": 3.05,
+      "p5_seconds": 0.001912206,
+      "p95_seconds": 0.002057323,
+      "iqr_seconds": 0.000136629,
+      "min_seconds": 0.001912206,
+      "max_seconds": 0.002057323,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "The Table View (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the 99th percentile frame of a run",
+      "frames_over_budget": {
+        "budget_ms": 16.666666666666668,
+        "median": 0.0,
+        "max": 0,
+        "runs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame_count_median": 241.0
+      }
+    },
+    "gui_scroll_table_highlighters_frame_max": {
+      "median_seconds": 0.002266538,
+      "mean_seconds": 0.002317415,
+      "std_seconds": 0.000108339,
+      "cv_percent": 4.67,
+      "p5_seconds": 0.002204236,
+      "p95_seconds": 0.002501502,
+      "iqr_seconds": 0.000164531,
+      "min_seconds": 0.002204236,
+      "max_seconds": 0.002501502,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "The Table View with a Highlighter Set of 5 (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the longest frame of a run"
+    },
+    "gui_scroll_table_highlighters_frame_p50": {
+      "median_seconds": 0.001944503,
+      "mean_seconds": 0.001941735,
+      "std_seconds": 1.0383e-05,
+      "cv_percent": 0.53,
+      "p5_seconds": 0.001926879,
+      "p95_seconds": 0.001950769,
+      "iqr_seconds": 2.312e-05,
+      "min_seconds": 0.001926879,
+      "max_seconds": 0.001950769,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "The Table View with a Highlighter Set of 5 (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the median frame of a run"
+    },
+    "gui_scroll_table_highlighters_frame_p99": {
+      "median_seconds": 0.002204195,
+      "mean_seconds": 0.002211106,
+      "std_seconds": 3.0844e-05,
+      "cv_percent": 1.39,
+      "p5_seconds": 0.002176019,
+      "p95_seconds": 0.002258868,
+      "iqr_seconds": 5.481e-05,
+      "min_seconds": 0.002176019,
+      "max_seconds": 0.002258868,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "The Table View with a Highlighter Set of 5 (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the 99th percentile frame of a run",
+      "frames_over_budget": {
+        "budget_ms": 16.666666666666668,
+        "median": 0.0,
+        "max": 0,
+        "runs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame_count_median": 241.0
+      }
+    },
+    "gui_scroll_text_ansi_colors_frame_max": {
+      "median_seconds": 0.002032623,
+      "mean_seconds": 0.002029772,
+      "std_seconds": 1.359e-05,
+      "cv_percent": 0.67,
+      "p5_seconds": 0.002009404,
+      "p95_seconds": 0.002049859,
+      "iqr_seconds": 2.0131e-05,
+      "min_seconds": 0.002009404,
+      "max_seconds": 0.002049859,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "The Text View, ANSI colors shown (generated_scroll_ansi_20Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the longest frame of a run"
+    },
+    "gui_scroll_text_ansi_colors_frame_p50": {
+      "median_seconds": 0.000446111,
+      "mean_seconds": 0.000447615,
+      "std_seconds": 4.665e-06,
+      "cv_percent": 1.04,
+      "p5_seconds": 0.000443039,
+      "p95_seconds": 0.000456775,
+      "iqr_seconds": 5.391e-06,
+      "min_seconds": 0.000443039,
+      "max_seconds": 0.000456775,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "The Text View, ANSI colors shown (generated_scroll_ansi_20Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the median frame of a run"
+    },
+    "gui_scroll_text_ansi_colors_frame_p99": {
+      "median_seconds": 0.002009218,
+      "mean_seconds": 0.002010137,
+      "std_seconds": 1.0714e-05,
+      "cv_percent": 0.53,
+      "p5_seconds": 0.001995758,
+      "p95_seconds": 0.002024388,
+      "iqr_seconds": 2.0501e-05,
+      "min_seconds": 0.001995758,
+      "max_seconds": 0.002024388,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "The Text View, ANSI colors shown (generated_scroll_ansi_20Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the 99th percentile frame of a run",
+      "frames_over_budget": {
+        "budget_ms": 16.666666666666668,
+        "median": 0.0,
+        "max": 0,
+        "runs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame_count_median": 241.0
+      }
+    },
+    "gui_scroll_text_ansi_hidden_frame_max": {
+      "median_seconds": 0.001383116,
+      "mean_seconds": 0.001384593,
+      "std_seconds": 2.0203e-05,
+      "cv_percent": 1.46,
+      "p5_seconds": 0.001362195,
+      "p95_seconds": 0.001410296,
+      "iqr_seconds": 4.5874e-05,
+      "min_seconds": 0.001362195,
+      "max_seconds": 0.001410296,
+      "filtered_count": 6,
+      "total_count": 7,
+      "measures": "The Text View, ANSI color sequences hidden (generated_scroll_ansi_20Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the longest frame of a run"
+    },
+    "gui_scroll_text_ansi_hidden_frame_p50": {
+      "median_seconds": 0.000407616,
+      "mean_seconds": 0.000408527,
+      "std_seconds": 4.442e-06,
+      "cv_percent": 1.09,
+      "p5_seconds": 0.000400504,
+      "p95_seconds": 0.00041337,
+      "iqr_seconds": 5.314e-06,
+      "min_seconds": 0.000400504,
+      "max_seconds": 0.00041337,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "The Text View, ANSI color sequences hidden (generated_scroll_ansi_20Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the median frame of a run"
+    },
+    "gui_scroll_text_ansi_hidden_frame_p99": {
+      "median_seconds": 0.001365299,
+      "mean_seconds": 0.001366178,
+      "std_seconds": 1.6592e-05,
+      "cv_percent": 1.21,
+      "p5_seconds": 0.001343964,
+      "p95_seconds": 0.001396797,
+      "iqr_seconds": 1.9363e-05,
+      "min_seconds": 0.001343964,
+      "max_seconds": 0.001396797,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "The Text View, ANSI color sequences hidden (generated_scroll_ansi_20Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the 99th percentile frame of a run",
+      "frames_over_budget": {
+        "budget_ms": 16.666666666666668,
+        "median": 0.0,
+        "max": 0,
+        "runs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame_count_median": 241.0
+      }
+    },
+    "gui_scroll_text_frame_max": {
+      "median_seconds": 0.001374452,
+      "mean_seconds": 0.001379603,
+      "std_seconds": 1.0859e-05,
+      "cv_percent": 0.79,
+      "p5_seconds": 0.001372033,
+      "p95_seconds": 0.001400506,
+      "iqr_seconds": 2.6757e-05,
+      "min_seconds": 0.001372033,
+      "max_seconds": 0.001400506,
+      "filtered_count": 6,
+      "total_count": 7,
+      "measures": "The Text View (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the longest frame of a run"
+    },
+    "gui_scroll_text_frame_p50": {
+      "median_seconds": 0.00041061,
+      "mean_seconds": 0.000410579,
+      "std_seconds": 1.636e-06,
+      "cv_percent": 0.4,
+      "p5_seconds": 0.000408445,
+      "p95_seconds": 0.000413159,
+      "iqr_seconds": 2.887e-06,
+      "min_seconds": 0.000408445,
+      "max_seconds": 0.000413159,
+      "filtered_count": 6,
+      "total_count": 7,
+      "measures": "The Text View (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the median frame of a run"
+    },
+    "gui_scroll_text_frame_p99": {
+      "median_seconds": 0.001365536,
+      "mean_seconds": 0.001364181,
+      "std_seconds": 4.797e-06,
+      "cv_percent": 0.35,
+      "p5_seconds": 0.001355881,
+      "p95_seconds": 0.00136879,
+      "iqr_seconds": 8.429e-06,
+      "min_seconds": 0.001355881,
+      "max_seconds": 0.00136879,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "The Text View (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the 99th percentile frame of a run",
+      "frames_over_budget": {
+        "budget_ms": 16.666666666666668,
+        "median": 0.0,
+        "max": 0,
+        "runs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame_count_median": 241.0
+      }
+    },
+    "gui_scroll_text_highlighters_frame_max": {
+      "median_seconds": 0.001597795,
+      "mean_seconds": 0.001594467,
+      "std_seconds": 1.2719e-05,
+      "cv_percent": 0.8,
+      "p5_seconds": 0.001571099,
+      "p95_seconds": 0.001607393,
+      "iqr_seconds": 1.6668e-05,
+      "min_seconds": 0.001571099,
+      "max_seconds": 0.001607393,
+      "filtered_count": 6,
+      "total_count": 7,
+      "measures": "The Text View with a Highlighter Set of 5 (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the longest frame of a run"
+    },
+    "gui_scroll_text_highlighters_frame_p50": {
+      "median_seconds": 0.000428302,
+      "mean_seconds": 0.000427949,
+      "std_seconds": 4.3e-06,
+      "cv_percent": 1.0,
+      "p5_seconds": 0.000422566,
+      "p95_seconds": 0.000434467,
+      "iqr_seconds": 7.607e-06,
+      "min_seconds": 0.000422566,
+      "max_seconds": 0.000434467,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "The Text View with a Highlighter Set of 5 (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the median frame of a run"
+    },
+    "gui_scroll_text_highlighters_frame_p99": {
+      "median_seconds": 0.001589093,
+      "mean_seconds": 0.001582741,
+      "std_seconds": 1.6204e-05,
+      "cv_percent": 1.02,
+      "p5_seconds": 0.001558496,
+      "p95_seconds": 0.001599502,
+      "iqr_seconds": 3.2601e-05,
+      "min_seconds": 0.001558496,
+      "max_seconds": 0.001599502,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "The Text View with a Highlighter Set of 5 (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the 99th percentile frame of a run",
+      "frames_over_budget": {
+        "budget_ms": 16.666666666666668,
+        "median": 0.0,
+        "max": 0,
+        "runs": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "frame_count_median": 241.0
+      }
+    },
+    "gui_search_log_100mb_alternation_finished": {
+      "median_seconds": 0.05596347,
+      "mean_seconds": 0.056280245,
+      "std_seconds": 0.001915095,
+      "cv_percent": 3.4,
+      "p5_seconds": 0.05354817,
+      "p95_seconds": 0.0607715,
+      "iqr_seconds": 0.002109083,
+      "min_seconds": 0.052828867,
+      "max_seconds": 0.0607715,
+      "filtered_count": 20,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 104857579,
+        "file_size_mb": 100.0,
+        "mb_per_sec": 1786.88,
+        "lines_per_sec": 24175234.0
+      },
+      "measures": "An alternation, the ERROR and WARN Log Lines (generated_100Mb.log): Search requested to Search finished, Log File loaded before"
+    },
+    "gui_search_log_100mb_alternation_first_match": {
+      "median_seconds": 0.058344198,
+      "mean_seconds": 0.058435605,
+      "std_seconds": 0.002092682,
+      "cv_percent": 3.58,
+      "p5_seconds": 0.055286287,
+      "p95_seconds": 0.062584303,
+      "iqr_seconds": 0.002307205,
+      "min_seconds": 0.054782495,
+      "max_seconds": 0.062584303,
+      "filtered_count": 20,
+      "total_count": 21,
+      "measures": "An alternation, the ERROR and WARN Log Lines (generated_100Mb.log): Search requested to first Match displayed, Log File loaded before"
+    },
+    "gui_search_log_100mb_case_insensitive_finished": {
+      "median_seconds": 0.051011032,
+      "mean_seconds": 0.050615653,
+      "std_seconds": 0.002274989,
+      "cv_percent": 4.49,
+      "p5_seconds": 0.047115468,
+      "p95_seconds": 0.053966014,
+      "iqr_seconds": 0.003535472,
+      "min_seconds": 0.04705302,
+      "max_seconds": 0.054024338,
+      "filtered_count": 21,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 104857579,
+        "file_size_mb": 100.0,
+        "mb_per_sec": 1960.36,
+        "lines_per_sec": 26522302.0
+      },
+      "measures": "Plain text, case ignored, the ERROR Log Lines (generated_100Mb.log): Search requested to Search finished, Log File loaded before"
+    },
+    "gui_search_log_100mb_case_insensitive_first_match": {
+      "median_seconds": 0.053339153,
+      "mean_seconds": 0.052585298,
+      "std_seconds": 0.002299126,
+      "cv_percent": 4.37,
+      "p5_seconds": 0.049354718,
+      "p95_seconds": 0.05582641,
+      "iqr_seconds": 0.00381629,
+      "min_seconds": 0.04882184,
+      "max_seconds": 0.056086019,
+      "filtered_count": 21,
+      "total_count": 21,
+      "measures": "Plain text, case ignored, the ERROR Log Lines (generated_100Mb.log): Search requested to first Match displayed, Log File loaded before"
+    },
+    "gui_search_log_100mb_field_and_text_finished": {
+      "median_seconds": 0.801910417,
+      "mean_seconds": 0.806421937,
+      "std_seconds": 0.017339007,
+      "cv_percent": 2.15,
+      "p5_seconds": 0.784699844,
+      "p95_seconds": 0.83705963,
+      "iqr_seconds": 0.023307768,
+      "min_seconds": 0.784699844,
+      "max_seconds": 0.83705963,
+      "filtered_count": 7,
+      "total_count": 7,
+      "throughput": {
+        "file_size_bytes": 104857515,
+        "file_size_mb": 100.0,
+        "mb_per_sec": 124.7,
+        "lines_per_sec": 1301498.0
+      },
+      "measures": "A Field Term and a plain sub-pattern, the WARN Log Lines (generated_scroll_100Mb.log): Search requested to Search finished, Log File loaded before"
+    },
+    "gui_search_log_100mb_field_and_text_first_match": {
+      "median_seconds": 0.14150841,
+      "mean_seconds": 0.137908105,
+      "std_seconds": 0.007779266,
+      "cv_percent": 5.64,
+      "p5_seconds": 0.127215531,
+      "p95_seconds": 0.145946435,
+      "iqr_seconds": 0.016685094,
+      "min_seconds": 0.127215531,
+      "max_seconds": 0.145946435,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "A Field Term and a plain sub-pattern, the WARN Log Lines (generated_scroll_100Mb.log): Search requested to first Match displayed, Log File loaded before"
+    },
+    "gui_search_log_100mb_field_finished": {
+      "median_seconds": 0.790014673,
+      "mean_seconds": 0.791298505,
+      "std_seconds": 0.01807649,
+      "cv_percent": 2.28,
+      "p5_seconds": 0.767585429,
+      "p95_seconds": 0.822406348,
+      "iqr_seconds": 0.024514417,
+      "min_seconds": 0.767585429,
+      "max_seconds": 0.822406348,
+      "filtered_count": 7,
+      "total_count": 7,
+      "throughput": {
+        "file_size_bytes": 104857515,
+        "file_size_mb": 100.0,
+        "mb_per_sec": 126.58,
+        "lines_per_sec": 1321096.0
+      },
+      "measures": "A Field Term, the Log Lines whose level field is ERROR (generated_scroll_100Mb.log): Search requested to Search finished, Log File loaded before"
+    },
+    "gui_search_log_100mb_field_first_match": {
+      "median_seconds": 0.137938738,
+      "mean_seconds": 0.138109916,
+      "std_seconds": 0.007563194,
+      "cv_percent": 5.48,
+      "p5_seconds": 0.12363678,
+      "p95_seconds": 0.145763148,
+      "iqr_seconds": 0.00907815,
+      "min_seconds": 0.12363678,
+      "max_seconds": 0.145763148,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "A Field Term, the Log Lines whose level field is ERROR (generated_scroll_100Mb.log): Search requested to first Match displayed, Log File loaded before"
+    },
+    "gui_search_log_100mb_no_match_finished": {
+      "median_seconds": 0.045097261,
+      "mean_seconds": 0.045172456,
+      "std_seconds": 0.001841369,
+      "cv_percent": 4.08,
+      "p5_seconds": 0.042370253,
+      "p95_seconds": 0.049096278,
+      "iqr_seconds": 0.002113202,
+      "min_seconds": 0.042050146,
+      "max_seconds": 0.049096278,
+      "filtered_count": 20,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 104857579,
+        "file_size_mb": 100.0,
+        "mb_per_sec": 2217.43,
+        "lines_per_sec": 30000270.0
+      },
+      "measures": "Plain text without a Match (generated_100Mb.log): Search requested to Search finished, Log File loaded before"
+    },
+    "gui_search_log_100mb_plain_finished": {
+      "median_seconds": 0.046667494,
+      "mean_seconds": 0.047294269,
+      "std_seconds": 0.002805733,
+      "cv_percent": 5.93,
+      "p5_seconds": 0.043866967,
+      "p95_seconds": 0.051110593,
+      "iqr_seconds": 0.004913908,
+      "min_seconds": 0.043119734,
+      "max_seconds": 0.053281959,
+      "filtered_count": 21,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 104857579,
+        "file_size_mb": 100.0,
+        "mb_per_sec": 2142.82,
+        "lines_per_sec": 28990843.0
+      },
+      "measures": "Plain text, the ERROR Log Lines (generated_100Mb.log): Search requested to Search finished, Log File loaded before"
+    },
+    "gui_search_log_100mb_plain_first_match": {
+      "median_seconds": 0.048431758,
+      "mean_seconds": 0.049194589,
+      "std_seconds": 0.002846704,
+      "cv_percent": 5.79,
+      "p5_seconds": 0.045551794,
+      "p95_seconds": 0.052953831,
+      "iqr_seconds": 0.004274351,
+      "min_seconds": 0.044770287,
+      "max_seconds": 0.055070614,
+      "filtered_count": 21,
+      "total_count": 21,
+      "measures": "Plain text, the ERROR Log Lines (generated_100Mb.log): Search requested to first Match displayed, Log File loaded before"
+    },
+    "gui_search_log_100mb_regex_finished": {
+      "median_seconds": 0.05337806,
+      "mean_seconds": 0.053600573,
+      "std_seconds": 0.002115537,
+      "cv_percent": 3.95,
+      "p5_seconds": 0.05045013,
+      "p95_seconds": 0.057323961,
+      "iqr_seconds": 0.002044359,
+      "min_seconds": 0.04991372,
+      "max_seconds": 0.057323961,
+      "filtered_count": 20,
+      "total_count": 21,
+      "throughput": {
+        "file_size_bytes": 104857579,
+        "file_size_mb": 100.0,
+        "mb_per_sec": 1873.43,
+        "lines_per_sec": 25346182.0
+      },
+      "measures": "A regular expression, the ERROR Log Lines (generated_100Mb.log): Search requested to Search finished, Log File loaded before"
+    },
+    "gui_search_log_100mb_regex_first_match": {
+      "median_seconds": 0.055492141,
+      "mean_seconds": 0.055651961,
+      "std_seconds": 0.001988541,
+      "cv_percent": 3.57,
+      "p5_seconds": 0.052802796,
+      "p95_seconds": 0.0590457,
+      "iqr_seconds": 0.002100474,
+      "min_seconds": 0.051701773,
+      "max_seconds": 0.0590457,
+      "filtered_count": 20,
+      "total_count": 21,
+      "measures": "A regular expression, the ERROR Log Lines (generated_100Mb.log): Search requested to first Match displayed, Log File loaded before"
+    },
+    "gui_search_log_1gb_alternation_finished": {
+      "median_seconds": 0.388258933,
+      "mean_seconds": 0.38880446,
+      "std_seconds": 0.002299441,
+      "cv_percent": 0.59,
+      "p5_seconds": 0.385855329,
+      "p95_seconds": 0.392486719,
+      "iqr_seconds": 0.003940472,
+      "min_seconds": 0.385855329,
+      "max_seconds": 0.392486719,
+      "filtered_count": 7,
+      "total_count": 7,
+      "throughput": {
+        "file_size_bytes": 1073741758,
+        "file_size_mb": 1024.0,
+        "mb_per_sec": 2637.42,
+        "lines_per_sec": 35340864.0
+      },
+      "measures": "An alternation, the ERROR and WARN Log Lines (generated_1Gb.log): Search requested to Search finished, Log File loaded before"
+    },
+    "gui_search_log_1gb_alternation_first_match": {
+      "median_seconds": 0.112290875,
+      "mean_seconds": 0.110913004,
+      "std_seconds": 0.004579043,
+      "cv_percent": 4.13,
+      "p5_seconds": 0.103542372,
+      "p95_seconds": 0.115895439,
+      "iqr_seconds": 0.007720481,
+      "min_seconds": 0.103542372,
+      "max_seconds": 0.115895439,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "An alternation, the ERROR and WARN Log Lines (generated_1Gb.log): Search requested to first Match displayed, Log File loaded before"
+    },
+    "gui_search_log_1gb_case_insensitive_finished": {
+      "median_seconds": 0.335438529,
+      "mean_seconds": 0.334764209,
+      "std_seconds": 0.002206556,
+      "cv_percent": 0.66,
+      "p5_seconds": 0.332102771,
+      "p95_seconds": 0.337895512,
+      "iqr_seconds": 0.003857816,
+      "min_seconds": 0.332102771,
+      "max_seconds": 0.337895512,
+      "filtered_count": 7,
+      "total_count": 7,
+      "throughput": {
+        "file_size_bytes": 1073741758,
+        "file_size_mb": 1024.0,
+        "mb_per_sec": 3052.72,
+        "lines_per_sec": 40905873.0
+      },
+      "measures": "Plain text, case ignored, the ERROR Log Lines (generated_1Gb.log): Search requested to Search finished, Log File loaded before"
+    },
+    "gui_search_log_1gb_case_insensitive_first_match": {
+      "median_seconds": 0.105789199,
+      "mean_seconds": 0.108436956,
+      "std_seconds": 0.005604023,
+      "cv_percent": 5.17,
+      "p5_seconds": 0.10313316,
+      "p95_seconds": 0.115849024,
+      "iqr_seconds": 0.0107447,
+      "min_seconds": 0.10313316,
+      "max_seconds": 0.115849024,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "Plain text, case ignored, the ERROR Log Lines (generated_1Gb.log): Search requested to first Match displayed, Log File loaded before"
+    },
+    "gui_search_log_1gb_no_match_finished": {
+      "median_seconds": 0.299716073,
+      "mean_seconds": 0.299003749,
+      "std_seconds": 0.002085683,
+      "cv_percent": 0.7,
+      "p5_seconds": 0.295912691,
+      "p95_seconds": 0.301706494,
+      "iqr_seconds": 0.003805083,
+      "min_seconds": 0.295912691,
+      "max_seconds": 0.301706494,
+      "filtered_count": 7,
+      "total_count": 7,
+      "throughput": {
+        "file_size_bytes": 1073741758,
+        "file_size_mb": 1024.0,
+        "mb_per_sec": 3416.57,
+        "lines_per_sec": 45781349.0
+      },
+      "measures": "Plain text without a Match (generated_1Gb.log): Search requested to Search finished, Log File loaded before"
+    },
+    "gui_search_log_1gb_plain_finished": {
+      "median_seconds": 0.315656017,
+      "mean_seconds": 0.314532143,
+      "std_seconds": 0.003200656,
+      "cv_percent": 1.02,
+      "p5_seconds": 0.310199054,
+      "p95_seconds": 0.31758132,
+      "iqr_seconds": 0.006615144,
+      "min_seconds": 0.310199054,
+      "max_seconds": 0.31758132,
+      "filtered_count": 6,
+      "total_count": 7,
+      "throughput": {
+        "file_size_bytes": 1073741758,
+        "file_size_mb": 1024.0,
+        "mb_per_sec": 3244.04,
+        "lines_per_sec": 43469490.0
+      },
+      "measures": "Plain text, the ERROR Log Lines (generated_1Gb.log): Search requested to Search finished, Log File loaded before"
+    },
+    "gui_search_log_1gb_plain_first_match": {
+      "median_seconds": 0.106025615,
+      "mean_seconds": 0.108390879,
+      "std_seconds": 0.004859045,
+      "cv_percent": 4.48,
+      "p5_seconds": 0.10365404,
+      "p95_seconds": 0.113750621,
+      "iqr_seconds": 0.009793118,
+      "min_seconds": 0.10365404,
+      "max_seconds": 0.113750621,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "Plain text, the ERROR Log Lines (generated_1Gb.log): Search requested to first Match displayed, Log File loaded before"
+    },
+    "gui_search_log_1gb_regex_finished": {
+      "median_seconds": 0.363940353,
+      "mean_seconds": 0.364830029,
+      "std_seconds": 0.003118322,
+      "cv_percent": 0.85,
+      "p5_seconds": 0.36191278,
+      "p95_seconds": 0.369701471,
+      "iqr_seconds": 0.007538444,
+      "min_seconds": 0.36191278,
+      "max_seconds": 0.369701471,
+      "filtered_count": 6,
+      "total_count": 7,
+      "throughput": {
+        "file_size_bytes": 1073741758,
+        "file_size_mb": 1024.0,
+        "mb_per_sec": 2813.65,
+        "lines_per_sec": 37702348.0
+      },
+      "measures": "A regular expression, the ERROR Log Lines (generated_1Gb.log): Search requested to Search finished, Log File loaded before"
+    },
+    "gui_search_log_1gb_regex_first_match": {
+      "median_seconds": 0.114737531,
+      "mean_seconds": 0.11616659,
+      "std_seconds": 0.002930137,
+      "cv_percent": 2.52,
+      "p5_seconds": 0.113849013,
+      "p95_seconds": 0.120657638,
+      "iqr_seconds": 0.006071662,
+      "min_seconds": 0.113849013,
+      "max_seconds": 0.120657638,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "A regular expression, the ERROR Log Lines (generated_1Gb.log): Search requested to first Match displayed, Log File loaded before"
+    },
+    "gui_session_restore_log_220mb_all_tabs_indexed": {
+      "median_seconds": 0.168270252,
+      "mean_seconds": 0.169674868,
+      "std_seconds": 0.003931962,
+      "cv_percent": 2.32,
+      "p5_seconds": 0.166546416,
+      "p95_seconds": 0.177184422,
+      "iqr_seconds": 0.009828263,
+      "min_seconds": 0.166546416,
+      "max_seconds": 0.177184422,
+      "filtered_count": 6,
+      "total_count": 7,
+      "measures": "A Session of 3 tabs of 20 to 100 MB, a 100 MB Log File in front, restored: to the Index of every tab finished"
+    },
+    "gui_session_restore_log_220mb_current_tab_usable": {
+      "median_seconds": 0.132884327,
+      "mean_seconds": 0.136597334,
+      "std_seconds": 0.008746374,
+      "cv_percent": 6.4,
+      "p5_seconds": 0.130437725,
+      "p95_seconds": 0.154347139,
+      "iqr_seconds": 0.010862868,
+      "min_seconds": 0.130437725,
+      "max_seconds": 0.154347139,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "A Session of 3 tabs of 20 to 100 MB, a 100 MB Log File in front, restored: to the tab in front indexed and painted"
+    },
+    "gui_session_restore_log_220mb_kept_searches_all_tabs_indexed": {
+      "median_seconds": 0.169422301,
+      "mean_seconds": 0.169468203,
+      "std_seconds": 0.001918875,
+      "cv_percent": 1.13,
+      "p5_seconds": 0.166834721,
+      "p95_seconds": 0.171948588,
+      "iqr_seconds": 0.003751014,
+      "min_seconds": 0.166834721,
+      "max_seconds": 0.171948588,
+      "filtered_count": 6,
+      "total_count": 7,
+      "measures": "A Session of 3 tabs of 20 to 100 MB, a 100 MB Log File in front, each with 3 Kept Searches, restored: to the Index of every tab finished"
+    },
+    "gui_session_restore_log_220mb_kept_searches_all_tabs_restored": {
+      "median_seconds": 0.388846487,
+      "mean_seconds": 0.388112694,
+      "std_seconds": 0.004512694,
+      "cv_percent": 1.16,
+      "p5_seconds": 0.380568112,
+      "p95_seconds": 0.393975289,
+      "iqr_seconds": 0.007395488,
+      "min_seconds": 0.380568112,
+      "max_seconds": 0.393975289,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "A Session of 3 tabs of 20 to 100 MB, a 100 MB Log File in front, each with 3 Kept Searches, restored: to the last Kept Search of every tab finished"
+    },
+    "gui_session_restore_log_220mb_kept_searches_current_tab_usable": {
+      "median_seconds": 0.138506639,
+      "mean_seconds": 0.138176099,
+      "std_seconds": 0.003421451,
+      "cv_percent": 2.48,
+      "p5_seconds": 0.13205057,
+      "p95_seconds": 0.142667105,
+      "iqr_seconds": 0.004335411,
+      "min_seconds": 0.13205057,
+      "max_seconds": 0.142667105,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "A Session of 3 tabs of 20 to 100 MB, a 100 MB Log File in front, each with 3 Kept Searches, restored: to the tab in front indexed and painted"
+    },
+    "gui_session_restore_small_all_tabs_indexed": {
+      "median_seconds": 0.1260032,
+      "mean_seconds": 0.126965901,
+      "std_seconds": 0.002476348,
+      "cv_percent": 1.95,
+      "p5_seconds": 0.124169395,
+      "p95_seconds": 0.132321294,
+      "iqr_seconds": 0.003779801,
+      "min_seconds": 0.123807368,
+      "max_seconds": 0.132321294,
+      "filtered_count": 20,
+      "total_count": 21,
+      "measures": "A Session of 3 tabs of 0.5 to 1.5 MB, the 1 MB one in front, restored: to the Index of every tab finished"
+    },
+    "gui_session_restore_small_current_tab_usable": {
+      "median_seconds": 0.118540671,
+      "mean_seconds": 0.119554984,
+      "std_seconds": 0.002435175,
+      "cv_percent": 2.04,
+      "p5_seconds": 0.11665251,
+      "p95_seconds": 0.124995452,
+      "iqr_seconds": 0.003722767,
+      "min_seconds": 0.116375576,
+      "max_seconds": 0.124995452,
+      "filtered_count": 20,
+      "total_count": 21,
+      "measures": "A Session of 3 tabs of 0.5 to 1.5 MB, the 1 MB one in front, restored: to the tab in front indexed and painted"
+    },
+    "gui_sort_log_100mb_numeric_sorted": {
+      "median_seconds": 1.633582949,
+      "mean_seconds": 1.641566919,
+      "std_seconds": 0.014548024,
+      "cv_percent": 0.89,
+      "p5_seconds": 1.627316375,
+      "p95_seconds": 1.666956548,
+      "iqr_seconds": 0.02392438,
+      "min_seconds": 1.627316375,
+      "max_seconds": 1.666956548,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "The Table View of generated_scroll_100Mb.log sorted by the ms column, integers: the click on the header to the Rows switched to the Sort Order, Log File loaded and shown before"
+    },
+    "gui_sort_log_100mb_text_sorted": {
+      "median_seconds": 4.191020123,
+      "mean_seconds": 4.25083505,
+      "std_seconds": 1.359509316,
+      "cv_percent": 31.98,
+      "p5_seconds": 2.432498753,
+      "p95_seconds": 5.622402121,
+      "iqr_seconds": 2.956793113,
+      "min_seconds": 2.432498753,
+      "max_seconds": 5.622402121,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "The Table View of generated_scroll_100Mb.log sorted by the body column, text: the click on the header to the Rows switched to the Sort Order, Log File loaded and shown before"
+    },
+    "gui_sort_log_100mb_timestamp_sorted": {
+      "median_seconds": 4.2582967,
+      "mean_seconds": 3.978335279,
+      "std_seconds": 1.133151104,
+      "cv_percent": 28.48,
+      "p5_seconds": 2.757523621,
+      "p95_seconds": 5.228743741,
+      "iqr_seconds": 2.298291228,
+      "min_seconds": 2.757523621,
+      "max_seconds": 5.228743741,
+      "filtered_count": 7,
+      "total_count": 7,
+      "measures": "The Table View of generated_scroll_100Mb.log sorted by the timestamp column, Timestamps: the click on the header to the Rows switched to the Sort Order, Log File loaded and shown before"
+    },
+    "gui_startup_version": {
+      "median_seconds": 0.010015307,
+      "mean_seconds": 0.010109352,
+      "std_seconds": 0.000234455,
+      "cv_percent": 2.32,
+      "p5_seconds": 0.009913422,
+      "p95_seconds": 0.010784716,
+      "iqr_seconds": 0.000356509,
+      "min_seconds": 0.009871076,
+      "max_seconds": 0.010784716,
+      "filtered_count": 20,
+      "total_count": 21,
+      "measures": "Process start to exit of `logsquirl --version` (wall-clock)"
+    }
+  },
+  "reference": {
+    "tag": "v26.12.1",
+    "commit": "65ebfd9cb4e5dc684d1a06d2801dc992ab352618",
+    "median_cv_percent": 3.77,
+    "usable": true,
+    "benchmarks": {
+      "grep_100mb_simple": {
+        "median_seconds": 0.057612873,
+        "mean_seconds": 0.057806528,
+        "std_seconds": 0.002768676,
+        "cv_percent": 4.79,
+        "p5_seconds": 0.054435947,
+        "p95_seconds": 0.062481267,
+        "iqr_seconds": 0.004059652,
+        "min_seconds": 0.053118217,
+        "max_seconds": 0.062935323,
+        "filtered_count": 21,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 104857623,
+          "file_size_mb": 100.0,
+          "mb_per_sec": 1735.72,
+          "lines_per_sec": 1736.0
+        },
+        "measures": "Simple pattern, 1 MB Log Lines: open to last match written, startup excluded"
+      },
+      "grep_10mb_regex": {
+        "median_seconds": 0.030872102,
+        "mean_seconds": 0.03103339,
+        "std_seconds": 0.001872779,
+        "cv_percent": 6.03,
+        "p5_seconds": 0.028459682,
+        "p95_seconds": 0.033468499,
+        "iqr_seconds": 0.002944048,
+        "min_seconds": 0.028404647,
+        "max_seconds": 0.034645294,
+        "filtered_count": 21,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 10485783,
+          "file_size_mb": 10.0,
+          "mb_per_sec": 323.92,
+          "lines_per_sec": 324.0
+        },
+        "measures": "Complex regex, 1 MB Log Lines: open to last match written, startup excluded"
+      },
+      "grep_10mb_simple": {
+        "median_seconds": 0.010285794,
+        "mean_seconds": 0.010119338,
+        "std_seconds": 0.001011504,
+        "cv_percent": 10.0,
+        "p5_seconds": 0.00808571,
+        "p95_seconds": 0.011899673,
+        "iqr_seconds": 0.001453864,
+        "min_seconds": 0.00808571,
+        "max_seconds": 0.011899673,
+        "filtered_count": 19,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 10485783,
+          "file_size_mb": 10.0,
+          "mb_per_sec": 972.22,
+          "lines_per_sec": 972.0
+        },
+        "measures": "Simple pattern, 1 MB Log Lines: open to last match written, startup excluded"
+      },
+      "grep_1_5mb_simple": {
+        "median_seconds": 0.007588778,
+        "mean_seconds": 0.007696713,
+        "std_seconds": 0.000815093,
+        "cv_percent": 10.59,
+        "p5_seconds": 0.006651239,
+        "p95_seconds": 0.008855069,
+        "iqr_seconds": 0.001057182,
+        "min_seconds": 0.006289752,
+        "max_seconds": 0.009632676,
+        "filtered_count": 21,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 1572864,
+          "file_size_mb": 1.5,
+          "mb_per_sec": 197.66,
+          "lines_per_sec": 264.0
+        },
+        "measures": "Simple pattern search: open to last match written, startup excluded"
+      },
+      "grep_1mb_alternation": {
+        "median_seconds": 0.003823824,
+        "mean_seconds": 0.003832388,
+        "std_seconds": 0.000330163,
+        "cv_percent": 8.62,
+        "p5_seconds": 0.00336037,
+        "p95_seconds": 0.004516031,
+        "iqr_seconds": 0.000568314,
+        "min_seconds": 0.00336037,
+        "max_seconds": 0.004516031,
+        "filtered_count": 18,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 1048576,
+          "file_size_mb": 1.0,
+          "mb_per_sec": 261.52,
+          "lines_per_sec": 262.0
+        },
+        "measures": "Regex alternation: open to last match written, startup excluded"
+      },
+      "grep_1mb_case_insensitive": {
+        "median_seconds": 0.005645363,
+        "mean_seconds": 0.005889185,
+        "std_seconds": 0.000737672,
+        "cv_percent": 12.53,
+        "p5_seconds": 0.005126586,
+        "p95_seconds": 0.007069404,
+        "iqr_seconds": 0.001222485,
+        "min_seconds": 0.004688004,
+        "max_seconds": 0.007304653,
+        "filtered_count": 21,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 1048576,
+          "file_size_mb": 1.0,
+          "mb_per_sec": 177.14,
+          "lines_per_sec": 177.0
+        },
+        "measures": "Case-insensitive regex: open to last match written, startup excluded"
+      },
+      "grep_1mb_no_match": {
+        "median_seconds": 0.003299834,
+        "mean_seconds": 0.003445008,
+        "std_seconds": 0.000338495,
+        "cv_percent": 9.83,
+        "p5_seconds": 0.003144847,
+        "p95_seconds": 0.004235577,
+        "iqr_seconds": 0.000487019,
+        "min_seconds": 0.00311361,
+        "max_seconds": 0.004235577,
+        "filtered_count": 20,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 1048576,
+          "file_size_mb": 1.0,
+          "mb_per_sec": 303.05,
+          "lines_per_sec": 303.0
+        },
+        "measures": "No-match scan-only overhead: open to last match written, startup excluded"
+      },
+      "grep_1mb_regex": {
+        "median_seconds": 0.006573749,
+        "mean_seconds": 0.006566394,
+        "std_seconds": 0.000460977,
+        "cv_percent": 7.02,
+        "p5_seconds": 0.005658058,
+        "p95_seconds": 0.007374808,
+        "iqr_seconds": 0.000819938,
+        "min_seconds": 0.005658058,
+        "max_seconds": 0.007374808,
+        "filtered_count": 19,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 1048576,
+          "file_size_mb": 1.0,
+          "mb_per_sec": 152.12,
+          "lines_per_sec": 152.0
+        },
+        "measures": "Complex regex search: open to last match written, startup excluded"
+      },
+      "grep_1mb_simple": {
+        "median_seconds": 0.003608021,
+        "mean_seconds": 0.003731215,
+        "std_seconds": 0.000431067,
+        "cv_percent": 11.55,
+        "p5_seconds": 0.003322641,
+        "p95_seconds": 0.004737623,
+        "iqr_seconds": 0.000545237,
+        "min_seconds": 0.003175068,
+        "max_seconds": 0.004737623,
+        "filtered_count": 20,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 1048576,
+          "file_size_mb": 1.0,
+          "mb_per_sec": 277.16,
+          "lines_per_sec": 277.0
+        },
+        "measures": "Simple pattern search: open to last match written, startup excluded"
+      },
+      "grep_50mb_simple": {
+        "median_seconds": 0.033912986,
+        "mean_seconds": 0.033436338,
+        "std_seconds": 0.001804839,
+        "cv_percent": 5.4,
+        "p5_seconds": 0.030605519,
+        "p95_seconds": 0.035694604,
+        "iqr_seconds": 0.002681968,
+        "min_seconds": 0.030358489,
+        "max_seconds": 0.036266394,
+        "filtered_count": 21,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 52428823,
+          "file_size_mb": 50.0,
+          "mb_per_sec": 1474.36,
+          "lines_per_sec": 1474.0
+        },
+        "measures": "Simple pattern, 1 MB Log Lines: open to last match written, startup excluded"
+      },
+      "grep_log_100mb_regex": {
+        "median_seconds": 0.093195024,
+        "mean_seconds": 0.092963042,
+        "std_seconds": 0.00274093,
+        "cv_percent": 2.95,
+        "p5_seconds": 0.088277328,
+        "p95_seconds": 0.097165153,
+        "iqr_seconds": 0.003662547,
+        "min_seconds": 0.087334269,
+        "max_seconds": 0.097210062,
+        "filtered_count": 21,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 104857579,
+          "file_size_mb": 100.0,
+          "mb_per_sec": 1073.02,
+          "lines_per_sec": 14517191.0
+        },
+        "measures": "Regex over a 100 MB Log File: open to last match written, startup excluded"
+      },
+      "grep_log_100mb_simple": {
+        "median_seconds": 0.087257715,
+        "mean_seconds": 0.087561033,
+        "std_seconds": 0.003148032,
+        "cv_percent": 3.6,
+        "p5_seconds": 0.083019211,
+        "p95_seconds": 0.092991981,
+        "iqr_seconds": 0.004457433,
+        "min_seconds": 0.082106338,
+        "max_seconds": 0.093734294,
+        "filtered_count": 21,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 104857579,
+          "file_size_mb": 100.0,
+          "mb_per_sec": 1146.03,
+          "lines_per_sec": 15504990.0
+        },
+        "measures": "The ERROR Log Lines (1 in 101) of a 100 MB Log File: open to last match written, startup excluded"
+      },
+      "grep_log_1gb_simple": {
+        "median_seconds": 0.653487907,
+        "mean_seconds": 0.652193632,
+        "std_seconds": 0.01092833,
+        "cv_percent": 1.68,
+        "p5_seconds": 0.636681331,
+        "p95_seconds": 0.66368474,
+        "iqr_seconds": 0.024030258,
+        "min_seconds": 0.636681331,
+        "max_seconds": 0.66368474,
+        "filtered_count": 7,
+        "total_count": 7,
+        "throughput": {
+          "file_size_bytes": 1073741758,
+          "file_size_mb": 1024.0,
+          "mb_per_sec": 1566.98,
+          "lines_per_sec": 20997184.0
+        },
+        "measures": "The ERROR Log Lines (1 in 101) of a 1 GB Log File: open to last match written, startup excluded"
+      },
+      "grep_utf16_10mb": {
+        "median_seconds": 0.012796108,
+        "mean_seconds": 0.012939767,
+        "std_seconds": 0.001127268,
+        "cv_percent": 8.71,
+        "p5_seconds": 0.011443365,
+        "p95_seconds": 0.014978836,
+        "iqr_seconds": 0.001246806,
+        "min_seconds": 0.011204698,
+        "max_seconds": 0.015244827,
+        "filtered_count": 21,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 10485760,
+          "file_size_mb": 10.0,
+          "mb_per_sec": 781.49,
+          "lines_per_sec": 469.0
+        },
+        "measures": "UTF-16LE encoding at scale: open to last match written, startup excluded"
+      },
+      "grep_utf16_1mb": {
+        "median_seconds": 0.005685096,
+        "mean_seconds": 0.005869873,
+        "std_seconds": 0.000588637,
+        "cv_percent": 10.03,
+        "p5_seconds": 0.005227041,
+        "p95_seconds": 0.007325059,
+        "iqr_seconds": 0.000927491,
+        "min_seconds": 0.005199566,
+        "max_seconds": 0.007325059,
+        "filtered_count": 20,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 1048576,
+          "file_size_mb": 1.0,
+          "mb_per_sec": 175.9,
+          "lines_per_sec": 352.0
+        },
+        "measures": "UTF-16LE encoding overhead: open to last match written, startup excluded"
+      },
+      "gui_follow_1000_per_s_chart_p99": {
+        "median_seconds": 0.517635568,
+        "mean_seconds": 0.518305127,
+        "std_seconds": 0.00185722,
+        "cv_percent": 0.36,
+        "p5_seconds": 0.516384918,
+        "p95_seconds": 0.521797904,
+        "iqr_seconds": 0.002565374,
+        "min_seconds": 0.516384918,
+        "max_seconds": 0.521797904,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "A Log File growing by 1000 Log Lines a second for 5 s, followed, with a chart: from the append of a Log Line to the chart showing it; 99th percentile of a run",
+        "chart_following": {
+          "budget_ms": 1000,
+          "kept_up_runs": 7,
+          "runs": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "behind_display_p99_ms_median": 264.20378000000005,
+          "behind_display_p99_ms_max": 265.20819700000004
+        }
+      },
+      "gui_follow_1000_per_s_display_p50": {
+        "median_seconds": 0.134009535,
+        "mean_seconds": 0.134005882,
+        "std_seconds": 0.00019934,
+        "cv_percent": 0.15,
+        "p5_seconds": 0.133695801,
+        "p95_seconds": 0.134334903,
+        "iqr_seconds": 0.000227106,
+        "min_seconds": 0.133695801,
+        "max_seconds": 0.134334903,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "A Log File growing by 1000 Log Lines a second for 5 s, followed, with a chart: from the append of a Log Line to its display in the Text View; median of a run"
+      },
+      "gui_follow_1000_per_s_display_p99": {
+        "median_seconds": 0.25886246,
+        "mean_seconds": 0.259059566,
+        "std_seconds": 0.000687003,
+        "cv_percent": 0.27,
+        "p5_seconds": 0.25806119,
+        "p95_seconds": 0.260152556,
+        "iqr_seconds": 0.000943303,
+        "min_seconds": 0.25806119,
+        "max_seconds": 0.260152556,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "A Log File growing by 1000 Log Lines a second for 5 s, followed, with a chart: from the append of a Log Line to its display in the Text View; 99th percentile of a run"
+      },
+      "gui_follow_10_per_s_chart_p99": {
+        "median_seconds": 0.52971146,
+        "mean_seconds": 0.529767743,
+        "std_seconds": 0.000287264,
+        "cv_percent": 0.05,
+        "p5_seconds": 0.529467141,
+        "p95_seconds": 0.530197933,
+        "iqr_seconds": 0.000589103,
+        "min_seconds": 0.529467141,
+        "max_seconds": 0.530197933,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "A Log File growing by 10 Log Lines a second for 5 s, followed, with a chart: from the append of a Log Line to the chart showing it; 99th percentile of a run",
+        "chart_following": {
+          "budget_ms": 1000,
+          "kept_up_runs": 7,
+          "runs": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "behind_display_p99_ms_median": 264.5781860000001,
+          "behind_display_p99_ms_max": 264.684043
+        }
+      },
+      "gui_follow_10_per_s_display_p50": {
+        "median_seconds": 0.152141412,
+        "mean_seconds": 0.152404025,
+        "std_seconds": 0.010024696,
+        "cv_percent": 6.58,
+        "p5_seconds": 0.140672669,
+        "p95_seconds": 0.16509216,
+        "iqr_seconds": 0.02351749,
+        "min_seconds": 0.140672669,
+        "max_seconds": 0.16509216,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "A Log File growing by 10 Log Lines a second for 5 s, followed, with a chart: from the append of a Log Line to its display in the Text View; median of a run"
+      },
+      "gui_follow_10_per_s_display_p99": {
+        "median_seconds": 0.265596079,
+        "mean_seconds": 0.265557318,
+        "std_seconds": 8.5877e-05,
+        "cv_percent": 0.03,
+        "p5_seconds": 0.265380128,
+        "p95_seconds": 0.265616306,
+        "iqr_seconds": 9.6293e-05,
+        "min_seconds": 0.265380128,
+        "max_seconds": 0.265616306,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "A Log File growing by 10 Log Lines a second for 5 s, followed, with a chart: from the append of a Log Line to its display in the Text View; 99th percentile of a run"
+      },
+      "gui_open_1mb_first_line": {
+        "median_seconds": 0.032517827,
+        "mean_seconds": 0.033085399,
+        "std_seconds": 0.001433379,
+        "cv_percent": 4.33,
+        "p5_seconds": 0.031673657,
+        "p95_seconds": 0.035419353,
+        "iqr_seconds": 0.002386728,
+        "min_seconds": 0.031670176,
+        "max_seconds": 0.035786065,
+        "filtered_count": 21,
+        "total_count": 21,
+        "measures": "A 1 MB Log File of one Log Line: open to first Log Line displayed, startup excluded"
+      },
+      "gui_open_1mb_indexed": {
+        "median_seconds": 0.036077999,
+        "mean_seconds": 0.036769291,
+        "std_seconds": 0.001675347,
+        "cv_percent": 4.56,
+        "p5_seconds": 0.035121852,
+        "p95_seconds": 0.03955682,
+        "iqr_seconds": 0.002963219,
+        "min_seconds": 0.035097074,
+        "max_seconds": 0.039817758,
+        "filtered_count": 21,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 1048576,
+          "file_size_mb": 1.0,
+          "mb_per_sec": 27.72,
+          "lines_per_sec": 28.0
+        },
+        "measures": "A 1 MB Log File of one Log Line: open to Index finished, startup excluded"
+      },
+      "gui_open_log_100mb_first_line": {
+        "median_seconds": 0.0364652,
+        "mean_seconds": 0.036802057,
+        "std_seconds": 0.002013181,
+        "cv_percent": 5.47,
+        "p5_seconds": 0.034072929,
+        "p95_seconds": 0.040715031,
+        "iqr_seconds": 0.003630828,
+        "min_seconds": 0.033455974,
+        "max_seconds": 0.040715031,
+        "filtered_count": 20,
+        "total_count": 21,
+        "measures": "A 100 MB Log File: open to first Log Line displayed, startup excluded"
+      },
+      "gui_open_log_100mb_indexed": {
+        "median_seconds": 0.059109016,
+        "mean_seconds": 0.058711721,
+        "std_seconds": 0.001551517,
+        "cv_percent": 2.64,
+        "p5_seconds": 0.056602027,
+        "p95_seconds": 0.06080191,
+        "iqr_seconds": 0.002616545,
+        "min_seconds": 0.056349086,
+        "max_seconds": 0.06080191,
+        "filtered_count": 20,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 104857579,
+          "file_size_mb": 100.0,
+          "mb_per_sec": 1691.79,
+          "lines_per_sec": 22888725.0
+        },
+        "measures": "A 100 MB Log File: open to Index finished, startup excluded"
+      },
+      "gui_open_log_1gb_first_line": {
+        "median_seconds": 0.037699932,
+        "mean_seconds": 0.037077403,
+        "std_seconds": 0.002646821,
+        "cv_percent": 7.14,
+        "p5_seconds": 0.033183188,
+        "p95_seconds": 0.040268435,
+        "iqr_seconds": 0.005557995,
+        "min_seconds": 0.033183188,
+        "max_seconds": 0.040268435,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "A 1 GB Log File: open to first Log Line displayed, startup excluded"
+      },
+      "gui_open_log_1gb_indexed": {
+        "median_seconds": 0.236065791,
+        "mean_seconds": 0.23598184,
+        "std_seconds": 0.001168309,
+        "cv_percent": 0.5,
+        "p5_seconds": 0.234476814,
+        "p95_seconds": 0.237270349,
+        "iqr_seconds": 0.0022288,
+        "min_seconds": 0.234476814,
+        "max_seconds": 0.237270349,
+        "filtered_count": 6,
+        "total_count": 7,
+        "throughput": {
+          "file_size_bytes": 1073741758,
+          "file_size_mb": 1024.0,
+          "mb_per_sec": 4337.77,
+          "lines_per_sec": 58125347.0
+        },
+        "measures": "A 1 GB Log File: open to Index finished, startup excluded"
+      },
+      "gui_quickfind_log_100mb_keystroke_p50": {
+        "median_seconds": 0.002172617,
+        "mean_seconds": 0.002188136,
+        "std_seconds": 0.000105831,
+        "cv_percent": 4.84,
+        "p5_seconds": 0.002049965,
+        "p95_seconds": 0.002403696,
+        "iqr_seconds": 0.000114446,
+        "min_seconds": 0.002029475,
+        "max_seconds": 0.002403696,
+        "filtered_count": 20,
+        "total_count": 21,
+        "measures": "QuickFind typing 'slow response' in generated_100Mb.log, a keystroke to its Matches marked: the median keystroke of a run"
+      },
+      "gui_quickfind_log_100mb_keystroke_p99": {
+        "median_seconds": 0.003106438,
+        "mean_seconds": 0.003253273,
+        "std_seconds": 0.000356197,
+        "cv_percent": 10.95,
+        "p5_seconds": 0.002915096,
+        "p95_seconds": 0.00395948,
+        "iqr_seconds": 0.000535619,
+        "min_seconds": 0.002652389,
+        "max_seconds": 0.00395948,
+        "filtered_count": 20,
+        "total_count": 21,
+        "measures": "QuickFind typing 'slow response' in generated_100Mb.log, a keystroke to its Matches marked: the 99th percentile keystroke of a run"
+      },
+      "gui_quickfind_log_1gb_keystroke_p50": {
+        "median_seconds": 0.002145051,
+        "mean_seconds": 0.002145738,
+        "std_seconds": 4.9299e-05,
+        "cv_percent": 2.3,
+        "p5_seconds": 0.00206429,
+        "p95_seconds": 0.002201736,
+        "iqr_seconds": 7.2573e-05,
+        "min_seconds": 0.00206429,
+        "max_seconds": 0.002201736,
+        "filtered_count": 6,
+        "total_count": 7,
+        "measures": "QuickFind typing 'slow response' in generated_1Gb.log, a keystroke to its Matches marked: the median keystroke of a run"
+      },
+      "gui_quickfind_log_1gb_keystroke_p99": {
+        "median_seconds": 0.002885893,
+        "mean_seconds": 0.002886888,
+        "std_seconds": 2.0102e-05,
+        "cv_percent": 0.7,
+        "p5_seconds": 0.002853449,
+        "p95_seconds": 0.00291142,
+        "iqr_seconds": 3.566e-05,
+        "min_seconds": 0.002853449,
+        "max_seconds": 0.00291142,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "QuickFind typing 'slow response' in generated_1Gb.log, a keystroke to its Matches marked: the 99th percentile keystroke of a run"
+      },
+      "gui_read_while_indexing_log_100mb_expanded_lines_max": {
+        "median_seconds": 1.8988e-05,
+        "mean_seconds": 2.0099e-05,
+        "std_seconds": 4.103e-06,
+        "cv_percent": 20.42,
+        "p5_seconds": 1.5039e-05,
+        "p95_seconds": 3.1606e-05,
+        "iqr_seconds": 5.903e-06,
+        "min_seconds": 1.5039e-05,
+        "max_seconds": 3.1606e-05,
+        "filtered_count": 18,
+        "total_count": 21,
+        "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getExpandedLines of 60 Log Lines, the longest of a run"
+      },
+      "gui_read_while_indexing_log_100mb_expanded_lines_p50": {
+        "median_seconds": 1.5086e-05,
+        "mean_seconds": 1.5018e-05,
+        "std_seconds": 5.66e-07,
+        "cv_percent": 3.77,
+        "p5_seconds": 1.3684e-05,
+        "p95_seconds": 1.5833e-05,
+        "iqr_seconds": 7.36e-07,
+        "min_seconds": 1.3684e-05,
+        "max_seconds": 1.5833e-05,
+        "filtered_count": 17,
+        "total_count": 21,
+        "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getExpandedLines of 60 Log Lines, the median of a run"
+      },
+      "gui_read_while_indexing_log_100mb_expanded_lines_p99": {
+        "median_seconds": 1.8988e-05,
+        "mean_seconds": 2.0099e-05,
+        "std_seconds": 4.103e-06,
+        "cv_percent": 20.42,
+        "p5_seconds": 1.5039e-05,
+        "p95_seconds": 3.1606e-05,
+        "iqr_seconds": 5.903e-06,
+        "min_seconds": 1.5039e-05,
+        "max_seconds": 3.1606e-05,
+        "filtered_count": 18,
+        "total_count": 21,
+        "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getExpandedLines of 60 Log Lines, the 99th percentile of a run"
+      },
+      "gui_read_while_indexing_log_100mb_index_cpu": {
+        "median_seconds": 0.116945037,
+        "mean_seconds": 0.115936841,
+        "std_seconds": 0.004009672,
+        "cv_percent": 3.46,
+        "p5_seconds": 0.108705076,
+        "p95_seconds": 0.123533611,
+        "iqr_seconds": 0.006017876,
+        "min_seconds": 0.108705076,
+        "max_seconds": 0.123533611,
+        "filtered_count": 18,
+        "total_count": 21,
+        "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: the process's CPU time during the indexing, every thread together"
+      },
+      "gui_read_while_indexing_log_100mb_index_wall": {
+        "median_seconds": 0.04720391,
+        "mean_seconds": 0.047052328,
+        "std_seconds": 0.002038432,
+        "cv_percent": 4.33,
+        "p5_seconds": 0.042152906,
+        "p95_seconds": 0.051350461,
+        "iqr_seconds": 0.002657739,
+        "min_seconds": 0.042152906,
+        "max_seconds": 0.051350461,
+        "filtered_count": 19,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 104857579,
+          "file_size_mb": 100.0,
+          "mb_per_sec": 2118.47,
+          "lines_per_sec": 28661397.0
+        },
+        "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: the indexing, from the request to open it to its Index finished",
+        "indexing_parallelism": {
+          "median": 2.4596936870527943,
+          "min": 2.2610579655567724,
+          "max": 2.578296312262398,
+          "runs": [
+            2.4267006574651444,
+            2.3308980851040277,
+            2.5781747205829326,
+            2.4204991246494107,
+            2.3742639000974215,
+            2.578296312262398,
+            2.268834040997156,
+            2.5112732162254248,
+            2.323443176111874,
+            2.2610579655567724,
+            2.5638474335028913,
+            2.433247786886619,
+            2.5082723616225158,
+            2.4693939770070608,
+            2.282652613381601,
+            2.465167143992945,
+            2.4742585410284255,
+            2.4145219694947637,
+            2.4596936870527943,
+            2.514405897550206,
+            2.5503366787812203
+          ]
+        }
+      },
+      "gui_read_while_indexing_log_100mb_line_string_max": {
+        "median_seconds": 3.2263e-05,
+        "mean_seconds": 3.3308e-05,
+        "std_seconds": 4.955e-06,
+        "cv_percent": 14.88,
+        "p5_seconds": 2.7031e-05,
+        "p95_seconds": 4.2949e-05,
+        "iqr_seconds": 7.369e-06,
+        "min_seconds": 2.6225e-05,
+        "max_seconds": 4.2949e-05,
+        "filtered_count": 20,
+        "total_count": 21,
+        "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getLineString of one Log Line, the longest of a run"
+      },
+      "gui_read_while_indexing_log_100mb_line_string_p50": {
+        "median_seconds": 1.638e-05,
+        "mean_seconds": 1.6713e-05,
+        "std_seconds": 1.842e-06,
+        "cv_percent": 11.02,
+        "p5_seconds": 1.3474e-05,
+        "p95_seconds": 2.0514e-05,
+        "iqr_seconds": 2.831e-06,
+        "min_seconds": 1.3474e-05,
+        "max_seconds": 2.0514e-05,
+        "filtered_count": 19,
+        "total_count": 21,
+        "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getLineString of one Log Line, the median of a run"
+      },
+      "gui_read_while_indexing_log_100mb_line_string_p99": {
+        "median_seconds": 3.2263e-05,
+        "mean_seconds": 3.3308e-05,
+        "std_seconds": 4.955e-06,
+        "cv_percent": 14.88,
+        "p5_seconds": 2.7031e-05,
+        "p95_seconds": 4.2949e-05,
+        "iqr_seconds": 7.369e-06,
+        "min_seconds": 2.6225e-05,
+        "max_seconds": 4.2949e-05,
+        "filtered_count": 20,
+        "total_count": 21,
+        "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getLineString of one Log Line, the 99th percentile of a run"
+      },
+      "gui_read_while_indexing_log_100mb_nb_line_max": {
+        "median_seconds": 6.68e-07,
+        "mean_seconds": 5.528e-06,
+        "std_seconds": 1.2201e-05,
+        "cv_percent": 220.69,
+        "p5_seconds": 4.55e-07,
+        "p95_seconds": 4.6049e-05,
+        "iqr_seconds": 2.1022e-05,
+        "min_seconds": 4.55e-07,
+        "max_seconds": 4.6049e-05,
+        "filtered_count": 17,
+        "total_count": 21,
+        "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getNbLine, the longest of a run"
+      },
+      "gui_read_while_indexing_log_100mb_nb_line_p50": {
+        "median_seconds": 2.65e-07,
+        "mean_seconds": 3.14e-07,
+        "std_seconds": 1.2e-07,
+        "cv_percent": 38.13,
+        "p5_seconds": 2.04e-07,
+        "p95_seconds": 5.56e-07,
+        "iqr_seconds": 1.37e-07,
+        "min_seconds": 2.02e-07,
+        "max_seconds": 5.56e-07,
+        "filtered_count": 20,
+        "total_count": 21,
+        "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getNbLine, the median of a run"
+      },
+      "gui_read_while_indexing_log_100mb_nb_line_p99": {
+        "median_seconds": 6.68e-07,
+        "mean_seconds": 5.528e-06,
+        "std_seconds": 1.2201e-05,
+        "cv_percent": 220.69,
+        "p5_seconds": 4.55e-07,
+        "p95_seconds": 4.6049e-05,
+        "iqr_seconds": 2.1022e-05,
+        "min_seconds": 4.55e-07,
+        "max_seconds": 4.6049e-05,
+        "filtered_count": 17,
+        "total_count": 21,
+        "measures": "While generated_100Mb.log is indexed, read from the UI thread every 2 ms: getNbLine, the 99th percentile of a run"
+      },
+      "gui_read_while_indexing_log_1gb_expanded_lines_max": {
+        "median_seconds": 0.000434646,
+        "mean_seconds": 0.000589929,
+        "std_seconds": 0.000492993,
+        "cv_percent": 83.57,
+        "p5_seconds": 0.000190542,
+        "p95_seconds": 0.00159597,
+        "iqr_seconds": 0.000630504,
+        "min_seconds": 0.000190542,
+        "max_seconds": 0.00159597,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getExpandedLines of 60 Log Lines, the longest of a run"
+      },
+      "gui_read_while_indexing_log_1gb_expanded_lines_p50": {
+        "median_seconds": 1.5053e-05,
+        "mean_seconds": 1.5096e-05,
+        "std_seconds": 2.77e-07,
+        "cv_percent": 1.84,
+        "p5_seconds": 1.4629e-05,
+        "p95_seconds": 1.5528e-05,
+        "iqr_seconds": 2.83e-07,
+        "min_seconds": 1.4629e-05,
+        "max_seconds": 1.5528e-05,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getExpandedLines of 60 Log Lines, the median of a run"
+      },
+      "gui_read_while_indexing_log_1gb_expanded_lines_p99": {
+        "median_seconds": 0.000434646,
+        "mean_seconds": 0.000589929,
+        "std_seconds": 0.000492993,
+        "cv_percent": 83.57,
+        "p5_seconds": 0.000190542,
+        "p95_seconds": 0.00159597,
+        "iqr_seconds": 0.000630504,
+        "min_seconds": 0.000190542,
+        "max_seconds": 0.00159597,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getExpandedLines of 60 Log Lines, the 99th percentile of a run"
+      },
+      "gui_read_while_indexing_log_1gb_index_cpu": {
+        "median_seconds": 0.793410394,
+        "mean_seconds": 0.797274851,
+        "std_seconds": 0.013396543,
+        "cv_percent": 1.68,
+        "p5_seconds": 0.77619103,
+        "p95_seconds": 0.816665035,
+        "iqr_seconds": 0.016534996,
+        "min_seconds": 0.77619103,
+        "max_seconds": 0.816665035,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: the process's CPU time during the indexing, every thread together"
+      },
+      "gui_read_while_indexing_log_1gb_index_wall": {
+        "median_seconds": 0.233743402,
+        "mean_seconds": 0.234684277,
+        "std_seconds": 0.003980311,
+        "cv_percent": 1.7,
+        "p5_seconds": 0.231130984,
+        "p95_seconds": 0.241871665,
+        "iqr_seconds": 0.006965111,
+        "min_seconds": 0.231130984,
+        "max_seconds": 0.241871665,
+        "filtered_count": 7,
+        "total_count": 7,
+        "throughput": {
+          "file_size_bytes": 1073741758,
+          "file_size_mb": 1024.0,
+          "mb_per_sec": 4380.87,
+          "lines_per_sec": 58702859.0
+        },
+        "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: the indexing, from the request to open it to its Index finished",
+        "indexing_parallelism": {
+          "median": 3.381119969357675,
+          "min": 3.355112060308823,
+          "max": 3.451639178247264,
+          "runs": [
+            3.406685015137297,
+            3.381119969357675,
+            3.355112060308823,
+            3.3779078733514605,
+            3.432730568048808,
+            3.451639178247264,
+            3.3764394642919417
+          ]
+        }
+      },
+      "gui_read_while_indexing_log_1gb_line_string_max": {
+        "median_seconds": 0.000166509,
+        "mean_seconds": 0.00015429,
+        "std_seconds": 8.3977e-05,
+        "cv_percent": 54.43,
+        "p5_seconds": 5.2435e-05,
+        "p95_seconds": 0.000258595,
+        "iqr_seconds": 0.000199326,
+        "min_seconds": 5.2435e-05,
+        "max_seconds": 0.000258595,
+        "filtered_count": 6,
+        "total_count": 7,
+        "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getLineString of one Log Line, the longest of a run"
+      },
+      "gui_read_while_indexing_log_1gb_line_string_p50": {
+        "median_seconds": 1.3678e-05,
+        "mean_seconds": 1.3737e-05,
+        "std_seconds": 3.13e-07,
+        "cv_percent": 2.28,
+        "p5_seconds": 1.3389e-05,
+        "p95_seconds": 1.4239e-05,
+        "iqr_seconds": 6.09e-07,
+        "min_seconds": 1.3389e-05,
+        "max_seconds": 1.4239e-05,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getLineString of one Log Line, the median of a run"
+      },
+      "gui_read_while_indexing_log_1gb_line_string_p99": {
+        "median_seconds": 0.000166509,
+        "mean_seconds": 0.00015429,
+        "std_seconds": 8.3977e-05,
+        "cv_percent": 54.43,
+        "p5_seconds": 5.2435e-05,
+        "p95_seconds": 0.000258595,
+        "iqr_seconds": 0.000199326,
+        "min_seconds": 5.2435e-05,
+        "max_seconds": 0.000258595,
+        "filtered_count": 6,
+        "total_count": 7,
+        "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getLineString of one Log Line, the 99th percentile of a run"
+      },
+      "gui_read_while_indexing_log_1gb_nb_line_max": {
+        "median_seconds": 0.002924213,
+        "mean_seconds": 0.002820014,
+        "std_seconds": 0.001234045,
+        "cv_percent": 43.76,
+        "p5_seconds": 0.001157731,
+        "p95_seconds": 0.004143523,
+        "iqr_seconds": 0.002791172,
+        "min_seconds": 0.001157731,
+        "max_seconds": 0.004143523,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getNbLine, the longest of a run"
+      },
+      "gui_read_while_indexing_log_1gb_nb_line_p50": {
+        "median_seconds": 4.56e-07,
+        "mean_seconds": 4.48e-07,
+        "std_seconds": 6.5e-08,
+        "cv_percent": 14.54,
+        "p5_seconds": 3.65e-07,
+        "p95_seconds": 5.25e-07,
+        "iqr_seconds": 1.35e-07,
+        "min_seconds": 3.65e-07,
+        "max_seconds": 5.25e-07,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getNbLine, the median of a run"
+      },
+      "gui_read_while_indexing_log_1gb_nb_line_p99": {
+        "median_seconds": 0.002924213,
+        "mean_seconds": 0.002820014,
+        "std_seconds": 0.001234045,
+        "cv_percent": 43.76,
+        "p5_seconds": 0.001157731,
+        "p95_seconds": 0.004143523,
+        "iqr_seconds": 0.002791172,
+        "min_seconds": 0.001157731,
+        "max_seconds": 0.004143523,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "While generated_1Gb.log is indexed, read from the UI thread every 2 ms: getNbLine, the 99th percentile of a run"
+      },
+      "gui_save_log_100mb_marks_added": {
+        "median_seconds": 0.003916621,
+        "mean_seconds": 0.0042057,
+        "std_seconds": 0.00055958,
+        "cv_percent": 13.31,
+        "p5_seconds": 0.003779199,
+        "p95_seconds": 0.005435154,
+        "iqr_seconds": 0.000784184,
+        "min_seconds": 0.003779199,
+        "max_seconds": 0.005435154,
+        "filtered_count": 19,
+        "total_count": 21,
+        "measures": "Searched for 'slow response' in generated_100Mb.log, Search finished before: 200 Marks set, each with the Text View's Mark action"
+      },
+      "gui_save_log_100mb_marks_removed": {
+        "median_seconds": 0.003711796,
+        "mean_seconds": 0.00370997,
+        "std_seconds": 4.4349e-05,
+        "cv_percent": 1.2,
+        "p5_seconds": 0.003640633,
+        "p95_seconds": 0.003775899,
+        "iqr_seconds": 5.7118e-05,
+        "min_seconds": 0.003638666,
+        "max_seconds": 0.003797706,
+        "filtered_count": 21,
+        "total_count": 21,
+        "measures": "Searched for 'slow response' in generated_100Mb.log, Search finished before: the 200 Marks removed again"
+      },
+      "gui_save_log_100mb_saved": {
+        "median_seconds": 0.075254512,
+        "mean_seconds": 0.075209369,
+        "std_seconds": 0.000891607,
+        "cv_percent": 1.19,
+        "p5_seconds": 0.073258543,
+        "p95_seconds": 0.077126754,
+        "iqr_seconds": 0.001400596,
+        "min_seconds": 0.073258543,
+        "max_seconds": 0.077126754,
+        "filtered_count": 19,
+        "total_count": 21,
+        "measures": "Searched for 'slow response' in generated_100Mb.log, Search finished before: the Filtered View's Matches and Marks selected and saved to a file"
+      },
+      "gui_scroll_table_frame_max": {
+        "median_seconds": 0.002196749,
+        "mean_seconds": 0.002202952,
+        "std_seconds": 0.000122068,
+        "cv_percent": 5.54,
+        "p5_seconds": 0.002014142,
+        "p95_seconds": 0.002369186,
+        "iqr_seconds": 0.00017656,
+        "min_seconds": 0.002014142,
+        "max_seconds": 0.002369186,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "The Table View (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the longest frame of a run"
+      },
+      "gui_scroll_table_frame_p50": {
+        "median_seconds": 0.001711411,
+        "mean_seconds": 0.001717385,
+        "std_seconds": 1.2706e-05,
+        "cv_percent": 0.74,
+        "p5_seconds": 0.001704629,
+        "p95_seconds": 0.001738999,
+        "iqr_seconds": 2.1574e-05,
+        "min_seconds": 0.001704629,
+        "max_seconds": 0.001738999,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "The Table View (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the median frame of a run"
+      },
+      "gui_scroll_table_frame_p99": {
+        "median_seconds": 0.001992716,
+        "mean_seconds": 0.001978845,
+        "std_seconds": 4.3858e-05,
+        "cv_percent": 2.22,
+        "p5_seconds": 0.001902887,
+        "p95_seconds": 0.002027865,
+        "iqr_seconds": 7.3553e-05,
+        "min_seconds": 0.001902887,
+        "max_seconds": 0.002027865,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "The Table View (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the 99th percentile frame of a run",
+        "frames_over_budget": {
+          "budget_ms": 16.666666666666668,
+          "median": 0.0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "frame_count_median": 241.0
+        }
+      },
+      "gui_scroll_table_highlighters_frame_max": {
+        "median_seconds": 0.002335755,
+        "mean_seconds": 0.002388292,
+        "std_seconds": 0.000186543,
+        "cv_percent": 7.81,
+        "p5_seconds": 0.002187122,
+        "p95_seconds": 0.002645091,
+        "iqr_seconds": 0.000427838,
+        "min_seconds": 0.002187122,
+        "max_seconds": 0.002645091,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "The Table View with a Highlighter Set of 5 (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the longest frame of a run"
+      },
+      "gui_scroll_table_highlighters_frame_p50": {
+        "median_seconds": 0.001947913,
+        "mean_seconds": 0.001946963,
+        "std_seconds": 6.595e-06,
+        "cv_percent": 0.34,
+        "p5_seconds": 0.001938302,
+        "p95_seconds": 0.001954108,
+        "iqr_seconds": 1.338e-05,
+        "min_seconds": 0.001938302,
+        "max_seconds": 0.001954108,
+        "filtered_count": 6,
+        "total_count": 7,
+        "measures": "The Table View with a Highlighter Set of 5 (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the median frame of a run"
+      },
+      "gui_scroll_table_highlighters_frame_p99": {
+        "median_seconds": 0.002209563,
+        "mean_seconds": 0.002208763,
+        "std_seconds": 5.4176e-05,
+        "cv_percent": 2.45,
+        "p5_seconds": 0.00213555,
+        "p95_seconds": 0.00227548,
+        "iqr_seconds": 0.000120725,
+        "min_seconds": 0.00213555,
+        "max_seconds": 0.00227548,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "The Table View with a Highlighter Set of 5 (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the 99th percentile frame of a run",
+        "frames_over_budget": {
+          "budget_ms": 16.666666666666668,
+          "median": 0.0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "frame_count_median": 241.0
+        }
+      },
+      "gui_scroll_text_ansi_colors_frame_max": {
+        "median_seconds": 0.002036274,
+        "mean_seconds": 0.002040734,
+        "std_seconds": 2.198e-05,
+        "cv_percent": 1.08,
+        "p5_seconds": 0.002018094,
+        "p95_seconds": 0.002072972,
+        "iqr_seconds": 5.2499e-05,
+        "min_seconds": 0.002018094,
+        "max_seconds": 0.002072972,
+        "filtered_count": 6,
+        "total_count": 7,
+        "measures": "The Text View, ANSI colors shown (generated_scroll_ansi_20Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the longest frame of a run"
+      },
+      "gui_scroll_text_ansi_colors_frame_p50": {
+        "median_seconds": 0.000445514,
+        "mean_seconds": 0.00044745,
+        "std_seconds": 6.421e-06,
+        "cv_percent": 1.44,
+        "p5_seconds": 0.000439706,
+        "p95_seconds": 0.000456313,
+        "iqr_seconds": 1.3188e-05,
+        "min_seconds": 0.000439706,
+        "max_seconds": 0.000456313,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "The Text View, ANSI colors shown (generated_scroll_ansi_20Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the median frame of a run"
+      },
+      "gui_scroll_text_ansi_colors_frame_p99": {
+        "median_seconds": 0.002007002,
+        "mean_seconds": 0.002017374,
+        "std_seconds": 2.2104e-05,
+        "cv_percent": 1.1,
+        "p5_seconds": 0.001993479,
+        "p95_seconds": 0.0020437,
+        "iqr_seconds": 4.694e-05,
+        "min_seconds": 0.001993479,
+        "max_seconds": 0.0020437,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "The Text View, ANSI colors shown (generated_scroll_ansi_20Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the 99th percentile frame of a run",
+        "frames_over_budget": {
+          "budget_ms": 16.666666666666668,
+          "median": 0.0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "frame_count_median": 241.0
+        }
+      },
+      "gui_scroll_text_ansi_hidden_frame_max": {
+        "median_seconds": 0.001389137,
+        "mean_seconds": 0.001458736,
+        "std_seconds": 0.000125802,
+        "cv_percent": 8.62,
+        "p5_seconds": 0.001366481,
+        "p95_seconds": 0.001635769,
+        "iqr_seconds": 0.000268378,
+        "min_seconds": 0.001366481,
+        "max_seconds": 0.001635769,
+        "filtered_count": 6,
+        "total_count": 7,
+        "measures": "The Text View, ANSI color sequences hidden (generated_scroll_ansi_20Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the longest frame of a run"
+      },
+      "gui_scroll_text_ansi_hidden_frame_p50": {
+        "median_seconds": 0.00040724,
+        "mean_seconds": 0.000406852,
+        "std_seconds": 2.665e-06,
+        "cv_percent": 0.66,
+        "p5_seconds": 0.000402082,
+        "p95_seconds": 0.000409517,
+        "iqr_seconds": 3.385e-06,
+        "min_seconds": 0.000402082,
+        "max_seconds": 0.000409517,
+        "filtered_count": 6,
+        "total_count": 7,
+        "measures": "The Text View, ANSI color sequences hidden (generated_scroll_ansi_20Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the median frame of a run"
+      },
+      "gui_scroll_text_ansi_hidden_frame_p99": {
+        "median_seconds": 0.001369341,
+        "mean_seconds": 0.001369696,
+        "std_seconds": 1.1709e-05,
+        "cv_percent": 0.85,
+        "p5_seconds": 0.001351743,
+        "p95_seconds": 0.001385432,
+        "iqr_seconds": 2.1723e-05,
+        "min_seconds": 0.001351743,
+        "max_seconds": 0.001385432,
+        "filtered_count": 6,
+        "total_count": 7,
+        "measures": "The Text View, ANSI color sequences hidden (generated_scroll_ansi_20Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the 99th percentile frame of a run",
+        "frames_over_budget": {
+          "budget_ms": 16.666666666666668,
+          "median": 0.0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "frame_count_median": 241.0
+        }
+      },
+      "gui_scroll_text_frame_max": {
+        "median_seconds": 0.001375945,
+        "mean_seconds": 0.00137919,
+        "std_seconds": 1.7372e-05,
+        "cv_percent": 1.26,
+        "p5_seconds": 0.001355977,
+        "p95_seconds": 0.001411692,
+        "iqr_seconds": 1.9091e-05,
+        "min_seconds": 0.001355977,
+        "max_seconds": 0.001411692,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "The Text View (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the longest frame of a run"
+      },
+      "gui_scroll_text_frame_p50": {
+        "median_seconds": 0.000410036,
+        "mean_seconds": 0.000409116,
+        "std_seconds": 3.046e-06,
+        "cv_percent": 0.74,
+        "p5_seconds": 0.000404094,
+        "p95_seconds": 0.000413643,
+        "iqr_seconds": 3.511e-06,
+        "min_seconds": 0.000404094,
+        "max_seconds": 0.000413643,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "The Text View (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the median frame of a run"
+      },
+      "gui_scroll_text_frame_p99": {
+        "median_seconds": 0.001364364,
+        "mean_seconds": 0.001366783,
+        "std_seconds": 9.801e-06,
+        "cv_percent": 0.72,
+        "p5_seconds": 0.001355,
+        "p95_seconds": 0.001379603,
+        "iqr_seconds": 1.9363e-05,
+        "min_seconds": 0.001355,
+        "max_seconds": 0.001379603,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "The Text View (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the 99th percentile frame of a run",
+        "frames_over_budget": {
+          "budget_ms": 16.666666666666668,
+          "median": 0.0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "frame_count_median": 241.0
+        }
+      },
+      "gui_scroll_text_highlighters_frame_max": {
+        "median_seconds": 0.001583614,
+        "mean_seconds": 0.00159049,
+        "std_seconds": 1.6118e-05,
+        "cv_percent": 1.01,
+        "p5_seconds": 0.001575937,
+        "p95_seconds": 0.001618748,
+        "iqr_seconds": 2.7686e-05,
+        "min_seconds": 0.001575937,
+        "max_seconds": 0.001618748,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "The Text View with a Highlighter Set of 5 (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the longest frame of a run"
+      },
+      "gui_scroll_text_highlighters_frame_p50": {
+        "median_seconds": 0.000424171,
+        "mean_seconds": 0.000424619,
+        "std_seconds": 3.711e-06,
+        "cv_percent": 0.87,
+        "p5_seconds": 0.000419911,
+        "p95_seconds": 0.000429751,
+        "iqr_seconds": 7.944e-06,
+        "min_seconds": 0.000419911,
+        "max_seconds": 0.000429751,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "The Text View with a Highlighter Set of 5 (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the median frame of a run"
+      },
+      "gui_scroll_text_highlighters_frame_p99": {
+        "median_seconds": 0.001574001,
+        "mean_seconds": 0.001579927,
+        "std_seconds": 1.2781e-05,
+        "cv_percent": 0.81,
+        "p5_seconds": 0.001566112,
+        "p95_seconds": 0.001597978,
+        "iqr_seconds": 2.659e-05,
+        "min_seconds": 0.001566112,
+        "max_seconds": 0.001597978,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "The Text View with a Highlighter Set of 5 (generated_scroll_100Mb.log): a paint of its Viewport while scrolling by line, by page and to the end, Log File loaded before; the 99th percentile frame of a run",
+        "frames_over_budget": {
+          "budget_ms": 16.666666666666668,
+          "median": 0.0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "frame_count_median": 241.0
+        }
+      },
+      "gui_search_log_100mb_alternation_finished": {
+        "median_seconds": 0.056799103,
+        "mean_seconds": 0.056318278,
+        "std_seconds": 0.002032573,
+        "cv_percent": 3.61,
+        "p5_seconds": 0.053283992,
+        "p95_seconds": 0.059762885,
+        "iqr_seconds": 0.002369247,
+        "min_seconds": 0.0521365,
+        "max_seconds": 0.059916283,
+        "filtered_count": 21,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 104857579,
+          "file_size_mb": 100.0,
+          "mb_per_sec": 1760.59,
+          "lines_per_sec": 23819566.0
+        },
+        "measures": "An alternation, the ERROR and WARN Log Lines (generated_100Mb.log): Search requested to Search finished, Log File loaded before"
+      },
+      "gui_search_log_100mb_alternation_first_match": {
+        "median_seconds": 0.058434429,
+        "mean_seconds": 0.058067168,
+        "std_seconds": 0.002074406,
+        "cv_percent": 3.57,
+        "p5_seconds": 0.054917016,
+        "p95_seconds": 0.061324461,
+        "iqr_seconds": 0.002487024,
+        "min_seconds": 0.054073371,
+        "max_seconds": 0.061459087,
+        "filtered_count": 21,
+        "total_count": 21,
+        "measures": "An alternation, the ERROR and WARN Log Lines (generated_100Mb.log): Search requested to first Match displayed, Log File loaded before"
+      },
+      "gui_search_log_100mb_case_insensitive_finished": {
+        "median_seconds": 0.050668872,
+        "mean_seconds": 0.050825408,
+        "std_seconds": 0.002225371,
+        "cv_percent": 4.38,
+        "p5_seconds": 0.04795776,
+        "p95_seconds": 0.054577929,
+        "iqr_seconds": 0.002865115,
+        "min_seconds": 0.047420527,
+        "max_seconds": 0.054889905,
+        "filtered_count": 21,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 104857579,
+          "file_size_mb": 100.0,
+          "mb_per_sec": 1973.6,
+          "lines_per_sec": 26701404.0
+        },
+        "measures": "Plain text, case ignored, the ERROR Log Lines (generated_100Mb.log): Search requested to Search finished, Log File loaded before"
+      },
+      "gui_search_log_100mb_case_insensitive_first_match": {
+        "median_seconds": 0.052726532,
+        "mean_seconds": 0.052526398,
+        "std_seconds": 0.00237558,
+        "cv_percent": 4.52,
+        "p5_seconds": 0.049459591,
+        "p95_seconds": 0.056463077,
+        "iqr_seconds": 0.002957526,
+        "min_seconds": 0.048865903,
+        "max_seconds": 0.056941087,
+        "filtered_count": 21,
+        "total_count": 21,
+        "measures": "Plain text, case ignored, the ERROR Log Lines (generated_100Mb.log): Search requested to first Match displayed, Log File loaded before"
+      },
+      "gui_search_log_100mb_field_and_text_finished": {
+        "median_seconds": 0.818316645,
+        "mean_seconds": 0.819779086,
+        "std_seconds": 0.009486045,
+        "cv_percent": 1.16,
+        "p5_seconds": 0.806970704,
+        "p95_seconds": 0.833086091,
+        "iqr_seconds": 0.020515124,
+        "min_seconds": 0.806970704,
+        "max_seconds": 0.833086091,
+        "filtered_count": 6,
+        "total_count": 7,
+        "throughput": {
+          "file_size_bytes": 104857515,
+          "file_size_mb": 100.0,
+          "mb_per_sec": 122.2,
+          "lines_per_sec": 1275405.0
+        },
+        "measures": "A Field Term and a plain sub-pattern, the WARN Log Lines (generated_scroll_100Mb.log): Search requested to Search finished, Log File loaded before"
+      },
+      "gui_search_log_100mb_field_and_text_first_match": {
+        "median_seconds": 0.13887046,
+        "mean_seconds": 0.137415225,
+        "std_seconds": 0.005375112,
+        "cv_percent": 3.91,
+        "p5_seconds": 0.130724716,
+        "p95_seconds": 0.143294079,
+        "iqr_seconds": 0.011841943,
+        "min_seconds": 0.130724716,
+        "max_seconds": 0.143294079,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "A Field Term and a plain sub-pattern, the WARN Log Lines (generated_scroll_100Mb.log): Search requested to first Match displayed, Log File loaded before"
+      },
+      "gui_search_log_100mb_field_finished": {
+        "median_seconds": 0.776661601,
+        "mean_seconds": 0.783799544,
+        "std_seconds": 0.020373709,
+        "cv_percent": 2.6,
+        "p5_seconds": 0.75845729,
+        "p95_seconds": 0.814497641,
+        "iqr_seconds": 0.032577138,
+        "min_seconds": 0.75845729,
+        "max_seconds": 0.814497641,
+        "filtered_count": 7,
+        "total_count": 7,
+        "throughput": {
+          "file_size_bytes": 104857515,
+          "file_size_mb": 100.0,
+          "mb_per_sec": 128.76,
+          "lines_per_sec": 1343809.0
+        },
+        "measures": "A Field Term, the Log Lines whose level field is ERROR (generated_scroll_100Mb.log): Search requested to Search finished, Log File loaded before"
+      },
+      "gui_search_log_100mb_field_first_match": {
+        "median_seconds": 0.133840439,
+        "mean_seconds": 0.13486008,
+        "std_seconds": 0.004721167,
+        "cv_percent": 3.5,
+        "p5_seconds": 0.128992929,
+        "p95_seconds": 0.142123123,
+        "iqr_seconds": 0.008608544,
+        "min_seconds": 0.128992929,
+        "max_seconds": 0.142123123,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "A Field Term, the Log Lines whose level field is ERROR (generated_scroll_100Mb.log): Search requested to first Match displayed, Log File loaded before"
+      },
+      "gui_search_log_100mb_no_match_finished": {
+        "median_seconds": 0.044260837,
+        "mean_seconds": 0.044809452,
+        "std_seconds": 0.002167953,
+        "cv_percent": 4.84,
+        "p5_seconds": 0.041097066,
+        "p95_seconds": 0.050048956,
+        "iqr_seconds": 0.002816149,
+        "min_seconds": 0.041097066,
+        "max_seconds": 0.050048956,
+        "filtered_count": 19,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 104857579,
+          "file_size_mb": 100.0,
+          "mb_per_sec": 2259.33,
+          "lines_per_sec": 30567203.0
+        },
+        "measures": "Plain text without a Match (generated_100Mb.log): Search requested to Search finished, Log File loaded before"
+      },
+      "gui_search_log_100mb_plain_finished": {
+        "median_seconds": 0.047778951,
+        "mean_seconds": 0.04803643,
+        "std_seconds": 0.00253911,
+        "cv_percent": 5.29,
+        "p5_seconds": 0.043940851,
+        "p95_seconds": 0.052444976,
+        "iqr_seconds": 0.002909877,
+        "min_seconds": 0.043514281,
+        "max_seconds": 0.053334972,
+        "filtered_count": 21,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 104857579,
+          "file_size_mb": 100.0,
+          "mb_per_sec": 2092.97,
+          "lines_per_sec": 28316444.0
+        },
+        "measures": "Plain text, the ERROR Log Lines (generated_100Mb.log): Search requested to Search finished, Log File loaded before"
+      },
+      "gui_search_log_100mb_plain_first_match": {
+        "median_seconds": 0.049701796,
+        "mean_seconds": 0.049889974,
+        "std_seconds": 0.002641097,
+        "cv_percent": 5.29,
+        "p5_seconds": 0.045421445,
+        "p95_seconds": 0.054833274,
+        "iqr_seconds": 0.002660844,
+        "min_seconds": 0.045208263,
+        "max_seconds": 0.055495293,
+        "filtered_count": 21,
+        "total_count": 21,
+        "measures": "Plain text, the ERROR Log Lines (generated_100Mb.log): Search requested to first Match displayed, Log File loaded before"
+      },
+      "gui_search_log_100mb_regex_finished": {
+        "median_seconds": 0.054168827,
+        "mean_seconds": 0.054587747,
+        "std_seconds": 0.002963494,
+        "cv_percent": 5.43,
+        "p5_seconds": 0.049871235,
+        "p95_seconds": 0.06003782,
+        "iqr_seconds": 0.004330315,
+        "min_seconds": 0.049284484,
+        "max_seconds": 0.060172467,
+        "filtered_count": 21,
+        "total_count": 21,
+        "throughput": {
+          "file_size_bytes": 104857579,
+          "file_size_mb": 100.0,
+          "mb_per_sec": 1846.08,
+          "lines_per_sec": 24976173.0
+        },
+        "measures": "A regular expression, the ERROR Log Lines (generated_100Mb.log): Search requested to Search finished, Log File loaded before"
+      },
+      "gui_search_log_100mb_regex_first_match": {
+        "median_seconds": 0.05605267,
+        "mean_seconds": 0.056522643,
+        "std_seconds": 0.003005136,
+        "cv_percent": 5.32,
+        "p5_seconds": 0.052268051,
+        "p95_seconds": 0.061768511,
+        "iqr_seconds": 0.004582574,
+        "min_seconds": 0.05082014,
+        "max_seconds": 0.06265123,
+        "filtered_count": 21,
+        "total_count": 21,
+        "measures": "A regular expression, the ERROR Log Lines (generated_100Mb.log): Search requested to first Match displayed, Log File loaded before"
+      },
+      "gui_search_log_1gb_alternation_finished": {
+        "median_seconds": 0.388076077,
+        "mean_seconds": 0.388151192,
+        "std_seconds": 0.0024025,
+        "cv_percent": 0.62,
+        "p5_seconds": 0.385144245,
+        "p95_seconds": 0.391780601,
+        "iqr_seconds": 0.004761038,
+        "min_seconds": 0.385144245,
+        "max_seconds": 0.391780601,
+        "filtered_count": 7,
+        "total_count": 7,
+        "throughput": {
+          "file_size_bytes": 1073741758,
+          "file_size_mb": 1024.0,
+          "mb_per_sec": 2638.66,
+          "lines_per_sec": 35357516.0
+        },
+        "measures": "An alternation, the ERROR and WARN Log Lines (generated_1Gb.log): Search requested to Search finished, Log File loaded before"
+      },
+      "gui_search_log_1gb_alternation_first_match": {
+        "median_seconds": 0.11341299,
+        "mean_seconds": 0.109697287,
+        "std_seconds": 0.006637795,
+        "cv_percent": 6.05,
+        "p5_seconds": 0.101645246,
+        "p95_seconds": 0.116360645,
+        "iqr_seconds": 0.012940263,
+        "min_seconds": 0.101645246,
+        "max_seconds": 0.116360645,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "An alternation, the ERROR and WARN Log Lines (generated_1Gb.log): Search requested to first Match displayed, Log File loaded before"
+      },
+      "gui_search_log_1gb_case_insensitive_finished": {
+        "median_seconds": 0.335848109,
+        "mean_seconds": 0.335045379,
+        "std_seconds": 0.002727347,
+        "cv_percent": 0.81,
+        "p5_seconds": 0.330365601,
+        "p95_seconds": 0.338571105,
+        "iqr_seconds": 0.003933322,
+        "min_seconds": 0.330365601,
+        "max_seconds": 0.338571105,
+        "filtered_count": 7,
+        "total_count": 7,
+        "throughput": {
+          "file_size_bytes": 1073741758,
+          "file_size_mb": 1024.0,
+          "mb_per_sec": 3049.0,
+          "lines_per_sec": 40855987.0
+        },
+        "measures": "Plain text, case ignored, the ERROR Log Lines (generated_1Gb.log): Search requested to Search finished, Log File loaded before"
+      },
+      "gui_search_log_1gb_case_insensitive_first_match": {
+        "median_seconds": 0.109971897,
+        "mean_seconds": 0.108996257,
+        "std_seconds": 0.005521981,
+        "cv_percent": 5.07,
+        "p5_seconds": 0.102410966,
+        "p95_seconds": 0.116282818,
+        "iqr_seconds": 0.010026795,
+        "min_seconds": 0.102410966,
+        "max_seconds": 0.116282818,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "Plain text, case ignored, the ERROR Log Lines (generated_1Gb.log): Search requested to first Match displayed, Log File loaded before"
+      },
+      "gui_search_log_1gb_no_match_finished": {
+        "median_seconds": 0.296640332,
+        "mean_seconds": 0.296894466,
+        "std_seconds": 0.000966776,
+        "cv_percent": 0.33,
+        "p5_seconds": 0.295607702,
+        "p95_seconds": 0.298530425,
+        "iqr_seconds": 0.001457584,
+        "min_seconds": 0.295607702,
+        "max_seconds": 0.298530425,
+        "filtered_count": 7,
+        "total_count": 7,
+        "throughput": {
+          "file_size_bytes": 1073741758,
+          "file_size_mb": 1024.0,
+          "mb_per_sec": 3451.99,
+          "lines_per_sec": 46256036.0
+        },
+        "measures": "Plain text without a Match (generated_1Gb.log): Search requested to Search finished, Log File loaded before"
+      },
+      "gui_search_log_1gb_plain_finished": {
+        "median_seconds": 0.316504969,
+        "mean_seconds": 0.315850469,
+        "std_seconds": 0.002303596,
+        "cv_percent": 0.73,
+        "p5_seconds": 0.312779688,
+        "p95_seconds": 0.319224453,
+        "iqr_seconds": 0.003849991,
+        "min_seconds": 0.312779688,
+        "max_seconds": 0.319224453,
+        "filtered_count": 7,
+        "total_count": 7,
+        "throughput": {
+          "file_size_bytes": 1073741758,
+          "file_size_mb": 1024.0,
+          "mb_per_sec": 3235.34,
+          "lines_per_sec": 43352893.0
+        },
+        "measures": "Plain text, the ERROR Log Lines (generated_1Gb.log): Search requested to Search finished, Log File loaded before"
+      },
+      "gui_search_log_1gb_plain_first_match": {
+        "median_seconds": 0.104552166,
+        "mean_seconds": 0.10886152,
+        "std_seconds": 0.006262819,
+        "cv_percent": 5.75,
+        "p5_seconds": 0.103362015,
+        "p95_seconds": 0.118194989,
+        "iqr_seconds": 0.010532841,
+        "min_seconds": 0.103362015,
+        "max_seconds": 0.118194989,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "Plain text, the ERROR Log Lines (generated_1Gb.log): Search requested to first Match displayed, Log File loaded before"
+      },
+      "gui_search_log_1gb_regex_finished": {
+        "median_seconds": 0.362518664,
+        "mean_seconds": 0.365926837,
+        "std_seconds": 0.009682625,
+        "cv_percent": 2.65,
+        "p5_seconds": 0.360191031,
+        "p95_seconds": 0.385505843,
+        "iqr_seconds": 0.024609859,
+        "min_seconds": 0.360191031,
+        "max_seconds": 0.385505843,
+        "filtered_count": 6,
+        "total_count": 7,
+        "throughput": {
+          "file_size_bytes": 1073741758,
+          "file_size_mb": 1024.0,
+          "mb_per_sec": 2824.68,
+          "lines_per_sec": 37850206.0
+        },
+        "measures": "A regular expression, the ERROR Log Lines (generated_1Gb.log): Search requested to Search finished, Log File loaded before"
+      },
+      "gui_search_log_1gb_regex_first_match": {
+        "median_seconds": 0.112994559,
+        "mean_seconds": 0.111250322,
+        "std_seconds": 0.004127306,
+        "cv_percent": 3.71,
+        "p5_seconds": 0.105984245,
+        "p95_seconds": 0.11699408,
+        "iqr_seconds": 0.007362594,
+        "min_seconds": 0.105984245,
+        "max_seconds": 0.11699408,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "A regular expression, the ERROR Log Lines (generated_1Gb.log): Search requested to first Match displayed, Log File loaded before"
+      },
+      "gui_session_restore_log_220mb_all_tabs_indexed": {
+        "median_seconds": 0.176253135,
+        "mean_seconds": 0.175155668,
+        "std_seconds": 0.004945863,
+        "cv_percent": 2.82,
+        "p5_seconds": 0.166906074,
+        "p95_seconds": 0.179816347,
+        "iqr_seconds": 0.009096386,
+        "min_seconds": 0.166906074,
+        "max_seconds": 0.179816347,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "A Session of 3 tabs of 20 to 100 MB, a 100 MB Log File in front, restored: to the Index of every tab finished"
+      },
+      "gui_session_restore_log_220mb_current_tab_usable": {
+        "median_seconds": 0.13649438,
+        "mean_seconds": 0.136976282,
+        "std_seconds": 0.00403581,
+        "cv_percent": 2.95,
+        "p5_seconds": 0.13215255,
+        "p95_seconds": 0.143592032,
+        "iqr_seconds": 0.00709815,
+        "min_seconds": 0.13215255,
+        "max_seconds": 0.143592032,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "A Session of 3 tabs of 20 to 100 MB, a 100 MB Log File in front, restored: to the tab in front indexed and painted"
+      },
+      "gui_session_restore_log_220mb_kept_searches_all_tabs_indexed": {
+        "median_seconds": 0.180408762,
+        "mean_seconds": 0.179015287,
+        "std_seconds": 0.004077051,
+        "cv_percent": 2.28,
+        "p5_seconds": 0.173263843,
+        "p95_seconds": 0.184163833,
+        "iqr_seconds": 0.006813222,
+        "min_seconds": 0.173263843,
+        "max_seconds": 0.184163833,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "A Session of 3 tabs of 20 to 100 MB, a 100 MB Log File in front, each with 3 Kept Searches, restored: to the Index of every tab finished"
+      },
+      "gui_session_restore_log_220mb_kept_searches_all_tabs_restored": {
+        "median_seconds": 0.402803418,
+        "mean_seconds": 0.402012986,
+        "std_seconds": 0.003501815,
+        "cv_percent": 0.87,
+        "p5_seconds": 0.396099791,
+        "p95_seconds": 0.406721201,
+        "iqr_seconds": 0.004568852,
+        "min_seconds": 0.396099791,
+        "max_seconds": 0.406721201,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "A Session of 3 tabs of 20 to 100 MB, a 100 MB Log File in front, each with 3 Kept Searches, restored: to the last Kept Search of every tab finished"
+      },
+      "gui_session_restore_log_220mb_kept_searches_current_tab_usable": {
+        "median_seconds": 0.142199442,
+        "mean_seconds": 0.143382576,
+        "std_seconds": 0.003456883,
+        "cv_percent": 2.41,
+        "p5_seconds": 0.139085299,
+        "p95_seconds": 0.147086788,
+        "iqr_seconds": 0.006264991,
+        "min_seconds": 0.139085299,
+        "max_seconds": 0.147086788,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "A Session of 3 tabs of 20 to 100 MB, a 100 MB Log File in front, each with 3 Kept Searches, restored: to the tab in front indexed and painted"
+      },
+      "gui_session_restore_small_all_tabs_indexed": {
+        "median_seconds": 0.130777072,
+        "mean_seconds": 0.13335939,
+        "std_seconds": 0.005011084,
+        "cv_percent": 3.76,
+        "p5_seconds": 0.127793253,
+        "p95_seconds": 0.141328148,
+        "iqr_seconds": 0.00780797,
+        "min_seconds": 0.127240924,
+        "max_seconds": 0.143069082,
+        "filtered_count": 21,
+        "total_count": 21,
+        "measures": "A Session of 3 tabs of 0.5 to 1.5 MB, the 1 MB one in front, restored: to the Index of every tab finished"
+      },
+      "gui_session_restore_small_current_tab_usable": {
+        "median_seconds": 0.122715617,
+        "mean_seconds": 0.125237342,
+        "std_seconds": 0.004965383,
+        "cv_percent": 3.96,
+        "p5_seconds": 0.12015638,
+        "p95_seconds": 0.131919594,
+        "iqr_seconds": 0.008522081,
+        "min_seconds": 0.119142345,
+        "max_seconds": 0.136243116,
+        "filtered_count": 21,
+        "total_count": 21,
+        "measures": "A Session of 3 tabs of 0.5 to 1.5 MB, the 1 MB one in front, restored: to the tab in front indexed and painted"
+      },
+      "gui_sort_log_100mb_numeric_sorted": {
+        "median_seconds": 1.628621992,
+        "mean_seconds": 1.636577798,
+        "std_seconds": 0.016134793,
+        "cv_percent": 0.99,
+        "p5_seconds": 1.622822911,
+        "p95_seconds": 1.663470127,
+        "iqr_seconds": 0.030740078,
+        "min_seconds": 1.622822911,
+        "max_seconds": 1.663470127,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "The Table View of generated_scroll_100Mb.log sorted by the ms column, integers: the click on the header to the Rows switched to the Sort Order, Log File loaded and shown before"
+      },
+      "gui_sort_log_100mb_text_sorted": {
+        "median_seconds": 3.926357458,
+        "mean_seconds": 3.700811511,
+        "std_seconds": 1.003090674,
+        "cv_percent": 27.1,
+        "p5_seconds": 2.385163285,
+        "p95_seconds": 4.964974817,
+        "iqr_seconds": 1.938370274,
+        "min_seconds": 2.385163285,
+        "max_seconds": 4.964974817,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "The Table View of generated_scroll_100Mb.log sorted by the body column, text: the click on the header to the Rows switched to the Sort Order, Log File loaded and shown before"
+      },
+      "gui_sort_log_100mb_timestamp_sorted": {
+        "median_seconds": 2.638002545,
+        "mean_seconds": 2.834279422,
+        "std_seconds": 1.310664237,
+        "cv_percent": 46.24,
+        "p5_seconds": 1.53462986,
+        "p95_seconds": 5.083502265,
+        "iqr_seconds": 2.270917943,
+        "min_seconds": 1.53462986,
+        "max_seconds": 5.083502265,
+        "filtered_count": 7,
+        "total_count": 7,
+        "measures": "The Table View of generated_scroll_100Mb.log sorted by the timestamp column, Timestamps: the click on the header to the Rows switched to the Sort Order, Log File loaded and shown before"
+      },
+      "gui_startup_version": {
+        "median_seconds": 0.010176167,
+        "mean_seconds": 0.010198857,
+        "std_seconds": 0.00013496,
+        "cv_percent": 1.32,
+        "p5_seconds": 0.010015681,
+        "p95_seconds": 0.010571661,
+        "iqr_seconds": 0.000205328,
+        "min_seconds": 0.010015681,
+        "max_seconds": 0.010571661,
+        "filtered_count": 19,
+        "total_count": 21,
+        "measures": "Process start to exit of `logsquirl --version` (wall-clock)"
+      }
+    }
+  },
+  "ratios": {
+    "grep_100mb_simple": 0.9775778409800879,
+    "grep_10mb_regex": 1.0428526700255136,
+    "grep_10mb_simple": 0.9799650858261404,
+    "grep_1_5mb_simple": 0.9596174772802682,
+    "grep_1mb_alternation": 0.9724223709041002,
+    "grep_1mb_case_insensitive": 0.963619522783566,
+    "grep_1mb_no_match": 1.104578896999061,
+    "grep_1mb_regex": 0.9549725734888874,
+    "grep_1mb_simple": 0.9757523584258517,
+    "grep_50mb_simple": 0.9310259202772648,
+    "grep_log_100mb_regex": 1.0022875041053694,
+    "grep_log_100mb_simple": 0.9949877096827484,
+    "grep_log_1gb_simple": 0.979945439143375,
+    "grep_utf16_10mb": 1.0024334743032803,
+    "grep_utf16_1mb": 0.9666088312316977,
+    "gui_follow_1000_per_s_chart_p99": 1.0005087729983808,
+    "gui_follow_1000_per_s_display_p50": 1.0017300559993734,
+    "gui_follow_1000_per_s_display_p99": 1.0000383833175346,
+    "gui_follow_10_per_s_chart_p99": 1.000290709209878,
+    "gui_follow_10_per_s_display_p50": 1.0526959484246141,
+    "gui_follow_10_per_s_display_p99": 0.9995935105653425,
+    "gui_open_1mb_first_line": 1.0019373065734067,
+    "gui_open_1mb_indexed": 1.0030773879671098,
+    "gui_open_log_100mb_first_line": 1.0328911674692582,
+    "gui_open_log_100mb_indexed": 0.965547167965036,
+    "gui_open_log_1gb_first_line": 1.0317287309695944,
+    "gui_open_log_1gb_indexed": 1.0058429389288344,
+    "gui_quickfind_log_100mb_keystroke_p50": 1.1772061067367143,
+    "gui_quickfind_log_100mb_keystroke_p99": 0.9906758158379468,
+    "gui_quickfind_log_1gb_keystroke_p50": 1.1296015805684807,
+    "gui_quickfind_log_1gb_keystroke_p99": 0.9967999506565212,
+    "gui_read_while_indexing_log_100mb_expanded_lines_max": 1.1344533389509164,
+    "gui_read_while_indexing_log_100mb_expanded_lines_p50": 0.9610234654646693,
+    "gui_read_while_indexing_log_100mb_expanded_lines_p99": 1.1344533389509164,
+    "gui_read_while_indexing_log_100mb_index_cpu": 0.9576797004220026,
+    "gui_read_while_indexing_log_100mb_index_wall": 0.9801759430521751,
+    "gui_read_while_indexing_log_100mb_line_string_max": 0.856584942503797,
+    "gui_read_while_indexing_log_100mb_line_string_p50": 0.8862637362637363,
+    "gui_read_while_indexing_log_100mb_line_string_p99": 0.856584942503797,
+    "gui_read_while_indexing_log_100mb_nb_line_max": 0.9730538922155689,
+    "gui_read_while_indexing_log_100mb_nb_line_p50": 1.0867924528301887,
+    "gui_read_while_indexing_log_100mb_nb_line_p99": 0.9730538922155689,
+    "gui_read_while_indexing_log_1gb_expanded_lines_max": 0.730254045821197,
+    "gui_read_while_indexing_log_1gb_expanded_lines_p50": 0.9603401315352422,
+    "gui_read_while_indexing_log_1gb_expanded_lines_p99": 0.730254045821197,
+    "gui_read_while_indexing_log_1gb_index_cpu": 0.9367601566863265,
+    "gui_read_while_indexing_log_1gb_index_wall": 0.941145166527524,
+    "gui_read_while_indexing_log_1gb_line_string_max": 0.9897903416632134,
+    "gui_read_while_indexing_log_1gb_line_string_p50": 0.9445094312033923,
+    "gui_read_while_indexing_log_1gb_line_string_p99": 0.9897903416632134,
+    "gui_read_while_indexing_log_1gb_nb_line_max": 0.7551023129984032,
+    "gui_read_while_indexing_log_1gb_nb_line_p50": 0.9385964912280702,
+    "gui_read_while_indexing_log_1gb_nb_line_p99": 0.7551023129984032,
+    "gui_save_log_100mb_marks_added": 1.0027094783998756,
+    "gui_save_log_100mb_marks_removed": 0.9906032012535172,
+    "gui_save_log_100mb_saved": 0.9901218148886543,
+    "gui_scroll_table_frame_max": 0.9861053766270065,
+    "gui_scroll_table_frame_p50": 0.9955907727600208,
+    "gui_scroll_table_frame_p99": 0.9931886932207099,
+    "gui_scroll_table_highlighters_frame_max": 0.9703663269478175,
+    "gui_scroll_table_highlighters_frame_p50": 0.9982494084694749,
+    "gui_scroll_table_highlighters_frame_p99": 0.9975705603325182,
+    "gui_scroll_text_ansi_colors_frame_max": 0.9982070192911171,
+    "gui_scroll_text_ansi_colors_frame_p50": 1.0013400252292857,
+    "gui_scroll_text_ansi_colors_frame_p99": 1.0011041344253768,
+    "gui_scroll_text_ansi_hidden_frame_max": 0.9956656542875181,
+    "gui_scroll_text_ansi_hidden_frame_p50": 1.0009232884785384,
+    "gui_scroll_text_ansi_hidden_frame_p99": 0.9970482151633522,
+    "gui_scroll_text_frame_max": 0.9989149275588778,
+    "gui_scroll_text_frame_p50": 1.0013998770839634,
+    "gui_scroll_text_frame_p99": 1.0008590082998379,
+    "gui_scroll_text_highlighters_frame_max": 1.0089548336905332,
+    "gui_scroll_text_highlighters_frame_p50": 1.009738996772528,
+    "gui_scroll_text_highlighters_frame_p99": 1.0095883039464397,
+    "gui_search_log_100mb_alternation_finished": 0.9852879190715389,
+    "gui_search_log_100mb_alternation_first_match": 0.99845585895945,
+    "gui_search_log_100mb_case_insensitive_finished": 1.0067528639674472,
+    "gui_search_log_100mb_case_insensitive_first_match": 1.0116188373625634,
+    "gui_search_log_100mb_field_and_text_finished": 0.9799512473560892,
+    "gui_search_log_100mb_field_and_text_first_match": 1.0189957605094704,
+    "gui_search_log_100mb_field_finished": 1.0171929087041345,
+    "gui_search_log_100mb_field_first_match": 1.0306207827067873,
+    "gui_search_log_100mb_no_match_finished": 1.018897609188909,
+    "gui_search_log_100mb_plain_finished": 0.9767375177408143,
+    "gui_search_log_100mb_plain_first_match": 0.9744468389029644,
+    "gui_search_log_100mb_regex_finished": 0.9854018068362455,
+    "gui_search_log_100mb_regex_first_match": 0.9899999589671643,
+    "gui_search_log_1gb_alternation_finished": 1.000471185962849,
+    "gui_search_log_1gb_alternation_first_match": 0.9901059393637359,
+    "gui_search_log_1gb_case_insensitive_finished": 0.9987804606039928,
+    "gui_search_log_1gb_case_insensitive_first_match": 0.961965755669378,
+    "gui_search_log_1gb_no_match_finished": 1.010368586696431,
+    "gui_search_log_1gb_plain_finished": 0.9973177293150174,
+    "gui_search_log_1gb_plain_first_match": 1.0140929552812898,
+    "gui_search_log_1gb_regex_finished": 1.0039216987735562,
+    "gui_search_log_1gb_regex_first_match": 1.0154252737072058,
+    "gui_session_restore_log_220mb_all_tabs_indexed": 0.9547078524305398,
+    "gui_session_restore_log_220mb_current_tab_usable": 0.9735516363384339,
+    "gui_session_restore_log_220mb_kept_searches_all_tabs_indexed": 0.9391023979201187,
+    "gui_session_restore_log_220mb_kept_searches_all_tabs_restored": 0.9653505149750243,
+    "gui_session_restore_log_220mb_kept_searches_current_tab_usable": 0.9740308193333134,
+    "gui_session_restore_small_all_tabs_indexed": 0.9634961088592044,
+    "gui_session_restore_small_current_tab_usable": 0.9659786903895043,
+    "gui_sort_log_100mb_numeric_sorted": 1.0030461070919887,
+    "gui_sort_log_100mb_text_sorted": 1.067406665804395,
+    "gui_sort_log_100mb_timestamp_sorted": 1.614212506379519,
+    "gui_startup_version": 0.9841924764009867
+  },
+  "instruction_counts": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "log_file_mb": 32,
+    "failed_binaries": [],
+    "benchmarks": {
+      "logsquirl_ansicolorsequences_benchmark / ANSI color sequence parser benchmarks / a screen of colored Log Lines: parsed": {
+        "instructions": 226905,
+        "allocations": 180,
+        "peak_heap_bytes": 328
+      },
+      "logsquirl_ansicolorsequences_benchmark / ANSI color sequence parser benchmarks / a screen of colored Log Lines: sequences removed": {
+        "instructions": 1136183,
+        "allocations": 1740,
+        "peak_heap_bytes": 944
+      },
+      "logsquirl_ansicolorsequences_benchmark / ANSI color sequence parser benchmarks / a screen of long 256-color and truecolor Log Lines: parsed": {
+        "instructions": 1257408,
+        "allocations": 420,
+        "peak_heap_bytes": 2072
+      },
+      "logsquirl_ansicolorsequences_benchmark / ANSI color sequence parser benchmarks / a screen of long 256-color and truecolor Log Lines: sequences removed": {
+        "instructions": 7823324,
+        "allocations": 12060,
+        "peak_heap_bytes": 1744
+      },
+      "logsquirl_ansicolorsequences_benchmark / ANSI color sequence parser benchmarks / a screen of Log Lines without an escape character: parsed": {
+        "instructions": 11601,
+        "allocations": 0,
+        "peak_heap_bytes": 0
+      },
+      "logsquirl_ansicolorsequences_benchmark / ANSI color sequence parser benchmarks / a screen of Log Lines without an escape character: sequences removed": {
+        "instructions": 10462,
+        "allocations": 0,
+        "peak_heap_bytes": 0
+      },
+      "logsquirl_chart_follow_benchmark / A chart following a growing Log File / append 20 Log Lines, chart updated": {
+        "instructions": 77368099,
+        "allocations": 2391,
+        "peak_heap_bytes": 51366528
+      },
+      "logsquirl_chart_follow_benchmark / A chart following a growing Log File / 10 appends of 20 Log Lines in quick succession, chart updated": {
+        "instructions": 720344197,
+        "allocations": 22736,
+        "peak_heap_bytes": 52459392
+      },
+      "logsquirl_chart_paint_benchmark / Painting and hovering a chart of millions of points / paint, all 10k": {
+        "instructions": 1094142614,
+        "allocations": 1124,
+        "peak_heap_bytes": 7944
+      },
+      "logsquirl_chart_paint_benchmark / Painting and hovering a chart of millions of points / pan 2 px, paint, all 10k": {
+        "instructions": 1095220736,
+        "allocations": 1176,
+        "peak_heap_bytes": 163864
+      },
+      "logsquirl_chart_paint_benchmark / Painting and hovering a chart of millions of points / pan 2 px, paint, 1 % of 10k": {
+        "instructions": 1906935508,
+        "allocations": 245,
+        "peak_heap_bytes": 70752
+      },
+      "logsquirl_chart_paint_benchmark / Painting and hovering a chart of millions of points / hover, paint, 1 % of 10k": {
+        "instructions": 1906916328,
+        "allocations": 236,
+        "peak_heap_bytes": 70752
+      },
+      "logsquirl_chart_paint_benchmark / Painting and hovering a chart of millions of points / hover, 1 % of 10k": {
+        "instructions": 5207,
+        "allocations": 4,
+        "peak_heap_bytes": 336
+      },
+      "logsquirl_chart_paint_benchmark / Painting and hovering a chart of millions of points / paint, all 1M": {
+        "instructions": 1259142654,
+        "allocations": 1184,
+        "peak_heap_bytes": 7944
+      },
+      "logsquirl_chart_paint_benchmark / Painting and hovering a chart of millions of points / pan 2 px, paint, all 1M": {
+        "instructions": 1283918843,
+        "allocations": 1231,
+        "peak_heap_bytes": 163864
+      },
+      "logsquirl_chart_paint_benchmark / Painting and hovering a chart of millions of points / pan 2 px, paint, 1 % of 1M": {
+        "instructions": 988091457,
+        "allocations": 10589,
+        "peak_heap_bytes": 163864
+      },
+      "logsquirl_chart_paint_benchmark / Painting and hovering a chart of millions of points / hover, paint, 1 % of 1M": {
+        "instructions": 987020171,
+        "allocations": 10547,
+        "peak_heap_bytes": 15840
+      },
+      "logsquirl_chart_paint_benchmark / Painting and hovering a chart of millions of points / hover, 1 % of 1M": {
+        "instructions": 14165,
+        "allocations": 4,
+        "peak_heap_bytes": 336
+      },
+      "logsquirl_chart_paint_benchmark / Painting and hovering a chart of millions of points / paint, all 5M": {
+        "instructions": 1259193213,
+        "allocations": 1184,
+        "peak_heap_bytes": 7944
+      },
+      "logsquirl_chart_paint_benchmark / Painting and hovering a chart of millions of points / pan 2 px, paint, all 5M": {
+        "instructions": 1380003621,
+        "allocations": 1231,
+        "peak_heap_bytes": 163864
+      },
+      "logsquirl_chart_paint_benchmark / Painting and hovering a chart of millions of points / pan 2 px, paint, 1 % of 5M": {
+        "instructions": 907241739,
+        "allocations": 11238,
+        "peak_heap_bytes": 163864
+      },
+      "logsquirl_chart_paint_benchmark / Painting and hovering a chart of millions of points / hover, paint, 1 % of 5M": {
+        "instructions": 905139253,
+        "allocations": 11196,
+        "peak_heap_bytes": 15840
+      },
+      "logsquirl_chart_paint_benchmark / Painting and hovering a chart of millions of points / hover, 1 % of 5M": {
+        "instructions": 14786,
+        "allocations": 4,
+        "peak_heap_bytes": 336
+      },
+      "logsquirl_crawlerwidget_restore_benchmark / Building the views of a restored tab / a tab with three Kept Searches: the Crawler Widget and its Filtered Views": {
+        "instructions": 24369727,
+        "allocations": 14339,
+        "peak_heap_bytes": 7843512
+      },
+      "logsquirl_crawlerwidget_restore_benchmark / Building the views of a restored tab / a tab without Kept Searches: the Crawler Widget": {
+        "instructions": 14043287,
+        "allocations": 8900,
+        "peak_heap_bytes": 2849072
+      },
+      "logsquirl_decoration_benchmark / decoration path benchmarks / common no-match line": {
+        "instructions": 563776,
+        "allocations": 702,
+        "peak_heap_bytes": 69360
+      },
+      "logsquirl_decoration_benchmark / decoration path benchmarks / very long line": {
+        "instructions": 649000,
+        "allocations": 701,
+        "peak_heap_bytes": 92744
+      },
+      "logsquirl_decoration_benchmark / decoration path benchmarks / many highlighters, one whole-line match": {
+        "instructions": 32340831,
+        "allocations": 45103,
+        "peak_heap_bytes": 1027424
+      },
+      "logsquirl_decoration_benchmark / decoration path benchmarks / word-only highlighters with capture groups": {
+        "instructions": 721258,
+        "allocations": 538,
+        "peak_heap_bytes": 24576
+      },
+      "logsquirl_decoration_benchmark / decoration path benchmarks / a screen of different lines": {
+        "instructions": 3788267,
+        "allocations": 5565,
+        "peak_heap_bytes": 161960
+      },
+      "logsquirl_decoration_benchmark / decoration path benchmarks / many matches on one line": {
+        "instructions": 102594113,
+        "allocations": 16773,
+        "peak_heap_bytes": 291360
+      },
+      "logsquirl_decoration_benchmark / decoration path benchmarks / tab-heavy line": {
+        "instructions": 538941,
+        "allocations": 700,
+        "peak_heap_bytes": 69392
+      },
+      "logsquirl_decoration_benchmark / decoration path benchmarks / translate to display space: old per-match re-expansion": {
+        "instructions": 198793807,
+        "allocations": 8000,
+        "peak_heap_bytes": 212536
+      },
+      "logsquirl_decoration_benchmark / decoration path benchmarks / translate to display space: rawToDisplayColumns": {
+        "instructions": 301702,
+        "allocations": 2,
+        "peak_heap_bytes": 233472
+      },
+      "logsquirl_decoration_benchmark / decoration path benchmarks / long line, one early match: old per-match re-expansion": {
+        "instructions": 1213,
+        "allocations": 3,
+        "peak_heap_bytes": 104
+      },
+      "logsquirl_decoration_benchmark / decoration path benchmarks / long line, one early match: Decoration::inDisplayColumns": {
+        "instructions": 851,
+        "allocations": 2,
+        "peak_heap_bytes": 256
+      },
+      "logsquirl_decoration_benchmark / decoration path benchmarks / long line, one early match: rawToDisplayColumns (limited)": {
+        "instructions": 2655,
+        "allocations": 2,
+        "peak_heap_bytes": 128
+      },
+      "logsquirl_displayedlines_benchmark / Displayed Lines of a Search with a million Matches / progress ticks: 100 batches of 10,000 Matches": {
+        "instructions": 26015135,
+        "allocations": 5228,
+        "peak_heap_bytes": 3755184
+      },
+      "logsquirl_displayedlines_benchmark / Displayed Lines of a Search with a million Matches / completion after the progress ticks": {
+        "instructions": 532389568,
+        "allocations": 5964,
+        "peak_heap_bytes": 3825376
+      },
+      "logsquirl_displayedlines_benchmark / Displayed Lines of a Search with a million Matches / continuation over 100,000 appended Log Lines": {
+        "instructions": 6546370,
+        "allocations": 362,
+        "peak_heap_bytes": 109664
+      },
+      "logsquirl_displayedlines_benchmark / Displayed Lines of a Search with a million Matches / toggling a Mark on and off next to a Match": {
+        "instructions": 89157,
+        "allocations": 118,
+        "peak_heap_bytes": 1344
+      },
+      "logsquirl_filteredview_read_benchmark / The Filtered View reading the rows it paints / getLines, a screen at each of 200 Scroll Positions": {
+        "instructions": 25928935,
+        "allocations": 15200,
+        "peak_heap_bytes": 64848
+      },
+      "logsquirl_filteredview_read_benchmark / Saving displayed lines / the first 100,000 displayed lines, as UTF-8": {
+        "instructions": 154354802,
+        "allocations": 139303,
+        "peak_heap_bytes": 9832720
+      },
+      "logsquirl_filteredview_read_benchmark / Removing the longest of many Marks / remove the longest Mark and add it back": {
+        "instructions": 12897,
+        "allocations": 17,
+        "peak_heap_bytes": 16664
+      },
+      "logsquirl_linepositionarray_benchmark / Line positions of an Index / append, line by line": {
+        "instructions": 56232403,
+        "allocations": 37,
+        "peak_heap_bytes": 6489088
+      },
+      "logsquirl_linepositionarray_benchmark / Line positions of an Index / append_list, a block of Log Lines at a time": {
+        "instructions": 28710715,
+        "allocations": 30,
+        "peak_heap_bytes": 6489088
+      },
+      "logsquirl_linepositionarray_benchmark / Line positions of an Index / at, random Log Lines": {
+        "instructions": 40700062,
+        "allocations": 0,
+        "peak_heap_bytes": 0
+      },
+      "logsquirl_linepositionarray_benchmark / Line positions of an Index / range, the whole Index": {
+        "instructions": 14519514,
+        "allocations": 1,
+        "peak_heap_bytes": 16777216
+      },
+      "logsquirl_logdata_benchmark / Indexing a Log File / short lines: whole Log File": {
+        "instructions": 103100657,
+        "allocations": 387,
+        "peak_heap_bytes": 19038008
+      },
+      "logsquirl_logdata_benchmark / Indexing a Log File / tabs and long lines: whole Log File": {
+        "instructions": 220021297,
+        "allocations": 353,
+        "peak_heap_bytes": 17251480
+      },
+      "logsquirl_logdata_benchmark / Reading a contiguous range of Log Lines / short lines: getLines, one call": {
+        "instructions": 11632643,
+        "allocations": 10006,
+        "peak_heap_bytes": 3482808
+      },
+      "logsquirl_logdata_benchmark / Reading a contiguous range of Log Lines / short lines: getLineString, line by line": {
+        "instructions": 47319263,
+        "allocations": 70057,
+        "peak_heap_bytes": 16888
+      },
+      "logsquirl_logdata_benchmark / Reading a contiguous range of Log Lines / tabs and long lines: getLines, one call": {
+        "instructions": 24073748,
+        "allocations": 10006,
+        "peak_heap_bytes": 29007576
+      },
+      "logsquirl_logdata_benchmark / Reading a contiguous range of Log Lines / tabs and long lines: getLineString, line by line": {
+        "instructions": 63864391,
+        "allocations": 70573,
+        "peak_heap_bytes": 75352
+      },
+      "logsquirl_logdata_benchmark / Reading a sparse set of Log Lines / short lines: getLineString, line by line": {
+        "instructions": 19295762,
+        "allocations": 27728,
+        "peak_heap_bytes": 16664
+      },
+      "logsquirl_logdata_benchmark / Reading a sparse set of Log Lines / short lines: getLinesSparse": {
+        "instructions": 11896761,
+        "allocations": 12960,
+        "peak_heap_bytes": 1112720
+      },
+      "logsquirl_logdata_benchmark / Reading a sparse set of Log Lines / short lines: getUtf8LinesSparse": {
+        "instructions": 16211272,
+        "allocations": 16669,
+        "peak_heap_bytes": 876448
+      },
+      "logsquirl_logdata_benchmark / Reading a sparse set of Log Lines / short lines: getExpandedLineString, line by line": {
+        "instructions": 22158378,
+        "allocations": 27728,
+        "peak_heap_bytes": 16664
+      },
+      "logsquirl_logdata_benchmark / Reading a sparse set of Log Lines / short lines: getExpandedLinesSparse": {
+        "instructions": 14709543,
+        "allocations": 12960,
+        "peak_heap_bytes": 1112720
+      },
+      "logsquirl_logdata_benchmark / Reading a sparse set of Log Lines / tabs and long lines: getLineString, line by line": {
+        "instructions": 2584236,
+        "allocations": 2864,
+        "peak_heap_bytes": 21784
+      },
+      "logsquirl_logdata_benchmark / Reading a sparse set of Log Lines / tabs and long lines: getLinesSparse": {
+        "instructions": 1592771,
+        "allocations": 1452,
+        "peak_heap_bytes": 711400
+      },
+      "logsquirl_logdata_benchmark / Reading a sparse set of Log Lines / tabs and long lines: getUtf8LinesSparse": {
+        "instructions": 3470801,
+        "allocations": 1820,
+        "peak_heap_bytes": 649312
+      },
+      "logsquirl_logdata_benchmark / Reading a sparse set of Log Lines / tabs and long lines: getExpandedLineString, line by line": {
+        "instructions": 13085666,
+        "allocations": 3219,
+        "peak_heap_bytes": 24256
+      },
+      "logsquirl_logdata_benchmark / Reading a sparse set of Log Lines / tabs and long lines: getExpandedLinesSparse": {
+        "instructions": 12091262,
+        "allocations": 1807,
+        "peak_heap_bytes": 861056
+      },
+      "logsquirl_logdata_benchmark / Walking the Displayed Lines from a position / lineAtPosition, position by position": {
+        "instructions": 180254678,
+        "allocations": 0,
+        "peak_heap_bytes": 0
+      },
+      "logsquirl_logdata_benchmark / Walking the Displayed Lines from a position / DisplayedLinesCursor, takeForward": {
+        "instructions": 1104120,
+        "allocations": 1,
+        "peak_heap_bytes": 81920
+      },
+      "logsquirl_logdata_benchmark / Following a growing Log File / short lines: append, check and index the appended Log Lines": {
+        "instructions": 9756646,
+        "allocations": 86,
+        "peak_heap_bytes": 1137080
+      },
+      "logsquirl_logdata_benchmark / Following a growing Log File / short lines: check with nothing appended": {
+        "instructions": 9670921,
+        "allocations": 15,
+        "peak_heap_bytes": 1049592
+      },
+      "logsquirl_logdata_benchmark / Following a growing Log File / tabs and long lines: append, check and index the appended Log Lines": {
+        "instructions": 10073413,
+        "allocations": 87,
+        "peak_heap_bytes": 1136576
+      },
+      "logsquirl_logdata_benchmark / Following a growing Log File / tabs and long lines: check with nothing appended": {
+        "instructions": 9687319,
+        "allocations": 15,
+        "peak_heap_bytes": 1049608
+      },
+      "logsquirl_logdata_benchmark / Following a growing Log File / short lines: append, check and index the appended Log Lines, fast modification detection": {
+        "instructions": 9754785,
+        "allocations": 83,
+        "peak_heap_bytes": 1136384
+      },
+      "logsquirl_logdata_benchmark / Following a growing Log File / short lines: check with nothing appended, fast modification detection": {
+        "instructions": 9672215,
+        "allocations": 15,
+        "peak_heap_bytes": 1049592
+      },
+      "logsquirl_logdata_benchmark / Following a growing Log File / tabs and long lines: append, check and index the appended Log Lines, fast modification detection": {
+        "instructions": 10054386,
+        "allocations": 85,
+        "peak_heap_bytes": 1136432
+      },
+      "logsquirl_logdata_benchmark / Following a growing Log File / tabs and long lines: check with nothing appended, fast modification detection": {
+        "instructions": 9703857,
+        "allocations": 15,
+        "peak_heap_bytes": 1049608
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / one Log Line at a time, hiding ANSI color sequences": {
+        "instructions": 11994148,
+        "allocations": 16633,
+        "peak_heap_bytes": 30096
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / a block of Log Lines, hiding ANSI color sequences": {
+        "instructions": 44559307,
+        "allocations": 46006,
+        "peak_heap_bytes": 6464544
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / a block's UTF-8 view for a Search, hiding ANSI color sequences": {
+        "instructions": 27394295,
+        "allocations": 30007,
+        "peak_heap_bytes": 3769936
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / one Log Line at a time, showing ANSI color sequences": {
+        "instructions": 9604638,
+        "allocations": 14010,
+        "peak_heap_bytes": 16680
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / a block of Log Lines, showing ANSI color sequences": {
+        "instructions": 23987492,
+        "allocations": 20006,
+        "peak_heap_bytes": 6464544
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / a block's UTF-8 view for a Search, showing ANSI color sequences": {
+        "instructions": 4791032,
+        "allocations": 6,
+        "peak_heap_bytes": 3405888
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / one Log Line at a time, UTF-16LE, hiding ANSI color sequences": {
+        "instructions": 11504849,
+        "allocations": 16620,
+        "peak_heap_bytes": 17560
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / a block of Log Lines, UTF-16LE, hiding ANSI color sequences": {
+        "instructions": 45174067,
+        "allocations": 46006,
+        "peak_heap_bytes": 8234016
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / a block's UTF-8 view for a Search, UTF-16LE, hiding ANSI color sequences": {
+        "instructions": 39647055,
+        "allocations": 16016,
+        "peak_heap_bytes": 10383792
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / one Log Line at a time, UTF-16LE, showing ANSI color sequences": {
+        "instructions": 9442070,
+        "allocations": 14020,
+        "peak_heap_bytes": 16696
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / a block of Log Lines, UTF-16LE, showing ANSI color sequences": {
+        "instructions": 24594146,
+        "allocations": 20006,
+        "peak_heap_bytes": 8234032
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / a block's UTF-8 view for a Search, UTF-16LE, showing ANSI color sequences": {
+        "instructions": 7461833,
+        "allocations": 7,
+        "peak_heap_bytes": 10604584
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / one Log Line at a time, ISO-8859-1, hiding ANSI color sequences": {
+        "instructions": 11392852,
+        "allocations": 16610,
+        "peak_heap_bytes": 17544
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / a block of Log Lines, ISO-8859-1, hiding ANSI color sequences": {
+        "instructions": 43435237,
+        "allocations": 46006,
+        "peak_heap_bytes": 6464544
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / a block's UTF-8 view for a Search, ISO-8859-1, hiding ANSI color sequences": {
+        "instructions": 36261127,
+        "allocations": 30007,
+        "peak_heap_bytes": 5171912
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / one Log Line at a time, ISO-8859-1, showing ANSI color sequences": {
+        "instructions": 9333443,
+        "allocations": 14010,
+        "peak_heap_bytes": 16680
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / a block of Log Lines, ISO-8859-1, showing ANSI color sequences": {
+        "instructions": 22822417,
+        "allocations": 20006,
+        "peak_heap_bytes": 6464560
+      },
+      "logsquirl_logdata_read_benchmark / Reading Log Lines / a block's UTF-8 view for a Search, ISO-8859-1, showing ANSI color sequences": {
+        "instructions": 5966129,
+        "allocations": 7,
+        "peak_heap_bytes": 5641488
+      },
+      "logsquirl_overview_selection_benchmark / The overview with a million Matches / recompute after the Search changed, 1000 rows": {
+        "instructions": 19586,
+        "allocations": 0,
+        "peak_heap_bytes": 0
+      },
+      "logsquirl_overview_selection_benchmark / The overview with a million Matches / paint, nothing changed, 10 times": {
+        "instructions": 20659285,
+        "allocations": 160,
+        "peak_heap_bytes": 1840
+      },
+      "logsquirl_overview_selection_benchmark / The overview with a million Matches / 10 Search ticks, each painted": {
+        "instructions": 20854475,
+        "allocations": 160,
+        "peak_heap_bytes": 1840
+      },
+      "logsquirl_overview_selection_benchmark / Extending a selection of 100,000 Log Lines / Shift+Down 20 times and Shift+Up 20 times": {
+        "instructions": 2373393,
+        "allocations": 1950,
+        "peak_heap_bytes": 2672
+      },
+      "logsquirl_quickfind_benchmark / QuickFind without a match, the Log File kept open / file kept open, every Log Line, forwards": {
+        "instructions": 1706135475,
+        "allocations": 1486560,
+        "peak_heap_bytes": 356936
+      },
+      "logsquirl_quickfind_benchmark / QuickFind without a match, the Log File kept open / file kept open, every Log Line, backwards": {
+        "instructions": 2083508352,
+        "allocations": 2595440,
+        "peak_heap_bytes": 352192
+      },
+      "logsquirl_quickfind_benchmark / QuickFind without a match, the Log File kept open / file kept open, every tenth Log Line, forwards": {
+        "instructions": 206937661,
+        "allocations": 148691,
+        "peak_heap_bytes": 1225520
+      },
+      "logsquirl_quickfind_benchmark / QuickFind without a match, the Log File kept open / file kept open, every tenth Log Line, backwards": {
+        "instructions": 245813903,
+        "allocations": 259959,
+        "peak_heap_bytes": 1225088
+      },
+      "logsquirl_regex_matcher_benchmark / Searching a block of Log Lines / lookahead, Vectorscan": {
+        "instructions": 99435934,
+        "allocations": 98004,
+        "peak_heap_bytes": 3320
+      },
+      "logsquirl_regex_matcher_benchmark / Searching a block of Log Lines / boolean expression of four sub-patterns, Vectorscan": {
+        "instructions": 40207234,
+        "allocations": 430,
+        "peak_heap_bytes": 1023816
+      },
+      "logsquirl_regex_matcher_benchmark / Searching a block of Log Lines / boolean expression with a lookahead, Vectorscan": {
+        "instructions": 240214108,
+        "allocations": 248138,
+        "peak_heap_bytes": 1023784
+      },
+      "logsquirl_regex_matcher_benchmark / Searching a block of Log Lines / lookahead, QRegularExpression": {
+        "instructions": 90590019,
+        "allocations": 98002,
+        "peak_heap_bytes": 952
+      },
+      "logsquirl_regex_matcher_benchmark / Searching a block of Log Lines / boolean expression of four sub-patterns, QRegularExpression": {
+        "instructions": 244534829,
+        "allocations": 317858,
+        "peak_heap_bytes": 1021664
+      },
+      "logsquirl_regex_matcher_benchmark / Searching a block of Log Lines / boolean expression with a lookahead, QRegularExpression": {
+        "instructions": 213565089,
+        "allocations": 255853,
+        "peak_heap_bytes": 1021536
+      },
+      "logsquirl_regex_matcher_benchmark / Highlighting Log Lines / three Highlighters, one with a lookahead, a matcher per Log Line": {
+        "instructions": 30318904,
+        "allocations": 32000,
+        "peak_heap_bytes": 3816
+      },
+      "logsquirl_session_restore_benchmark / Restoring a Session of several large Log Files / large Log Files: restore until the current tab has loaded": {
+        "instructions": 102830251,
+        "allocations": 1065,
+        "peak_heap_bytes": 2117120
+      },
+      "logsquirl_session_restore_benchmark / Restoring a Session of several large Log Files / large Log Files: restore until every tab has loaded": {
+        "instructions": 409907603,
+        "allocations": 1773,
+        "peak_heap_bytes": 3856600
+      },
+      "logsquirl_session_restore_benchmark / Restoring a Session of 20 tabs at startup / 20-tab Session: build, restore windows and Log Files, add tabs": {
+        "instructions": 13804988,
+        "allocations": 7489,
+        "peak_heap_bytes": 1590672
+      },
+      "logsquirl_session_restore_benchmark / Restoring a Session of 20 tabs at startup / 20-tab Session: add and style the tabs only": {
+        "instructions": 8565985,
+        "allocations": 2630,
+        "peak_heap_bytes": 75480
+      },
+      "logsquirl_tableview_paint_benchmark / table view paint benchmarks / paint: a viewport of 50 Rows and 6 columns": {
+        "instructions": 46394700,
+        "allocations": 12749,
+        "peak_heap_bytes": 21528
+      },
+      "logsquirl_tableview_paint_benchmark / table view paint benchmarks / hover: the mouse moves to the next Row and back, each painted": {
+        "instructions": 3889475,
+        "allocations": 1198,
+        "peak_heap_bytes": 9000
+      },
+      "logsquirl_tableview_paint_benchmark / table view paint benchmarks / hit test: a character in the middle and at the end of a 4000 character cell": {
+        "instructions": 93761989,
+        "allocations": 389,
+        "peak_heap_bytes": 365496
+      },
+      "logsquirl_textview_ansi_benchmark / text view ANSI color benchmarks / one screen: Viewport content computed and painted, Hide, unwrapped": {
+        "instructions": 20030087,
+        "allocations": 4160,
+        "peak_heap_bytes": 48512
+      },
+      "logsquirl_textview_ansi_benchmark / text view ANSI color benchmarks / keys: 20 Visual Lines down and 20 up one at a time, each painted, Hide, unwrapped": {
+        "instructions": 128152476,
+        "allocations": 11857,
+        "peak_heap_bytes": 24472
+      },
+      "logsquirl_textview_ansi_benchmark / text view ANSI color benchmarks / one screen: Viewport content computed and painted, Hide, wrapped": {
+        "instructions": 16881222,
+        "allocations": 5327,
+        "peak_heap_bytes": 43560
+      },
+      "logsquirl_textview_ansi_benchmark / text view ANSI color benchmarks / keys: 20 Visual Lines down and 20 up one at a time, each painted, Hide, wrapped": {
+        "instructions": 554685603,
+        "allocations": 53604,
+        "peak_heap_bytes": 33936
+      },
+      "logsquirl_textview_ansi_benchmark / text view ANSI color benchmarks / one screen: Viewport content computed and painted, Show colors, unwrapped": {
+        "instructions": 27815149,
+        "allocations": 8743,
+        "peak_heap_bytes": 57984
+      },
+      "logsquirl_textview_ansi_benchmark / text view ANSI color benchmarks / keys: 20 Visual Lines down and 20 up one at a time, each painted, Show colors, unwrapped": {
+        "instructions": 150889284,
+        "allocations": 28695,
+        "peak_heap_bytes": 28640
+      },
+      "logsquirl_textview_ansi_benchmark / text view ANSI color benchmarks / one screen: Viewport content computed and painted, Show colors, wrapped": {
+        "instructions": 20535532,
+        "allocations": 6786,
+        "peak_heap_bytes": 53480
+      },
+      "logsquirl_textview_ansi_benchmark / text view ANSI color benchmarks / keys: 20 Visual Lines down and 20 up one at a time, each painted, Show colors, wrapped": {
+        "instructions": 733543205,
+        "allocations": 190350,
+        "peak_heap_bytes": 39664
+      },
+      "logsquirl_textview_scroll_benchmark / text view scroll benchmarks / wheel: 20 notches down and 20 up": {
+        "instructions": 5841937,
+        "allocations": 3975,
+        "peak_heap_bytes": 59160
+      },
+      "logsquirl_textview_scroll_benchmark / text view scroll benchmarks / wheel: 20 notches down and 20 up, each painted": {
+        "instructions": 581227412,
+        "allocations": 38007,
+        "peak_heap_bytes": 59224
+      },
+      "logsquirl_textview_scroll_benchmark / text view scroll benchmarks / keys: 5 pages down and 5 up": {
+        "instructions": 5494997,
+        "allocations": 3583,
+        "peak_heap_bytes": 70008
+      },
+      "logsquirl_textview_scroll_benchmark / text view scroll benchmarks / scrollbar: dragged over 200 values": {
+        "instructions": 110745125,
+        "allocations": 73741,
+        "peak_heap_bytes": 76824
+      },
+      "logsquirl_textview_scroll_benchmark / text view scroll benchmarks / data changed: a Log Line appended": {
+        "instructions": 172795,
+        "allocations": 102,
+        "peak_heap_bytes": 5168
+      },
+      "logsquirl_textview_scroll_benchmark / text view scroll benchmarks / width changed: narrower and wider again, each painted": {
+        "instructions": 27996814,
+        "allocations": 2789,
+        "peak_heap_bytes": 2308224
+      },
+      "logsquirl_textview_scroll_benchmark / text view one-line scroll benchmarks / keys: 20 Visual Lines down and 20 up one at a time, each painted, unwrapped": {
+        "instructions": 126173389,
+        "allocations": 9350,
+        "peak_heap_bytes": 28360
+      },
+      "logsquirl_textview_scroll_benchmark / text view one-line scroll benchmarks / keys: 20 Visual Lines down and 20 up one at a time, each painted, wrapped": {
+        "instructions": 583838669,
+        "allocations": 35421,
+        "peak_heap_bytes": 54576
+      },
+      "logsquirl_textview_scroll_benchmark / text view refresh benchmarks / QuickFind: 7 keystrokes typed, each painted": {
+        "instructions": 186425360,
+        "allocations": 68206,
+        "peak_heap_bytes": 44864
+      },
+      "logsquirl_textview_scroll_benchmark / text view refresh benchmarks / Search pattern: changed 7 times, each painted": {
+        "instructions": 182177895,
+        "allocations": 67347,
+        "peak_heap_bytes": 13392
+      },
+      "logsquirl_textview_scroll_benchmark / text view refresh benchmarks / Search Limits: changed 7 times, each painted": {
+        "instructions": 183796662,
+        "allocations": 70033,
+        "peak_heap_bytes": 13392
+      },
+      "logsquirl_textview_scroll_benchmark / text view refresh benchmarks / Log Lines read again: updateData() 7 times, each painted": {
+        "instructions": 190727446,
+        "allocations": 76286,
+        "peak_heap_bytes": 94816
+      },
+      "logsquirl_textview_valuenames_benchmark / text view Value Names interaction benchmarks / drag: a Selection along a Log Line with Named Values, 200 mouse moves": {
+        "instructions": 4518746,
+        "allocations": 3150,
+        "peak_heap_bytes": 1776
+      },
+      "logsquirl_textview_valuenames_benchmark / text view Value Names interaction benchmarks / drag: a Selection along a Log Line with Named Values, 20 mouse moves, each painted": {
+        "instructions": 673982755,
+        "allocations": 136826,
+        "peak_heap_bytes": 10712
+      },
+      "logsquirl_textview_valuenames_benchmark / text view Value Names interaction benchmarks / double-click: a Named Value on each of 20 Log Lines": {
+        "instructions": 887534,
+        "allocations": 591,
+        "peak_heap_bytes": 2000
+      },
+      "logsquirl_textviewscrolling_benchmark / text view scrolling benchmarks / wheel: 20 notches down and 20 up, wrapped": {
+        "instructions": 1140244,
+        "allocations": 640,
+        "peak_heap_bytes": 3456
+      },
+      "logsquirl_textviewscrolling_benchmark / text view scrolling benchmarks / keys: 5 pages down and 5 up, wrapped": {
+        "instructions": 2685403,
+        "allocations": 1557,
+        "peak_heap_bytes": 11640
+      },
+      "logsquirl_textviewscrolling_benchmark / text view scrolling benchmarks / scrollbar: dragged over 200 values": {
+        "instructions": 39445,
+        "allocations": 0,
+        "peak_heap_bytes": 0
+      },
+      "logsquirl_textviewscrolling_benchmark / text view scrolling benchmarks / scrollbar: to its maximum and back": {
+        "instructions": 440,
+        "allocations": 0,
+        "peak_heap_bytes": 0
+      },
+      "logsquirl_textviewscrolling_benchmark / text view scrolling benchmarks / data changed: a Log Line appended": {
+        "instructions": 277413,
+        "allocations": 162,
+        "peak_heap_bytes": 7280
+      },
+      "logsquirl_textviewscrolling_benchmark / text view scrolling benchmarks / width changed: narrower and wider again": {
+        "instructions": 866197,
+        "allocations": 473,
+        "peak_heap_bytes": 8232
+      }
+    }
+  }
+}
