@@ -8,6 +8,15 @@
   26.10.0. The check now upgrades from the oldest older release that
   installs, and installs the newest when none does.
 
+## Internal
+
+- **The instruction counts comment no longer reports a fourfold peak heap
+  rise by chance**: the session restore benchmark that stops once the current
+  tab has loaded counts 1,441,408 or 6,210,216 bytes peak heap for the same
+  code, as the other tabs' indexing happens to go. Its allocations and peak
+  heap are now marked noisy in the whole table and not listed as a
+  difference. (#1049)
+
 # v26.12.1 (2026-12-03)
 
 A patch release of 26.12. The deb and rpm packages bring their own Qt, so the

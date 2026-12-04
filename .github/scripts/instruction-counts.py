@@ -174,6 +174,28 @@ CLIENT_REQUEST = "Client Request: "
 HEAP_FILE = "heap.tsv"
 HEAP_METRICS = ("allocations", "peak_heap_bytes")
 
+# The benchmarks whose heap counts vary between counts of the same code, with
+# the metrics that vary (#1049). Most benchmarks allocate exactly the same
+# blocks each time the work repeats, so any difference in their heap counts is
+# listed; a difference in a metric listed here is not counted as a change, and
+# the report shows its values in the whole table only, marked noisy. Keyed by
+# binary and "<test case> / <benchmark>", as THRESHOLD_PERCENT is; the gate
+# warns about an entry that names no benchmark any more.
+NOISY_HEAP_METRICS: dict[tuple[str, str], tuple[str, ...]] = {
+    # Stops once the current tab has loaded, while the other tabs keep indexing
+    # on worker threads; whether one of them has allocated its block buffers
+    # (about 4.7 MB) by then depends on thread timing. Counted at either 1,006
+    # allocations and 1,441,408 bytes peak heap or 1,027 and 6,210,216, so a
+    # comparison shows +2.09 % and +330.84 %, the reverse, or no change: the
+    # higher pair before and after in #1040 and #1035, the lower in #1037 and
+    # #1032, the lower before and the higher after in #1046, #1048 and #1025,
+    # the reverse in #1041. None of them changed the session restore.
+    ("logsquirl_session_restore_benchmark",
+     "Restoring a Session of several large Log Files / "
+     "large Log Files: restore until the current tab has loaded"): HEAP_METRICS,
+}
+NoisyHeapMetrics = dict[tuple[str, str], tuple[str, ...]]
+
 
 # ---------------------------------------------------------------------------
 # Reading the dumps
@@ -392,6 +414,14 @@ def unused_thresholds(data: dict[str, Any], thresholds: Thresholds | None = None
     return [key for key in table if key not in names]
 
 
+def unused_noisy_heap_metrics(data: dict[str, Any],
+                              noisy: NoisyHeapMetrics | None = None) -> list[tuple[str, str]]:
+    """The NOISY_HEAP_METRICS entries that name no benchmark of the comparison."""
+    table = NOISY_HEAP_METRICS if noisy is None else noisy
+    names = {(b["binary"], b["name"]) for b in data["benchmarks"]}
+    return [key for key in table if key not in names]
+
+
 # ---------------------------------------------------------------------------
 # Validating the artifact
 # ---------------------------------------------------------------------------
@@ -553,13 +583,22 @@ def has_heap_counts(data: dict[str, Any]) -> bool:
                for b in data["benchmarks"] for key in HEAP_METRICS for side in ("before", "after"))
 
 
-def is_heap_change(entry: dict[str, Any]) -> bool:
+def noisy_heap_metrics(entry: dict[str, Any], noisy: NoisyHeapMetrics | None = None) -> tuple[str, ...]:
+    """The heap metrics of a benchmark that vary between counts of the same code (NOISY_HEAP_METRICS)."""
+    table = NOISY_HEAP_METRICS if noisy is None else noisy
+    return table.get((entry["binary"], entry["name"]), ())
+
+
+def is_heap_change(entry: dict[str, Any], noisy: NoisyHeapMetrics | None = None) -> bool:
     """Whether a benchmark counted on both sides allocates differently or holds another peak.
 
-    No noise threshold: an allocation count repeats exactly when the work does.
+    No noise threshold: an allocation count repeats exactly when the work does,
+    except in the few benchmarks of NOISY_HEAP_METRICS, whose noisy metrics are
+    left out.
     """
+    left_out = noisy_heap_metrics(entry, noisy)
     return any(m["before"] is not None and m["after"] is not None and m["before"] != m["after"]
-               for m in (entry["metrics"][key] for key in HEAP_METRICS))
+               for m in (entry["metrics"][key] for key in HEAP_METRICS if key not in left_out))
 
 
 def _heap_change(before: int | None, after: int | None) -> str:
@@ -570,24 +609,28 @@ def _heap_change(before: int | None, after: int | None) -> str:
     return _change(before, after)
 
 
-def _heap_table(benchmarks: list[dict[str, Any]]) -> list[str]:
+def _heap_table(benchmarks: list[dict[str, Any]], noisy: NoisyHeapMetrics | None = None) -> list[str]:
     lines = ["| Benchmark | Allocations before | Allocations after | Change "
              "| Peak heap before | Peak heap after | Change |",
              "|---|---:|---:|---:|---:|---:|---:|"]
     for entry in benchmarks:
         name = escape(f"{short_binary(entry['binary'])}: {entry['name']}")
+        marked = noisy_heap_metrics(entry, noisy)
         cells = []
         for key in HEAP_METRICS:
             m = entry["metrics"][key]
-            cells += [_count(m["before"]), _count(m["after"]), _heap_change(m["before"], m["after"])]
+            change = _heap_change(m["before"], m["after"])
+            if key in marked:
+                change = f"{change} (noisy)".lstrip()
+            cells += [_count(m["before"]), _count(m["after"]), change]
         lines.append(f"| {name} | " + " | ".join(cells) + " |")
     return lines
 
 
-def render_heap(data: dict[str, Any]) -> list[str]:
+def render_heap(data: dict[str, Any], noisy: NoisyHeapMetrics | None = None) -> list[str]:
     """The allocations and peak heap of each benchmark (#673), as Markdown lines."""
     benchmarks = data["benchmarks"]
-    changed = [b for b in benchmarks if is_heap_change(b)]
+    changed = [b for b in benchmarks if is_heap_change(b, noisy)]
     total = len(benchmarks)
     lines = [
         "#### Allocations and peak heap",
@@ -598,14 +641,19 @@ def render_heap(data: dict[str, Any]) -> list[str]:
         "most heap it held at once above what was held when it started, in bytes as the allocators "
         "round them up.",
         "",
+        "These counts repeat exactly for most benchmarks, so every difference is listed. A few stop "
+        "while other threads still allocate and give other counts for the same code; their counts are "
+        "marked noisy in the whole table and not listed as a difference (`NOISY_HEAP_METRICS` in "
+        "`.github/scripts/instruction-counts.py`).",
+        "",
     ]
     summary = f"{total} benchmark{'' if total == 1 else 's'}, "
     summary += f"{len(changed) if changed else 'none'} with other allocations or peak heap"
     lines += [f"**{summary}**", ""]
     if changed:
-        lines += _heap_table(changed) + [""]
+        lines += _heap_table(changed, noisy) + [""]
     lines += ["<details><summary>All benchmarks</summary>", ""]
-    lines += _heap_table(benchmarks)
+    lines += _heap_table(benchmarks, noisy)
     lines += ["", "</details>", ""]
     return lines
 
@@ -875,6 +923,9 @@ def run_gate(args: argparse.Namespace) -> int:
         return 1
     for binary, name in unused_thresholds(data):
         print(f"::warning::THRESHOLD_PERCENT names {binary}: {name}, which was not counted; "
+              "rename or remove its entry")
+    for binary, name in unused_noisy_heap_metrics(data):
+        print(f"::warning::NOISY_HEAP_METRICS names {binary}: {name}, which was not counted; "
               "rename or remove its entry")
     gate = evaluate_gate(data, labels=labels)
     if args.json:

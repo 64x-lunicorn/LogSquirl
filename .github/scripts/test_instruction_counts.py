@@ -343,6 +343,64 @@ def test_a_benchmark_not_heap_counted_on_a_side_has_empty_cells():
     assert "| b: case / x |  | 2 |  |  | 16 |  |" in text
 
 
+RESTORE = ("logsquirl_session_restore_benchmark",
+           "Restoring a Session of several large Log Files / "
+           "large Log Files: restore until the current tab has loaded")
+
+
+def test_the_heap_counts_of_a_noisy_benchmark_are_not_counted_as_a_change():
+    # #1049: the two values the same code gives, by thread timing.
+    text = heap_report(side({RESTORE: 1}, heap={RESTORE: (1006, 1_441_408)}),
+                       side({RESTORE: 1}, heap={RESTORE: (1027, 6_210_216)}))
+    changed, _, everything = text.partition("<details>")
+    assert "1 benchmark, none with other allocations or peak heap" in changed
+    assert "restore until the current tab has loaded" not in changed
+    assert ("| session\\_restore: Restoring a Session of several large Log Files / large Log Files: restore until "
+            "the current tab has loaded | 1,006 | 1,027 | +2.09 % (noisy) | 1,441,408 | 6,210,216 | "
+            "+330.84 % (noisy) |") in everything
+
+
+def test_the_heap_section_says_which_counts_are_noisy():
+    text = heap_report(side({RESTORE: 1}, heap={RESTORE: (1006, 1_441_408)}),
+                       side({RESTORE: 1}, heap={RESTORE: (1006, 1_441_408)}))
+    assert "repeat exactly for most benchmarks" in text
+    assert "`NOISY_HEAP_METRICS`" in text
+
+
+def test_only_the_metric_listed_as_noisy_is_left_out():
+    noisy = {("b", "case / x"): ("peak_heap_bytes",)}
+    data = comparison(side({("b", "case / x"): 1}, heap={("b", "case / x"): (10, 100)}),
+                      side({("b", "case / x"): 1}, heap={("b", "case / x"): (10, 400)}))
+    assert not ic.is_heap_change(data["benchmarks"][0], noisy)
+    data = comparison(side({("b", "case / x"): 1}, heap={("b", "case / x"): (10, 100)}),
+                      side({("b", "case / x"): 1}, heap={("b", "case / x"): (11, 100)}))
+    assert ic.is_heap_change(data["benchmarks"][0], noisy)
+
+
+def test_a_benchmark_not_listed_as_noisy_is_still_counted_and_listed():
+    benchmarks = {RESTORE: 1, ("b", "case / peak"): 1}
+    text = heap_report(side(benchmarks, heap={RESTORE: (1006, 1_441_408), ("b", "case / peak"): (100, 64)}),
+                       side(benchmarks, heap={RESTORE: (1027, 6_210_216), ("b", "case / peak"): (100, 80)}))
+    changed, _, everything = text.partition("<details>")
+    assert "2 benchmarks, 1 with other allocations or peak heap" in changed
+    assert "| b: case / peak | 100 | 100 | +0.00 % | 64 | 80 | +25.00 % |" in changed
+    assert "| b: case / peak | 100 | 100 | +0.00 % | 64 | 80 | +25.00 % |" in everything
+
+
+def test_the_benchmarks_listed_as_noisy_name_benchmark_binaries_and_heap_metrics():
+    assert ic.NOISY_HEAP_METRICS[RESTORE] == ("allocations", "peak_heap_bytes")
+    for (binary, name), metrics in ic.NOISY_HEAP_METRICS.items():
+        assert ic.BINARY.fullmatch(binary) and binary.endswith("_benchmark")
+        assert " / " in name
+        assert metrics and set(metrics) <= set(ic.HEAP_METRICS)
+
+
+def test_noisy_heap_entries_of_benchmarks_that_no_longer_exist_are_reported():
+    data = comparison(side({("b", "case / x"): 1}), side({("b", "case / x"): 1}))
+    noisy = {("b", "case / x"): ic.HEAP_METRICS, ("b", "renamed"): ic.HEAP_METRICS}
+    assert ic.unused_noisy_heap_metrics(data, noisy) == [("b", "renamed")]
+
+
 def test_without_any_heap_counts_the_report_has_no_heap_section():
     assert "Allocations" not in ic.render_markdown(comparison(side({("b", "x / y"): 1}), side({("b", "x / y"): 1})))
 
@@ -714,6 +772,16 @@ def test_the_gate_command_passes_with_the_label(tmp_path):
                                side({("b", "case / x"): 1100}), ["perf-accepted"])
     assert code == 0
     assert result["accepted"] is True
+
+
+def test_the_gate_command_warns_about_a_noisy_heap_entry_that_names_no_benchmark(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(ic, "NOISY_HEAP_METRICS", {("b", "case / x"): ic.HEAP_METRICS,
+                                                   ("b", "case / renamed"): ic.HEAP_METRICS})
+    code, _, _ = run_gate(tmp_path, side({("b", "case / x"): 1000}), side({("b", "case / x"): 1000}), [])
+    assert code == 0
+    warnings = [line for line in capsys.readouterr().out.splitlines() if "NOISY_HEAP_METRICS" in line]
+    assert warnings == ["::warning::NOISY_HEAP_METRICS names b: case / renamed, which was not counted; "
+                        "rename or remove its entry"]
 
 
 def test_the_gate_command_fails_without_a_comparison(tmp_path):
