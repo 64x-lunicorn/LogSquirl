@@ -53,6 +53,7 @@
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <initializer_list>
 #include <utility>
 
 #ifdef Q_OS_WIN
@@ -388,7 +389,8 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     // each, its name and below it its regex.
     rulesList_ = new QListWidget( groupEditor_ );
     rulesList_->setObjectName( QStringLiteral( "rulesList" ) );
-    rulesList_->setItemDelegate( new EntryListDelegate( rulesList_ ) );
+    rulesDelegate_ = new EntryListDelegate( rulesList_ );
+    rulesList_->setItemDelegate( rulesDelegate_ );
     rulesList_->setHorizontalScrollBarPolicy( Qt::ScrollBarAlwaysOff );
     // The Button Bar under the rules, the same as under the Group List
     // (#1004).
@@ -470,7 +472,6 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     ruleLayout->addWidget( ruleName_ );
     ruleRegex_ = new QLineEdit( ruleEditor_ );
     ruleRegex_->setObjectName( QStringLiteral( "ruleRegex" ) );
-    ruleRegex_->setFont( EntryListDelegate::patternFont() );
     testRuleButton_ = new QPushButton( tr( "Test..." ), ruleEditor_ );
     testRuleButton_->setObjectName( QStringLiteral( "testRuleButton" ) );
     testRuleButton_->setToolTip( tr( "Test the regex of the rule on Log Lines in the Regex Lab" ) );
@@ -556,7 +557,6 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     previewLayout->setSpacing( Spacing::ControlSpacing );
     previewInput_ = new QLineEdit( entryEditor );
     previewInput_->setObjectName( QStringLiteral( "previewInput" ) );
-    previewInput_->setFont( EntryListDelegate::patternFont() );
     previewInput_->setPlaceholderText(
         tr( "Paste a sample Log Line here: all rules of the group run on it, "
             "checked or not" ) );
@@ -564,7 +564,6 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     previewLayout->addWidget( previewInput_ );
     previewResult_ = new QLabel( entryEditor );
     previewResult_->setObjectName( QStringLiteral( "previewResult" ) );
-    previewResult_->setFont( EntryListDelegate::patternFont() );
     previewResult_->setTextFormat( Qt::RichText );
     previewResult_->setTextInteractionFlags( Qt::TextSelectableByMouse );
     previewResult_->setWordWrap( true );
@@ -635,6 +634,8 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     previewInput_->installEventFilter( this );
     connect( buttonBox_, &QDialogButtonBox::clicked, this, &ValueNamesDialog::resolveDialog );
 
+    setLogFont( EntryListDelegate::defaultPatternFont() );
+
     // A copy: OK and Apply hand it back, Cancel drops it.
     groups_ = ValueNamesCollection::getSynced().ownGroups();
     populateGroups( groups_.isEmpty() ? -1 : 0 );
@@ -663,6 +664,16 @@ void ValueNamesDialog::loadIcons()
     const auto more = IconLoader().load( QStringLiteral( "more-16" ) );
     rowsMoreButton_->setIcon( more );
     tablesMoreButton_->setIcon( more );
+}
+
+void ValueNamesDialog::setLogFont( const QFont& font )
+{
+    rulesDelegate_->setPatternFont( font );
+    const auto logFont = rulesDelegate_->patternFont();
+    for ( auto* widget :
+          std::initializer_list<QWidget*>{ ruleRegex_, previewInput_, previewResult_ } ) {
+        widget->setFont( logFont );
+    }
 }
 
 void ValueNamesDialog::setRegexLabAccess( RegexLabAccess access )

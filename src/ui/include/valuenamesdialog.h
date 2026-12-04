@@ -38,6 +38,7 @@
 #include "teamgroupedits.h"
 #include "valuenamer.h"
 
+class EntryListDelegate;
 class QAbstractButton;
 class QAction;
 class QCheckBox;
@@ -195,6 +196,10 @@ public:
     // sample of the tab in front.
     void setRegexLabAccess( RegexLabAccess access );
 
+    // The Log Font, which a rule's regex and the preview are shown in
+    // (#1015).
+    void setLogFont( const QFont& font );
+
 Q_SIGNALS:
     // OK or Apply changed the Naming Groups or their checks.
     void valueNamesChanged();
@@ -334,6 +339,7 @@ private:
     // The Entry Lists: one row per rule, its name and its regex; one row per
     // table, its name and its row count.
     QListWidget* rulesList_ = nullptr;
+    EntryListDelegate* rulesDelegate_ = nullptr;
     // The Button Bar under the rules (#1004): its buttons trigger these.
     QAction* addRuleAction_ = nullptr;
     QAction* removeRuleAction_ = nullptr;

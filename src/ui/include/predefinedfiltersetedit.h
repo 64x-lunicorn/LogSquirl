@@ -25,6 +25,7 @@
 #include "regexlabwindow.h"
 #include "ui_predefinedfiltersetedit.h"
 
+class EntryListDelegate;
 class QAction;
 class QToolButton;
 
@@ -56,6 +57,10 @@ public:
     // What Test... opens the Regex Lab with: the Search's engine, how the
     // Search Line reads a pattern, and the tab's sample (#660).
     void setRegexLabAccess( RegexLabAccess access );
+
+    // The Log Font, which a filter's pattern is shown in, in its row and its
+    // field.
+    void setLogFont( const QFont& font );
 
     // The bar buttons under the filters (#1004): Add, Remove, Move Up and
     // Move Down, each following its action.
@@ -98,6 +103,7 @@ private:
     QAction* upFilterAction_ = nullptr;
     QAction* downFilterAction_ = nullptr;
 
+    EntryListDelegate* filtersDelegate_ = nullptr;
     PredefinedFilterSet filterSet_;
     // While the editor's fields are filled from a filter, which is no edit.
     bool showingFilter_{ false };

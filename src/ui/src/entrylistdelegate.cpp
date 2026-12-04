@@ -20,10 +20,10 @@
 #include "entrylistdelegate.h"
 
 #include <QApplication>
+#include <QFontDatabase>
 #include <QFontMetrics>
 #include <QPainter>
 
-#include "configuration.h"
 #include "spacing.h"
 #include "theme.h"
 
@@ -44,11 +44,23 @@ QFont detailFont( const QStyleOptionViewItem& option )
 
 } // namespace
 
-QFont EntryListDelegate::patternFont()
+EntryListDelegate::EntryListDelegate( QObject* parent )
+    : QStyledItemDelegate( parent )
+    , patternFont_( defaultPatternFont() )
 {
-    auto font = Configuration::get().mainFont();
-    font.setKerning( false );
-    return font;
+}
+
+QFont EntryListDelegate::defaultPatternFont()
+{
+    return QFontDatabase::systemFont( QFontDatabase::FixedFont );
+}
+
+void EntryListDelegate::setPatternFont( const QFont& font )
+{
+    patternFont_ = font;
+    patternFont_.setKerning( false );
+    // The rows grow or shrink with the font.
+    Q_EMIT sizeHintChanged( {} );
 }
 
 void EntryListDelegate::paint( QPainter* painter, const QStyleOptionViewItem& option,
@@ -98,7 +110,7 @@ void EntryListDelegate::paint( QPainter* painter, const QStyleOptionViewItem& op
                        nameMetrics.elidedText( name, Qt::ElideRight, text.width() ) );
 
     if ( !pattern.isEmpty() ) {
-        const auto font = patternFont();
+        const auto font = patternFont_;
         const QFontMetrics metrics( font );
         const auto width = option.rect.width() - 2 * HorizontalPadding;
         painter->setFont( font );
@@ -126,7 +138,7 @@ QSize EntryListDelegate::sizeHint( const QStyleOptionViewItem& option,
     // empty, so that all rows of the list are as high; the pattern is elided
     // to the list's width rather than widening it.
     if ( index.data( PatternRole ).isValid() ) {
-        height += LineSpacing + QFontMetrics( patternFont() ).height();
+        height += LineSpacing + QFontMetrics( patternFont_ ).height();
     }
     return { width + 2 * HorizontalPadding, height + 2 * VerticalPadding };
 }

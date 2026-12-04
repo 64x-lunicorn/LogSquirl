@@ -1948,6 +1948,7 @@ void MainWindow::editPredefinedFilters()
 {
     PredefinedFiltersDialog dialog( this );
     dialog.setRegexLabAccess( regexLabAccess() );
+    dialog.setLogFont( Configuration::get().mainFont() );
     if ( const auto teamFolder = session_.teamFolder();
          teamFolder && teamFolder->state() != TeamFolder::State::Off ) {
         showTeamGroupsIn( dialog, *teamFolder, teamFolder->filterGroups(),
@@ -2042,6 +2043,7 @@ void MainWindow::editValueNames()
     auto applied = collection.generation();
     ValueNamesDialog dialog( this );
     dialog.setRegexLabAccess( regexLabAccess() );
+    dialog.setLogFont( Configuration::get().mainFont() );
     if ( const auto teamFolder = session_.teamFolder();
          teamFolder && teamFolder->state() != TeamFolder::State::Off ) {
         showTeamGroupsIn( dialog, *teamFolder, teamFolder->namingGroups(),

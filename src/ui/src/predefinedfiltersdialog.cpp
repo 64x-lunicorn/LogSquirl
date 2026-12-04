@@ -345,6 +345,11 @@ void PredefinedFiltersDialog::resolveDialog( QAbstractButton* button )
 
 // --- Team groups ---
 
+void PredefinedFiltersDialog::setLogFont( const QFont& font )
+{
+    filterSetEdit_->setLogFont( font );
+}
+
 void PredefinedFiltersDialog::setRegexLabAccess( RegexLabAccess access )
 {
     filterSetEdit_->setRegexLabAccess( std::move( access ) );

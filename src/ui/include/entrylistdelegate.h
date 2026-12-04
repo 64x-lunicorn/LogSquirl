@@ -37,14 +37,26 @@ public:
     static constexpr int PatternRole = Qt::UserRole + 40;
     static constexpr int DetailRole = Qt::UserRole + 41;
 
-    using QStyledItemDelegate::QStyledItemDelegate;
+    explicit EntryListDelegate( QObject* parent = nullptr );
 
-    // The font a pattern is shown in: the Log Font without its zoom.
-    static QFont patternFont();
+    // The font a pattern is shown in until the dialog is given the Log Font:
+    // the system's fixed-pitch font, as the Regex Lab shows patterns.
+    static QFont defaultPatternFont();
+
+    // The font a pattern is shown in: the Log Font, which the dialog is
+    // given, as the widget layer does not read the settings store (#187).
+    QFont patternFont() const
+    {
+        return patternFont_;
+    }
+    void setPatternFont( const QFont& font );
 
     void paint( QPainter* painter, const QStyleOptionViewItem& option,
                 const QModelIndex& index ) const override;
     QSize sizeHint( const QStyleOptionViewItem& option, const QModelIndex& index ) const override;
+
+private:
+    QFont patternFont_;
 };
 
 #endif

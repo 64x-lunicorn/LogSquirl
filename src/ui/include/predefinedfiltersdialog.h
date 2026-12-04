@@ -78,6 +78,9 @@ public:
     // only.
     void setRegexLabAccess( RegexLabAccess access );
 
+    // The Log Font, which the filters' patterns are shown in (#1014).
+    void setLogFont( const QFont& font );
+
     // The list of the user's own, the Team and the plugins' groups.
     GroupList* groupList() const
     {

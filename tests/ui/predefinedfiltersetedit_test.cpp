@@ -23,6 +23,8 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <cstdlib>
+
 #include <QAbstractButton>
 #include <QCheckBox>
 #include <QFrame>
@@ -144,7 +146,9 @@ SCENARIO( "The filters of a Filter Group have a Button Bar under them",
         CHECK( edit.filterEditor->isAncestorOf( test ) );
         const auto pattern = edit.filterPatternEdit->geometry();
         CHECK( test->geometry().left() > pattern.right() );
-        CHECK( test->geometry().center().y() == pattern.center().y() );
+        // In the pattern's row: a style may make the two a pixel apart in
+        // height.
+        CHECK( std::abs( test->geometry().center().y() - pattern.center().y() ) <= 1 );
         dialogrules::checkStandardPushButton( *test );
     }
 
@@ -228,12 +232,20 @@ SCENARIO( "A filter is shown in the Entry List and edited in the Entry Editor",
         CHECK( list->item( 1 )->text() == "Timeouts" );
         CHECK( list->item( 1 )->data( EntryListDelegate::PatternRole ).toString()
                == "timed? ?out" );
-        CHECK( qobject_cast<EntryListDelegate*>( list->itemDelegate() ) != nullptr );
-        CHECK( edit.filterPatternEdit->font().family()
-               == EntryListDelegate::patternFont().family() );
+        auto* delegate = qobject_cast<EntryListDelegate*>( list->itemDelegate() );
+        REQUIRE( delegate != nullptr );
         const auto row = list->visualItemRect( list->item( 0 ) );
-        CHECK( row.height() >= list->fontMetrics().height()
-                                   + QFontMetrics( EntryListDelegate::patternFont() ).height() );
+        CHECK( row.height()
+               >= list->fontMetrics().height() + QFontMetrics( delegate->patternFont() ).height() );
+
+        AND_THEN( "the pattern's row and field take the Log Font the dialog is given" )
+        {
+            QFont logFont( QStringLiteral( "Courier" ), 17 );
+            edit.setLogFont( logFont );
+            CHECK( delegate->patternFont().family() == logFont.family() );
+            CHECK( delegate->patternFont().pointSize() == 17 );
+            CHECK( edit.filterPatternEdit->font().pointSize() == 17 );
+        }
     }
 
     THEN( "no filter is edited until one is selected" )

@@ -58,7 +58,8 @@ PredefinedFilterSetEdit::PredefinedFilterSetEdit( QWidget* parent )
     downFilterButton->setObjectName( QStringLiteral( "downFilterButton" ) );
 
     // One row per filter, its name and below it its pattern (#1014).
-    filtersListWidget->setItemDelegate( new EntryListDelegate( filtersListWidget ) );
+    filtersDelegate_ = new EntryListDelegate( filtersListWidget );
+    filtersListWidget->setItemDelegate( filtersDelegate_ );
     filtersListWidget->setHorizontalScrollBarPolicy( Qt::ScrollBarAlwaysOff );
 
     // The Entry Editor in the form style of ADR 0030; its pattern in the
@@ -67,7 +68,7 @@ PredefinedFilterSetEdit::PredefinedFilterSetEdit( QWidget* parent )
     patternLayout->setSpacing( Spacing::ControlSpacing );
     optionsLayout->setHorizontalSpacing( Spacing::ControlSpacing );
     optionsLayout->setVerticalSpacing( Spacing::ControlSpacing );
-    filterPatternEdit->setFont( EntryListDelegate::patternFont() );
+    setLogFont( EntryListDelegate::defaultPatternFont() );
 
     // The Filter Group's name and its filters in the middle column, the
     // filter's editor on the right (#1014).
@@ -141,6 +142,12 @@ void PredefinedFilterSetEdit::reset()
 void PredefinedFilterSetEdit::setRegexLabAccess( RegexLabAccess access )
 {
     regexLabAccess_ = std::move( access );
+}
+
+void PredefinedFilterSetEdit::setLogFont( const QFont& font )
+{
+    filtersDelegate_->setPatternFont( font );
+    filterPatternEdit->setFont( filtersDelegate_->patternFont() );
 }
 
 void PredefinedFilterSetEdit::setReadOnly( bool readOnly )
