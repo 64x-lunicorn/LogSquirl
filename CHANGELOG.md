@@ -99,6 +99,26 @@
   The preview of a sample Log Line and the group's warnings stay visible
   below either. The rules table with editable cells and the Name Table list
   that renamed a table in place are gone. (#1015)
+- **The Naming Rule editor reads as three numbered steps: Find, Look up and
+  Show as**: each capture group is marked in the regex in a color of the
+  Theme and its Look up row shows the group in the same color, beside its
+  Name Table and *Edit table*, which selects that table. The template has
+  buttons that insert `{value}` and `{name}` at the cursor and a live
+  example of what the first value of the sample Log Line becomes. A rule
+  that one of the group's warnings names shows a warning sign with the
+  warning as its tooltip, and a Name Table lists under *Used by* the rules
+  and capture groups that use it, each a link to the rule. (#1016)
+- **The Merge dialog shows each Log File clearly, and dropping several Log
+  Files offers to merge them**: each row shows its position among the
+  checked files, the name elided in the middle, its folder or kind of
+  source, its line count and size; Move Up and Move Down are arrow buttons
+  under the list and Alt+Up / Alt+Down, and the button reads "Merge 3 Log
+  Files" beside the total lines and size. A drop of two or more files onto
+  the window or the Welcome dashboard opens the dialog with the dropped
+  files first and checked, and a choice between *Merge* and *Open
+  separately*. A dropped compressed file or archive is never merged and
+  opens in its own tab. *Offer to merge when several Log Files are dropped*
+  in Preferences > File, on by default, turns this off. (#1021)
 
 ## Bug fixes
 
@@ -111,6 +131,11 @@
   disabled Delete and Move Up of the Predefined Filters dialog looked like the
   enabled New and Move Down. Every icon is now drawn in the Theme's disabled
   button text color when disabled, as the button's text is. (#1043)
+- **A chart template added to a chart with series takes the next colors of
+  the series palette**: its series repeated the colors already in use,
+  starting at the first. They now get color n after n series, as *Add
+  Series* and the wizard do; on an empty chart the level templates keep
+  their color per level. (#1045)
 
 ## Build and packaging
 
@@ -128,6 +153,9 @@
   code, as the other tabs' indexing happens to go. Its allocations and peak
   heap are now marked noisy in the whole table and not listed as a
   difference. (#1049)
+- **A test checks that small secondary text follows an application font
+  changed at runtime**: an open dialog's hint grows with a larger
+  application font, as the Theme's font follower of #1012 makes it. (#1044)
 
 # v26.12.1 (2026-12-03)
 
