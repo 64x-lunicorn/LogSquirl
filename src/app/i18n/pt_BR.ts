@@ -2470,7 +2470,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="1600"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3499"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3513"/>
         <source>All files (*)</source>
         <translation>Todos os arquivos (*)</translation>
     </message>
@@ -2798,155 +2798,155 @@ Pasta de trabalho: %2
         </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3414"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3480"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3526"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3846"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4070"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3428"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3494"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3540"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3860"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4084"/>
         <source>logsquirl</source>
         <translation>logsquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3415"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3429"/>
         <source>Extract archive to temp folder?</source>
         <translation>Extrair arquivo compactado para pasta temporária?</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="643"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3449"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3463"/>
         <source>Extracting %1</source>
         <translation>Extraindo %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3351"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3365"/>
         <source>Command Output</source>
         <translation>Saída de comando</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3352"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3366"/>
         <source>Standard Input</source>
         <translation>Entrada padrão</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3356"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3370"/>
         <source>Merged Log Files</source>
         <translation>Arquivos de log mesclados</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3358"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3372"/>
         <source>Transient Log File</source>
         <translation>Arquivo de log temporário</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3439"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3453"/>
         <source>%1 expands past the %2 MB LogSquirl decompresses at most, so it was not opened. Raise the limit on the File page of the Preferences, under Archives.</source>
         <translation>%1 se expande além dos %2 MB que o LogSquirl descompacta no máximo, por isso não foi aberto. Aumente o limite na página Arquivo das Preferências, em Arquivos compactados.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3481"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3495"/>
         <source>Failed to decompress %1</source>
         <translation>Falha ao descompactar %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3498"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3512"/>
         <source>Open file from archive</source>
         <translation>Abrir arquivo do arquivo compactado</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3527"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3541"/>
         <source>Failed to extract %1</source>
         <translation>Falha ao extrair %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3847"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3861"/>
         <source>Failed to convert %1 with %2</source>
         <translation>Falha ao converter %1 com %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3883"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3897"/>
         <source>Converting %1 with %2</source>
         <translation>Convertendo %1 com %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4060"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4074"/>
         <source>Untitled</source>
         <translation>Sem título</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4070"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4084"/>
         <source>%1 - %2%3</source>
         <translation>%1 - %2%3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4071"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4085"/>
         <source> (build </source>
         <translation> (versão </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4097"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4111"/>
         <source>&amp;%1 %2</source>
         <translation>&amp;%1 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4152"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4166"/>
         <source>modified on %1</source>
         <translation>modificado em %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4278"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4292"/>
         <source>Remove from favorites</source>
         <translation>Remover dos favoritos</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4279"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4293"/>
         <source>Select item to remove from favorites</source>
         <translation>Selecione o item a remover dos favoritos</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4324"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4338"/>
         <source>logsquirl -- switch to file</source>
         <translation>logsquirl -- alternar para arquivo</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4440"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4464"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4454"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4478"/>
         <source>Save Session As</source>
         <translation>Salvar sessão como</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4441"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4476"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4455"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4490"/>
         <source>LogSquirl sessions (*.%1)</source>
         <translation>Sessões do LogSquirl (*.%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4465"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4479"/>
         <source>The session could not be saved to %1:
 %2</source>
         <translation>Não foi possível salvar a sessão em %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4475"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4485"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4538"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4489"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4499"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4552"/>
         <source>Open Session</source>
         <translation>Abrir sessão</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4491"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4505"/>
         <source>The session file %1 could not be read:
 %2</source>
         <translation>Não foi possível ler o arquivo de sessão %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4512"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4526"/>
         <source>The session holds no log files.</source>
         <translation>A sessão não contém arquivos de log.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4513"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4527"/>
         <source>None of the log files of this session could be opened. They are missing or already open:
 
 %1</source>
@@ -2955,7 +2955,7 @@ Pasta de trabalho: %2
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4539"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4553"/>
         <source>These log files of the session were left out. They are missing or already open in another window:
 
 %1</source>
@@ -2964,12 +2964,12 @@ Pasta de trabalho: %2
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4604"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4618"/>
         <source>logsquirl - generate crash dump</source>
         <translation>logsquirl - gerar relatório de falha</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4605"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4619"/>
         <source>This will shutdown logsquirl and generate diagnostic crash dump. Continue?</source>
         <translation>Isso encerrará o logsquirl e gerará um relatório de falha de diagnóstico. Continuar?</translation>
     </message>
@@ -6691,13 +6691,13 @@ Sem data, usa-se %1.</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1656"/>
-        <source>Used by</source>
-        <translation>Usada por</translation>
+        <source>Used by no Naming Rule</source>
+        <translation>Não usada por nenhuma regra de nomeação</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1656"/>
-        <source>Used by no Naming Rule</source>
-        <translation>Não usada por nenhuma regra de nomeação</translation>
+        <source>Used by:</source>
+        <translation>Usada por:</translation>
     </message>
     <message numerus="yes">
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1737"/>
