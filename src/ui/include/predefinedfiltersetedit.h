@@ -19,21 +19,22 @@
 
 #pragma once
 
-#include <QAbstractItemView>
 #include <QWidget>
 
 #include "predefinedfilters.h"
 #include "regexlabwindow.h"
 #include "ui_predefinedfiltersetedit.h"
 
+class EntryListDelegate;
 class QAction;
-class QCheckBox;
 class QToolButton;
 
-// Widget for editing a single PredefinedFilterSet (group name + filter table).
-// Mirrors HighlighterSetEdit but uses a table for filter editing. A Button Bar
-// under the table adds, removes and moves filters; Test... below it tests the
-// selected filter's pattern.
+// Widget for editing a single PredefinedFilterSet, laid out as the middle and
+// the right column of a group dialog (#1014): the Filter Group's name above
+// its Entry List of filters, a Button Bar under it to add, remove and move
+// them, and the Entry Editor of the selected filter on the right, with its
+// name, its pattern with Test... beside it, and whether it is a regular
+// expression.
 class PredefinedFilterSetEdit : public QWidget, public Ui::PredefinedFilterSetEdit {
     Q_OBJECT
 
@@ -57,6 +58,10 @@ public:
     // Search Line reads a pattern, and the tab's sample (#660).
     void setRegexLabAccess( RegexLabAccess access );
 
+    // The Log Font, which a filter's pattern is shown in, in its row and its
+    // field.
+    void setLogFont( const QFont& font );
+
     // The bar buttons under the filters (#1004): Add, Remove, Move Up and
     // Move Down, each following its action.
     QToolButton* addFilterButton = nullptr;
@@ -77,16 +82,16 @@ private Q_SLOTS:
     void moveFilterUp();
     void moveFilterDown();
 
-    void onCurrentCellChanged( int currentRow, int currentColumn, int previousRow,
-                               int previousColumn );
-    void onCellChanged( int row, int column );
-
 private:
-    void populateTable();
+    bool eventFilter( QObject* watched, QEvent* event ) override;
+    void populateList();
     void loadIcons();
-    void syncTableToSet();
-    void updateButtons( int currentRow );
-    void keepRegexChoice( QCheckBox* regex );
+    // Shows the selected filter in the Entry Editor, or none.
+    void showSelectedFilter();
+    void updateButtons();
+    // Writes what the Entry Editor shows into the selected filter and its row.
+    void takeEditedFilter();
+    void updateRow( int row );
     void testFilter();
     // Writes the Lab's pattern into the filter, and whether it is a regular
     // expression when the Lab offered that.
@@ -98,9 +103,10 @@ private:
     QAction* upFilterAction_ = nullptr;
     QAction* downFilterAction_ = nullptr;
 
+    EntryListDelegate* filtersDelegate_ = nullptr;
     PredefinedFilterSet filterSet_;
-    bool updatingTable_{ false };
+    // While the editor's fields are filled from a filter, which is no edit.
+    bool showingFilter_{ false };
     bool readOnly_{ false };
-    QAbstractItemView::EditTriggers editTriggers_;
     RegexLabAccess regexLabAccess_;
 };

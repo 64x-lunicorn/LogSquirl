@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>860</width>
+    <width>960</width>
     <height>560</height>
    </rect>
   </property>
@@ -28,20 +28,6 @@
      <property name="childrenCollapsible">
       <bool>false</bool>
      </property>
-     <widget class="QWidget" name="leftPanel">
-      <layout class="QVBoxLayout" name="leftLayout">
-      </layout>
-     </widget>
-     <widget class="QGroupBox" name="editGroupBox">
-      <property name="title">
-       <string>Filter Group properties</string>
-      </property>
-      <layout class="QVBoxLayout" name="editLayout">
-       <item>
-        <layout class="QVBoxLayout" name="filterSetEditLayout"/>
-       </item>
-      </layout>
-     </widget>
     </widget>
    </item>
    <item>

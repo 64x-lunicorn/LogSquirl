@@ -1018,6 +1018,11 @@ SCENARIO( "The dialogs with a Group List are rendered to screenshots",
         }
         {
             ValueNamesDialog dialog;
+            // A group of the user's own, so that its Entry Lists and the
+            // Entry Editor of a new rule are shown (#1015).
+            if ( dialog.groups().isEmpty() ) {
+                dialog.groupList()->newButton()->click();
+            }
             render( dialog, *dialog.groupList(), QStringLiteral( "value-names" ),
                     QStringLiteral( "addRuleButton" ) );
         }

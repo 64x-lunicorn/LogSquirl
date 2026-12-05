@@ -32,7 +32,6 @@
 #include <QFileInfo>
 #include <QFormLayout>
 #include <QGridLayout>
-#include <QGroupBox>
 #include <QGuiApplication>
 #include <QHBoxLayout>
 #include <QHeaderView>
@@ -40,17 +39,21 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
+#include <QMenu>
 #include <QMessageBox>
 #include <QPushButton>
 #include <QRegularExpression>
+#include <QSignalBlocker>
 #include <QSpinBox>
 #include <QSplitter>
+#include <QStackedWidget>
 #include <QStringDecoder>
 #include <QTableWidget>
 #include <QToolButton>
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <initializer_list>
 #include <utility>
 
 #ifdef Q_OS_WIN
@@ -58,11 +61,14 @@
 #endif
 
 #include "buttonbar.h"
+#include "entrylistdelegate.h"
+#include "groupdialogcolumns.h"
 #include "groupedits.h"
 #include "groupexchange.h"
 #include "groupimportprompt.h"
 #include "iconloader.h"
 #include "plaintext.h"
+#include "spacing.h"
 #include "textencoding.h"
 #include "theme.h"
 #include "valuenamer.h"
@@ -228,22 +234,6 @@ QList<GroupTable> adaptedGroupTables( const QList<GroupTable>& groupTables,
     return adapted;
 }
 
-QToolButton* toolButton( const QString& toolTip, QWidget* parent )
-{
-    auto* button = new QToolButton( parent );
-    button->setToolTip( toolTip );
-    button->setAutoRaise( true );
-    return button;
-}
-
-QToolButton* textButton( const QString& text, QWidget* parent )
-{
-    auto* button = new QToolButton( parent );
-    button->setText( text );
-    button->setToolButtonStyle( Qt::ToolButtonTextOnly );
-    return button;
-}
-
 } // namespace
 
 QString decodeCsvFile( const QByteArray& bytes )
@@ -379,109 +369,29 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     : QDialog( parent )
 {
     setWindowTitle( tr( "Value Names" ) );
-    resize( 1000, 720 );
+    resize( 1120, 760 );
 
     auto* mainLayout = new QVBoxLayout( this );
     auto* splitter = new QSplitter( Qt::Horizontal, this );
-    // Like the other dialogs of groups: the splitter stops at the Group
-    // List's minimum width rather than hiding it (#926).
-    splitter->setChildrenCollapsible( false );
     mainLayout->addWidget( splitter, 1 );
 
     // --- Left: the Naming Groups ---
-    groupList_ = new GroupList( logsquirl::groupexchange::GroupKind::ValueNames, splitter );
+    groupList_ = new GroupList( logsquirl::groupexchange::GroupKind::ValueNames );
 
-    // --- Right: the selected group ---
-    groupEditor_ = new QWidget( splitter );
-    auto* rightLayout = new QVBoxLayout( groupEditor_ );
-    rightLayout->setContentsMargins( 0, 0, 0, 0 );
-    auto* nameLayout = new QFormLayout;
+    // --- Middle: the selected group's name, its rules and its tables ---
+    groupEditor_ = new QWidget;
+    auto* groupNameLabel = new QLabel( tr( "Naming Group name:" ), groupEditor_ );
     groupName_ = new QLineEdit( groupEditor_ );
     groupName_->setObjectName( QStringLiteral( "groupName" ) );
-    nameLayout->addRow( tr( "Name:" ), groupName_ );
-    rightLayout->addLayout( nameLayout );
+    groupNameLabel->setBuddy( groupName_ );
 
-    auto* parts = new QSplitter( Qt::Vertical, groupEditor_ );
-    rightLayout->addWidget( parts, 1 );
-
-    // The Name Tables, and the rows of the selected one: first, as a Naming
-    // Rule looks its values up in a table that is there.
-    auto* tablesBox = new QGroupBox( tr( "Name Tables" ), parts );
-    tablesBox->setObjectName( QStringLiteral( "tablesBox" ) );
-    auto* tablesLayout = new QHBoxLayout( tablesBox );
-    auto* tablesColumn = new QVBoxLayout;
-    tablesList_ = new QListWidget( tablesBox );
-    tablesList_->setObjectName( QStringLiteral( "tablesList" ) );
-    tablesColumn->addWidget( tablesList_ );
-    // The selected table's name, below the list.
-    auto* tableForm = new QFormLayout;
-    tableName_ = new QLineEdit( tablesBox );
-    tableName_->setObjectName( QStringLiteral( "tableName" ) );
-    tableForm->addRow( tr( "Name:" ), tableName_ );
-    tablesColumn->addLayout( tableForm );
-    auto* tableButtons = new QHBoxLayout;
-    addTableButton_ = toolButton( tr( "Add a Name Table" ), tablesBox );
-    removeTableButton_ = toolButton( tr( "Remove the Name Table" ), tablesBox );
-    tableButtons->addWidget( addTableButton_ );
-    tableButtons->addWidget( removeTableButton_ );
-    tableButtons->addStretch();
-    tablesColumn->addLayout( tableButtons );
-    tablesLayout->addLayout( tablesColumn, 1 );
-
-    // How the selected table's keys match, and its rows. The check box has a
-    // row of its own, as wide as the rows, so that no language cuts it off.
-    auto* rowsColumn = new QVBoxLayout;
-    caseSensitive_ = new QCheckBox( tr( "Keys are case-sensitive" ), tablesBox );
-    caseSensitive_->setObjectName( QStringLiteral( "caseSensitive" ) );
-    rowsColumn->addWidget( caseSensitive_ );
-    rowsTable_ = new QTableWidget( 0, 2, tablesBox );
-    rowsTable_->setObjectName( QStringLiteral( "rowsTable" ) );
-    rowsTable_->setHorizontalHeaderLabels( { tr( "Key regex" ), tr( "Name" ) } );
-    rowsTable_->horizontalHeader()->setSectionResizeMode( QHeaderView::Stretch );
-    rowsTable_->setSelectionBehavior( QAbstractItemView::SelectRows );
-    rowsColumn->addWidget( rowsTable_ );
-    auto* rowButtons = new QHBoxLayout;
-    addRowButton_ = toolButton( tr( "Add a row" ), tablesBox );
-    removeRowButton_ = toolButton( tr( "Remove the selected rows" ), tablesBox );
-    importCsvButton_ = textButton( tr( "Import CSV..." ), tablesBox );
-    exportCsvButton_ = textButton( tr( "Export CSV..." ), tablesBox );
-    pasteButton_ = textButton( tr( "Paste" ), tablesBox );
-    pasteButton_->setToolTip( tr( "Adds the rows copied from a spreadsheet: key, then name." ) );
-    for ( auto* button : { addRowButton_, removeRowButton_ } ) {
-        rowButtons->addWidget( button );
-    }
-    rowButtons->addStretch();
-    for ( auto* button : { importCsvButton_, exportCsvButton_, pasteButton_ } ) {
-        rowButtons->addWidget( button );
-    }
-    rowsColumn->addLayout( rowButtons );
-    tablesLayout->addLayout( rowsColumn, 3 );
-
-    // The Naming Rules with the selected one's fields below them; beside,
-    // the tables of its capture groups.
-    auto* rulesBox = new QGroupBox( tr( "Naming Rules" ), parts );
-    rulesBox->setObjectName( QStringLiteral( "rulesBox" ) );
-    auto* rulesBoxLayout = new QHBoxLayout( rulesBox );
-    auto* rulesLayout = new QVBoxLayout;
-    rulesTable_ = new QTableWidget( 0, 3, rulesBox );
-    rulesTable_->setObjectName( QStringLiteral( "rulesTable" ) );
-    rulesTable_->setHorizontalHeaderLabels( { tr( "Name" ), tr( "Regex" ), tr( "Template" ) } );
-    rulesTable_->setSelectionBehavior( QAbstractItemView::SelectRows );
-    rulesTable_->setSelectionMode( QAbstractItemView::SingleSelection );
-    // Every column can be resized; the template, last, takes what is left,
-    // and starts wide enough for the default template.
-    auto* rulesHeader = rulesTable_->horizontalHeader();
-    rulesHeader->setSectionResizeMode( QHeaderView::Interactive );
-    rulesHeader->setStretchLastSection( true );
-    rulesTable_->setColumnWidth( RuleName, 110 );
-    rulesTable_->setColumnWidth( RuleRegex, 170 );
-    rulesTable_->setColumnWidth(
-        RuleTemplate,
-        rulesTable_->fontMetrics().horizontalAdvance( NamingRule::defaultTemplate() ) + 40 );
-    rulesTable_->verticalHeader()->hide();
-    // A click on the selected rule edits it, as a double-click does.
-    editTriggers_ = rulesTable_->editTriggers() | QAbstractItemView::SelectedClicked;
-    rulesTable_->setEditTriggers( editTriggers_ );
+    // The Naming Rules, in the order in which overlapping rules win: a row
+    // each, its name and below it its regex.
+    rulesList_ = new QListWidget( groupEditor_ );
+    rulesList_->setObjectName( QStringLiteral( "rulesList" ) );
+    rulesDelegate_ = new EntryListDelegate( rulesList_ );
+    rulesList_->setItemDelegate( rulesDelegate_ );
+    rulesList_->setHorizontalScrollBarPolicy( Qt::ScrollBarAlwaysOff );
     // The Button Bar under the rules, the same as under the Group List
     // (#1004).
     addRuleAction_ = new QAction( tr( "Add Naming Rule" ), this );
@@ -499,41 +409,80 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     upRuleButton_->setObjectName( QStringLiteral( "upRuleButton" ) );
     downRuleButton_ = ruleButtons[ 3 ];
     downRuleButton_->setObjectName( QStringLiteral( "downRuleButton" ) );
-    rulesLayout->addWidget( ButtonBar::attach( rulesTable_, ruleBar, rulesBox ), 1 );
 
-    // The selected rule: name and template in a row, the regex, longer, in a
-    // row of its own.
-    auto* ruleForm = new QGridLayout;
-    ruleName_ = new QLineEdit( rulesBox );
-    ruleName_->setObjectName( QStringLiteral( "ruleName" ) );
-    ruleRegex_ = new QLineEdit( rulesBox );
-    ruleRegex_->setObjectName( QStringLiteral( "ruleRegex" ) );
-    ruleTemplate_ = new QLineEdit( rulesBox );
-    ruleTemplate_->setObjectName( QStringLiteral( "ruleTemplate" ) );
-    ruleTemplate_->setPlaceholderText( NamingRule::defaultTemplate() );
-    const auto fieldLabel = [ rulesBox ]( const QString& text, QLineEdit* field ) {
-        auto* label = new QLabel( text, rulesBox );
+    // The Name Tables: a row each, its name and its row count. They are only
+    // added and removed; the order is of no use.
+    tablesList_ = new QListWidget( groupEditor_ );
+    tablesList_->setObjectName( QStringLiteral( "tablesList" ) );
+    tablesList_->setItemDelegate( new EntryListDelegate( tablesList_ ) );
+    tablesList_->setHorizontalScrollBarPolicy( Qt::ScrollBarAlwaysOff );
+    addRowAction_ = new QAction( tr( "Add a row" ), this );
+    removeRowAction_ = new QAction( tr( "Remove the selected rows" ), this );
+    pasteAction_ = new QAction( tr( "Paste rows" ), this );
+    pasteAction_->setToolTip( tr( "Adds the rows copied from a spreadsheet: key, then name." ) );
+    importCsvAction_ = new QAction( tr( "Import CSV..." ), this );
+    exportCsvAction_ = new QAction( tr( "Export CSV..." ), this );
+    addTableAction_ = new QAction( tr( "Add Name Table" ), this );
+    removeTableAction_ = new QAction( tr( "Remove Name Table" ), this );
+    auto* tableBar = new ButtonBar;
+    tableBar->addButton( addTableAction_ )->setObjectName( QStringLiteral( "addTableButton" ) );
+    tableBar->addSeparator();
+    tableBar->addButton( removeTableAction_ )
+        ->setObjectName( QStringLiteral( "removeTableButton" ) );
+    tableBar->addStretch();
+    // Pasting rows and importing a CSV file make a new table while none is
+    // selected, so they are here too, not only under a table's rows.
+    auto* tablesMenu = new QMenu( this );
+    tablesMenu->addAction( pasteAction_ );
+    tablesMenu->addSeparator();
+    tablesMenu->addAction( importCsvAction_ );
+    tablesMoreButton_ = tableBar->addMenuButton( QIcon(), tr( "More" ), tablesMenu );
+    tablesMoreButton_->setObjectName( QStringLiteral( "tablesMore" ) );
+
+    // --- Right: the Entry Editor of the selected rule or table ---
+    auto* entryEditor = new QWidget;
+    auto* entryEditorLayout = new QVBoxLayout( entryEditor );
+    entryEditorLayout->setContentsMargins( 0, 0, 0, 0 );
+    entryEditorLayout->setSpacing( Spacing::GroupSpacing );
+    entryEditors_ = new QStackedWidget( entryEditor );
+    entryEditors_->setObjectName( QStringLiteral( "entryEditors" ) );
+    entryEditorLayout->addWidget( entryEditors_, 1 );
+    noEntry_ = new QWidget( entryEditors_ );
+    entryEditors_->addWidget( noEntry_ );
+
+    // Between a field with its label and the next: the group spacing, of
+    // which the layout's control spacing is already there.
+    constexpr int BetweenFieldGroups = Spacing::GroupSpacing - Spacing::ControlSpacing;
+    const auto labeled = []( const QString& text, QWidget* field, QWidget* owner ) {
+        auto* label = new QLabel( text, owner );
         label->setBuddy( field );
         return label;
     };
-    ruleForm->addWidget( fieldLabel( tr( "Name:" ), ruleName_ ), 0, 0 );
-    ruleForm->addWidget( ruleName_, 0, 1 );
-    ruleForm->addWidget( fieldLabel( tr( "Template:" ), ruleTemplate_ ), 0, 2 );
-    ruleForm->addWidget( ruleTemplate_, 0, 3 );
-    ruleForm->addWidget( fieldLabel( tr( "Regex:" ), ruleRegex_ ), 1, 0 );
-    ruleForm->addWidget( ruleRegex_, 1, 1, 1, 3 );
-    ruleForm->setColumnStretch( 1, 1 );
-    ruleForm->setColumnStretch( 3, 1 );
-    rulesLayout->addLayout( ruleForm );
-    rulesBoxLayout->addLayout( rulesLayout, 3 );
 
+    // A rule: its name, its regex with Test... beside it, the Name Table of
+    // each capture group, and its template.
+    ruleEditor_ = new QWidget( entryEditors_ );
+    ruleEditor_->setObjectName( QStringLiteral( "ruleEditor" ) );
+    auto* ruleLayout = new QVBoxLayout( ruleEditor_ );
+    ruleLayout->setContentsMargins( 0, 0, 0, 0 );
+    ruleLayout->setSpacing( Spacing::ControlSpacing );
+    ruleName_ = new QLineEdit( ruleEditor_ );
+    ruleName_->setObjectName( QStringLiteral( "ruleName" ) );
+    ruleLayout->addWidget( labeled( tr( "Name:" ), ruleName_, ruleEditor_ ) );
+    ruleLayout->addWidget( ruleName_ );
+    ruleRegex_ = new QLineEdit( ruleEditor_ );
+    ruleRegex_->setObjectName( QStringLiteral( "ruleRegex" ) );
+    testRuleButton_ = new QPushButton( tr( "Test..." ), ruleEditor_ );
+    testRuleButton_->setObjectName( QStringLiteral( "testRuleButton" ) );
+    testRuleButton_->setToolTip( tr( "Test the regex of the rule on Log Lines in the Regex Lab" ) );
+    ruleLayout->addWidget( labeled( tr( "Regex:" ), ruleRegex_, ruleEditor_ ) );
+    auto* regexRow = new QHBoxLayout;
+    regexRow->setSpacing( Spacing::ControlSpacing );
+    regexRow->addWidget( ruleRegex_, 1 );
+    regexRow->addWidget( testRuleButton_ );
+    ruleLayout->addLayout( regexRow );
     // Which Name Table each capture group is looked up in: a choice per row.
-    auto* captureColumn = new QVBoxLayout;
-    auto* captureLabel
-        = new QLabel( tr( "Choose the Name Table of each capture group:" ), rulesBox );
-    captureLabel->setWordWrap( true );
-    captureColumn->addWidget( captureLabel );
-    captureGroups_ = new QTableWidget( 0, 2, rulesBox );
+    captureGroups_ = new QTableWidget( 0, 2, ruleEditor_ );
     captureGroups_->setObjectName( QStringLiteral( "captureGroups" ) );
     captureGroups_->setHorizontalHeaderLabels( { tr( "Capture group" ), tr( "Name Table" ) } );
     captureGroups_->setEditTriggers( QAbstractItemView::NoEditTriggers );
@@ -543,33 +492,99 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     captureGroups_->horizontalHeader()->setSectionResizeMode( 0, QHeaderView::ResizeToContents );
     captureGroups_->horizontalHeader()->setStretchLastSection( true );
     captureGroups_->verticalHeader()->hide();
-    captureColumn->addWidget( captureGroups_ );
-    rulesBoxLayout->addLayout( captureColumn, 2 );
+    auto* captureLabel = labeled( tr( "Choose the Name Table of each capture group:" ),
+                                  captureGroups_, ruleEditor_ );
+    captureLabel->setWordWrap( true );
+    ruleLayout->addSpacing( BetweenFieldGroups );
+    ruleLayout->addWidget( captureLabel );
+    ruleLayout->addWidget( captureGroups_, 1 );
+    ruleTemplate_ = new QLineEdit( ruleEditor_ );
+    ruleTemplate_->setObjectName( QStringLiteral( "ruleTemplate" ) );
+    ruleTemplate_->setPlaceholderText( NamingRule::defaultTemplate() );
+    ruleLayout->addSpacing( BetweenFieldGroups );
+    ruleLayout->addWidget( labeled( tr( "Template:" ), ruleTemplate_, ruleEditor_ ) );
+    ruleLayout->addWidget( ruleTemplate_ );
+    entryEditors_->addWidget( ruleEditor_ );
 
-    // The preview of a sample Log Line, and the warnings.
-    auto* previewBox = new QGroupBox( tr( "Preview" ), parts );
-    auto* previewLayout = new QVBoxLayout( previewBox );
-    previewInput_ = new QLineEdit( previewBox );
+    // A table: its name, how its keys match, and its rows with a Button Bar
+    // under them: Add, Remove, and More with Paste rows and the CSV files.
+    tableEditor_ = new QWidget( entryEditors_ );
+    tableEditor_->setObjectName( QStringLiteral( "tableEditor" ) );
+    auto* tableLayout = new QVBoxLayout( tableEditor_ );
+    tableLayout->setContentsMargins( 0, 0, 0, 0 );
+    tableLayout->setSpacing( Spacing::ControlSpacing );
+    tableName_ = new QLineEdit( tableEditor_ );
+    tableName_->setObjectName( QStringLiteral( "tableName" ) );
+    tableLayout->addWidget( labeled( tr( "Name:" ), tableName_, tableEditor_ ) );
+    tableLayout->addWidget( tableName_ );
+    caseSensitive_ = new QCheckBox( tr( "Keys are case-sensitive" ), tableEditor_ );
+    caseSensitive_->setObjectName( QStringLiteral( "caseSensitive" ) );
+    // Its option in the two equal columns of the form style (ADR 0030).
+    auto* tableOptions = new QGridLayout;
+    tableOptions->setHorizontalSpacing( Spacing::ControlSpacing );
+    tableOptions->setColumnStretch( 0, 1 );
+    tableOptions->setColumnStretch( 1, 1 );
+    tableOptions->addWidget( caseSensitive_, 0, 0 );
+    tableLayout->addLayout( tableOptions );
+    rowsTable_ = new QTableWidget( 0, 2, tableEditor_ );
+    rowsTable_->setObjectName( QStringLiteral( "rowsTable" ) );
+    rowsTable_->setHorizontalHeaderLabels( { tr( "Key regex" ), tr( "Name" ) } );
+    rowsTable_->horizontalHeader()->setSectionResizeMode( QHeaderView::Stretch );
+    rowsTable_->setSelectionBehavior( QAbstractItemView::SelectRows );
+    editTriggers_ = rowsTable_->editTriggers();
+    auto* rowsMenu = new QMenu( this );
+    rowsMenu->addAction( pasteAction_ );
+    rowsMenu->addSeparator();
+    rowsMenu->addAction( importCsvAction_ );
+    rowsMenu->addAction( exportCsvAction_ );
+    auto* rowBar = new ButtonBar;
+    rowBar->addButton( addRowAction_ )->setObjectName( QStringLiteral( "addRowButton" ) );
+    rowBar->addSeparator();
+    rowBar->addButton( removeRowAction_ )->setObjectName( QStringLiteral( "removeRowButton" ) );
+    rowBar->addStretch();
+    rowsMoreButton_ = rowBar->addMenuButton( QIcon(), tr( "More" ), rowsMenu );
+    rowsMoreButton_->setObjectName( QStringLiteral( "rowsMore" ) );
+    tableLayout->addWidget( ButtonBar::attach( rowsTable_, rowBar, tableEditor_ ), 1 );
+    entryEditors_->addWidget( tableEditor_ );
+
+    // The preview of a sample Log Line and the warnings of the group, below
+    // whichever entry is edited.
+    auto* previewLine = new QFrame( entryEditor );
+    previewLine->setFrameShape( QFrame::HLine );
+    previewLine->setFrameShadow( QFrame::Sunken );
+    entryEditorLayout->addWidget( previewLine );
+    auto* previewLayout = new QVBoxLayout;
+    previewLayout->setSpacing( Spacing::ControlSpacing );
+    previewInput_ = new QLineEdit( entryEditor );
     previewInput_->setObjectName( QStringLiteral( "previewInput" ) );
     previewInput_->setPlaceholderText(
         tr( "Paste a sample Log Line here: all rules of the group run on it, "
             "checked or not" ) );
+    previewLayout->addWidget( labeled( tr( "Preview:" ), previewInput_, entryEditor ) );
     previewLayout->addWidget( previewInput_ );
-    previewResult_ = new QLabel( previewBox );
+    previewResult_ = new QLabel( entryEditor );
     previewResult_->setObjectName( QStringLiteral( "previewResult" ) );
     previewResult_->setTextFormat( Qt::RichText );
     previewResult_->setTextInteractionFlags( Qt::TextSelectableByMouse );
     previewResult_->setWordWrap( true );
     previewLayout->addWidget( previewResult_ );
-    warnings_ = new QListWidget( previewBox );
+    warnings_ = new QListWidget( entryEditor );
     warnings_->setObjectName( QStringLiteral( "warnings" ) );
+    // A few warnings are seen at once; more scroll, so that the editor
+    // above keeps its room.
+    constexpr int ShownWarnings = 6;
+    warnings_->setMaximumHeight( ShownWarnings * warnings_->fontMetrics().lineSpacing() );
     previewLayout->addWidget( warnings_ );
+    entryEditorLayout->addLayout( previewLayout );
 
-    parts->setStretchFactor( 0, 3 );
-    parts->setStretchFactor( 1, 3 );
-    parts->setStretchFactor( 2, 1 );
-    splitter->setStretchFactor( 0, 0 );
-    splitter->setStretchFactor( 1, 1 );
+    GroupDialogColumns::layOutGroup(
+        *groupEditor_, groupNameLabel, groupName_,
+        { GroupDialogColumns::EntryList{
+              tr( "Naming Rules" ), ButtonBar::attach( rulesList_, ruleBar, groupEditor_ ), 3 },
+          GroupDialogColumns::EntryList{
+              tr( "Name Tables" ), ButtonBar::attach( tablesList_, tableBar, groupEditor_ ), 2 } },
+        entryEditor );
+    GroupDialogColumns::layOutDialog( *splitter, *groupList_, *groupEditor_ );
 
     buttonBox_ = new QDialogButtonBox(
         QDialogButtonBox::Ok | QDialogButtonBox::Cancel | QDialogButtonBox::Apply, this );
@@ -590,9 +605,7 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     connect( removeRuleAction_, &QAction::triggered, this, &ValueNamesDialog::removeRule );
     connect( upRuleAction_, &QAction::triggered, this, &ValueNamesDialog::moveRuleUp );
     connect( downRuleAction_, &QAction::triggered, this, &ValueNamesDialog::moveRuleDown );
-    connect( rulesTable_, &QTableWidget::itemSelectionChanged, this,
-             &ValueNamesDialog::ruleSelected );
-    connect( rulesTable_, &QTableWidget::itemChanged, this, &ValueNamesDialog::ruleEdited );
+    connect( rulesList_, &QListWidget::currentRowChanged, this, &ValueNamesDialog::ruleSelected );
     for ( const auto& [ field, column ] :
           { std::pair{ ruleName_, RuleName }, std::pair{ ruleRegex_, RuleRegex },
             std::pair{ ruleTemplate_, RuleTemplate } } ) {
@@ -601,25 +614,27 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
         connect( field, &QLineEdit::editingFinished, this, &ValueNamesDialog::ruleFieldFinished );
         field->installEventFilter( this );
     }
+    connect( testRuleButton_, &QPushButton::clicked, this, &ValueNamesDialog::testRule );
 
-    connect( addTableButton_, &QToolButton::clicked, this, &ValueNamesDialog::addTable );
-    connect( removeTableButton_, &QToolButton::clicked, this, &ValueNamesDialog::removeTable );
+    connect( addTableAction_, &QAction::triggered, this, &ValueNamesDialog::addTable );
+    connect( removeTableAction_, &QAction::triggered, this, &ValueNamesDialog::removeTable );
     connect( tablesList_, &QListWidget::currentRowChanged, this, &ValueNamesDialog::tableSelected );
-    connect( tablesList_, &QListWidget::itemChanged, this, &ValueNamesDialog::tableRenamed );
     connect( tableName_, &QLineEdit::textEdited, this, &ValueNamesDialog::tableNameEdited );
     connect( tableName_, &QLineEdit::editingFinished, this, &ValueNamesDialog::tableNameFinished );
     tableName_->installEventFilter( this );
     connect( caseSensitive_, &QCheckBox::toggled, this, &ValueNamesDialog::caseSensitivityChanged );
-    connect( addRowButton_, &QToolButton::clicked, this, &ValueNamesDialog::addRow );
-    connect( removeRowButton_, &QToolButton::clicked, this, &ValueNamesDialog::removeRows );
+    connect( addRowAction_, &QAction::triggered, this, &ValueNamesDialog::addRow );
+    connect( removeRowAction_, &QAction::triggered, this, &ValueNamesDialog::removeRows );
     connect( rowsTable_, &QTableWidget::itemChanged, this, &ValueNamesDialog::rowEdited );
-    connect( importCsvButton_, &QToolButton::clicked, this, &ValueNamesDialog::importCsv );
-    connect( exportCsvButton_, &QToolButton::clicked, this, &ValueNamesDialog::exportCsv );
-    connect( pasteButton_, &QToolButton::clicked, this, &ValueNamesDialog::paste );
+    connect( importCsvAction_, &QAction::triggered, this, &ValueNamesDialog::importCsv );
+    connect( exportCsvAction_, &QAction::triggered, this, &ValueNamesDialog::exportCsv );
+    connect( pasteAction_, &QAction::triggered, this, &ValueNamesDialog::paste );
 
     connect( previewInput_, &QLineEdit::textChanged, this, &ValueNamesDialog::showPreviewLine );
     previewInput_->installEventFilter( this );
     connect( buttonBox_, &QDialogButtonBox::clicked, this, &ValueNamesDialog::resolveDialog );
+
+    setLogFont( EntryListDelegate::defaultPatternFont() );
 
     // A copy: OK and Apply hand it back, Cancel drops it.
     groups_ = ValueNamesCollection::getSynced().ownGroups();
@@ -642,10 +657,28 @@ void ValueNamesDialog::loadIcons()
 {
     loadListEditIcons( addRuleAction_, removeRuleAction_, upRuleAction_, downRuleAction_ );
     // The tables and rows are only added and removed.
-    QToolButton unusedUp;
-    QToolButton unusedDown;
-    loadListEditIcons( addTableButton_, removeTableButton_, &unusedUp, &unusedDown );
-    loadListEditIcons( addRowButton_, removeRowButton_, &unusedUp, &unusedDown );
+    QAction unusedUp;
+    QAction unusedDown;
+    loadListEditIcons( addTableAction_, removeTableAction_, &unusedUp, &unusedDown );
+    loadListEditIcons( addRowAction_, removeRowAction_, &unusedUp, &unusedDown );
+    const auto more = IconLoader().load( QStringLiteral( "more-16" ) );
+    rowsMoreButton_->setIcon( more );
+    tablesMoreButton_->setIcon( more );
+}
+
+void ValueNamesDialog::setLogFont( const QFont& font )
+{
+    rulesDelegate_->setPatternFont( font );
+    const auto logFont = rulesDelegate_->patternFont();
+    for ( auto* widget :
+          std::initializer_list<QWidget*>{ ruleRegex_, previewInput_, previewResult_ } ) {
+        widget->setFont( logFont );
+    }
+}
+
+void ValueNamesDialog::setRegexLabAccess( RegexLabAccess access )
+{
+    regexLabAccess_ = std::move( access );
 }
 
 // --- What is selected ---
@@ -727,11 +760,12 @@ void ValueNamesDialog::showGroup()
     groupEditor_->setEnabled( group != nullptr );
     groupName_->setText( group != nullptr ? group->name() : QString{} );
     groupName_->setReadOnly( !editable() );
-    const auto triggers = editable() ? editTriggers_ : QAbstractItemView::NoEditTriggers;
-    rulesTable_->setEditTriggers( triggers );
-    rowsTable_->setEditTriggers( triggers );
-    populateRules( group != nullptr && !group->rules().isEmpty() ? 0 : -1 );
-    populateTables( group != nullptr && !group->tables().isEmpty() ? 0 : -1 );
+    rowsTable_->setEditTriggers( editable() ? editTriggers_ : QAbstractItemView::NoEditTriggers );
+    // The first rule is edited, or the first table when there is no rule.
+    const auto hasRules = group != nullptr && !group->rules().isEmpty();
+    const auto hasTables = group != nullptr && !group->tables().isEmpty();
+    populateTables( !hasRules && hasTables ? 0 : -1 );
+    populateRules( hasRules ? 0 : -1 );
     updateButtons();
     updatePreview();
 }
@@ -842,25 +876,37 @@ void ValueNamesDialog::populateRules( int selectRow )
 {
     updating_ = true;
     const auto* group = currentGroup();
-    const auto rules = group != nullptr ? group->rules() : QList<NamingRule>{};
-    rulesTable_->setRowCount( static_cast<int>( rules.size() ) );
-    for ( int row = 0; row < rules.size(); ++row ) {
-        const auto& rule = rules[ row ];
-        rulesTable_->setItem( row, RuleName, new QTableWidgetItem( rule.name ) );
-        rulesTable_->setItem( row, RuleRegex, new QTableWidgetItem( rule.pattern ) );
-        rulesTable_->setItem( row, RuleTemplate, new QTableWidgetItem( rule.displayTemplate ) );
+    const auto ruleCount = group != nullptr ? static_cast<int>( group->rules().size() ) : 0;
+    rulesList_->clear();
+    for ( int row = 0; row < ruleCount; ++row ) {
+        rulesList_->addItem( new QListWidgetItem );
+        updateRuleRow( row );
     }
-    rulesTable_->clearSelection();
-    if ( selectRow >= 0 ) {
-        rulesTable_->selectRow( selectRow );
-    }
+    rulesList_->setCurrentRow( selectRow );
     ruleRow_ = selectRow;
+    if ( selectRow >= 0 ) {
+        deselectTable();
+    }
     regexEditStart_.reset();
     populateRuleFields();
     updating_ = false;
 
     populateCaptureGroups();
+    showEntryEditor();
     updateButtons();
+}
+
+void ValueNamesDialog::updateRuleRow( int row )
+{
+    const auto* group = currentGroup();
+    auto* item = rulesList_->item( row );
+    if ( group == nullptr || item == nullptr || row >= group->rules().size() ) {
+        return;
+    }
+    const auto& rule = group->rules()[ row ];
+    item->setText( rule.name );
+    item->setData( EntryListDelegate::PatternRole, rule.pattern );
+    item->setToolTip( rule.pattern );
 }
 
 void ValueNamesDialog::ruleSelected()
@@ -868,32 +914,19 @@ void ValueNamesDialog::ruleSelected()
     if ( updating_ ) {
         return;
     }
-    const auto selected = rulesTable_->selectionModel()->selectedRows();
-    ruleRow_ = selected.isEmpty() ? -1 : selected.first().row();
+    ruleRow_ = rulesList_->currentRow();
     regexEditStart_.reset();
     updating_ = true;
+    if ( ruleRow_ >= 0 ) {
+        csvWarnings_.clear();
+        deselectTable();
+    }
     populateRuleFields();
     updating_ = false;
     populateCaptureGroups();
+    showEntryEditor();
     updateButtons();
-}
-
-void ValueNamesDialog::ruleEdited( QTableWidgetItem* item )
-{
-    if ( updating_ || item == nullptr ) {
-        return;
-    }
-    // An edit in the table starts afresh from the rule as it is.
-    regexEditStart_.reset();
-    const auto text = editRule( item->row(), item->column(), item->text() );
-    updating_ = true;
-    if ( text != item->text() ) {
-        item->setText( text );
-    }
-    if ( item->row() == ruleRow_ ) {
-        populateRuleFields();
-    }
-    updating_ = false;
+    updatePreview();
 }
 
 void ValueNamesDialog::ruleFieldEdited( int column, const QString& text )
@@ -909,12 +942,9 @@ void ValueNamesDialog::ruleFieldEdited( int column, const QString& text )
             regexEditStart_ = group->rules()[ row ];
         }
     }
-    const auto stored = editRule( row, column, text );
-    updating_ = true;
-    if ( auto* item = rulesTable_->item( row, column ) ) {
-        item->setText( stored );
-    }
-    updating_ = false;
+    editRule( row, column, text );
+    // Its row in the Entry List shows it at once.
+    updateRuleRow( row );
 }
 
 void ValueNamesDialog::ruleFieldFinished()
@@ -924,11 +954,12 @@ void ValueNamesDialog::ruleFieldFinished()
     if ( updating_ ) {
         return;
     }
-    // The field shows the rule as kept: a name made unique, the default
-    // template for none.
+    // The field and the row show the rule as kept: a name made unique, the
+    // default template for none.
     updating_ = true;
     populateRuleFields();
     updating_ = false;
+    updateRuleRow( ruleRow_ );
 }
 
 void ValueNamesDialog::populateRuleFields()
@@ -946,6 +977,91 @@ void ValueNamesDialog::populateRuleFields()
     fill( ruleName_, selected ? rule.name : QString{} );
     fill( ruleRegex_, selected ? rule.pattern : QString{} );
     fill( ruleTemplate_, selected ? rule.displayTemplate : QString{} );
+    // A rule of a group that cannot be changed is still tested, without
+    // Apply.
+    testRuleButton_->setEnabled( selected );
+}
+
+// A rule or a table is selected, never both: selecting one takes the
+// selection from the other list.
+void ValueNamesDialog::deselectRule()
+{
+    const QSignalBlocker blocker( rulesList_ );
+    rulesList_->setCurrentRow( -1 );
+    ruleRow_ = -1;
+    regexEditStart_.reset();
+    const auto wasUpdating = std::exchange( updating_, true );
+    populateRuleFields();
+    updating_ = wasUpdating;
+    populateCaptureGroups();
+}
+
+void ValueNamesDialog::deselectTable()
+{
+    const QSignalBlocker blocker( tablesList_ );
+    tablesList_->setCurrentRow( -1 );
+    tableRow_ = -1;
+    populateRows();
+}
+
+void ValueNamesDialog::showEntryEditor()
+{
+    if ( ruleRow_ >= 0 ) {
+        entryEditors_->setCurrentWidget( ruleEditor_ );
+    }
+    else if ( currentTable() != nullptr ) {
+        entryEditors_->setCurrentWidget( tableEditor_ );
+    }
+    else {
+        entryEditors_->setCurrentWidget( noEntry_ );
+    }
+}
+
+// Opens the Regex Lab over the dialog, which waits for its answer, with the
+// selected rule's regex read as the rule reads it: a regular expression,
+// case-sensitive, with QRegularExpression, both shown fixed. Apply writes the
+// regex back as if it was typed in its field.
+void ValueNamesDialog::testRule()
+{
+    using Option = RegexLabWindow::Option;
+
+    const auto* group = currentGroup();
+    if ( group == nullptr || ruleRow_ < 0 || ruleRow_ >= group->rules().size() ) {
+        return;
+    }
+    const auto row = ruleRow_;
+    const RegularExpressionPattern tested( group->rules()[ row ].pattern, true, false, false,
+                                           false );
+    showRegexLab(
+        RegexLabOpening{ .engine = RegexpEngine::QRegularExpression,
+                         .parent = this,
+                         .modal = true,
+                         .offerApply = editable(),
+                         .sampleSource = regexLabAccess_.sampleSource },
+        [ &tested ]( RegexLabWindow& lab ) {
+            lab.setOptionsKept( {}, Option::MatchCase | Option::UseRegexp );
+            lab.setPattern( tested );
+        },
+        this,
+        [ this, row ]( const RegularExpressionPattern& pattern ) {
+            applyTestedRule( row, pattern.pattern );
+        } );
+}
+
+void ValueNamesDialog::applyTestedRule( int row, const QString& pattern )
+{
+    const auto* group = currentGroup();
+    if ( group == nullptr || !editable() || row < 0 || row >= group->rules().size() ) {
+        return;
+    }
+    regexEditStart_.reset();
+    editRule( row, RuleRegex, pattern );
+    updateRuleRow( row );
+    if ( row == ruleRow_ ) {
+        updating_ = true;
+        populateRuleFields();
+        updating_ = false;
+    }
 }
 
 QString ValueNamesDialog::editRule( int row, int column, QString text )
@@ -1153,10 +1269,10 @@ void ValueNamesDialog::newTableForCaptureGroup( const QString& group, const QStr
     const auto name = logsquirl::valuenames::addTable( *namingGroup, table );
     captureGroupTableChosen( group, numbered, name );
 
-    // The combo box that chose it goes with the capture groups shown again:
-    // deleted later, as a table view's cell widgets are.
+    // The table is selected for editing, in place of the rule; the combo box
+    // that chose it goes with the capture groups shown again: deleted later,
+    // as a table view's cell widgets are.
     populateTables( static_cast<int>( namingGroup->tables().size() ) - 1 );
-    populateCaptureGroups();
     // Its rows can be filled in at once, its name changed in its field.
     tableName_->setFocus();
     tableName_->selectAll();
@@ -1169,19 +1285,34 @@ void ValueNamesDialog::populateTables( int selectRow )
     updating_ = true;
     tablesList_->clear();
     if ( const auto* group = currentGroup() ) {
-        for ( const auto& table : group->tables() ) {
-            auto* item = new QListWidgetItem( table.name, tablesList_ );
-            if ( editable() ) {
-                item->setFlags( item->flags() | Qt::ItemIsEditable );
-            }
+        for ( int row = 0; row < group->tables().size(); ++row ) {
+            tablesList_->addItem( new QListWidgetItem );
+            updateTableRow( row );
         }
     }
     tablesList_->setCurrentRow( selectRow );
+    tableRow_ = selectRow;
+    if ( selectRow >= 0 ) {
+        deselectRule();
+    }
     updating_ = false;
 
-    tableRow_ = selectRow;
     populateRows();
+    showEntryEditor();
     updateButtons();
+}
+
+void ValueNamesDialog::updateTableRow( int row )
+{
+    const auto* group = currentGroup();
+    auto* item = tablesList_->item( row );
+    if ( group == nullptr || item == nullptr || row < 0 || row >= group->tables().size() ) {
+        return;
+    }
+    const auto& table = group->tables()[ row ];
+    item->setText( table.name );
+    item->setData( EntryListDelegate::DetailRole,
+                   tr( "%n row(s)", nullptr, static_cast<int>( table.rows.size() ) ) );
 }
 
 void ValueNamesDialog::tableSelected()
@@ -1191,26 +1322,13 @@ void ValueNamesDialog::tableSelected()
     }
     tableRow_ = tablesList_->currentRow();
     csvWarnings_.clear();
+    if ( tableRow_ >= 0 ) {
+        deselectRule();
+    }
     populateRows();
+    showEntryEditor();
     updateButtons();
     updatePreview();
-}
-
-void ValueNamesDialog::tableRenamed( QListWidgetItem* item )
-{
-    if ( updating_ || item == nullptr ) {
-        return;
-    }
-    const auto row = tablesList_->row( item );
-    const auto name = renameTable( row, item->text() );
-    updating_ = true;
-    if ( name != item->text() ) {
-        item->setText( name );
-    }
-    if ( row == tableRow_ && tableName_->text() != name ) {
-        tableName_->setText( name );
-    }
-    updating_ = false;
 }
 
 void ValueNamesDialog::tableNameEdited( const QString& text )
@@ -1220,13 +1338,8 @@ void ValueNamesDialog::tableNameEdited( const QString& text )
     }
     // Renamed as it is typed: the list and the rules follow at once. The
     // field shows what was typed until editing is finished.
-    const auto row = tableRow_;
-    const auto name = renameTable( row, text );
-    updating_ = true;
-    if ( auto* item = tablesList_->item( row ) ) {
-        item->setText( name );
-    }
-    updating_ = false;
+    renameTable( tableRow_, text );
+    updateTableRow( tableRow_ );
 }
 
 void ValueNamesDialog::tableNameFinished()
@@ -1331,7 +1444,7 @@ void ValueNamesDialog::caseSensitivityChanged( bool caseSensitive )
 
 void ValueNamesDialog::populateRows()
 {
-    updating_ = true;
+    const auto wasUpdating = std::exchange( updating_, true );
     const auto* table = currentTable();
     const auto rows = table != nullptr ? table->rows : QList<NameRow>{};
     rowsTable_->setRowCount( static_cast<int>( rows.size() ) );
@@ -1341,11 +1454,12 @@ void ValueNamesDialog::populateRows()
     }
     tableName_->setText( table != nullptr ? table->name : QString{} );
     tableName_->setEnabled( table != nullptr );
+    updateTableRow( tableRow_ );
     tableName_->setReadOnly( !editable() );
     caseSensitive_->setChecked( table != nullptr && table->caseSensitive );
     caseSensitive_->setEnabled( table != nullptr && editable() );
     rowsTable_->setEnabled( table != nullptr );
-    updating_ = false;
+    updating_ = wasUpdating;
 }
 
 void ValueNamesDialog::rowEdited( QTableWidgetItem* item )
@@ -1626,13 +1740,13 @@ void ValueNamesDialog::updateButtons()
     downRuleAction_->setEnabled( ruleSelected && ruleRow_ < ruleCount - 1 );
 
     const bool tableSelected = currentTable() != nullptr;
-    addTableButton_->setEnabled( canChange );
-    removeTableButton_->setEnabled( canChange && tableSelected );
-    addRowButton_->setEnabled( canChange && tableSelected );
-    removeRowButton_->setEnabled( canChange && tableSelected );
-    importCsvButton_->setEnabled( canChange );
-    pasteButton_->setEnabled( canChange );
-    exportCsvButton_->setEnabled( tableSelected );
+    addTableAction_->setEnabled( canChange );
+    removeTableAction_->setEnabled( canChange && tableSelected );
+    addRowAction_->setEnabled( canChange && tableSelected );
+    removeRowAction_->setEnabled( canChange && tableSelected );
+    importCsvAction_->setEnabled( canChange );
+    pasteAction_->setEnabled( canChange );
+    exportCsvAction_->setEnabled( tableSelected );
 }
 
 // --- OK / Apply / Cancel ---

@@ -14,7 +14,7 @@
   under the list of the selected group's entries sit Add, Remove, Move Up
   and Move Down as icon buttons, each naming the entry it acts on ("Add
   Filter", "Remove Highlighter", "Move Naming Rule Up"). A filter's *Test...*
-  is now a push button below the filters instead of sitting among the list
+  is a push button beside its pattern instead of sitting among the list
   buttons. (#1004)
 - **Every dialog uses only the four button kinds and one spacing scale**:
   dialogs have 16 px margins, 12 px between groups and 8 px between
@@ -74,12 +74,31 @@
   application font, so they grow with a larger system font, and zooming
   the Log Font leaves every dialog and the sidebar as it is. The Command
   Palette's input is in the application font. (#1012)
-- **The Highlighters dialog shows three columns side by side**: the list of
-  Highlighter Sets on the left, the selected set's name above its
-  Highlighters and their bar in the middle, and the selected Highlighter's
-  settings in a framed panel on the right, as tall as the dialog. Its
-  options sit in two equal columns. Every field is there and works as
-  before. (#1013)
+- **The Highlighters and Predefined Filters dialogs show three columns side
+  by side**: the list of groups on the left, the selected group's name above
+  its entries and their bar in the middle, and the selected entry's settings
+  in a framed panel on the right, as tall as the dialog. The Highlighter's
+  options sit in two equal columns; every field is there and works as
+  before. A filter is no longer edited in a table cell: its row shows its
+  name and, below it in the Log Font, its pattern, and the panel holds its
+  *Name:*, its *Matching Pattern:* with *Test...* beside it, and *Regex*.
+  What is typed there shows in the row at once, and Enter in it closes
+  nothing. Team and plugin Filter
+  Groups that cannot be changed show the panel read-only. (#1013, #1014)
+- **The Value Names dialog shows each Naming Rule and Name Table once**:
+  instead of three boxes stacked on top of each other, the selected Naming
+  Group's Naming Rules (name and regex) and Name Tables (name and row count)
+  are two lists with their bars in the middle, and the rule or table
+  selected in either is edited in the panel on the right: a rule's *Name:*,
+  *Regex:* with a new *Test...* that opens the Regex Lab, the Name Table of
+  each capture group and *Template:*; a table's *Name:*, *Keys are
+  case-sensitive* and its rows, with Add and Remove in the bar under them
+  and *Paste rows*, *Import CSV...* and *Export CSV...* in its More menu;
+  *Paste rows* and *Import CSV...* are in the More menu under the Name
+  Tables too, where they make a new table while none is selected.
+  The preview of a sample Log Line and the group's warnings stay visible
+  below either. The rules table with editable cells and the Name Table list
+  that renamed a table in place are gone. (#1015)
 
 ## Bug fixes
 

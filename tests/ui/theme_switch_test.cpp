@@ -31,7 +31,6 @@
 #include "optionsdialog.h"
 #include "predefinedfilterscombobox.h"
 #include "predefinedfiltersdialog.h"
-#include "predefinedfiltersetedit.h"
 #include "recentfiles.h"
 #include "savedsearches.h"
 #include "session.h"
@@ -46,7 +45,6 @@
 
 #include <QAbstractItemView>
 #include <QApplication>
-#include <QCheckBox>
 #include <QComboBox>
 #include <QDialogButtonBox>
 #include <QDir>
@@ -573,28 +571,6 @@ SCENARIO( "Widgets that adjust a palette role follow a Theme switch", "[ui][them
                 const auto base = combo.view()->palette().color( QPalette::Base );
                 REQUIRE( base == combo.palette().color( QPalette::Window ) );
                 REQUIRE( base != lightBase );
-            }
-        }
-    }
-
-    GIVEN( "a filter set editor showing a filter under the Light Theme" )
-    {
-        PredefinedFilterSetEdit edit;
-        auto set = PredefinedFilterSet::createNewSet( QStringLiteral( "theme" ) );
-        set.addFilter( { QStringLiteral( "name" ), QStringLiteral( "pattern" ), false } );
-        edit.setFilterSet( set );
-        REQUIRE_FALSE( edit.findChildren<QCheckBox*>().isEmpty() );
-
-        WHEN( "the Dark Theme is applied" )
-        {
-            Theme::apply( Theme::DarkKey );
-
-            THEN( "its regex check boxes show the Dark window color as their base" )
-            {
-                for ( auto* checkBox : edit.findChildren<QCheckBox*>() ) {
-                    REQUIRE( checkBox->palette().color( QPalette::Base )
-                             == darkColor( ColorToken::Window ) );
-                }
             }
         }
     }

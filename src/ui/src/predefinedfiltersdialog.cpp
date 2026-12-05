@@ -42,6 +42,7 @@
 #include <QFileDialog>
 
 #include "containers.h"
+#include "groupdialogcolumns.h"
 #include "groupexchange.h"
 #include "groupimportprompt.h"
 #include "log.h"
@@ -55,15 +56,11 @@ PredefinedFiltersDialog::PredefinedFiltersDialog( QWidget* parent )
 {
     setupUi( this );
 
-    groupList_ = new GroupList( logsquirl::groupexchange::GroupKind::Filter, leftPanel );
-    leftLayout->addWidget( groupList_ );
-
-    filterSetEdit_ = new PredefinedFilterSetEdit( this );
+    // Group List, Entry List and Entry Editor side by side (#1014).
+    groupList_ = new GroupList( logsquirl::groupexchange::GroupKind::Filter );
+    filterSetEdit_ = new PredefinedFilterSetEdit;
     filterSetEdit_->setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Expanding );
-    filterSetEditLayout->addWidget( filterSetEdit_ );
-
-    splitter->setStretchFactor( 0, 0 );
-    splitter->setStretchFactor( 1, 1 );
+    GroupDialogColumns::layOutDialog( *splitter, *groupList_, *filterSetEdit_ );
 
     // Load a temporary copy of filter sets from disk.
     filterSets_ = PredefinedFiltersCollection::getSynced().filterSets();
@@ -347,6 +344,11 @@ void PredefinedFiltersDialog::resolveDialog( QAbstractButton* button )
 }
 
 // --- Team groups ---
+
+void PredefinedFiltersDialog::setLogFont( const QFont& font )
+{
+    filterSetEdit_->setLogFont( font );
+}
 
 void PredefinedFiltersDialog::setRegexLabAccess( RegexLabAccess access )
 {

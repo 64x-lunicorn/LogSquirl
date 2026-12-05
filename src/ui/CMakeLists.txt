@@ -45,6 +45,7 @@ add_library(
   ${CMAKE_CURRENT_SOURCE_DIR}/include/grouplist.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/buttonbar.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/groupdialogcolumns.h
+  ${CMAKE_CURRENT_SOURCE_DIR}/include/entrylistdelegate.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/sidebardock.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/spacing.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/groupchooser.h
@@ -180,6 +181,7 @@ add_library(
   ${CMAKE_CURRENT_SOURCE_DIR}/src/grouplist.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/buttonbar.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/groupdialogcolumns.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/entrylistdelegate.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/sidebardock.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/groupchooser.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/savelinesdialog.cpp

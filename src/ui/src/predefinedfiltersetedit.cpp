@@ -21,66 +21,23 @@
 
 #include <QAction>
 #include <QCheckBox>
-#include <QHBoxLayout>
+#include <QEvent>
+#include <QKeyEvent>
 #include <QToolButton>
 
+#include <algorithm>
+
 #include "buttonbar.h"
+#include "entrylistdelegate.h"
+#include "groupdialogcolumns.h"
 #include "iconloader.h"
-#include "log.h"
+#include "spacing.h"
 #include "theme.h"
-
-namespace {
-
-// Centered checkbox widget reused from predefinedfiltersdialog.cpp pattern.
-class CenteredCheckbox : public QWidget {
-public:
-    explicit CenteredCheckbox( QWidget* parent = nullptr )
-        : QWidget( parent )
-    {
-        auto* layout = new QHBoxLayout;
-        layout->setAlignment( Qt::AlignCenter );
-        checkbox_ = new QCheckBox;
-        layout->addWidget( checkbox_ );
-        this->setLayout( layout );
-
-        useWindowColorAsBase();
-        Theme::whenApplied( this, [ this ] { useWindowColorAsBase(); } );
-    }
-
-    bool isChecked() const
-    {
-        return checkbox_->isChecked();
-    }
-    void setChecked( bool checked )
-    {
-        checkbox_->setChecked( checked );
-    }
-    QCheckBox* checkBox() const
-    {
-        return checkbox_;
-    }
-
-private:
-    // The check box shows its cell's window color as its base. A role set
-    // explicitly no longer follows the application palette, so it is set
-    // again after every Theme switch.
-    void useWindowColorAsBase()
-    {
-        QPalette checkBoxPalette;
-        checkBoxPalette.setColor( QPalette::Base, palette().color( QPalette::Window ) );
-        checkbox_->setPalette( checkBoxPalette );
-    }
-
-    QCheckBox* checkbox_;
-};
-
-} // namespace
 
 PredefinedFilterSetEdit::PredefinedFilterSetEdit( QWidget* parent )
     : QWidget( parent )
 {
     setupUi( this );
-    editTriggers_ = filtersTableWidget->editTriggers();
 
     // The Button Bar under the filters, the same as under the Group List
     // (#1004).
@@ -99,10 +56,26 @@ PredefinedFilterSetEdit::PredefinedFilterSetEdit( QWidget* parent )
     upFilterButton->setObjectName( QStringLiteral( "upFilterButton" ) );
     downFilterButton = buttons[ 3 ];
     downFilterButton->setObjectName( QStringLiteral( "downFilterButton" ) );
-    const auto tableIndex = verticalLayout_2->indexOf( filtersTableWidget );
-    verticalLayout_2->removeWidget( filtersTableWidget );
-    verticalLayout_2->insertWidget( tableIndex, ButtonBar::attach( filtersTableWidget, bar, this ),
-                                    1 );
+
+    // One row per filter, its name and below it its pattern (#1014).
+    filtersDelegate_ = new EntryListDelegate( filtersListWidget );
+    filtersListWidget->setItemDelegate( filtersDelegate_ );
+    filtersListWidget->setHorizontalScrollBarPolicy( Qt::ScrollBarAlwaysOff );
+
+    // The Entry Editor in the form style of ADR 0030; its pattern in the
+    // Log Font, as the Entry List shows it.
+    filterEditorLayout->setSpacing( Spacing::ControlSpacing );
+    patternLayout->setSpacing( Spacing::ControlSpacing );
+    optionsLayout->setHorizontalSpacing( Spacing::ControlSpacing );
+    optionsLayout->setVerticalSpacing( Spacing::ControlSpacing );
+    setLogFont( EntryListDelegate::defaultPatternFont() );
+
+    // The Filter Group's name and its filters in the middle column, the
+    // filter's editor on the right (#1014).
+    nameLabel->setBuddy( nameEdit );
+    GroupDialogColumns::layOutGroup( *this, { nameLabel, nameEdit, tr( "Filters" ),
+                                              ButtonBar::attach( filtersListWidget, bar, this ),
+                                              filterEditor } );
 
     connect( nameEdit, &QLineEdit::textEdited, this, &PredefinedFilterSetEdit::setName );
 
@@ -113,16 +86,42 @@ PredefinedFilterSetEdit::PredefinedFilterSetEdit( QWidget* parent )
     connect( downFilterAction_, &QAction::triggered, this,
              &PredefinedFilterSetEdit::moveFilterDown );
 
-    connect( filtersTableWidget, &QTableWidget::currentCellChanged, this,
-             &PredefinedFilterSetEdit::onCurrentCellChanged );
-    connect( filtersTableWidget, &QTableWidget::cellChanged, this,
-             &PredefinedFilterSetEdit::onCellChanged );
+    connect( filtersListWidget, &QListWidget::currentRowChanged, this,
+             &PredefinedFilterSetEdit::showSelectedFilter );
+
+    // An edit in the Entry Editor is taken into the filter and its row at
+    // once; checking the Regex box alone is one too.
+    connect( filterNameEdit, &QLineEdit::textEdited, this,
+             &PredefinedFilterSetEdit::takeEditedFilter );
+    connect( filterPatternEdit, &QLineEdit::textEdited, this,
+             &PredefinedFilterSetEdit::takeEditedFilter );
+    connect( regexCheckBox, &QCheckBox::toggled, this, [ this ] {
+        if ( !showingFilter_ ) {
+            takeEditedFilter();
+        }
+    } );
     connect( testFilterButton, &QPushButton::clicked, this, &PredefinedFilterSetEdit::testFilter );
+    // Enter in a field ends nothing but the typing, as it ended a cell's edit
+    // before: what is typed is taken at once, and OK stays a click away.
+    filterNameEdit->installEventFilter( this );
+    filterPatternEdit->installEventFilter( this );
 
     loadIcons();
     Theme::whenApplied( this, [ this ] { loadIcons(); } );
 
     reset();
+}
+
+bool PredefinedFilterSetEdit::eventFilter( QObject* watched, QEvent* event )
+{
+    if ( ( watched == filterNameEdit || watched == filterPatternEdit )
+         && event->type() == QEvent::KeyPress ) {
+        const auto key = static_cast<QKeyEvent*>( event )->key();
+        if ( key == Qt::Key_Return || key == Qt::Key_Enter ) {
+            return true;
+        }
+    }
+    return QWidget::eventFilter( watched, event );
 }
 
 void PredefinedFilterSetEdit::loadIcons()
@@ -133,16 +132,11 @@ void PredefinedFilterSetEdit::loadIcons()
 void PredefinedFilterSetEdit::reset()
 {
     addFilterAction_->setEnabled( false );
-    removeFilterAction_->setEnabled( false );
-    upFilterAction_->setEnabled( false );
-    downFilterAction_->setEnabled( false );
-
-    testFilterButton->setEnabled( false );
 
     nameEdit->clear();
     nameEdit->setEnabled( false );
-    filtersTableWidget->clearContents();
-    filtersTableWidget->setRowCount( 0 );
+    filtersListWidget->clear();
+    showSelectedFilter();
 }
 
 void PredefinedFilterSetEdit::setRegexLabAccess( RegexLabAccess access )
@@ -150,11 +144,15 @@ void PredefinedFilterSetEdit::setRegexLabAccess( RegexLabAccess access )
     regexLabAccess_ = std::move( access );
 }
 
+void PredefinedFilterSetEdit::setLogFont( const QFont& font )
+{
+    filtersDelegate_->setPatternFont( font );
+    filterPatternEdit->setFont( filtersDelegate_->patternFont() );
+}
+
 void PredefinedFilterSetEdit::setReadOnly( bool readOnly )
 {
     readOnly_ = readOnly;
-    filtersTableWidget->setEditTriggers( readOnly_ ? QAbstractItemView::NoEditTriggers
-                                                   : editTriggers_ );
 }
 
 PredefinedFilterSet PredefinedFilterSetEdit::filterSet() const
@@ -165,7 +163,7 @@ PredefinedFilterSet PredefinedFilterSetEdit::filterSet() const
 void PredefinedFilterSetEdit::setFilterSet( PredefinedFilterSet set )
 {
     filterSet_ = std::move( set );
-    populateTable();
+    populateList();
 
     nameEdit->setEnabled( true );
     nameEdit->setReadOnly( readOnly_ );
@@ -177,6 +175,9 @@ void PredefinedFilterSetEdit::setFilterSet( PredefinedFilterSet set )
     }
 
     addFilterAction_->setEnabled( !readOnly_ );
+
+    // No filter is selected until one is chosen, as before the Entry Editor.
+    showSelectedFilter();
 }
 
 void PredefinedFilterSetEdit::setName( const QString& name )
@@ -185,149 +186,141 @@ void PredefinedFilterSetEdit::setName( const QString& name )
     Q_EMIT changed();
 }
 
-void PredefinedFilterSetEdit::populateTable()
+void PredefinedFilterSetEdit::populateList()
 {
-    updatingTable_ = true;
-
-    filtersTableWidget->clearContents();
-    const auto& filters = filterSet_.filters_;
-    filtersTableWidget->setRowCount( static_cast<int>( filters.size() ) );
-    filtersTableWidget->setColumnCount( 3 );
-    filtersTableWidget->setHorizontalHeaderLabels( QStringList() << tr( "Name" ) << tr( "Pattern" )
-                                                                 << tr( "Regex" ) );
-
-    for ( int i = 0; i < filters.size(); ++i ) {
-        filtersTableWidget->setItem( i, 0, new QTableWidgetItem( filters[ i ].name ) );
-        filtersTableWidget->setItem( i, 1, new QTableWidgetItem( filters[ i ].pattern ) );
-        auto* regexCheckbox = new CenteredCheckbox;
-        regexCheckbox->setChecked( filters[ i ].useRegex );
-        regexCheckbox->setEnabled( !readOnly_ );
-        filtersTableWidget->setCellWidget( i, 2, regexCheckbox );
-        keepRegexChoice( regexCheckbox->checkBox() );
+    const QSignalBlocker blocker( filtersListWidget );
+    filtersListWidget->clear();
+    for ( int row = 0; row < filterSet_.filters_.size(); ++row ) {
+        filtersListWidget->addItem( new QListWidgetItem );
+        updateRow( row );
     }
-
-    filtersTableWidget->horizontalHeader()->setSectionResizeMode( 0,
-                                                                  QHeaderView::ResizeToContents );
-    filtersTableWidget->horizontalHeader()->setSectionResizeMode( 1, QHeaderView::Stretch );
-    filtersTableWidget->verticalHeader()->setSectionResizeMode( QHeaderView::ResizeToContents );
-    filtersTableWidget->setWordWrap( false );
-
-    updatingTable_ = false;
-
-    updateButtons( filtersTableWidget->currentRow() );
 }
 
-void PredefinedFilterSetEdit::syncTableToSet()
+void PredefinedFilterSetEdit::updateRow( int row )
 {
-    QList<PredefinedFilter> filters;
-    const int rows = filtersTableWidget->rowCount();
-    filters.reserve( rows );
-
-    for ( int i = 0; i < rows; ++i ) {
-        auto* nameItem = filtersTableWidget->item( i, 0 );
-        auto* patternItem = filtersTableWidget->item( i, 1 );
-        if ( !nameItem || !patternItem ) {
-            continue;
-        }
-        auto* regexWidget
-            = static_cast<CenteredCheckbox*>( filtersTableWidget->cellWidget( i, 2 ) );
-        const bool useRegex = regexWidget ? regexWidget->isChecked() : false;
-
-        filters.append( { nameItem->text(), patternItem->text(), useRegex } );
+    auto* item = filtersListWidget->item( row );
+    if ( item == nullptr || row >= filterSet_.filters_.size() ) {
+        return;
     }
-
-    filterSet_.filters_ = std::move( filters );
+    const auto& filter = filterSet_.filters_.at( row );
+    item->setText( filter.name );
+    item->setData( EntryListDelegate::PatternRole, filter.pattern );
+    item->setToolTip( filter.pattern );
 }
 
-// A filter's Regex box is no item of the table: checking it alone changes no
-// cell, so it is kept as it is checked.
-void PredefinedFilterSetEdit::keepRegexChoice( QCheckBox* regex )
+void PredefinedFilterSetEdit::showSelectedFilter()
 {
-    connect( regex, &QCheckBox::toggled, this, [ this ]() { onCellChanged( -1, 2 ); } );
+    const auto row = filtersListWidget->currentRow();
+    const auto shown = row >= 0 && row < filterSet_.filters_.size();
+
+    showingFilter_ = true;
+    if ( shown ) {
+        const auto& filter = filterSet_.filters_.at( row );
+        filterNameEdit->setText( filter.name );
+        filterPatternEdit->setText( filter.pattern );
+        regexCheckBox->setChecked( filter.useRegex );
+    }
+    else {
+        filterNameEdit->clear();
+        filterPatternEdit->clear();
+        regexCheckBox->setChecked( false );
+    }
+    showingFilter_ = false;
+
+    // A filter of a group that cannot be changed is shown, never edited; it
+    // is still tested, without Apply.
+    filterEditor->setEnabled( shown );
+    filterNameEdit->setReadOnly( readOnly_ );
+    filterPatternEdit->setReadOnly( readOnly_ );
+    regexCheckBox->setEnabled( !readOnly_ );
+    testFilterButton->setEnabled( shown );
+
+    updateButtons();
 }
 
-void PredefinedFilterSetEdit::updateButtons( int currentRow )
+void PredefinedFilterSetEdit::updateButtons()
 {
-    const int rowCount = filtersTableWidget->rowCount();
-    removeFilterAction_->setEnabled( !readOnly_ && currentRow >= 0 );
-    // A Team group that cannot be changed is still tested, without Apply.
-    testFilterButton->setEnabled( currentRow >= 0 && currentRow < rowCount );
-    upFilterAction_->setEnabled( !readOnly_ && currentRow > 0 );
-    downFilterAction_->setEnabled( !readOnly_ && currentRow >= 0 && currentRow < rowCount - 1 );
+    const int row = filtersListWidget->currentRow();
+    const int rowCount = filtersListWidget->count();
+    const auto selected = row >= 0 && row < rowCount;
+    removeFilterAction_->setEnabled( !readOnly_ && selected );
+    upFilterAction_->setEnabled( !readOnly_ && selected && row > 0 );
+    downFilterAction_->setEnabled( !readOnly_ && selected && row < rowCount - 1 );
+}
+
+void PredefinedFilterSetEdit::takeEditedFilter()
+{
+    const auto row = filtersListWidget->currentRow();
+    if ( readOnly_ || row < 0 || row >= filterSet_.filters_.size() ) {
+        return;
+    }
+    auto& filter = filterSet_.filters_[ row ];
+    filter.name = filterNameEdit->text();
+    filter.pattern = filterPatternEdit->text();
+    filter.useRegex = regexCheckBox->isChecked();
+    updateRow( row );
+    Q_EMIT changed();
 }
 
 void PredefinedFilterSetEdit::addFilter()
 {
-    const int newRow = filtersTableWidget->rowCount();
-    filtersTableWidget->setRowCount( newRow + 1 );
-    filtersTableWidget->setItem( newRow, 0, new QTableWidgetItem( "" ) );
-    filtersTableWidget->setItem( newRow, 1, new QTableWidgetItem( "" ) );
-    auto* regexCheckbox = new CenteredCheckbox;
-    filtersTableWidget->setCellWidget( newRow, 2, regexCheckbox );
-    keepRegexChoice( regexCheckbox->checkBox() );
+    filterSet_.filters_.append( { QString{}, QString{}, false } );
+    const auto row = static_cast<int>( filterSet_.filters_.size() ) - 1;
+    {
+        const QSignalBlocker blocker( filtersListWidget );
+        filtersListWidget->addItem( new QListWidgetItem );
+    }
+    updateRow( row );
+    filtersListWidget->setCurrentRow( row );
+    filtersListWidget->scrollToItem( filtersListWidget->item( row ) );
 
-    filtersTableWidget->scrollToItem( filtersTableWidget->item( newRow, 0 ) );
-    filtersTableWidget->setCurrentCell( newRow, 0 );
-    filtersTableWidget->editItem( filtersTableWidget->item( newRow, 0 ) );
-
-    syncTableToSet();
+    // The new filter is named first, as its name cell was edited before.
+    filterNameEdit->setFocus();
     Q_EMIT changed();
 }
 
 void PredefinedFilterSetEdit::removeFilter()
 {
-    const int row = filtersTableWidget->currentRow();
-    if ( row < 0 ) {
+    const int row = filtersListWidget->currentRow();
+    if ( row < 0 || row >= filterSet_.filters_.size() ) {
         return;
     }
 
-    filtersTableWidget->removeRow( row );
-    syncTableToSet();
-    updateButtons( filtersTableWidget->currentRow() );
+    filterSet_.filters_.removeAt( row );
+    populateList();
+    // The filter at the same place is selected next, or the one before it at
+    // the end.
+    filtersListWidget->setCurrentRow(
+        std::min( row, static_cast<int>( filterSet_.filters_.size() ) - 1 ) );
+    showSelectedFilter();
     Q_EMIT changed();
 }
 
 void PredefinedFilterSetEdit::moveFilterUp()
 {
-    const int row = filtersTableWidget->currentRow();
-    if ( row <= 0 ) {
+    const int row = filtersListWidget->currentRow();
+    if ( row <= 0 || row >= filterSet_.filters_.size() ) {
         return;
     }
 
-    syncTableToSet();
     filterSet_.filters_.move( row, row - 1 );
-    populateTable();
-    filtersTableWidget->setCurrentCell( row - 1, 0 );
+    populateList();
+    filtersListWidget->setCurrentRow( row - 1 );
+    showSelectedFilter();
     Q_EMIT changed();
 }
 
 void PredefinedFilterSetEdit::moveFilterDown()
 {
-    const int row = filtersTableWidget->currentRow();
-    if ( row < 0 || row >= filtersTableWidget->rowCount() - 1 ) {
+    const int row = filtersListWidget->currentRow();
+    if ( row < 0 || row >= filterSet_.filters_.size() - 1 ) {
         return;
     }
 
-    syncTableToSet();
     filterSet_.filters_.move( row, row + 1 );
-    populateTable();
-    filtersTableWidget->setCurrentCell( row + 1, 0 );
-    Q_EMIT changed();
-}
-
-void PredefinedFilterSetEdit::onCurrentCellChanged( int currentRow, int /*currentColumn*/,
-                                                    int /*previousRow*/, int /*previousColumn*/ )
-{
-    updateButtons( currentRow );
-}
-
-void PredefinedFilterSetEdit::onCellChanged( int /*row*/, int /*column*/ )
-{
-    if ( updatingTable_ ) {
-        return;
-    }
-
-    syncTableToSet();
+    populateList();
+    filtersListWidget->setCurrentRow( row + 1 );
+    showSelectedFilter();
     Q_EMIT changed();
 }
 
@@ -343,18 +336,16 @@ void PredefinedFilterSetEdit::testFilter()
 {
     using Option = RegexLabWindow::Option;
 
-    const auto row = filtersTableWidget->currentRow();
-    auto* patternItem = filtersTableWidget->item( row, 1 );
-    if ( patternItem == nullptr ) {
+    const auto row = filtersListWidget->currentRow();
+    if ( row < 0 || row >= filterSet_.filters_.size() ) {
         return;
     }
-    const auto* regex = static_cast<CenteredCheckbox*>( filtersTableWidget->cellWidget( row, 2 ) );
-    const auto isRegexp = regex != nullptr && regex->isChecked();
+    const auto& filter = filterSet_.filters_.at( row );
+    const auto isRegexp = filter.useRegex;
     const auto searchUsesRegexp = regexLabAccess_.searchUsesRegexp;
 
-    const auto tested
-        = RegularExpressionPattern( patternItem->text(), regexLabAccess_.searchMatchesCase, false,
-                                    false, !( searchUsesRegexp && isRegexp ) );
+    const auto tested = RegularExpressionPattern( filter.pattern, regexLabAccess_.searchMatchesCase,
+                                                  false, false, !( searchUsesRegexp && isRegexp ) );
     showRegexLab(
         RegexLabOpening{ .engine = regexLabAccess_.searchEngine,
                          .parent = this,
@@ -376,21 +367,22 @@ void PredefinedFilterSetEdit::testFilter()
         } );
 }
 
-// Writes what the Lab applied into the filter's cells as if it was entered
-// there, so that whatever takes in an edit takes it in.
+// Writes what the Lab applied into the filter as if it was entered in the
+// Entry Editor, so that whatever takes in an edit takes it in.
 void PredefinedFilterSetEdit::applyTestedFilter( int row, const RegularExpressionPattern& pattern,
                                                  bool isRegexpKept )
 {
-    auto* patternItem = filtersTableWidget->item( row, 1 );
-    if ( patternItem == nullptr ) {
+    if ( row < 0 || row >= filterSet_.filters_.size() ) {
         return;
     }
-    patternItem->setText( pattern.pattern );
-    if ( !isRegexpKept ) {
-        return;
+    auto& filter = filterSet_.filters_[ row ];
+    filter.pattern = pattern.pattern;
+    if ( isRegexpKept ) {
+        filter.useRegex = !pattern.isPlainText;
     }
-    if ( auto* regex = static_cast<CenteredCheckbox*>( filtersTableWidget->cellWidget( row, 2 ) );
-         regex != nullptr ) {
-        regex->setChecked( !pattern.isPlainText );
+    updateRow( row );
+    if ( row == filtersListWidget->currentRow() ) {
+        showSelectedFilter();
     }
+    Q_EMIT changed();
 }

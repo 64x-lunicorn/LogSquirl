@@ -388,7 +388,7 @@ SCENARIO( "Test... opens the Regex Lab with a Predefined Filter's pattern and op
 
     GIVEN( "a filter is current" )
     {
-        editor.edit->filtersTableWidget->setCurrentCell( 1, 1 );
+        editor.edit->filtersListWidget->setCurrentRow( 1 );
         REQUIRE( test->isEnabled() );
         test->click();
         const auto lab = openedLab( *editor.edit );
@@ -421,7 +421,7 @@ SCENARIO( "Apply in the Regex Lab writes a Predefined Filter's pattern and optio
           "[ui][regexlab][predefinedfilters]" )
 {
     FilterEditor editor;
-    editor.edit->filtersTableWidget->setCurrentCell( 1, 1 );
+    editor.edit->filtersListWidget->setCurrentRow( 1 );
     QSignalSpy changed( editor.edit, &PredefinedFilterSetEdit::changed );
     part<QPushButton>( *editor.edit, "testFilterButton" )->click();
     const auto lab = openedLab( *editor.edit );
@@ -434,13 +434,14 @@ SCENARIO( "Apply in the Regex Lab writes a Predefined Filter's pattern and optio
         part<QCheckBox>( *lab, "useRegexp" )->setChecked( true );
         labButton( *lab, QDialogButtonBox::Apply )->click();
 
-        THEN( "the filter holds them, as if they had been entered in the table" )
+        THEN( "the filter holds them, as if they had been entered in the Entry Editor" )
         {
             const auto filters = editor.edit->filterSet().filters();
             CHECK( filters[ 1 ].pattern == "err.r|WARN" );
             CHECK( filters[ 1 ].useRegex );
             CHECK( filters[ 1 ].name == "Errors" );
-            CHECK( editor.edit->filtersTableWidget->item( 1, 1 )->text() == "err.r|WARN" );
+            CHECK( editor.edit->filterPatternEdit->text() == "err.r|WARN" );
+            CHECK( editor.edit->regexCheckBox->isChecked() );
             // The other filter is left alone.
             CHECK( filters[ 0 ].pattern == "user=" );
             CHECK_FALSE( changed.isEmpty() );
@@ -468,7 +469,7 @@ SCENARIO( "A Team group that cannot be changed is tested without Apply",
           "[ui][regexlab][predefinedfilters]" )
 {
     FilterEditor editor( true );
-    editor.edit->filtersTableWidget->setCurrentCell( 0, 1 );
+    editor.edit->filtersListWidget->setCurrentRow( 0 );
     auto* test = part<QPushButton>( *editor.edit, "testFilterButton" );
     REQUIRE( test->isEnabled() );
     test->click();
@@ -491,7 +492,7 @@ SCENARIO( "The Regex Lab decides on a Predefined Filter as the Search Line it go
            + ( isRegexp ? "a regular expression" : "plain text" ) )
     {
         FilterEditor editor( false, searchUsesRegexp, isRegexp );
-        editor.edit->filtersTableWidget->setCurrentCell( 1, 1 );
+        editor.edit->filtersListWidget->setCurrentRow( 1 );
         part<QPushButton>( *editor.edit, "testFilterButton" )->click();
         const auto lab = openedLab( *editor.edit );
         pasteSample( *lab, sample.join( QChar::LineFeed ) );
@@ -534,7 +535,7 @@ SCENARIO( "Apply in the Regex Lab keeps a filter's Regex setting where the Searc
           "[ui][regexlab][predefinedfilters]" )
 {
     FilterEditor editor( false, false, true );
-    editor.edit->filtersTableWidget->setCurrentCell( 1, 1 );
+    editor.edit->filtersListWidget->setCurrentRow( 1 );
     part<QPushButton>( *editor.edit, "testFilterButton" )->click();
     const auto lab = openedLab( *editor.edit );
     typePattern( *lab, "error" );

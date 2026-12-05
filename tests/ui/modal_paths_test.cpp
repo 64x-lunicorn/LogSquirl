@@ -1426,9 +1426,9 @@ TEST_CASE( "Test... in the editors opens the Regex Lab on the tab in front",
             REQUIRE( edit != nullptr );
             REQUIRE( waitUiState( [ & ] { return edit->addFilterButton->isEnabled(); } ) );
             edit->addFilterButton->click();
-            const auto row = edit->filtersTableWidget->rowCount() - 1;
-            edit->filtersTableWidget->item( row, 1 )->setText( "12:0" );
-            edit->filtersTableWidget->setCurrentCell( row, 1 );
+            REQUIRE( edit->filtersListWidget->currentRow()
+                     == edit->filtersListWidget->count() - 1 );
+            QTest::keyClicks( edit->filterPatternEdit, "12:0" );
 
             edit->testFilterButton->click();
             auto* lab = labOver( *edit );
