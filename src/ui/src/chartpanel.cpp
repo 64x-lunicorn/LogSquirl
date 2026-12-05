@@ -772,8 +772,15 @@ void ChartPanel::rebuildTemplatesMenu()
 
 void ChartPanel::addTemplateSeries( const QVector<ChartSeriesDefinition>& defs )
 {
-    for ( const auto& def : defs ) {
+    // On an empty chart the series keep the colors of the template, a level
+    // its own; on a chart with series each takes the next color of the
+    // palette, as a series added any other way (#1045).
+    const bool nextColors = !series_.isEmpty();
+    for ( auto def : defs ) {
         if ( def.compiledRegex.isValid() ) {
+            if ( nextColors ) {
+                def.color = seriesColor( series_.size() );
+            }
             series_.append( def );
         }
     }

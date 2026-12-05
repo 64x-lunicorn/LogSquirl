@@ -590,9 +590,14 @@ void WelcomeDashboard::dragEnterEvent( QDragEnterEvent* event )
 void WelcomeDashboard::dropEvent( QDropEvent* event )
 {
     const auto urls = event->mimeData()->urls();
+    QStringList paths;
     for ( const auto& url : urls ) {
         if ( url.isLocalFile() ) {
-            Q_EMIT openFileRequested( url.toLocalFile() );
+            paths.append( url.toLocalFile() );
         }
+    }
+    if ( !paths.isEmpty() ) {
+        event->acceptProposedAction();
+        Q_EMIT filesDropped( paths );
     }
 }

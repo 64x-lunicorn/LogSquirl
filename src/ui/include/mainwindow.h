@@ -507,6 +507,14 @@ private:
     static QString commandToolTip( const CommandSource& source );
     // The tooltip of a standard input's tab: what it is, and its spool file.
     static QString standardInputToolTip( const QString& spoolPath );
+    // Opens the local files of a drop, on the window or on the Dashboard:
+    // two or more files, while the setting offers it, open the Merge dialog
+    // for the drop (#1021); one file, or any drop while it does not, opens
+    // each file in its own tab. A folder is opened as it always was.
+    void openDroppedFiles( const QStringList& paths );
+    // The kind of source of the Transient Log File at `path`, as the Merge
+    // dialog shows it below the file's name (#1021).
+    QString sourceKindOf( const QString& path ) const;
     // Shows how the Command Source of the tab of `spoolPath` ended.
     void showCommandSourceEnded( const QString& spoolPath, const CommandEnd& end );
     // Reads the tab of `spoolPath` in the Encoding its Command Source decided

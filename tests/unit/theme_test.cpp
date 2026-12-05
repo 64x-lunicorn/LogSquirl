@@ -1219,6 +1219,72 @@ SCENARIO( "Every Theme gives ten series colors that show on its chart", "[theme]
     }
 }
 
+// The capture groups of a Naming Rule are marked in colors of the Theme, told
+// apart by their lightness too, not only by their hue (#1016).
+SCENARIO( "Every Theme gives four capture group colors that differ in lightness",
+          "[theme][valuenames]" )
+{
+    // The CIE L* lightness, from 0 to 100.
+    const auto lightness = []( const QColor& color ) {
+        const auto linear = []( float value ) {
+            const double channel = static_cast<double>( value );
+            return channel <= 0.04045 ? channel / 12.92
+                                      : std::pow( ( channel + 0.055 ) / 1.055, 2.4 );
+        };
+        const auto luminance = 0.2126 * linear( color.redF() ) + 0.7152 * linear( color.greenF() )
+                               + 0.0722 * linear( color.blueF() );
+        return luminance > 216.0 / 24389.0 ? 116.0 * std::cbrt( luminance ) - 16.0
+                                           : luminance * 24389.0 / 27.0;
+    };
+
+    GIVEN( "each built-in Theme" )
+    {
+        THEN( "each capture group color reads at 4.5:1 on the Base and the Window" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                for ( std::size_t index = 0; index < CaptureGroupColorCount; ++index ) {
+                    INFO( name.toStdString() << " capture group color " << index + 1 );
+                    const auto color = theme.captureGroupColor( index );
+                    REQUIRE( color.isValid() );
+                    REQUIRE( color.alpha() == 255 );
+                    REQUIRE( contrastRatio( color, theme.color( ColorToken::Base ) ) >= 4.5 );
+                    REQUIRE( contrastRatio( color, theme.color( ColorToken::Window ) ) >= 4.5 );
+                }
+            }
+        }
+
+        THEN( "any two capture group colors differ by at least 8 in lightness" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                for ( std::size_t first = 0; first < CaptureGroupColorCount; ++first ) {
+                    for ( std::size_t second = first + 1; second < CaptureGroupColorCount;
+                          ++second ) {
+                        INFO( name.toStdString()
+                              << " capture group colors " << first + 1 << " and " << second + 1 );
+                        REQUIRE( std::abs( lightness( theme.captureGroupColor( first ) )
+                                           - lightness( theme.captureGroupColor( second ) ) )
+                                 >= 8.0 );
+                    }
+                }
+            }
+        }
+
+        THEN( "a fifth capture group and beyond reuse the four in turn" )
+        {
+            for ( const auto& name : builtInThemes() ) {
+                const auto theme = Theme::fromName( name, Qt::ColorScheme::Light );
+                INFO( name.toStdString() );
+                for ( std::size_t index = 0; index < CaptureGroupColorCount; ++index ) {
+                    REQUIRE( theme.captureGroupColor( index + CaptureGroupColorCount )
+                             == theme.captureGroupColor( index ) );
+                }
+            }
+        }
+    }
+}
+
 SCENARIO( "The pull-to-follow bar's stripes stand out in every Theme", "[theme]" )
 {
     GIVEN( "each built-in Theme" )

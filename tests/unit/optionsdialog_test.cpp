@@ -104,6 +104,7 @@ const QStringList DialogSettingNames = {
     "session.followOnLoad",
     "session.loadLast",
     "session.multipleWindows",
+    "session.offerMergeOnDrop",
     "shortcuts",
     "teamFolder.enabled",
     "teamFolder.subfolder",

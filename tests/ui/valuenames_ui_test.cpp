@@ -36,6 +36,7 @@
 #include <QGroupBox>
 #include <QHash>
 #include <QHeaderView>
+#include <QImage>
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
@@ -55,7 +56,10 @@
 #include <QTranslator>
 #include <QTreeWidget>
 
+#include <algorithm>
+#include <cstdlib>
 #include <memory>
+#include <utility>
 
 #include "abstractlogview.h"
 #include "applicationplugins.h"
@@ -72,6 +76,7 @@
 #include "shown_widget.h"
 #include "test_policies.h"
 #include "test_utils.h"
+#include "theme.h"
 #include "valuenames_fixture.h"
 #include "valuenamescollection.h"
 #include "valuenamesdialog.h"
@@ -470,7 +475,10 @@ SCENARIO( "The Value Names dialog edits the Naming Groups", "[ui][valuenames][va
             rules->setCurrentRow( 2 );
             editField( dialog, "ruleTemplate", QStringLiteral( "{name}" ) );
             REQUIRE( captureGroups->rowCount() == 1 );
-            REQUIRE( captureGroups->item( 0, 0 )->text() == QStringLiteral( "1 (ecu)" ) );
+            // The group as written in the regex, its number and name in its tooltip.
+            REQUIRE( captureGroups->item( 0, 0 )->text() == QStringLiteral( "(?<ecu>0x\\d+)" ) );
+            REQUIRE(
+                captureGroups->item( 0, 0 )->toolTip().contains( QStringLiteral( "1 (ecu)" ) ) );
             auto* combo = qobject_cast<QComboBox*>( captureGroups->cellWidget( 0, 1 ) );
             REQUIRE( combo != nullptr );
             combo->setCurrentIndex( combo->findText( QStringLiteral( "ECU" ) ) );
@@ -841,9 +849,16 @@ private:
     QHash<QString, QString> texts_{
         { QStringLiteral( "Keys are case-sensitive" ),
           QStringLiteral( "Groß-/Kleinschreibung der Schlüssel beachten" ) },
-        { QStringLiteral( "Choose the Name Table of each capture group:" ),
-          QStringLiteral( "Namenstabelle für jede Erfassungsgruppe wählen:" ) },
-        { QStringLiteral( "Template:" ), QStringLiteral( "Vorlage:" ) },
+        { QStringLiteral( "each capture group in a Name Table" ),
+          QStringLiteral( "jede Erfassungsgruppe in einer Namenstabelle nachschlagen" ) },
+        { QStringLiteral( "a regex; each capture group is one value to name" ),
+          QStringLiteral( "ein regulärer Ausdruck; jede Erfassungsgruppe ist ein zu benennender "
+                          "Wert" ) },
+        { QStringLiteral( "what the Text View shows in place of the value" ),
+          QStringLiteral( "was die Textansicht an Stelle des Werts anzeigt" ) },
+        { QStringLiteral( "Show as:" ), QStringLiteral( "Anzeigen als:" ) },
+        { QStringLiteral( "Look up:" ), QStringLiteral( "Nachschlagen:" ) },
+        { QStringLiteral( "Edit table" ), QStringLiteral( "Tabelle bearbeiten" ) },
         { QStringLiteral( "Name Tables" ), QStringLiteral( "Namenstabellen" ) },
         { QStringLiteral( "Naming Rules" ), QStringLiteral( "Namensregeln" ) },
         { QStringLiteral( "Preview" ), QStringLiteral( "Vorschau" ) },
@@ -1489,6 +1504,539 @@ SCENARIO( "The Value Names dialog edits the selected Naming Rule in fields of it
                 CHECK( rules->item( 0 )->data( EntryListDelegate::PatternRole ).toString()
                        == changed.pattern );
                 CHECK( captureGroups->rowCount() == 1 );
+            }
+        }
+    }
+}
+
+namespace {
+
+// Applies a Theme for as long as it lives, and the one before again when it
+// goes.
+class AppliedTheme {
+public:
+    explicit AppliedTheme( const QString& name )
+        : before_( Theme::active().name() )
+    {
+        Theme::apply( name );
+    }
+
+    ~AppliedTheme()
+    {
+        Theme::apply( before_ );
+    }
+
+    AppliedTheme( const AppliedTheme& ) = delete;
+    AppliedTheme& operator=( const AppliedTheme& ) = delete;
+
+private:
+    QString before_;
+};
+
+// The leftmost and the rightmost column of the pixels of exactly that color,
+// -1 and -1 when there is none.
+std::pair<int, int> columnsOf( const QImage& image, const QColor& color )
+{
+    int left = -1;
+    int right = -1;
+    for ( int y = 0; y < image.height(); ++y ) {
+        for ( int x = 0; x < image.width(); ++x ) {
+            if ( image.pixelColor( x, y ).rgb() == color.rgb() ) {
+                left = left < 0 ? x : std::min( left, x );
+                right = std::max( right, x );
+            }
+        }
+    }
+    return { left, right };
+}
+
+// A group whose rule State has two capture groups, each with a Name Table,
+// whose rule Plan uses a table the group does not have, and with a table no
+// rule uses.
+NamingGroup twoCaptureGroups()
+{
+    auto group = NamingGroup::createNewGroup( QStringLiteral( "States" ) );
+    NamingRule state;
+    state.name = QStringLiteral( "State" );
+    state.pattern = QStringLiteral( "state=(\\w+) level=(\\d+)" );
+    state.groupTables = { GroupTable{ QStringLiteral( "1" ), QStringLiteral( "States" ) },
+                          GroupTable{ QStringLiteral( "2" ), QStringLiteral( "Levels" ) } };
+    state.displayTemplate = QStringLiteral( "{value} ({name})" );
+    NamingRule plan;
+    plan.name = QStringLiteral( "Plan" );
+    plan.pattern = QStringLiteral( "plan=(\\d+)" );
+    plan.groupTables = { GroupTable{ QStringLiteral( "1" ), QStringLiteral( "Missing" ) } };
+    group.setRules( { state, plan } );
+    group.setTables(
+        { NameTable{ QStringLiteral( "States" ),
+                     { NameRow{ QStringLiteral( "on" ), QStringLiteral( "ACTIVE" ) } } },
+          NameTable{ QStringLiteral( "Levels" ),
+                     { NameRow{ QStringLiteral( "2" ), QStringLiteral( "EXPIRING" ) } } },
+          NameTable{ QStringLiteral( "Unused" ), {} } } );
+    return group;
+}
+
+} // namespace
+
+// The Entry Editor of a Naming Rule reads as the three steps a rule takes
+// (#1016).
+SCENARIO( "The Naming Rule editor shows Find, Look up and Show as as numbered steps",
+          "[ui][valuenames][valuenamesdialog][namingruleeditor]" )
+{
+    const StoredValueNamesGuard guard;
+    storeGroups( { twoCaptureGroups() } );
+
+    GIVEN( "the dialog, the rule State selected" )
+    {
+        ValueNamesDialog dialog;
+        showUntilExposed( dialog );
+
+        THEN( "each step has its number, its name for its field, and its hint, in order" )
+        {
+            const auto step = [ &dialog ]( const char* name ) {
+                return dialog.findChild<QLabel*>( QString::fromLatin1( name ) );
+            };
+            struct Step {
+                const char* name;
+                QString title;
+                QString hint;
+                const char* field;
+            };
+            const QList<Step> steps{
+                { "findStep", QStringLiteral( "Find:" ),
+                  QStringLiteral( "a regex; each capture group is one value to name" ),
+                  "ruleRegex" },
+                { "lookUpStep", QStringLiteral( "Look up:" ),
+                  QStringLiteral( "each capture group in a Name Table" ), "captureGroups" },
+                { "showAsStep", QStringLiteral( "Show as:" ),
+                  QStringLiteral( "what the Text View shows in place of the value" ),
+                  "ruleTemplate" },
+            };
+            int above = -1;
+            for ( const auto& expected : steps ) {
+                INFO( expected.name );
+                auto* title = step( expected.name );
+                auto* hint = step( ( QByteArray( expected.name ) + "Hint" ).constData() );
+                auto* number = step( ( QByteArray( expected.name ) + "Number" ).constData() );
+                REQUIRE( title != nullptr );
+                REQUIRE( hint != nullptr );
+                REQUIRE( number != nullptr );
+                CHECK( title->text() == expected.title );
+                CHECK( title->buddy()->objectName() == QString::fromLatin1( expected.field ) );
+                CHECK( hint->text() == expected.hint );
+                CHECK( title->isVisible() );
+                CHECK( hint->isVisible() );
+                CHECK_FALSE( number->pixmap().isNull() );
+                const auto top = title->mapTo( &dialog, QPoint() ).y();
+                CHECK( top > above );
+                above = top;
+            }
+        }
+    }
+}
+
+// Each capture group has a color of its own, the Theme's, in the regex and
+// in its Look up row (#1016).
+SCENARIO( "The capture groups of a Naming Rule have the same color in the regex and in Look up",
+          "[ui][valuenames][valuenamesdialog][namingruleeditor]" )
+{
+    const StoredValueNamesGuard guard;
+    storeGroups( { twoCaptureGroups() } );
+    const auto themeName = GENERATE( QString( Theme::LightKey ), QString( Theme::DarkKey ),
+                                     QString( Theme::HighContrastKey ) );
+    const AppliedTheme applied( themeName );
+
+    GIVEN( "the dialog in " + themeName.toStdString() + ", the rule State selected" )
+    {
+        ValueNamesDialog dialog;
+        showUntilExposed( dialog );
+        auto* ruleRegex = dialog.findChild<QLineEdit*>( QStringLiteral( "ruleRegex" ) );
+        auto* captureGroups = dialog.findChild<QTableWidget*>( QStringLiteral( "captureGroups" ) );
+        REQUIRE( ruleRegex != nullptr );
+        REQUIRE( captureGroups != nullptr );
+        REQUIRE( captureGroups->rowCount() == 2 );
+        const auto& theme = Theme::active();
+        const auto first = theme.captureGroupColor( 0 );
+        const auto second = theme.captureGroupColor( 1 );
+        REQUIRE( first != second );
+
+        THEN( "each Look up row shows its group's number and text in the group's color" )
+        {
+            CHECK( captureGroups->item( 0, 0 )->text() == QStringLiteral( "(\\w+)" ) );
+            CHECK( captureGroups->item( 1, 0 )->text() == QStringLiteral( "(\\d+)" ) );
+            CHECK( captureGroups->item( 0, 0 )->foreground().color() == first );
+            CHECK( captureGroups->item( 1, 0 )->foreground().color() == second );
+            CHECK_FALSE( captureGroups->item( 0, 0 )->icon().isNull() );
+            CHECK( captureGroups->item( 1, 0 )->toolTip().contains( QStringLiteral( "2" ) ) );
+        }
+
+        THEN( "the regex marks each group in the same color, group 1 left of group 2" )
+        {
+            const auto image = ruleRegex->grab().toImage().convertToFormat( QImage::Format_RGB32 );
+            const auto [ firstLeft, firstRight ] = columnsOf( image, first );
+            const auto [ secondLeft, secondRight ] = columnsOf( image, second );
+            REQUIRE( firstLeft >= 0 );
+            REQUIRE( secondLeft >= 0 );
+            CHECK( firstRight < secondLeft );
+            // Each mark is about as wide as its group's text.
+            const QFontMetrics metrics( ruleRegex->font() );
+            const auto width = metrics.horizontalAdvance( QStringLiteral( "(\\w+)" ) )
+                               * ruleRegex->devicePixelRatio();
+            CHECK( std::abs( ( firstRight - firstLeft + 1 ) - width )
+                   <= 2 * ruleRegex->devicePixelRatio() );
+        }
+
+        WHEN( "the regex is typed with a third capture group" )
+        {
+            ruleRegex->setText( QStringLiteral( "state=(\\w+) level=(\\d+) plan=(\\d+)" ) );
+            Q_EMIT ruleRegex->textEdited( ruleRegex->text() );
+
+            THEN( "the third has a color of its own too" )
+            {
+                REQUIRE( captureGroups->rowCount() == 3 );
+                const auto third = theme.captureGroupColor( 2 );
+                CHECK( captureGroups->item( 2, 0 )->foreground().color() == third );
+                const auto image
+                    = ruleRegex->grab().toImage().convertToFormat( QImage::Format_RGB32 );
+                CHECK( columnsOf( image, third ).first > columnsOf( image, second ).second );
+            }
+        }
+    }
+}
+
+SCENARIO( "The capture group colors follow a Theme switch while the dialog is open",
+          "[ui][valuenames][valuenamesdialog][namingruleeditor]" )
+{
+    const StoredValueNamesGuard guard;
+    storeGroups( { twoCaptureGroups() } );
+    const AppliedTheme light{ QString( Theme::LightKey ) };
+
+    GIVEN( "the dialog in Light, the rule State selected" )
+    {
+        ValueNamesDialog dialog;
+        auto* captureGroups = dialog.findChild<QTableWidget*>( QStringLiteral( "captureGroups" ) );
+        REQUIRE( captureGroups != nullptr );
+        REQUIRE( captureGroups->item( 0, 0 )->foreground().color()
+                 == Theme::active().captureGroupColor( 0 ) );
+
+        WHEN( "the Theme is switched to Dark" )
+        {
+            const AppliedTheme dark{ QString( Theme::DarkKey ) };
+
+            THEN( "the Look up rows show the Dark colors" )
+            {
+                CHECK( captureGroups->item( 0, 0 )->foreground().color()
+                       == Theme::active().captureGroupColor( 0 ) );
+                CHECK( captureGroups->item( 1, 0 )->foreground().color()
+                       == Theme::active().captureGroupColor( 1 ) );
+            }
+        }
+    }
+}
+
+// Naming Rules and Name Tables point at each other (#1016).
+SCENARIO( "Edit table selects the Name Table, and Used by selects the Naming Rule",
+          "[ui][valuenames][valuenamesdialog][namingruleeditor]" )
+{
+    const StoredValueNamesGuard guard;
+    storeGroups( { twoCaptureGroups() } );
+
+    GIVEN( "the dialog, the rule State selected" )
+    {
+        ValueNamesDialog dialog;
+        showUntilExposed( dialog );
+        auto* rules = dialog.findChild<QListWidget*>( QStringLiteral( "rulesList" ) );
+        auto* tables = dialog.findChild<QListWidget*>( QStringLiteral( "tablesList" ) );
+        auto* editors = dialog.findChild<QStackedWidget*>( QStringLiteral( "entryEditors" ) );
+        auto* captureGroups = dialog.findChild<QTableWidget*>( QStringLiteral( "captureGroups" ) );
+        REQUIRE( rules != nullptr );
+        REQUIRE( tables != nullptr );
+        REQUIRE( editors != nullptr );
+        REQUIRE( captureGroups != nullptr );
+        REQUIRE( rules->currentRow() == 0 );
+        const auto editTable = [ captureGroups ]( int row ) {
+            return qobject_cast<QPushButton*>( captureGroups->cellWidget( row, 2 ) );
+        };
+        // The texts of the Used by links, as shown.
+        const auto usedBy = [ &dialog ] {
+            QStringList texts;
+            auto* box = dialog.findChild<QWidget*>( QStringLiteral( "usedBy" ) );
+            REQUIRE( box != nullptr );
+            for ( auto* link : box->findChildren<QPushButton*>() ) {
+                if ( link->isVisibleTo( box ) ) {
+                    texts.append( link->text() );
+                }
+            }
+            return texts;
+        };
+        const auto usedByLink = [ &dialog ]( const QString& text ) -> QPushButton* {
+            auto* box = dialog.findChild<QWidget*>( QStringLiteral( "usedBy" ) );
+            for ( auto* link : box->findChildren<QPushButton*>() ) {
+                if ( link->isVisibleTo( box ) && link->text() == text ) {
+                    return link;
+                }
+            }
+            return nullptr;
+        };
+
+        WHEN( "Edit table of capture group 2 is clicked" )
+        {
+            REQUIRE( editTable( 1 ) != nullptr );
+            REQUIRE( editTable( 1 )->isEnabled() );
+            CHECK( editTable( 1 )->text() == QStringLiteral( "Edit table" ) );
+            editTable( 1 )->click();
+
+            THEN( "its table Levels is selected in its Entry List and edited, the rule not" )
+            {
+                REQUIRE( tables->currentRow() == 1 );
+                CHECK( tables->currentItem()->text() == QStringLiteral( "Levels" ) );
+                CHECK( rules->currentRow() == -1 );
+                CHECK( editors->currentWidget()->objectName() == QStringLiteral( "tableEditor" ) );
+            }
+
+            AND_THEN( "its Used by links to the rule and the capture group using it, under a "
+                      "caption ending with a colon" )
+            {
+                CHECK( usedBy() == QStringList{ QStringLiteral( "State, group 2" ) } );
+                auto* caption = dialog.findChild<QLabel*>( QStringLiteral( "usedByCaption" ) );
+                REQUIRE( caption != nullptr );
+                CHECK( caption->text() == QStringLiteral( "Used by:" ) );
+            }
+
+            AND_WHEN( "the link is clicked" )
+            {
+                auto* link = usedByLink( QStringLiteral( "State, group 2" ) );
+                REQUIRE( link != nullptr );
+                link->click();
+
+                THEN( "the rule State is selected and edited again" )
+                {
+                    CHECK( rules->currentRow() == 0 );
+                    CHECK( tables->currentRow() == -1 );
+                    CHECK( editors->currentWidget()->objectName()
+                           == QStringLiteral( "ruleEditor" ) );
+                }
+            }
+        }
+
+        WHEN( "a capture group is given no Name Table" )
+        {
+            auto* combo = qobject_cast<QComboBox*>( captureGroups->cellWidget( 0, 1 ) );
+            REQUIRE( combo != nullptr );
+            combo->setCurrentIndex( 0 );
+
+            THEN( "its Edit table has nothing to select" )
+            {
+                CHECK_FALSE( editTable( 0 )->isEnabled() );
+                CHECK( editTable( 0 )->text().isEmpty() );
+            }
+        }
+
+        WHEN( "the rule Plan, whose table the group does not have, is selected" )
+        {
+            rules->setCurrentRow( 1 );
+
+            THEN( "its Edit table has nothing to select" )
+            {
+                REQUIRE( captureGroups->rowCount() == 1 );
+                CHECK_FALSE( editTable( 0 )->isEnabled() );
+            }
+        }
+
+        WHEN( "the table no rule uses is selected" )
+        {
+            tables->setCurrentRow( 2 );
+
+            THEN( "Used by says so, without a link" )
+            {
+                CHECK( usedBy().isEmpty() );
+                auto* caption = dialog.findChild<QLabel*>( QStringLiteral( "usedByCaption" ) );
+                REQUIRE( caption != nullptr );
+                CHECK( caption->text() == QStringLiteral( "Used by no Naming Rule" ) );
+                CHECK( caption->isVisible() );
+            }
+        }
+    }
+}
+
+SCENARIO( "The insert buttons put {value} or {name} at the cursor of the template",
+          "[ui][valuenames][valuenamesdialog][namingruleeditor]" )
+{
+    const StoredValueNamesGuard guard;
+    storeGroups( { twoCaptureGroups() } );
+
+    GIVEN( "the dialog, the rule State selected, its template \"ab\" with the cursor in it" )
+    {
+        ValueNamesDialog dialog;
+        auto* ruleTemplate = dialog.findChild<QLineEdit*>( QStringLiteral( "ruleTemplate" ) );
+        auto* insertValue = dialog.findChild<QPushButton*>( QStringLiteral( "insertValue" ) );
+        auto* insertName = dialog.findChild<QPushButton*>( QStringLiteral( "insertName" ) );
+        REQUIRE( ruleTemplate != nullptr );
+        REQUIRE( insertValue != nullptr );
+        REQUIRE( insertName != nullptr );
+        CHECK( insertValue->text() == QStringLiteral( "{value}" ) );
+        CHECK( insertName->text() == QStringLiteral( "{name}" ) );
+        REQUIRE( insertValue->isEnabled() );
+        // Clicked, they leave the focus in the template.
+        CHECK( insertValue->focusPolicy() == Qt::TabFocus );
+        ruleTemplate->setText( QStringLiteral( "ab" ) );
+        Q_EMIT ruleTemplate->textEdited( ruleTemplate->text() );
+        ruleTemplate->setCursorPosition( 1 );
+
+        WHEN( "{value} is clicked" )
+        {
+            insertValue->click();
+
+            THEN( "it is put at the cursor, in the field and the rule, the cursor after it" )
+            {
+                CHECK( ruleTemplate->text() == QStringLiteral( "a{value}b" ) );
+                CHECK( ruleTemplate->cursorPosition() == 8 );
+                CHECK( dialog.groups()[ 0 ].rules()[ 0 ].displayTemplate
+                       == QStringLiteral( "a{value}b" ) );
+            }
+
+            AND_WHEN( "the a is selected and {name} clicked" )
+            {
+                ruleTemplate->setSelection( 0, 1 );
+                insertName->click();
+
+                THEN( "{name} takes the place of the selection" )
+                {
+                    CHECK( ruleTemplate->text() == QStringLiteral( "{name}{value}b" ) );
+                    CHECK( dialog.groups()[ 0 ].rules()[ 0 ].displayTemplate
+                           == QStringLiteral( "{name}{value}b" ) );
+                }
+            }
+        }
+    }
+}
+
+SCENARIO( "The live example follows the sample Log Line and the template",
+          "[ui][valuenames][valuenamesdialog][namingruleeditor]" )
+{
+    const StoredValueNamesGuard guard;
+    storeGroups( { twoCaptureGroups() } );
+
+    GIVEN( "the dialog, the rule State selected" )
+    {
+        ValueNamesDialog dialog;
+        auto* preview = dialog.findChild<QLineEdit*>( QStringLiteral( "previewInput" ) );
+        auto* example = dialog.findChild<QLabel*>( QStringLiteral( "ruleExample" ) );
+        REQUIRE( preview != nullptr );
+        REQUIRE( example != nullptr );
+        CHECK( dialog.shownExample().isEmpty() );
+        CHECK_FALSE( example->text().isEmpty() );
+
+        WHEN( "a sample Log Line is pasted" )
+        {
+            preview->setText( QStringLiteral( "09:41 state=on level=2" ) );
+
+            THEN( "the example shows the first value of the rule and what it becomes" )
+            {
+                CHECK( dialog.shownExample() == QStringLiteral( "on becomes on (ACTIVE)" ) );
+                CHECK( example->text().contains( QStringLiteral( "<u>on (ACTIVE)</u>" ) ) );
+            }
+
+            AND_WHEN( "the template is changed" )
+            {
+                editField( dialog, "ruleTemplate", QStringLiteral( "{name}" ) );
+
+                THEN( "the example follows it" )
+                {
+                    CHECK( dialog.shownExample() == QStringLiteral( "on becomes ACTIVE" ) );
+                }
+            }
+
+            AND_WHEN( "the sample changes so that its first value has no name" )
+            {
+                preview->setText( QStringLiteral( "09:41 state=off level=2" ) );
+
+                THEN( "the example shows the first value that is named" )
+                {
+                    CHECK( dialog.shownExample() == QStringLiteral( "2 becomes 2 (EXPIRING)" ) );
+                }
+            }
+
+            AND_WHEN( "the sample gives the rule no value" )
+            {
+                preview->setText( QStringLiteral( "09:41 nothing" ) );
+
+                THEN( "there is no example, and the editor says why" )
+                {
+                    CHECK( dialog.shownExample().isEmpty() );
+                    CHECK( example->text()
+                           == QStringLiteral(
+                               "The sample Log Line gives this rule no value to name." ) );
+                }
+            }
+        }
+    }
+}
+
+SCENARIO( "A Naming Rule with a warning shows a warning sign and the warning as its tooltip",
+          "[ui][valuenames][valuenamesdialog][namingruleeditor]" )
+{
+    const StoredValueNamesGuard guard;
+    storeGroups( { twoCaptureGroups() } );
+
+    GIVEN( "the dialog, whose rule Plan uses a table the group does not have" )
+    {
+        ValueNamesDialog dialog;
+        showUntilExposed( dialog );
+        auto* rules = dialog.findChild<QListWidget*>( QStringLiteral( "rulesList" ) );
+        REQUIRE( rules != nullptr );
+        REQUIRE( rules->count() == 2 );
+        const auto warning
+            = QStringLiteral( "Rule \"Plan\": this group has no Name Table \"Missing\"" );
+
+        THEN( "only its row has the warning sign, and the warning as its tooltip" )
+        {
+            CHECK( rules->item( 0 )->icon().isNull() );
+            CHECK( rules->item( 0 )->toolTip() == QStringLiteral( "state=(\\w+) level=(\\d+)" ) );
+            CHECK_FALSE( rules->item( 1 )->icon().isNull() );
+            CHECK( rules->item( 1 )->toolTip() == warning );
+        }
+
+        THEN( "the sign is drawn after the rule's name in the Theme's warning color" )
+        {
+            const auto image
+                = rules->viewport()->grab().toImage().convertToFormat( QImage::Format_RGB32 );
+            const auto warningColor = Theme::active().color( ColorToken::StatusWarning );
+            const auto nearWarning = [ &warningColor ]( const QColor& color ) {
+                return std::abs( color.red() - warningColor.red() )
+                           + std::abs( color.green() - warningColor.green() )
+                           + std::abs( color.blue() - warningColor.blue() )
+                       < 60;
+            };
+            const auto rowHasSign = [ & ]( int row ) {
+                const auto rect = rules->visualItemRect( rules->item( row ) );
+                const auto ratio = qRound( rules->devicePixelRatio() );
+                for ( int y = rect.top() * ratio; y < ( rect.bottom() + 1 ) * ratio; ++y ) {
+                    for ( int x = rect.left() * ratio; x < ( rect.right() + 1 ) * ratio; ++x ) {
+                        if ( nearWarning( image.pixelColor( x, y ) ) ) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            };
+            CHECK( rowHasSign( 1 ) );
+            CHECK_FALSE( rowHasSign( 0 ) );
+        }
+
+        WHEN( "the rule is given no table there" )
+        {
+            rules->setCurrentRow( 1 );
+            auto* captureGroups
+                = dialog.findChild<QTableWidget*>( QStringLiteral( "captureGroups" ) );
+            auto* combo = qobject_cast<QComboBox*>( captureGroups->cellWidget( 0, 1 ) );
+            REQUIRE( combo != nullptr );
+            combo->setCurrentIndex( 0 );
+
+            THEN( "the sign goes, and its tooltip is its regex again" )
+            {
+                CHECK( rules->item( 1 )->icon().isNull() );
+                CHECK( rules->item( 1 )->toolTip() == QStringLiteral( "plan=(\\d+)" ) );
             }
         }
     }

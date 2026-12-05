@@ -209,6 +209,17 @@ public:
         confirmTabClose_ = enabled;
     }
 
+    // Whether a drop of two or more Log Files opens the Merge dialog, which
+    // offers to merge them, instead of opening each in its own tab (#1021).
+    bool offerMergeOnDrop() const
+    {
+        return offerMergeOnDrop_;
+    }
+    void setOfferMergeOnDrop( bool enabled )
+    {
+        offerMergeOnDrop_ = enabled;
+    }
+
     // perf settings
     bool useParallelSearch() const
     {
@@ -920,6 +931,7 @@ private:
     bool followFileOnLoad_{};
     bool allowMultipleWindows_{};
     bool confirmTabClose_{};
+    bool offerMergeOnDrop_{};
 
     // View settings
     bool overviewVisible_{};

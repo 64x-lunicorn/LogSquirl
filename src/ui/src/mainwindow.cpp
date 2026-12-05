@@ -333,6 +333,9 @@ MainWindow::MainWindow( WindowSession session,
              &MainWindow::currentTabChanged );
     connect( &mainTabWidget_, &TabbedCrawlerWidget::mergeRequested, this,
              &MainWindow::openMergedFiles );
+    // The Merge dialog names what feeds a Transient Log File (#1021).
+    mainTabWidget_.setSourceKindOf(
+        [ this ]( const QString& path ) { return sourceKindOf( path ); } );
     // As the tab bar offers Merge... only with two Log Files or more (#890).
     connect( &mainTabWidget_, &TabbedCrawlerWidget::tabsChanged, this, [ this ] {
         mergeLogFilesAction->setEnabled( mainTabWidget_.logFileTabs().size() > 1 );
@@ -401,6 +404,12 @@ MainWindow::MainWindow( WindowSession session,
     if ( welcomeDashboard_ ) {
         connect( welcomeDashboard_, &WelcomeDashboard::openFileRequested, this,
                  [ this ]( const QString& path ) { loadFile( path ); } );
+        // A drop on the Dashboard is a drop on the window (#1021), handled
+        // once the drop has ended, as there.
+        connect(
+            welcomeDashboard_, &WelcomeDashboard::filesDropped, this,
+            [ this ]( const QStringList& paths ) { openDroppedFiles( paths ); },
+            Qt::QueuedConnection );
         connect( welcomeDashboard_, &WelcomeDashboard::openFileDialogRequested, this,
                  &MainWindow::open );
         connect( welcomeDashboard_, &WelcomeDashboard::loadSessionRequested, this,
@@ -3262,13 +3271,105 @@ void MainWindow::dropEvent( QDropEvent* event )
 {
     const QList<QUrl> urls = event->mimeData()->urls();
 
+    QStringList paths;
     for ( const auto& url : urls ) {
         auto fileName = url.toLocalFile();
         if ( fileName.isEmpty() )
             continue;
 
-        loadFile( fileName );
+        paths.append( fileName );
     }
+    // After the drop has ended: the Merge dialog it may open is modal, and
+    // the application the files were dragged from waits for the drop.
+    QTimer::singleShot( 0, this, [ this, paths ] { openDroppedFiles( paths ); } );
+}
+
+void MainWindow::openDroppedFiles( const QStringList& paths )
+{
+    const auto loadAll = [ this ]( const QStringList& toLoad ) {
+        for ( const auto& path : toLoad ) {
+            loadFile( path );
+        }
+    };
+
+    // A folder is not expanded into its files: it is opened as it always was.
+    // Nor is a compressed file or an archive offered for a merge: the open
+    // decompresses or extracts it, a merge would concatenate its raw bytes. It
+    // opens in its own tab, as a drop has always opened it.
+    QStringList files;
+    QStringList unmergeable;
+    for ( const auto& path : paths ) {
+        if ( QFileInfo( path ).isDir() || Decompressor::action( path ) != DecompressAction::None ) {
+            unmergeable.append( path );
+        }
+        else {
+            files.append( path );
+        }
+    }
+
+    if ( files.size() < 2 || !Configuration::get().offerMergeOnDrop() ) {
+        loadAll( unmergeable );
+        loadAll( files );
+        return;
+    }
+
+    // The dropped files first, then the Log Files already open, which can be
+    // added to the merge; one dropped that is open already is offered once.
+    std::vector<MergeCandidate> candidates;
+    for ( const auto& file : files ) {
+        const QFileInfo info( file );
+        MergeCandidate candidate( file, info.fileName(), QDir::toNativeSeparators( file ) );
+        candidate.location = QDir::toNativeSeparators( info.absolutePath() );
+        candidate.size = info.size();
+        candidate.dropped = true;
+        candidates.push_back( std::move( candidate ) );
+    }
+    for ( auto& open : mainTabWidget_.mergeCandidates() ) {
+        const auto alreadyDropped = std::ranges::any_of( files, [ &open ]( const QString& file ) {
+            return QFileInfo( file ) == QFileInfo( open.path );
+        } );
+        if ( !alreadyDropped ) {
+            candidates.push_back( std::move( open ) );
+        }
+    }
+
+    // Cancel or Escape opens nothing of the drop, the files left out of the
+    // merge included.
+    MergeDialog dialog( candidates, MergeDialog::Mode::FromDrop, this );
+    if ( dialog.exec() != QDialog::Accepted ) {
+        return;
+    }
+    if ( dialog.choice() == MergeDialog::Choice::OpenSeparately ) {
+        loadAll( files );
+    }
+    else {
+        const auto checked = dialog.checkedPaths();
+        openMergedFiles( checked, dialog.dropsDuplicates() );
+        if ( dialog.alsoOpensSeparately() ) {
+            // Only the dropped files still checked: one unchecked was left out.
+            QStringList checkedFiles;
+            for ( const auto& file : files ) {
+                if ( checked.contains( file ) ) {
+                    checkedFiles.append( file );
+                }
+            }
+            loadAll( checkedFiles );
+        }
+    }
+    loadAll( unmergeable );
+}
+
+QString MainWindow::sourceKindOf( const QString& path ) const
+{
+    if ( const auto source = commandSources_.find( path ); source != commandSources_.end() ) {
+        return source->second->kind() == CommandSource::Kind::Command ? tr( "Command Output" )
+                                                                      : tr( "Standard Input" );
+    }
+    const auto tab = mainTabWidget_.tabOfPath( path );
+    if ( tab >= 0 && mainTabWidget_.widget( tab )->findChild<MergeController*>() != nullptr ) {
+        return tr( "Merged Log Files" );
+    }
+    return tr( "Transient Log File" );
 }
 
 bool MainWindow::eventFilter( QObject* watched, QEvent* event )

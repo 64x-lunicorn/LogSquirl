@@ -25,6 +25,7 @@
 #include <QAbstractItemView>
 #include <QDialog>
 #include <QHash>
+#include <QIcon>
 #include <QList>
 #include <QString>
 #include <QStringList>
@@ -38,6 +39,7 @@
 #include "teamgroupedits.h"
 #include "valuenamer.h"
 
+class CaptureGroupField;
 class EntryListDelegate;
 class QAbstractButton;
 class QAction;
@@ -110,9 +112,12 @@ private:
 // (#1015): the user's own Naming Groups on the left; in the middle the
 // selected group's name, its Naming Rules and its Name Tables, two Entry Lists
 // each with its Button Bar; on the right the Entry Editor of the rule or the
-// table selected in either -- a rule's name, regex, the Name Table of each of
-// its capture groups and template, or a table's name, how its keys match and
-// its rows -- and below it, whatever is selected, a preview line showing a
+// table selected in either -- a rule's name and the three steps it takes
+// (#1016): Find, its regex, each capture group marked in a color of the
+// Theme; Look up, the Name Table of each capture group, in the same color,
+// with Edit table; Show as, its template with an example; or a table's name,
+// how its keys match, the rules that use it (Used by) and its rows -- and
+// below it, whatever is selected, a preview line showing a
 // sample Log Line with the group's Value Names and what is wrong with the
 // group. Every field of a rule or a table is shown once.
 //
@@ -153,6 +158,14 @@ public:
     QString shownPreview() const
     {
         return shownPreview_;
+    }
+
+    // The live example of the selected rule's Show as, without its markup:
+    // the first value the sample Log Line gives for the rule and what it
+    // becomes, "2 becomes 2 (EXPIRING)"; empty when there is none (#1016).
+    QString shownExample() const
+    {
+        return shownExample_;
     }
 
     // Shows the Team groups in a section of their own below the user's own
@@ -265,6 +278,17 @@ private:
     QString editRule( int row, int column, QString text );
     // Shows the selected rule in the fields of the Entry Editor.
     void populateRuleFields();
+    // Puts {value} or {name} at the cursor of the template, as if typed.
+    void insertPlaceholder( const QString& placeholder );
+    // Shows what the first value the sample Log Line gives for the selected
+    // rule becomes.
+    void showRuleExample( const QList<logsquirl::valuenames::NamedValue>& namedValues );
+    // Selects the Name Table of that name, Edit table of a Look up row; the
+    // rule of that row, a link of Used by.
+    void selectTable( const QString& name );
+    void selectRule( int row );
+    // Shows the rules and capture groups that use the selected table.
+    void updateUsedBy();
     // Shows the rule or the table in that row of its Entry List as it is.
     void updateRuleRow( int row );
     void updateTableRow( int row );
@@ -312,6 +336,9 @@ private:
     int tableRow_ = -1;
     bool updating_ = false;
     QString shownPreview_;
+    QString shownExample_;
+    // The warnings of the group that name a rule, by the rule's name.
+    QHash<QString, QStringList> ruleWarnings_;
     // Built from the group as last edited, checked whether it is or not.
     logsquirl::valuenames::ValueNamer previewNamer_;
     QStringList csvWarnings_;
@@ -365,13 +392,24 @@ private:
     QWidget* tableEditor_ = nullptr;
 
     QLineEdit* ruleName_ = nullptr;
-    QLineEdit* ruleRegex_ = nullptr;
+    // The numbers of the three steps of a rule: Find, Look up and Show as.
+    QList<QLabel*> stepBadges_;
+    CaptureGroupField* ruleRegex_ = nullptr;
     QPushButton* testRuleButton_ = nullptr;
     QLineEdit* ruleTemplate_ = nullptr;
+    QPushButton* insertValueButton_ = nullptr;
+    QPushButton* insertNameButton_ = nullptr;
+    QLabel* ruleExample_ = nullptr;
     QTableWidget* captureGroups_ = nullptr;
+    // What a rule with a warning shows in its row.
+    QIcon warningIcon_;
 
     QLineEdit* tableName_ = nullptr;
     QCheckBox* caseSensitive_ = nullptr;
+    // Used by: a link per rule and capture group that use the table.
+    QWidget* usedBy_ = nullptr;
+    QLabel* usedByCaption_ = nullptr;
+    QVBoxLayout* usedByLinks_ = nullptr;
     QTableWidget* rowsTable_ = nullptr;
     // The Button Bar under the rows, and its More menu.
     QAction* addRowAction_ = nullptr;

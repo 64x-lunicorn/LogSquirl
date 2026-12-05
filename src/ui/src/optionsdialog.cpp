@@ -849,6 +849,7 @@ void OptionsDialog::updateDialogFromConfig()
     minimizeToTrayCheckBox->setChecked( config.minimizeToTray() );
     multipleWindowsCheckBox->setChecked( config.allowMultipleWindows() );
     confirmTabCloseCheckBox->setChecked( config.confirmTabClose() );
+    offerMergeOnDropCheckBox->setChecked( config.offerMergeOnDrop() );
     showSplashScreenCheckBox->setChecked( config.showSplashScreen() );
     showDashboardCheckBox->setChecked( config.showDashboard() );
     autoDetectLogFormatsCheckBox->setChecked( config.autoDetectLogFormats() );
@@ -1057,6 +1058,7 @@ void OptionsDialog::updateConfigFromDialog()
     config.setFollowFileOnLoad( followFileOnLoadCheckBox->isChecked() );
     config.setAllowMultipleWindows( multipleWindowsCheckBox->isChecked() );
     config.setConfirmTabClose( confirmTabCloseCheckBox->isChecked() );
+    config.setOfferMergeOnDrop( offerMergeOnDropCheckBox->isChecked() );
     config.setMinimizeToTray( minimizeToTrayCheckBox->isChecked() );
     config.setShowSplashScreen( showSplashScreenCheckBox->isChecked() );
     config.setShowDashboard( showDashboardCheckBox->isChecked() );

@@ -365,6 +365,12 @@ Theme Theme::light()
         { Series8, "#6B8E00" },
         { Series9, "#A0522D" },
         { Series10, "#00796B" },
+        // The capture groups of a Naming Rule (#1016): orange, blue, green
+        // and purple, each darker than the one before.
+        { CaptureGroup1, "#AC5E00" },
+        { CaptureGroup2, "#1957AF" },
+        { CaptureGroup3, "#0E4E13" },
+        { CaptureGroup4, "#4C134B" },
     } );
 
     using enum StyleToken;
@@ -539,6 +545,12 @@ Theme Theme::dark()
         { Series8, "#C6E85A" },
         { Series9, "#FFB3B3" },
         { Series10, "#4DB6AC" },
+        // The capture groups of a Naming Rule (#1016): orange, blue, green
+        // and pink, each of a lightness of its own.
+        { CaptureGroup1, "#F8C281" },
+        { CaptureGroup2, "#4A96FF" },
+        { CaptureGroup3, "#D5F7CF" },
+        { CaptureGroup4, "#FF8AC5" },
     } );
 
     using enum StyleToken;
@@ -710,6 +722,12 @@ Theme Theme::highContrast()
         { Series8, "#D4FF00" },
         { Series9, "#FFB6C1" },
         { Series10, "#20E0C0" },
+        // The capture groups of a Naming Rule (#1016): amber, blue, green
+        // and magenta, each of a lightness of its own.
+        { CaptureGroup1, "#FFC246" },
+        { CaptureGroup2, "#549CFF" },
+        { CaptureGroup3, "#B9FFB9" },
+        { CaptureGroup4, "#FF84FF" },
     } );
 
     using enum StyleToken;
@@ -893,6 +911,12 @@ Theme Theme::smyck()
         { Series8, "#CDEE69" },
         { Series9, "#E8A87C" },
         { Series10, "#77DFD8" },
+        // The capture groups of a Naming Rule (#1016), in Smyck's muted
+        // shades, each of a lightness of its own.
+        { CaptureGroup1, "#E4C992" },
+        { CaptureGroup2, "#56A1C6" },
+        { CaptureGroup3, "#DFF3B8" },
+        { CaptureGroup4, "#F28BF2" },
     } );
 
     using enum StyleToken;
@@ -1085,6 +1109,12 @@ Theme Theme::smyckLight()
         { Series8, "#66781A" },
         { Series9, "#A65A50" },
         { Series10, "#3A7A5A" },
+        // The capture groups of a Naming Rule (#1016), in Smyck's muted
+        // shades, each darker than the one before.
+        { CaptureGroup1, "#8F6410" },
+        { CaptureGroup2, "#225689" },
+        { CaptureGroup3, "#1F460C" },
+        { CaptureGroup4, "#3E153E" },
     } );
 
     using enum StyleToken;
@@ -1283,6 +1313,18 @@ QColor Theme::seriesColor( std::size_t seriesBefore ) const
         Series1, Series2, Series3, Series4, Series5, Series6, Series7, Series8, Series9, Series10,
     };
     return color( Tokens[ seriesBefore % Tokens.size() ] );
+}
+
+QColor Theme::captureGroupColor( std::size_t group ) const
+{
+    using enum ColorToken;
+    static constexpr std::array<ColorToken, CaptureGroupColorCount> Tokens{
+        CaptureGroup1,
+        CaptureGroup2,
+        CaptureGroup3,
+        CaptureGroup4,
+    };
+    return color( Tokens[ group % Tokens.size() ] );
 }
 
 bool Theme::sameColorLabelColor( const QColor& lhs, const QColor& rhs )
@@ -1565,7 +1607,7 @@ void runRefreshes()
 
 // Sets the active Theme's stylesheet again when the application font changes
 // at runtime, so that secondary text and headings, which the stylesheet sizes
-// from the application font, follow it (#1012). Queued: the font change is
+// from the application font, follow it (#1012, #1044). Queued: the font change is
 // still being sent to every widget when the filter sees it.
 class ApplicationFontFollower : public QObject {
 public:

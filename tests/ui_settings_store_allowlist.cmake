@@ -55,6 +55,8 @@ set(ALLOWED_FILES
     # the Naming Group of Name This Value, and proposes them again; likewise
     # whether Also highlight it was checked and the Highlighter Set it chose
     # (#986). The dialogs themselves do not reach the store (#955, #956).
+    # It reads offerMergeOnDrop when files are dropped, to decide whether a
+    # drop of several Log Files opens the Merge dialog (#1021).
     # Beside the chrome it reads three Axes decided to stay, below: the shortcuts,
     # logging and followFileOnLoad.
     src/mainwindow.cpp

@@ -19,6 +19,7 @@
 
 #include "naminggroup.h"
 
+#include <QRegularExpression>
 #include <QSettings>
 #include <QUuid>
 
@@ -45,6 +46,110 @@ QString NamingRule::tableFor( const QString& group ) const
         }
     }
     return {};
+}
+
+QList<CaptureGroupSpan> captureGroupSpans( const QString& pattern )
+{
+    const QRegularExpression regex( pattern );
+    if ( !regex.isValid() ) {
+        return {};
+    }
+
+    QList<CaptureGroupSpan> spans;
+    // The groups open at a position: the index of a capture group's span, -1
+    // for a group that captures nothing.
+    QList<qsizetype> open;
+    const auto at = [ &pattern ]( qsizetype index ) {
+        return index < pattern.size() ? pattern.at( index ) : QChar();
+    };
+    for ( qsizetype index = 0; index < pattern.size(); ++index ) {
+        const auto character = pattern.at( index );
+        if ( character == QLatin1Char( '\\' ) ) {
+            // \Q...\E is literal; any other escape takes the one character.
+            if ( at( index + 1 ) == QLatin1Char( 'Q' ) ) {
+                const auto end = pattern.indexOf( QLatin1String( "\\E" ), index + 2 );
+                index = end < 0 ? pattern.size() : end + 1;
+            }
+            else {
+                ++index;
+            }
+        }
+        else if ( character == QLatin1Char( '[' ) ) {
+            // A character class, where a parenthesis is literal; a ']' first
+            // in it, after a '^' or not, is one of its characters.
+            auto end = index + 1;
+            if ( at( end ) == QLatin1Char( '^' ) ) {
+                ++end;
+            }
+            if ( at( end ) == QLatin1Char( ']' ) ) {
+                ++end;
+            }
+            while ( end < pattern.size() && pattern.at( end ) != QLatin1Char( ']' ) ) {
+                if ( pattern.at( end ) == QLatin1Char( '\\' ) ) {
+                    // \Q...\E is literal here too, a ']' in it included.
+                    if ( at( end + 1 ) == QLatin1Char( 'Q' ) ) {
+                        const auto quoteEnd = pattern.indexOf( QLatin1String( "\\E" ), end + 2 );
+                        end = quoteEnd < 0 ? pattern.size() : quoteEnd + 1;
+                    }
+                    else {
+                        ++end;
+                    }
+                }
+                else if ( pattern.at( end ) == QLatin1Char( '[' )
+                          && at( end + 1 ) == QLatin1Char( ':' ) ) {
+                    // A POSIX class such as [:digit:] ends with its own ']'.
+                    const auto close = pattern.indexOf( QLatin1String( ":]" ), end + 2 );
+                    if ( close > 0 ) {
+                        end = close + 1;
+                    }
+                }
+                ++end;
+            }
+            index = end;
+        }
+        else if ( character == QLatin1Char( '(' ) ) {
+            bool captures = false;
+            if ( at( index + 1 ) == QLatin1Char( '?' ) ) {
+                const auto kind = at( index + 2 );
+                if ( kind == QLatin1Char( '#' ) ) {
+                    // A comment, up to the first ')'.
+                    const auto end = pattern.indexOf( QLatin1Char( ')' ), index );
+                    index = end < 0 ? pattern.size() : end;
+                    continue;
+                }
+                if ( kind == QLatin1Char( '|' ) ) {
+                    // A branch reset numbers groups again: not read here.
+                    return {};
+                }
+                const auto next = at( index + 3 );
+                captures = ( kind == QLatin1Char( '<' ) && next != QLatin1Char( '=' )
+                             && next != QLatin1Char( '!' ) )
+                           || ( kind == QLatin1Char( 'P' ) && next == QLatin1Char( '<' ) )
+                           || kind == QLatin1Char( '\'' );
+            }
+            else {
+                // (*VERB) captures nothing either.
+                captures = at( index + 1 ) != QLatin1Char( '*' );
+            }
+            if ( captures ) {
+                spans.append( CaptureGroupSpan{ index, 0 } );
+                open.append( spans.size() - 1 );
+            }
+            else {
+                open.append( -1 );
+            }
+        }
+        else if ( character == QLatin1Char( ')' ) && !open.isEmpty() ) {
+            if ( const auto span = open.takeLast(); span >= 0 ) {
+                spans[ span ].length = index - spans[ span ].start + 1;
+            }
+        }
+    }
+
+    if ( spans.size() != regex.captureCount() ) {
+        return {};
+    }
+    return spans;
 }
 
 NamingGroup NamingGroup::createNewGroup( const QString& name )

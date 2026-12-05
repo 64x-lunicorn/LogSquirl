@@ -1097,6 +1097,25 @@
             </widget>
            </item>
            <item>
+            <widget class="QGroupBox" name="dropGroupBox">
+             <property name="title">
+              <string>Drag and drop</string>
+             </property>
+             <layout class="QVBoxLayout" name="verticalLayout_dropGroupBox">
+              <item>
+               <widget class="QCheckBox" name="offerMergeOnDropCheckBox">
+                <property name="toolTip">
+                 <string>When off, each of the dropped files opens in its own tab</string>
+                </property>
+                <property name="text">
+                 <string>Offer to merge when several Log Files are dropped</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
             <widget class="QGroupBox" name="archivesGroupBox">
              <property name="title">
               <string>Archives</string>

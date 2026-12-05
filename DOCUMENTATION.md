@@ -969,20 +969,36 @@ selected group, in the order they are filled in:
   *Name* field renames it, and the rules using it follow; a new table is called
   *Name Table 1*, *Name Table 2*, ..., with its name field ready for typing.
   Removed, the rules use no table where they used it. A rule only uses the
-  tables of its own group.
-- **Naming Rules**, each with a *Name*, a *Regex* and a *Template*, which the
-  selected rule also has fields of its own for. The template says how a named
-  value is shown: `{name}` is the name and `{value}` the raw value;
-  `{name}({value})` unless changed. Below the rules, every capture group of the
-  selected rule's regex gets its Name Table, chosen from the group's tables, or
-  *(none)* to leave it as it is: unnamed groups by their number, named groups
-  such as `(?<ecu>...)` by their name. *New Name Table...* at the end of the
-  choice creates a table named after the capture group (`(?<state>\d+)` gives
-  `state`), assigns it and selects it, so that its rows can be filled in at
-  once. A regex without capture groups looks up its whole match. When the regex
-  changes, a table stays with its capture group: a named group renamed keeps
-  it, the whole match's moves to the first capture group added, and that of a
-  group removed goes. A rule's name is unique in its group.
+  tables of its own group. *Used by*, beside *Keys are case-sensitive*, lists
+  each rule and capture group that uses the selected table (`State, group 2`);
+  clicking one selects that rule.
+- **Naming Rules**, each listed with its name and its regex; a rule that one of
+  the warnings below names shows a warning sign, with the warning as its
+  tooltip. The selected rule has its *Name* and the three steps a rule takes,
+  numbered, each with a hint:
+  1. **Find:** the regex, with *Test...* beside it to try it in the Regex Lab.
+     Each capture group is marked in the field in a color of its own, which
+     the Theme sets: the colors also differ in lightness, so they are told
+     apart in every Theme.
+  2. **Look up:** a row per capture group -- its number and its text, in the
+     same color as in the regex -- and its Name Table, chosen from the group's
+     tables, or *(none)* to leave it as it is: unnamed groups by their number,
+     named groups such as `(?<ecu>...)` by their name. *Edit table* selects the
+     chosen table, so that its rows can be edited. *New Name Table...* at the
+     end of the choice creates a table named after the capture group
+     (`(?<state>\d+)` gives `state`), assigns it and selects it, so that its
+     rows can be filled in at once. A regex without capture groups looks up its
+     whole match. When the regex changes, a table stays with its capture group:
+     a named group renamed keeps it, the whole match's moves to the first
+     capture group added, and that of a group removed goes.
+  3. **Show as:** the template, which says how a named value is shown:
+     `{name}` is the name and `{value}` the raw value; `{name}({value})` unless
+     changed. The buttons `{value}` and `{name}` beside it put that placeholder
+     at the cursor. Below it, the first value the sample Log Line of the
+     preview gives for the rule, and what it becomes (`2 becomes 2 (EXPIRING)`),
+     following the sample and the template as they change.
+
+  A rule's name is unique in its group.
 - **Preview**: paste a sample Log Line and see it as the group shows it, with
   all its rules, whether the group is checked or not. Below it the dialog warns of what is wrong: a regex or key
   that is not valid, a key already in an earlier row (that row is never used),
@@ -1449,14 +1465,40 @@ following file mode is also disabled.
 Right-click a tab and choose *Merge...*, or choose *File > Merge Log Files...*
 (either offered while at least two files are open), to combine files into one merged tab. The dialog *Merge Log Files* lists
 every open file -- standard input, another merged tab and command output
-included -- in tab order, all checked. Uncheck the files to leave out, and put
-the others in the order they are written in: drag a file within the list, or
-select it and use *Move Up* and *Move Down*. *Drop duplicate lines* (off by
-default) leaves out a line identical to one already written, from any of the
-files. *Merge* is enabled while at least two files are checked; it opens the
-merged tab, named "Merged" or "Merged (dedup)". The sources are written one
-after the other, in the order of the dialog; lines are not sorted by time. The
-dialog remembers nothing: it opens in the current tab order every time.
+included -- in tab order, all checked. Each row shows a drag grip, the
+checkbox, the file's position among the checked files (a dash when it is
+unchecked), its name, shortened in the middle when it is long, and below it
+its folder -- or for standard input, command output or a merged tab the kind
+of source -- and its line count; the file size is on the right. An unchecked
+row is dimmed, and the tooltip holds the full name and path. Uncheck the files
+to leave out, and put the others in the order they are written in: drag a file
+within the list, or select it and use the arrow buttons below the list
+(*Move Up* and *Move Down*) or `Alt+Up` and `Alt+Down`. *Drop duplicate lines*
+(off by default) leaves out a line identical to one already written, from any
+of the files. The button names the count, for example *Merge 3 Log Files*, and
+is enabled while at least two files are checked; next to it the dialog shows
+the total line count and size of the checked files. It opens the merged tab,
+named "Merged" or "Merged (dedup)". The sources are written one after the
+other, in the order of the dialog; lines are not sorted by time. The dialog
+remembers nothing: it opens in the current tab order every time.
+
+Dropping two or more files at once on the window or on the Dashboard opens the
+same dialog, with a choice at the top. *Merge*, preselected, makes one merged
+tab in the order of the list: the dropped files come first, checked and marked
+*New*, in the order the drop delivered them, followed by the files already open,
+unchecked, so they can be added. *Also open the Log Files separately* (off by
+default) opens each dropped file in its own tab next to the merged tab.
+*Open separately* opens every dropped file in its own tab, as a drop does
+without the dialog; the list and the options are hidden while it is chosen, and
+the button reads, for example, *Open 3 Tabs*. *Cancel* or `Escape` opens
+nothing. A drop of a single file opens it directly, and a dropped folder is
+handled as before. A dropped compressed file or archive is never offered for
+the merge: it opens in its own tab as before, and the dialog appears only when
+at least two other files came with it. The dialog is offered while *Offer to merge when several Log
+Files are dropped* is checked on the *File* tab of *Tools → Preferences...* (it
+is by default); unchecked, a drop of several files opens each in its own tab.
+The dropped files are counted when they are opened, so the dialog shows their
+size but no line count.
 
 The merged tab follows its sources. When a source changes, the merged file is
 rebuilt after a short pause (300 ms) and the tab reloads. The rebuild always
@@ -2030,6 +2072,15 @@ the file. This feature should be used with caution.
 
 It is possible to enable follow file mode by scrolling past the end of file.
 This behavior can be disabled.
+
+#### Drag and drop
+
+*Offer to merge when several Log Files are dropped*, on by default: a drop of
+two or more files on the window or on the Dashboard opens the *Merge Log
+Files* dialog, which offers to merge them or to open them separately (see
+[Merging Log Files](#merging-log-files)). Unchecked, each of the dropped files
+opens in its own tab without the dialog. It has no effect on *Merge...* and
+*File > Merge Log Files...*.
 
 #### Encoding
 

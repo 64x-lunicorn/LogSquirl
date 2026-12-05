@@ -198,6 +198,7 @@ inline Configuration nonDefaultConfiguration()
     config.setAllowMultipleWindows( true );
     config.setFollowFileOnLoad( true );
     config.setConfirmTabClose( false );
+    config.setOfferMergeOnDrop( false );
 
     config.setEnableLogging( true );
     config.setLoggingLevel( 2 );
