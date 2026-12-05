@@ -275,3 +275,49 @@ SCENARIO( "Headings of an open dashboard follow an application font changed at r
         }
     }
 }
+
+// The same for secondary text in an open dialog, such as the Plugin dialog's
+// version, author and license (#1044): it keeps its size relative to the new
+// application font, and the stylesheet set for it is the one a Theme apply
+// under that font sets, so that following the font changes nothing further.
+SCENARIO( "Secondary text of an open dialog follows an application font changed at runtime",
+          "[ui][theme][textRoles]" )
+{
+    ApplicationFontRestorer restorer;
+    Theme::apply( Theme::LightKey );
+
+    GIVEN( "a dialog with secondary text shown" )
+    {
+        ChartSeriesDialog dialog;
+        showUntilExposed( dialog );
+        const auto* hint = labelNamed( dialog, "seriesPatternHint" );
+        REQUIRE( hint->property( "textRole" ).toString() == QStringLiteral( "secondary" ) );
+        const auto before = fontSize( hint->font() );
+
+        WHEN( "the application font becomes twice as large" )
+        {
+            auto larger = QApplication::font();
+            if ( larger.pointSizeF() > 0 ) {
+                larger.setPointSizeF( larger.pointSizeF() * 2 );
+            }
+            else {
+                larger.setPixelSize( larger.pixelSize() * 2 );
+            }
+            QApplication::setFont( larger );
+            QCoreApplication::processEvents();
+            QCoreApplication::processEvents();
+
+            THEN( "the secondary text is larger too, still smaller than the new font" )
+            {
+                const auto after = fontSize( hint->font() );
+                CHECK( after > before * 1.5 );
+                CHECK( after < fontSize( QApplication::font() ) );
+            }
+            AND_THEN( "the application stylesheet is the one the Theme gives the new font" )
+            {
+                CHECK( qApp->styleSheet()
+                       == Theme::active().styleSheetWithUserFile( Theme::userThemesDirectory() ) );
+            }
+        }
+    }
+}

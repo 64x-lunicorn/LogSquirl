@@ -1607,7 +1607,7 @@ void runRefreshes()
 
 // Sets the active Theme's stylesheet again when the application font changes
 // at runtime, so that secondary text and headings, which the stylesheet sizes
-// from the application font, follow it (#1012). Queued: the font change is
+// from the application font, follow it (#1012, #1044). Queued: the font change is
 // still being sent to every widget when the filter sees it.
 class ApplicationFontFollower : public QObject {
 public:
