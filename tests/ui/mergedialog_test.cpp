@@ -26,38 +26,34 @@
 #include <QApplication>
 #include <QCheckBox>
 #include <QDialogButtonBox>
+#include <QImage>
+#include <QLabel>
 #include <QListWidget>
+#include <QLocale>
 #include <QPushButton>
+#include <QRadioButton>
+#include <QTest>
 #include <QToolButton>
 
 #include <catch2/catch_test_macros.hpp>
 
 namespace {
 
-QPushButton* buttonWithText( const MergeDialog& dialog, const char* text )
-{
-    const auto translated = QApplication::translate( "MergeDialog", text );
-    for ( auto* button : dialog.findChildren<QPushButton*>() ) {
-        if ( button->text() == translated ) {
-            return button;
-        }
-    }
-    return nullptr;
-}
-
 struct DialogParts {
     explicit DialogParts( const MergeDialog& dialog )
         : list( dialog.findChild<QListWidget*>() )
-        , dropDuplicates( dialog.findChild<QCheckBox*>() )
-        , merge( buttonWithText( dialog, "Merge" ) )
+        , dropDuplicates( dialog.findChild<QCheckBox*>( QStringLiteral( "dropDuplicates" ) ) )
+        , merge( dialog.findChild<QPushButton*>( QStringLiteral( "mergeButton" ) ) )
         , moveUp( dialog.findChild<QToolButton*>( QStringLiteral( "moveUpButton" ) ) )
         , moveDown( dialog.findChild<QToolButton*>( QStringLiteral( "moveDownButton" ) ) )
+        , totals( dialog.findChild<QLabel*>( QStringLiteral( "mergeTotals" ) ) )
     {
         REQUIRE( list != nullptr );
         REQUIRE( dropDuplicates != nullptr );
         REQUIRE( merge != nullptr );
         REQUIRE( moveUp != nullptr );
         REQUIRE( moveDown != nullptr );
+        REQUIRE( totals != nullptr );
     }
 
     QStringList names() const
@@ -65,6 +61,15 @@ struct DialogParts {
         QStringList shown;
         for ( int row = 0; row < list->count(); ++row ) {
             shown.append( list->item( row )->text() );
+        }
+        return shown;
+    }
+
+    QList<int> positions() const
+    {
+        QList<int> shown;
+        for ( int row = 0; row < list->count(); ++row ) {
+            shown.append( list->item( row )->data( MergeDialog::PositionRole ).toInt() );
         }
         return shown;
     }
@@ -79,6 +84,7 @@ struct DialogParts {
     QPushButton* merge;
     QToolButton* moveUp;
     QToolButton* moveDown;
+    QLabel* totals;
 };
 
 std::vector<MergeCandidate> threeCandidates()
@@ -91,6 +97,50 @@ std::vector<MergeCandidate> threeCandidates()
         { QStringLiteral( "/logs/c.log" ), QStringLiteral( "Renamed c" ),
           QStringLiteral( "/logs/c.log" ) },
     };
+}
+
+// Three open Log Files with what their rows show: a folder or kind of source,
+// a line count and a size.
+std::vector<MergeCandidate> describedCandidates()
+{
+    auto candidates = threeCandidates();
+    candidates[ 0 ].location = QStringLiteral( "/logs" );
+    candidates[ 0 ].lineCount = 1000;
+    candidates[ 0 ].size = 2048;
+    candidates[ 1 ].location = QStringLiteral( "Standard Input" );
+    candidates[ 1 ].lineCount = 20;
+    candidates[ 1 ].size = 1024;
+    candidates[ 2 ].location = QStringLiteral( "/logs" );
+    candidates[ 2 ].lineCount = 3;
+    candidates[ 2 ].size = 1024;
+    return candidates;
+}
+
+// What a drop of two files onto a window with these three open offers: the
+// open ones first, as the window lists its tabs, the dropped ones after them.
+std::vector<MergeCandidate> dropCandidates()
+{
+    auto candidates = describedCandidates();
+    for ( const auto* name : { "new-b.log", "new-a.log" } ) {
+        MergeCandidate dropped( QStringLiteral( "/drop/" ) + QString::fromLatin1( name ),
+                                QString::fromLatin1( name ),
+                                QStringLiteral( "/drop/" ) + QString::fromLatin1( name ) );
+        dropped.location = QStringLiteral( "/drop" );
+        dropped.size = 4096;
+        dropped.dropped = true;
+        candidates.push_back( dropped );
+    }
+    return candidates;
+}
+
+QString mergeText( int count )
+{
+    return QApplication::translate( "MergeDialog", "Merge %n Log Files", nullptr, count );
+}
+
+QString openText( int count )
+{
+    return QApplication::translate( "MergeDialog", "Open %n Tabs", nullptr, count );
 }
 
 } // namespace
@@ -236,6 +286,226 @@ SCENARIO( "The Merge dialog picks and orders the Log Files to merge", "[ui][merg
                 REQUIRE_FALSE( parts.moveUp->isEnabled() );
                 REQUIRE_FALSE( parts.moveDown->isEnabled() );
             }
+        }
+    }
+}
+
+namespace {
+
+QString linesText( qint64 count )
+{
+    return QApplication::translate( "MergeDialog", "%1 line(s)", nullptr, static_cast<int>( count ) )
+        .arg( QLocale().toString( count ) );
+}
+
+QString sizeText( qint64 bytes )
+{
+    return QLocale().formattedDataSize( bytes, 1, QLocale::DataSizeTraditionalFormat );
+}
+
+} // namespace
+
+SCENARIO( "The Merge dialog shows each Log File clearly and names the count it merges",
+          "[ui][merge][mergedialog]" )
+{
+    GIVEN( "the dialog opened from the menu for three Log Files with their folders, line "
+           "counts and sizes" )
+    {
+        MergeDialog dialog( describedCandidates() );
+        const DialogParts parts( dialog );
+        REQUIRE( dialog.mode() == MergeDialog::Mode::FromMenu );
+
+        THEN( "it offers no choice to open separately and no extra checkbox" )
+        {
+            REQUIRE( dialog.findChild<QRadioButton*>() == nullptr );
+            REQUIRE( dialog.findChild<QCheckBox*>( QStringLiteral( "alsoOpenSeparately" ) )
+                     == nullptr );
+            REQUIRE( dialog.choice() == MergeDialog::Choice::Merge );
+            REQUIRE_FALSE( dialog.alsoOpensSeparately() );
+        }
+
+        THEN( "each row holds its name, folder or kind of source, line count, size and its "
+              "position, the tooltip the full name and path" )
+        {
+            const auto* row = parts.list->item( 1 );
+            REQUIRE( row->text() == "Standard input" );
+            REQUIRE( row->data( MergeDialog::LocationRole ).toString() == "Standard Input" );
+            REQUIRE( row->data( MergeDialog::LineCountRole ).toLongLong() == 20 );
+            REQUIRE( row->data( MergeDialog::SizeRole ).toLongLong() == 1024 );
+            REQUIRE( row->toolTip() == "Standard input, read while logsquirl runs" );
+            REQUIRE( parts.positions() == QList<int>{ 1, 2, 3 } );
+        }
+
+        THEN( "the Merge button names the count, and the footer the totals of the checked files" )
+        {
+            REQUIRE( parts.merge->text() == mergeText( 3 ) );
+            REQUIRE( parts.totals->text() == linesText( 1023 ) + ", " + sizeText( 4096 ) );
+        }
+
+        THEN( "a row with a long name is drawn without trouble" )
+        {
+            parts.list->item( 0 )->setText( QString( 300, QLatin1Char( 'n' ) ) );
+            dialog.resize( 420, 360 );
+            QImage image( dialog.size(), QImage::Format_ARGB32 );
+            dialog.render( &image );
+            REQUIRE_FALSE( image.isNull() );
+        }
+
+        WHEN( "the second file is unchecked" )
+        {
+            parts.uncheck( 1 );
+
+            THEN( "it has no position, the others count on, and button and footer follow" )
+            {
+                REQUIRE( parts.positions() == QList<int>{ 1, 0, 2 } );
+                REQUIRE( parts.merge->text() == mergeText( 2 ) );
+                REQUIRE( parts.totals->text() == linesText( 1003 ) + ", " + sizeText( 3072 ) );
+            }
+        }
+
+        WHEN( "Alt+Up is pressed on the last row" )
+        {
+            parts.list->setCurrentRow( 2 );
+            QTest::keyClick( parts.list, Qt::Key_Up, Qt::AltModifier );
+
+            THEN( "the row moves up and stays current, and the positions follow the order" )
+            {
+                REQUIRE( parts.names() == QStringList{ "a.log", "Renamed c", "Standard input" } );
+                REQUIRE( parts.list->currentRow() == 1 );
+                REQUIRE( dialog.checkedPaths()
+                         == QStringList{ "/logs/a.log", "/logs/c.log", "/tmp/stdin_1" } );
+            }
+        }
+
+        WHEN( "Alt+Down is pressed on the first row" )
+        {
+            parts.list->setCurrentRow( 0 );
+            QTest::keyClick( parts.list, Qt::Key_Down, Qt::AltModifier );
+
+            THEN( "the row moves down and stays current" )
+            {
+                REQUIRE( parts.names() == QStringList{ "Standard input", "a.log", "Renamed c" } );
+                REQUIRE( parts.list->currentRow() == 1 );
+            }
+        }
+    }
+}
+
+SCENARIO( "The Merge dialog opened for a drop offers to merge the dropped files or open them "
+          "separately",
+          "[ui][merge][mergedialog]" )
+{
+    GIVEN( "the dialog opened for a drop of two files while three Log Files are open" )
+    {
+        MergeDialog dialog( dropCandidates(), MergeDialog::Mode::FromDrop );
+        const DialogParts parts( dialog );
+        auto* mergeChoice = dialog.findChild<QRadioButton*>( QStringLiteral( "mergeChoice" ) );
+        auto* openSeparately
+            = dialog.findChild<QRadioButton*>( QStringLiteral( "openSeparatelyChoice" ) );
+        auto* alsoOpen = dialog.findChild<QCheckBox*>( QStringLiteral( "alsoOpenSeparately" ) );
+        REQUIRE( mergeChoice != nullptr );
+        REQUIRE( openSeparately != nullptr );
+        REQUIRE( alsoOpen != nullptr );
+        REQUIRE( dialog.mode() == MergeDialog::Mode::FromDrop );
+
+        THEN( "Merge is preselected, and the dropped files come first in the order of the drop, "
+              "checked and marked New, the open ones after them unchecked" )
+        {
+            REQUIRE( mergeChoice->isChecked() );
+            REQUIRE( dialog.choice() == MergeDialog::Choice::Merge );
+            REQUIRE( parts.names()
+                     == QStringList{ "new-b.log", "new-a.log", "a.log", "Standard input",
+                                     "Renamed c" } );
+            REQUIRE( dialog.checkedPaths()
+                     == QStringList{ "/drop/new-b.log", "/drop/new-a.log" } );
+            REQUIRE( parts.list->item( 0 )->data( MergeDialog::DroppedRole ).toBool() );
+            REQUIRE( parts.list->item( 1 )->data( MergeDialog::DroppedRole ).toBool() );
+            REQUIRE_FALSE( parts.list->item( 2 )->data( MergeDialog::DroppedRole ).toBool() );
+            REQUIRE( parts.positions() == QList<int>{ 1, 2, 0, 0, 0 } );
+        }
+
+        THEN( "the Merge button names the two files, and the footer their size: their lines are "
+              "not counted yet" )
+        {
+            REQUIRE( parts.merge->text() == mergeText( 2 ) );
+            REQUIRE( parts.merge->isEnabled() );
+            REQUIRE( parts.totals->text() == sizeText( 8192 ) );
+        }
+
+        THEN( "Also open the Log Files separately is offered, unchecked" )
+        {
+            REQUIRE_FALSE( alsoOpen->isChecked() );
+            REQUIRE_FALSE( dialog.alsoOpensSeparately() );
+        }
+
+        WHEN( "an open Log File is checked too and moved first" )
+        {
+            parts.list->item( 3 )->setCheckState( Qt::Checked );
+            parts.list->setCurrentRow( 3 );
+            QTest::keyClick( parts.list, Qt::Key_Up, Qt::AltModifier );
+            QTest::keyClick( parts.list, Qt::Key_Up, Qt::AltModifier );
+            QTest::keyClick( parts.list, Qt::Key_Up, Qt::AltModifier );
+
+            THEN( "it is merged first, and the button counts three" )
+            {
+                REQUIRE( dialog.checkedPaths()
+                         == QStringList{ "/tmp/stdin_1", "/drop/new-b.log", "/drop/new-a.log" } );
+                REQUIRE( parts.merge->text() == mergeText( 3 ) );
+            }
+        }
+
+        WHEN( "Also open the Log Files separately is checked" )
+        {
+            alsoOpen->setChecked( true );
+
+            THEN( "the dialog asks for that beside the merge" )
+            {
+                REQUIRE( dialog.alsoOpensSeparately() );
+                REQUIRE( dialog.choice() == MergeDialog::Choice::Merge );
+            }
+        }
+
+        WHEN( "Open separately is chosen" )
+        {
+            dialog.show();
+            REQUIRE( QTest::qWaitForWindowExposed( &dialog ) );
+            openSeparately->setChecked( true );
+
+            THEN( "the list and the options are hidden, and the button opens a tab for each "
+                  "dropped file" )
+            {
+                REQUIRE( dialog.choice() == MergeDialog::Choice::OpenSeparately );
+                REQUIRE_FALSE( parts.list->isVisible() );
+                REQUIRE_FALSE( parts.dropDuplicates->isVisible() );
+                REQUIRE_FALSE( alsoOpen->isVisible() );
+                REQUIRE_FALSE( parts.totals->isVisible() );
+                REQUIRE( parts.merge->text() == openText( 2 ) );
+                REQUIRE( parts.merge->isEnabled() );
+            }
+
+            AND_WHEN( "Merge is chosen again" )
+            {
+                mergeChoice->setChecked( true );
+
+                THEN( "the list is back, as it was" )
+                {
+                    REQUIRE( parts.list->isVisible() );
+                    REQUIRE( parts.merge->text() == mergeText( 2 ) );
+                }
+            }
+        }
+    }
+
+    GIVEN( "the dialog opened from the menu with candidates marked dropped" )
+    {
+        MergeDialog dialog( dropCandidates() );
+        const DialogParts parts( dialog );
+
+        THEN( "it keeps their order, checks them all and marks none New" )
+        {
+            REQUIRE( parts.names().front() == "a.log" );
+            REQUIRE( dialog.checkedPaths().size() == 5 );
+            REQUIRE_FALSE( parts.list->item( 3 )->data( MergeDialog::DroppedRole ).toBool() );
         }
     }
 }

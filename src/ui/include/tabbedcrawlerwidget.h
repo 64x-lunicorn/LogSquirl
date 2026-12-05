@@ -20,7 +20,9 @@
 #ifndef TABBEDCRAWLERWIDGET_H
 #define TABBEDCRAWLERWIDGET_H
 
+#include <functional>
 #include <optional>
+#include <vector>
 
 #include <QHash>
 #include <QTabBar>
@@ -30,6 +32,7 @@
 #include <qwidget.h>
 
 #include "loadingstatus.h"
+#include "mergedialog.h"
 #include "session.h"
 #include "tabgroupinfo.h"
 
@@ -69,6 +72,16 @@ public:
     // and requests that merge when the user confirms (#571): Merge... of a
     // tab's context menu and the window's File > Merge Log Files... (#890).
     void chooseFilesToMerge();
+
+    // The Log Files of the tabs as the Merge dialog offers them, in tab
+    // order: the path, the tab's name and tooltip, the folder -- or for a
+    // Transient Log File the kind of its source, as sourceKindOf names it --
+    // the line count as far as it is loaded, and the size (#1021).
+    std::vector<MergeCandidate> mergeCandidates() const;
+
+    // Names the kind of source of the Transient Log File at a path ("Command
+    // Output"), for the Merge dialog; the window knows what feeds its tabs.
+    void setSourceKindOf( std::function<QString( const QString& path )> sourceKindOf );
 
     // Adds the tab of a Log File, last or at `position`. The tab of a
     // Transient Log File can be renamed and grouped like any other, but
@@ -204,6 +217,7 @@ private:
     // names and the ids of their tab groups. Never stored (#597).
     QHash<QString, QString> renamedTransientTabs_;
     QHash<QString, QString> transientTabGroups_;
+    std::function<QString( const QString& )> sourceKindOf_;
 };
 
 #endif

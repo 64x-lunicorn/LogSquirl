@@ -575,6 +575,7 @@ void Configuration::forEachSetting( Self& config, Visit&& visit )
     visit( "session.multipleWindows", config.allowMultipleWindows_, false );
     visit( "session.followOnLoad", config.followFileOnLoad_, false );
     visit( "session.confirmTabClose", config.confirmTabClose_, true );
+    visit( "session.offerMergeOnDrop", config.offerMergeOnDrop_, true );
 
     visit( "logging.enableLogging", config.enableLogging_, false );
     visit( "logging.verbosity", config.loggingLevel_, 4 );

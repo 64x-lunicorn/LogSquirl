@@ -144,6 +144,11 @@ SCENARIO( "Configuration default values", "[configuration]" )
             REQUIRE( config.verifySslPeers() );
         }
 
+        THEN( "A drop of several Log Files offers to merge them" )
+        {
+            REQUIRE( config.offerMergeOnDrop() );
+        }
+
         THEN( "There is no Team Folder" )
         {
             REQUIRE_FALSE( config.teamFolderEnabled() );
@@ -730,6 +735,7 @@ const QStringList StoredSettingNames = {
     "session.followOnLoad",
     "session.loadLast",
     "session.multipleWindows",
+    "session.offerMergeOnDrop",
     "shortcuts",
     "teamFolder.enabled",
     "teamFolder.subfolder",
@@ -789,6 +795,7 @@ void checkSameSettings( const Configuration& expected, const Configuration& actu
     CHECK( actual.allowMultipleWindows() == expected.allowMultipleWindows() );
     CHECK( actual.followFileOnLoad() == expected.followFileOnLoad() );
     CHECK( actual.confirmTabClose() == expected.confirmTabClose() );
+    CHECK( actual.offerMergeOnDrop() == expected.offerMergeOnDrop() );
 
     CHECK( actual.enableLogging() == expected.enableLogging() );
     CHECK( actual.loggingLevel() == expected.loggingLevel() );
@@ -1091,7 +1098,7 @@ SCENARIO( "A settings file written by v26.07.0 loads unchanged", "[configuration
                         "fileAssociations.confirmed", "archives.decompressionBudgetMb",
                         "plugins.chosen", "groupChooser.lastFilterGroup",
                         "groupChooser.lastNamingGroup", "groupChooser.lastHighlighterSet",
-                        "addPredefinedFilter.alsoHighlight" } ) {
+                        "addPredefinedFilter.alsoHighlight", "session.offerMergeOnDrop" } ) {
                     stored.remove( added );
                 }
                 CHECK( stored.keys() == releaseValues.keys() );

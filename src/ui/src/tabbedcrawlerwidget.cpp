@@ -531,15 +531,40 @@ void TabbedCrawlerWidget::showContextMenu( int tab, QPoint globalPoint )
     menu.exec( globalPoint );
 }
 
-void TabbedCrawlerWidget::chooseFilesToMerge()
+std::vector<MergeCandidate> TabbedCrawlerWidget::mergeCandidates() const
 {
     std::vector<MergeCandidate> candidates;
     for ( const auto i : logFileTabs() ) {
-        candidates.push_back(
-            { tabPathAt( i ), myTabBar_.tabText( i ), myTabBar_.tabToolTip( i ) } );
+        const auto path = tabPathAt( i );
+        MergeCandidate candidate( path, baseTabName( i ), myTabBar_.tabToolTip( i ) );
+        if ( holdsTransientLogFile( i ) ) {
+            candidate.location = sourceKindOf_ ? sourceKindOf_( path ) : QString{};
+        }
+        else {
+            candidate.location = QDir::toNativeSeparators( QFileInfo( path ).absolutePath() );
+        }
+        if ( const auto* crawler = qobject_cast<const CrawlerWidget*>( widget( i ) ) ) {
+            const auto state = crawler->state();
+            if ( state.hasLoaded ) {
+                candidate.lineCount = static_cast<qint64>( state.lineCount.get() );
+            }
+        }
+        if ( const QFileInfo file( path ); file.exists() ) {
+            candidate.size = file.size();
+        }
+        candidates.push_back( std::move( candidate ) );
     }
+    return candidates;
+}
 
-    MergeDialog dialog( candidates, this );
+void TabbedCrawlerWidget::setSourceKindOf( std::function<QString( const QString& )> sourceKindOf )
+{
+    sourceKindOf_ = std::move( sourceKindOf );
+}
+
+void TabbedCrawlerWidget::chooseFilesToMerge()
+{
+    MergeDialog dialog( mergeCandidates(), this );
     if ( dialog.exec() == QDialog::Accepted ) {
         Q_EMIT mergeRequested( dialog.checkedPaths(), dialog.dropsDuplicates() );
     }

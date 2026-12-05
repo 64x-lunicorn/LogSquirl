@@ -78,6 +78,11 @@ Q_SIGNALS:
     /// Emitted when the user clicks a recent or favorite file entry.
     void openFileRequested( const QString& filePath );
 
+    /// Emitted when local files are dropped on the Dashboard, all of one
+    /// drop at once, in the order the drop delivered them: the window opens
+    /// them as a drop on itself, which offers to merge several (#1021).
+    void filesDropped( const QStringList& filePaths );
+
     /// Emitted when the user clicks the "Open File" button.
     void openFileDialogRequested();
 

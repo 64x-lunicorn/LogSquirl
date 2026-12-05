@@ -1465,14 +1465,38 @@ following file mode is also disabled.
 Right-click a tab and choose *Merge...*, or choose *File > Merge Log Files...*
 (either offered while at least two files are open), to combine files into one merged tab. The dialog *Merge Log Files* lists
 every open file -- standard input, another merged tab and command output
-included -- in tab order, all checked. Uncheck the files to leave out, and put
-the others in the order they are written in: drag a file within the list, or
-select it and use *Move Up* and *Move Down*. *Drop duplicate lines* (off by
-default) leaves out a line identical to one already written, from any of the
-files. *Merge* is enabled while at least two files are checked; it opens the
-merged tab, named "Merged" or "Merged (dedup)". The sources are written one
-after the other, in the order of the dialog; lines are not sorted by time. The
-dialog remembers nothing: it opens in the current tab order every time.
+included -- in tab order, all checked. Each row shows a drag grip, the
+checkbox, the file's position among the checked files (a dash when it is
+unchecked), its name, shortened in the middle when it is long, and below it
+its folder -- or for standard input, command output or a merged tab the kind
+of source -- and its line count; the file size is on the right. An unchecked
+row is dimmed, and the tooltip holds the full name and path. Uncheck the files
+to leave out, and put the others in the order they are written in: drag a file
+within the list, or select it and use the arrow buttons below the list
+(*Move Up* and *Move Down*) or `Alt+Up` and `Alt+Down`. *Drop duplicate lines*
+(off by default) leaves out a line identical to one already written, from any
+of the files. The button names the count, for example *Merge 3 Log Files*, and
+is enabled while at least two files are checked; next to it the dialog shows
+the total line count and size of the checked files. It opens the merged tab,
+named "Merged" or "Merged (dedup)". The sources are written one after the
+other, in the order of the dialog; lines are not sorted by time. The dialog
+remembers nothing: it opens in the current tab order every time.
+
+Dropping two or more files at once on the window or on the Dashboard opens the
+same dialog, with a choice at the top. *Merge*, preselected, makes one merged
+tab in the order of the list: the dropped files come first, checked and marked
+*New*, in the order the drop delivered them, followed by the files already open,
+unchecked, so they can be added. *Also open the Log Files separately* (off by
+default) opens each dropped file in its own tab next to the merged tab.
+*Open separately* opens every dropped file in its own tab, as a drop does
+without the dialog; the list and the options are hidden while it is chosen, and
+the button reads, for example, *Open 3 Tabs*. *Cancel* or `Escape` opens
+nothing. A drop of a single file opens it directly, and a dropped folder is
+handled as before. The dialog is offered while *Offer to merge when several Log
+Files are dropped* is checked on the *File* tab of *Tools → Preferences...* (it
+is by default); unchecked, a drop of several files opens each in its own tab.
+The dropped files are counted when they are opened, so the dialog shows their
+size but no line count.
 
 The merged tab follows its sources. When a source changes, the merged file is
 rebuilt after a short pause (300 ms) and the tab reloads. The rebuild always
@@ -2046,6 +2070,15 @@ the file. This feature should be used with caution.
 
 It is possible to enable follow file mode by scrolling past the end of file.
 This behavior can be disabled.
+
+#### Drag and drop
+
+*Offer to merge when several Log Files are dropped*, on by default: a drop of
+two or more files on the window or on the Dashboard opens the *Merge Log
+Files* dialog, which offers to merge them or to open them separately (see
+[Merging Log Files](#merging-log-files)). Unchecked, each of the dropped files
+opens in its own tab without the dialog. It has no effect on *Merge...* and
+*File > Merge Log Files...*.
 
 #### Encoding
 
