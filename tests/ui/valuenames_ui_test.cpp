@@ -1794,9 +1794,13 @@ SCENARIO( "Edit table selects the Name Table, and Used by selects the Naming Rul
                 CHECK( editors->currentWidget()->objectName() == QStringLiteral( "tableEditor" ) );
             }
 
-            AND_THEN( "its Used by links to the rule and the capture group using it" )
+            AND_THEN( "its Used by links to the rule and the capture group using it, under a "
+                      "caption ending with a colon" )
             {
                 CHECK( usedBy() == QStringList{ QStringLiteral( "State, group 2" ) } );
+                auto* caption = dialog.findChild<QLabel*>( QStringLiteral( "usedByCaption" ) );
+                REQUIRE( caption != nullptr );
+                CHECK( caption->text() == QStringLiteral( "Used by:" ) );
             }
 
             AND_WHEN( "the link is clicked" )

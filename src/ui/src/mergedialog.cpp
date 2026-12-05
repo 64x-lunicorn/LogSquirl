@@ -152,8 +152,8 @@ public:
         }
 
         const QFontMetrics nameMetrics( item.font );
-        const auto font2 = secondaryFont( item.font );
-        const QFontMetrics detailMetrics( font2 );
+        const auto detailFont = secondaryFont( item.font );
+        const QFontMetrics detailMetrics( detailFont );
         const auto lineHeight = nameMetrics.height();
         const auto textTop = rect.center().y() - ( lineHeight + detailMetrics.height() ) / 2;
 
@@ -174,7 +174,7 @@ public:
         if ( const auto size = index.data( SizeRole ); size.isValid() ) {
             const auto shown = sizeText( size.toLongLong() );
             const auto width = detailMetrics.horizontalAdvance( shown );
-            painter->setFont( font2 );
+            painter->setFont( detailFont );
             painter->setPen( secondary );
             painter->drawText( QRect( text.right() - width, text.top(), width, lineHeight ),
                                Qt::AlignRight | Qt::AlignVCenter, shown );
@@ -204,7 +204,7 @@ public:
             painter->setPen( accent );
             painter->setBrush( Qt::NoBrush );
             painter->drawRoundedRect( QRectF( badgeRect ).adjusted( 0.5, 0.5, -0.5, -0.5 ), 3, 3 );
-            painter->setFont( font2 );
+            painter->setFont( detailFont );
             painter->drawText( badgeRect, Qt::AlignCenter, badge );
         }
 
@@ -213,7 +213,7 @@ public:
         if ( !detail.isEmpty() ) {
             const QRect detailRect( text.left(), text.top() + lineHeight,
                                     rect.right() - text.left(), detailMetrics.height() );
-            painter->setFont( font2 );
+            painter->setFont( detailFont );
             painter->setPen( secondary );
             painter->drawText(
                 detailRect, Qt::AlignLeft | Qt::AlignVCenter,

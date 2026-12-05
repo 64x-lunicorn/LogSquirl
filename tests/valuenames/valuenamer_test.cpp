@@ -778,6 +778,16 @@ TEST_CASE( "Where the capture groups of a regex are written", "[valuenames][capt
         CHECK( texts( "\\(a\\) [()] []()] [^]()] \\Q(b)\\E (c)" ) == QStringList{ "(c)" } );
     }
 
+    SECTION( "no parenthesis quoted with \\Q...\\E inside a character class, a ']' there "
+             "included" )
+    {
+        const QString pattern = "[\\Q]\\E(]+(\\d+)";
+        const auto spans = captureGroupSpans( pattern );
+        REQUIRE( spans.size() == 1 );
+        CHECK( spans.front().start == pattern.indexOf( "(\\d+)" ) );
+        CHECK( spans.front().length == 5 );
+    }
+
     SECTION( "none for a regex without groups, one that is not valid, or a branch reset" )
     {
         CHECK( captureGroupSpans( "id=\\d+" ).isEmpty() );

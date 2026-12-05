@@ -86,7 +86,14 @@ QList<CaptureGroupSpan> captureGroupSpans( const QString& pattern )
             }
             while ( end < pattern.size() && pattern.at( end ) != QLatin1Char( ']' ) ) {
                 if ( pattern.at( end ) == QLatin1Char( '\\' ) ) {
-                    ++end;
+                    // \Q...\E is literal here too, a ']' in it included.
+                    if ( at( end + 1 ) == QLatin1Char( 'Q' ) ) {
+                        const auto quoteEnd = pattern.indexOf( QLatin1String( "\\E" ), end + 2 );
+                        end = quoteEnd < 0 ? pattern.size() : quoteEnd + 1;
+                    }
+                    else {
+                        ++end;
+                    }
                 }
                 else if ( pattern.at( end ) == QLatin1Char( '[' )
                           && at( end + 1 ) == QLatin1Char( ':' ) ) {

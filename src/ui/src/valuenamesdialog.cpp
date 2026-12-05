@@ -767,7 +767,7 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     Theme::setTextRole( *usedByCaption_, TextRole::Secondary );
     usedByLayout->addWidget( usedByCaption_, 0, Qt::AlignTop );
     usedByLinks_ = new QVBoxLayout;
-    usedByLinks_->setSpacing( 0 );
+    usedByLinks_->setSpacing( Spacing::ControlSpacing );
     usedByLayout->addLayout( usedByLinks_, 1 );
     tableOptions->addWidget( usedBy_, 0, 1, Qt::AlignTop );
     tableLayout->addLayout( tableOptions );
@@ -1653,7 +1653,7 @@ void ValueNamesDialog::updateUsedBy()
             ++links;
         }
     }
-    usedByCaption_->setText( links > 0 ? tr( "Used by" ) : tr( "Used by no Naming Rule" ) );
+    usedByCaption_->setText( links > 0 ? tr( "Used by:" ) : tr( "Used by no Naming Rule" ) );
 }
 
 void ValueNamesDialog::captureGroupTableChosen( const QString& group, const QString& numbered,

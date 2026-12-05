@@ -3286,14 +3286,21 @@ void MainWindow::dropEvent( QDropEvent* event )
 
 void MainWindow::openDroppedFiles( const QStringList& paths )
 {
+    const auto loadAll = [ this ]( const QStringList& toLoad ) {
+        for ( const auto& path : toLoad ) {
+            loadFile( path );
+        }
+    };
+
     // A folder is not expanded into its files: it is opened as it always was.
     // Nor is a compressed file or an archive offered for a merge: the open
     // decompresses or extracts it, a merge would concatenate its raw bytes. It
     // opens in its own tab, as a drop has always opened it.
     QStringList files;
+    QStringList unmergeable;
     for ( const auto& path : paths ) {
         if ( QFileInfo( path ).isDir() || Decompressor::action( path ) != DecompressAction::None ) {
-            loadFile( path );
+            unmergeable.append( path );
         }
         else {
             files.append( path );
@@ -3301,9 +3308,8 @@ void MainWindow::openDroppedFiles( const QStringList& paths )
     }
 
     if ( files.size() < 2 || !Configuration::get().offerMergeOnDrop() ) {
-        for ( const auto& file : files ) {
-            loadFile( file );
-        }
+        loadAll( unmergeable );
+        loadAll( files );
         return;
     }
 
@@ -3327,22 +3333,30 @@ void MainWindow::openDroppedFiles( const QStringList& paths )
         }
     }
 
+    // Cancel or Escape opens nothing of the drop, the files left out of the
+    // merge included.
     MergeDialog dialog( candidates, MergeDialog::Mode::FromDrop, this );
     if ( dialog.exec() != QDialog::Accepted ) {
         return;
     }
     if ( dialog.choice() == MergeDialog::Choice::OpenSeparately ) {
-        for ( const auto& file : files ) {
-            loadFile( file );
-        }
-        return;
+        loadAll( files );
     }
-    openMergedFiles( dialog.checkedPaths(), dialog.dropsDuplicates() );
-    if ( dialog.alsoOpensSeparately() ) {
-        for ( const auto& file : files ) {
-            loadFile( file );
+    else {
+        const auto checked = dialog.checkedPaths();
+        openMergedFiles( checked, dialog.dropsDuplicates() );
+        if ( dialog.alsoOpensSeparately() ) {
+            // Only the dropped files still checked: one unchecked was left out.
+            QStringList checkedFiles;
+            for ( const auto& file : files ) {
+                if ( checked.contains( file ) ) {
+                    checkedFiles.append( file );
+                }
+            }
+            loadAll( checkedFiles );
         }
     }
+    loadAll( unmergeable );
 }
 
 QString MainWindow::sourceKindOf( const QString& path ) const

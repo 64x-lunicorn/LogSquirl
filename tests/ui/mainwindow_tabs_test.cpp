@@ -1923,6 +1923,42 @@ SCENARIO( "Dropping several Log Files offers to merge them while the setting say
             }
         }
 
+        WHEN( "three files are dropped, one unchecked, and merged with Also open the Log Files "
+              "separately" )
+        {
+            const QStringList threeDropped{ files.paths[ 2 ], files.paths[ 1 ], files.paths[ 0 ] };
+            MergeDialogAnswerer answerer( [ &files ]( MergeDialog& dialog ) {
+                auto* list = dialog.findChild<QListWidget*>();
+                REQUIRE( list != nullptr );
+                for ( int row = 0; row < list->count(); ++row ) {
+                    auto* item = list->item( row );
+                    if ( item->data( MergeDialog::PathRole ).toString() == files.paths[ 1 ] ) {
+                        item->setCheckState( Qt::Unchecked );
+                    }
+                }
+                auto* alsoOpen
+                    = dialog.findChild<QCheckBox*>( QStringLiteral( "alsoOpenSeparately" ) );
+                REQUIRE( alsoOpen != nullptr );
+                alsoOpen->setChecked( true );
+                mergeButtonOf( dialog )->click();
+            } );
+            dropFiles( *target, threeDropped );
+
+            THEN( "the merged tab opens, and a tab for each dropped file still checked, not for "
+                  "the unchecked one" )
+            {
+                REQUIRE(
+                    waitUiState( [ & ] { return logFileTabTexts().size() == 3; }, UiTimeoutMs ) );
+                QTest::qWait( 200 );
+                REQUIRE( logFileTabTexts().size() == 3 );
+                const auto paths = window.logFileTabPaths();
+                REQUIRE( paths.contains( files.paths[ 2 ] ) );
+                REQUIRE( paths.contains( files.paths[ 0 ] ) );
+                REQUIRE_FALSE( paths.contains( files.paths[ 1 ] ) );
+                REQUIRE( logFileTabTexts().filter( merged ).size() == 1 );
+            }
+        }
+
         WHEN( "two files are dropped and Open separately chosen" )
         {
             MergeDialogAnswerer answerer( []( MergeDialog& dialog ) {
@@ -2017,6 +2053,23 @@ SCENARIO( "Dropping several Log Files offers to merge them while the setting say
                     REQUIRE( logFileTabTexts().filter( merged ).size() == 1 );
                     QTest::qWait( 200 );
                     REQUIRE( logFileTabTexts().size() == 2 );
+                }
+            }
+
+            WHEN( "it is dropped with two plain files and the dialog cancelled" )
+            {
+                bool asked = false;
+                MergeDialogAnswerer answerer( [ &asked ]( MergeDialog& dialog ) {
+                    asked = true;
+                    dialog.reject();
+                } );
+                dropFiles( *target, { files.paths[ 2 ], gzPath, files.paths[ 0 ] } );
+
+                THEN( "no tab opens at all, not even for the compressed file" )
+                {
+                    REQUIRE( waitUiState( [ & ] { return asked; }, UiTimeoutMs ) );
+                    QTest::qWait( 200 );
+                    REQUIRE( logFileTabTexts().isEmpty() );
                 }
             }
 
