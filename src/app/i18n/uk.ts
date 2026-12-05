@@ -2451,28 +2451,28 @@ Do you want to replace it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1844"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1853"/>
         <source>Open URL as log file</source>
         <translation>Відкрити URL як лог-файл</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1534"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1543"/>
         <source>Open window</source>
         <translation>Відкрити вікно</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1535"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1544"/>
         <source>Quit</source>
         <translation>Вийти</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1596"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1605"/>
         <source>Open file</source>
         <translation>Відкрити файл</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1591"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3410"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1600"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3499"/>
         <source>All files (*)</source>
         <translation>Усі файли (*)</translation>
     </message>
@@ -2487,41 +2487,41 @@ Do you want to replace it?</source>
         <translation>Чернетка</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="382"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3110"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="385"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3121"/>
         <source>Dashboard</source>
         <translation>Стартова сторінка</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="475"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="484"/>
         <source>LogSquirl main window</source>
         <translation>Головне вікно LogSquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="476"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="485"/>
         <source>Open files</source>
         <translation>Відкриті файли</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="678"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="687"/>
         <source>Standard input</source>
         <translation>Стандартний ввід</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="702"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="711"/>
         <source>Standard input
 %1</source>
         <translation>Стандартний ввід
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="682"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="694"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="691"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="703"/>
         <source>stdin</source>
         <translation>stdin</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="708"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="717"/>
         <source>%1
 Working folder: %2
 %3</source>
@@ -2530,269 +2530,269 @@ Working folder: %2
 %3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="718"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="727"/>
         <source>Open Command Output</source>
         <translation>Відкрити вивід команди</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="752"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="761"/>
         <source>Standard input closed</source>
         <translation>Стандартний ввід закрито</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1619"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1628"/>
         <source>Downloading %1</source>
         <translation>Завантаження %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1640"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="1645"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1649"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1654"/>
         <source>LogSquirl - File download</source>
         <translation>LogSquirl - Завантаження файлу</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1646"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1655"/>
         <source>Failed to create temp file</source>
         <translation>Не вдалося створити тимчасовий файл</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1671"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1680"/>
         <source>logsquirl - remove from recent</source>
         <translation>logsquirl - Видалити з нещодавніх</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1672"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1681"/>
         <source>Could not read file %1. Remove it from recent files?</source>
         <translation>Не вдалося прочитати файл %1. Видалити з нещодавніх файлів?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1693"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1702"/>
         <source>logsquirl - remove from favorites</source>
         <translation>logsquirl - Видалити з обраного</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1694"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1703"/>
         <source>Could not read file %1. Remove it from favorites?</source>
         <translation>Не вдалося прочитати файл %1. Видалити з обраного?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1785"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1794"/>
         <source>logsquirl - clear file</source>
         <translation>logsquirl - Очистити файл</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1786"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1795"/>
         <source>Clear file %1? File content will be removed from disk, this is irreversible</source>
         <translation>Очистити файл %1? Вміст файлу буде видалено з диска, цю дію неможливо скасувати</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1844"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1853"/>
         <source>URL to download:</source>
         <translation>URL для завантаження:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2326"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2337"/>
         <source>Team group changed</source>
         <translation>Командну групу змінено</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2327"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2338"/>
         <source>Somebody else changed the Team group &quot;%1&quot; since you started editing it.</source>
         <translation>Хтось інший змінив командну групу &quot;%1&quot; відтоді, як ви почали її редагувати.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2334"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2345"/>
         <source>Keep your version and replace theirs, take theirs and drop your change, or save yours as a copy next to theirs?</source>
         <translation>Залишити вашу версію й замінити їхню, прийняти їхню й відкинути вашу зміну чи зберегти вашу як копію поруч з їхньою?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2336"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2347"/>
         <source>Somebody deleted it. Keep your version to publish it again, or take the deletion and drop your change?</source>
         <translation>Хтось її видалив. Залишити вашу версію, щоб опублікувати її знову, чи прийняти видалення й відкинути вашу зміну?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2338"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2349"/>
         <source>Keep mine</source>
         <translation>Залишити мою</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2339"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2350"/>
         <source>Take theirs</source>
         <translation>Прийняти їхню</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2340"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2351"/>
         <source>Save mine as a copy</source>
         <translation>Зберегти мою як копію</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2369"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2380"/>
         <source>Click to sync now.</source>
         <translation>Натисніть, щоб синхронізувати зараз.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2397"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2408"/>
         <source>Start %1 data source</source>
         <translation>Запустити джерело даних %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2405"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2416"/>
         <source>(no data source plugins)</source>
         <translation>(немає плагінів джерел даних)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2448"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2459"/>
         <source>Plugin Error</source>
         <translation>Помилка плагіна</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2449"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2460"/>
         <source>Failed to load plugin:
 %1</source>
         <translation>Не вдалося завантажити плагін:
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2461"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2472"/>
         <source>DataSource Error</source>
         <translation>Помилка джерела даних</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2476"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2487"/>
         <source>DataSource: %1
 %2</source>
         <translation>Джерело даних: %1
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2483"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2494"/>
         <source>About LogSquirl</source>
         <translation>Про LogSquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2484"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2495"/>
         <source>&lt;h2&gt;LogSquirl %1&lt;/h2&gt;&lt;p&gt;A fast, advanced log explorer.&lt;/p&gt;&lt;p&gt;Built %2 from %3&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/64x-lunicorn/LogSquirl&quot;&gt;https://github.com/64x-lunicorn/LogSquirl&lt;/a&gt;&lt;/p&gt;&lt;p&gt;This is a fork of &lt;a href=&quot;https://github.com/variar/klogg&quot;&gt;klogg&lt;/a&gt; by Anton Filimonov, which is a fork of &lt;a href=&quot;https://github.com/nickbnf/glogg&quot;&gt;glogg&lt;/a&gt; by Nicolas Bonnefon.&lt;/p&gt;&lt;p&gt;Using icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt; project&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2020 Nicolas Bonnefon, Anton Filimonov and other contributors&lt;/p&gt;&lt;p&gt;You may modify and redistribute the program under the terms of the GPL (version 3 or later).&lt;/p&gt;</source>
         <translation>&lt;h2&gt;LogSquirl %1&lt;/h2&gt;&lt;p&gt;Швидкий та просунутий переглядач логів.&lt;/p&gt;&lt;p&gt;Зібрано %2 з %3&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/64x-lunicorn/LogSquirl&quot;&gt;https://github.com/64x-lunicorn/LogSquirl&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Це форк &lt;a href=&quot;https://github.com/variar/klogg&quot;&gt;klogg&lt;/a&gt; від Anton Filimonov, який є форком &lt;a href=&quot;https://github.com/nickbnf/glogg&quot;&gt;glogg&lt;/a&gt; від Nicolas Bonnefon.&lt;/p&gt;&lt;p&gt;Використовує іконки з проєкту &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2020 Nicolas Bonnefon, Anton Filimonov та інші учасники&lt;/p&gt;&lt;p&gt;Ви можете змінювати та розповсюджувати програму відповідно до умов GPL (версія 3 або пізніша).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2503"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2514"/>
         <source>About Qt</source>
         <translation>Про Qt</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2516"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2527"/>
         <source>logsquirl documentation</source>
         <translation>Документація logsquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2561"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2572"/>
         <source>Index cache cleared (%1 MB freed)</source>
         <translation>Кеш індексів очищено (звільнено %1 МБ)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2630"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2641"/>
         <source>Merged (dedup)</source>
         <translation>Об&apos;єднано (без дублікатів)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2630"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2641"/>
         <source>Merged</source>
         <translation>Об&apos;єднано</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2668"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2679"/>
         <source>Import Chipmunk filters</source>
         <translation>Імпорт фільтрів Chipmunk</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2669"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2680"/>
         <source>Chipmunk filters (*.json);;All files (*)</source>
         <translation>Фільтри Chipmunk (*.json);;Усі файли (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2677"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2688"/>
         <source>Import error</source>
         <translation>Помилка імпорту</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2678"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2689"/>
         <source>Could not open file: %1</source>
         <translation>Не вдалося відкрити файл: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2686"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="2698"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="2732"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2697"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2709"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2743"/>
         <source>Import result</source>
         <translation>Результат імпорту</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2687"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2698"/>
         <source>No filters found in the selected file.</source>
         <translation>У вибраному файлі не знайдено фільтрів.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2699"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2710"/>
         <source>A filter group named &apos;%1&apos; already exists. Skipping filter import.</source>
         <translation>Група фільтрів з назвою &apos;%1&apos; вже існує. Імпорт фільтрів пропущено.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2733"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2744"/>
         <source>Imported %1 filter(s) and %2 highlighter set.</source>
         <translation>Імпортовано фільтрів: %1, наборів підсвічувань: %2.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2816"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2827"/>
         <source>Ln:%1/%2</source>
         <translation>Рд:%1/%2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2821"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2832"/>
         <source>Ln:%1/%2 Col:%3 Sel:%4|%5</source>
         <translation>Рд:%1/%2 Кл:%3 Вид:%4|%5</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2830"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2841"/>
         <source>Ln:%1/%2 Sel:%4|%5</source>
         <translation>Рд:%1/%2 Вид:%4|%5</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2865"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2876"/>
         <source> - Indexing lines... (%1 %)</source>
         <translation> - Індексація рядків... (%1 %)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2910"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2921"/>
         <source>Not enough memory.</source>
         <translation>Недостатньо пам&apos;яті.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2912"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2923"/>
         <source>The system does not have enough memory to hold the index for this file. The file will now be closed.</source>
         <translation>Система не має достатньо пам&apos;яті для зберігання індексу цього файлу. Файл буде закрито.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2984"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2995"/>
         <source>Close Tab</source>
         <translation>Закрити вкладку</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2985"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2996"/>
         <source>Close tab &quot;%1&quot;?</source>
         <translation>Закрити вкладку &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2994"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3005"/>
         <source>Don&apos;t ask again</source>
         <translation>Більше не питати</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2988"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2999"/>
         <source>Close Tabs</source>
         <translation>Закрити вкладки</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../ui/src/mainwindow.cpp" line="2989"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3000"/>
         <source>Close %n tab(s)?</source>
         <translation>
             <numerusform>Закрити %n вкладку?</numerusform>
@@ -2801,135 +2801,155 @@ Working folder: %2
         </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3325"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3391"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3437"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3757"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3981"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3414"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3480"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3526"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3846"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4070"/>
         <source>logsquirl</source>
         <translation>logsquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3326"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3415"/>
         <source>Extract archive to temp folder?</source>
         <translation>Розпакувати архів у тимчасову теку?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="634"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3360"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="643"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3449"/>
         <source>Extracting %1</source>
         <translation>Розпакування %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3350"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3351"/>
+        <source>Command Output</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/mainwindow.cpp" line="3352"/>
+        <source>Standard Input</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/mainwindow.cpp" line="3356"/>
+        <source>Merged Log Files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/mainwindow.cpp" line="3358"/>
+        <source>Transient Log File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/mainwindow.cpp" line="3439"/>
         <source>%1 expands past the %2 MB LogSquirl decompresses at most, so it was not opened. Raise the limit on the File page of the Preferences, under Archives.</source>
         <translation>%1 розпаковується понад %2 МБ, які LogSquirl розпаковує щонайбільше, тому його не відкрито. Збільште обмеження на сторінці «Файл» у Налаштуваннях, у розділі «Архіви».</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3392"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3481"/>
         <source>Failed to decompress %1</source>
         <translation>Не вдалося розпакувати %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3409"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3498"/>
         <source>Open file from archive</source>
         <translation>Відкрити файл з архіву</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3438"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3527"/>
         <source>Failed to extract %1</source>
         <translation>Не вдалося розпакувати %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3758"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3847"/>
         <source>Failed to convert %1 with %2</source>
         <translation>Не вдалося перетворити %1 за допомогою %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3794"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3883"/>
         <source>Converting %1 with %2</source>
         <translation>Перетворення %1 за допомогою %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3971"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4060"/>
         <source>Untitled</source>
         <translation>Без назви</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3981"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4070"/>
         <source>%1 - %2%3</source>
         <translation>%1 - %2%3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3982"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4071"/>
         <source> (build </source>
         <translation> (збірка </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4008"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4097"/>
         <source>&amp;%1 %2</source>
         <translation>&amp;%1 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4063"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4152"/>
         <source>modified on %1</source>
         <translation>змінено %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4189"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4278"/>
         <source>Remove from favorites</source>
         <translation>Видалити з обраного</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4190"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4279"/>
         <source>Select item to remove from favorites</source>
         <translation>Виберіть елемент для видалення з обраного</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4235"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4324"/>
         <source>logsquirl -- switch to file</source>
         <translation>logsquirl -- Перейти до файлу</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4351"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4375"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4440"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4464"/>
         <source>Save Session As</source>
         <translation>Зберегти сеанс як</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4352"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4387"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4441"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4476"/>
         <source>LogSquirl sessions (*.%1)</source>
         <translation>Сеанси LogSquirl (*.%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4376"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4465"/>
         <source>The session could not be saved to %1:
 %2</source>
         <translation>Не вдалося зберегти сеанс у %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4386"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4396"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4449"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4475"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4485"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4538"/>
         <source>Open Session</source>
         <translation>Відкрити сеанс</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4402"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4491"/>
         <source>The session file %1 could not be read:
 %2</source>
         <translation>Не вдалося прочитати файл сеансу %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4423"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4512"/>
         <source>The session holds no log files.</source>
         <translation>Сеанс не містить файлів журналу.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4424"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4513"/>
         <source>None of the log files of this session could be opened. They are missing or already open:
 
 %1</source>
@@ -2938,7 +2958,7 @@ Working folder: %2
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4450"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4539"/>
         <source>These log files of the session were left out. They are missing or already open in another window:
 
 %1</source>
@@ -2947,12 +2967,12 @@ Working folder: %2
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4515"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4604"/>
         <source>logsquirl - generate crash dump</source>
         <translation>logsquirl - Створити звіт про збій</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4516"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4605"/>
         <source>This will shutdown logsquirl and generate diagnostic crash dump. Continue?</source>
         <translation>LogSquirl буде закрито та створено діагностичний звіт про збій. Продовжити?</translation>
     </message>
@@ -2974,38 +2994,96 @@ Working folder: %2
 </context>
 <context>
     <name>MergeDialog</name>
+    <message numerus="yes">
+        <location filename="../../ui/src/mergedialog.cpp" line="70"/>
+        <source>%1 line(s)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="44"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="185"/>
+        <source>New</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/mergedialog.cpp" line="270"/>
         <source>Merge Log Files</source>
         <translation>Об’єднати файли журналу</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="47"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="279"/>
+        <source>One merged tab, in the order of the list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/mergedialog.cpp" line="280"/>
+        <source>Open separately</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/mergedialog.cpp" line="282"/>
+        <source>Every dropped file in its own tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/mergedialog.cpp" line="298"/>
         <source>Check the Log Files to merge and put them in the order they are written in.</source>
         <translation>Позначте файли журналу для об’єднання та розташуйте їх у порядку, в якому їх буде записано.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="65"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="338"/>
         <source>Move Up</source>
         <translation>Вгору</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="66"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="339"/>
         <source>Move Down</source>
         <translation>Вниз</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="75"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="348"/>
         <source>Drop duplicate lines</source>
         <translation>Пропускати повторювані рядки</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="76"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="350"/>
         <source>Leaves out a line identical to one already written, from any of the files.</source>
         <translation>Пропускає рядок, ідентичний уже записаному, з будь-якого з файлів.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mergedialog.cpp" line="80"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="359"/>
+        <source>Also open the Log Files separately</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/mergedialog.cpp" line="362"/>
+        <source>Opens each dropped file in its own tab next to the merged tab.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../ui/src/mergedialog.cpp" line="498"/>
+        <source>Open %n Tabs</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../ui/src/mergedialog.cpp" line="532"/>
+        <source>Merge %n Log Files</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/mergedialog.cpp" line="277"/>
+        <location filename="../../ui/src/mergedialog.cpp" line="373"/>
         <source>Merge</source>
         <translation>Об’єднати</translation>
     </message>
@@ -3013,52 +3091,52 @@ Working folder: %2
 <context>
     <name>NameTableCsvImportDialog</name>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="273"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="424"/>
         <source>Import CSV</source>
         <translation>Імпорт CSV</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="282"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="433"/>
         <source>Separator detected: %1</source>
         <translation>Виявлений роздільник: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="292"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="443"/>
         <source>Key column:</source>
         <translation>Стовпець ключа:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="293"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="444"/>
         <source>Name column:</source>
         <translation>Стовпець назви:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="295"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="446"/>
         <source>New table (named after the file)</source>
         <translation>Нова таблиця (з назвою файлу)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="298"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="449"/>
         <source>Replace the rows of &quot;%1&quot;</source>
         <translation>Замінити рядки «%1»</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="300"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="451"/>
         <source>Append to &quot;%1&quot;</source>
         <translation>Додати до «%1»</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="303"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="454"/>
         <source>Import into:</source>
         <translation>Імпортувати в:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="306"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="457"/>
         <source>The key and the name need different columns.</source>
         <translation>Ключ і назва потребують різних стовпців.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="309"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="460"/>
         <source>The first line is a header</source>
         <translation>Перший рядок є заголовком</translation>
     </message>
@@ -3474,7 +3552,22 @@ Working folder: %2
         <translation>Множник швидкої прокрутки</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1843"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1102"/>
+        <source>Drag and drop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/include/optionsdialog.ui" line="1108"/>
+        <source>When off, each of the dropped files opens in its own tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/include/optionsdialog.ui" line="1111"/>
+        <source>Offer to merge when several Log Files are dropped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/include/optionsdialog.ui" line="1862"/>
         <source>Open Formats Folder...</source>
         <translation>Відкрити теку форматів...</translation>
     </message>
@@ -3544,83 +3637,83 @@ Working folder: %2
         <translation>Показувати кількість нещодавно відкритих файлів:</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1102"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1121"/>
         <source>Archives</source>
         <translation>Архіви</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1108"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1127"/>
         <source>Extract archives</source>
         <translation>Розпаковувати архіви</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1115"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1134"/>
         <source>Extract archives without confirmation</source>
         <translation>Розпаковувати архіви без підтвердження</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1124"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1143"/>
         <source>Decompress at most (MB):</source>
         <translation>Розпаковувати щонайбільше (МБ):</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1137"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1156"/>
         <source>A compressed file or an archive expands to at most this many megabytes; a larger one is not opened</source>
         <translation>Стиснутий файл або архів розпаковується щонайбільше до цієї кількості мегабайтів; більший не відкривається</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1158"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1177"/>
         <source>File download</source>
         <translation>Завантаження файлів</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1164"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1183"/>
         <source>Verify certificates for https connections</source>
         <translation>Перевіряти сертифікати для HTTPS-з&apos;єднань</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1195"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1214"/>
         <location filename="../../ui/src/optionsdialog.cpp" line="704"/>
         <source>File Associations</source>
         <translation>Асоціації файлів</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1223"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1242"/>
         <source>Choose the file types LogSquirl opens when you double-click them.</source>
         <translation>Виберіть типи файлів, які LogSquirl відкриває подвійним клацанням.</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1283"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1302"/>
         <source>File type</source>
         <translation>Тип файлу</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1293"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1312"/>
         <source>State</source>
         <translation>Стан</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1301"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1320"/>
         <source>Offer Open with LogSquirl in the context menu of every file</source>
         <translation>Пропонувати «Відкрити в LogSquirl» у контекстному меню кожного файлу</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1304"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1323"/>
         <source>Opens files of any type in LogSquirl, such as rotated logs like app.log.1.</source>
         <translation>Відкриває файли будь-якого типу в LogSquirl, наприклад ротовані журнали на кшталт app.log.1.</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1323"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1342"/>
         <source>Shortcuts</source>
         <translation>Гарячі клавіші</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1379"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1398"/>
         <source>Restore defaults</source>
         <translation>Відновити типові</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1396"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1415"/>
         <source>Advanced</source>
         <translation>Розширені</translation>
     </message>
@@ -3650,113 +3743,113 @@ Working folder: %2
         <translation>Використовувати паралельний пошук</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1479"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1498"/>
         <source>Team Folder</source>
         <translation>Командна тека</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1520"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1539"/>
         <source>Repository URL:</source>
         <translation>URL репозиторію:</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1530"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1549"/>
         <source>https://… or git@…</source>
         <translation>https://… або git@…</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1537"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1556"/>
         <source>Subfolder:</source>
         <translation>Підтека:</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1547"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1566"/>
         <source>The repository&apos;s top folder</source>
         <translation>Верхня тека репозиторію</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1701"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1720"/>
         <source>Open Folder</source>
         <translation>Відкрити теку</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1704"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1723"/>
         <source>Open the Team Folder&apos;s clone in the file manager</source>
         <translation>Відкрити клон командної теки у файловому менеджері</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1742"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1761"/>
         <source>LogSquirl clones the repository into its own data folder with the Git installed on this computer, and signs in the way Git does for you. Turning the Team Folder off or changing the repository leaves your own groups as they are.</source>
         <translation>LogSquirl клонує репозиторій у власну теку даних за допомогою Git, встановленого на цьому комп&apos;ютері, і входить так, як це робить для вас Git. Вимкнення командної теки або зміна репозиторію не торкається ваших власних груп.</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1694"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1713"/>
         <source>Sync Now</source>
         <translation>Синхронізувати зараз</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1507"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1526"/>
         <source>Share Filter Groups, Highlighter Sets and Naming Groups with the team through a Team Folder</source>
         <translation>Ділитися групами фільтрів, наборами підсвічувань і групами іменування з командою через командну теку</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1514"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1533"/>
         <source>Repository</source>
         <translation>Репозиторій</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1557"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1576"/>
         <source>Status</source>
         <translation>Стан</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1634"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1653"/>
         <source>Details from Git</source>
         <translation>Подробиці від Git</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1666"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1685"/>
         <source>Copy</source>
         <translation>Копіювати</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1669"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1688"/>
         <source>Copy Git&apos;s output to the clipboard</source>
         <translation>Скопіювати вивід Git до буфера обміну</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1757"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1776"/>
         <source>Log Formats</source>
         <translation>Формати логів</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1785"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1804"/>
         <source>Auto-detect log format (table view)</source>
         <translation>Автовизначення формату логу (табличний вигляд)</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1792"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1811"/>
         <source>Automatically switch to table view when format is detected</source>
         <translation>Автоматично перемикатися на табличний вигляд, коли формат визначено</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1799"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1818"/>
         <source>Available Formats:</source>
         <translation>Доступні формати:</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1825"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1844"/>
         <source>Name</source>
         <translation>Назва</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1288"/>
-        <location filename="../../ui/include/optionsdialog.ui" line="1830"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1307"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1849"/>
         <source>Description</source>
         <translation>Опис</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1835"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1854"/>
         <source>Source</source>
         <translation>Джерело</translation>
     </message>
@@ -3846,17 +3939,17 @@ Working folder: %2
         <translation>Максимальний розмір кешу індексів (МБ):</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1424"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1443"/>
         <source>Logging</source>
         <translation>Журналювання</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1430"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1449"/>
         <source>Enable logging</source>
         <translation>Увімкнути журналювання</translation>
     </message>
     <message>
-        <location filename="../../ui/include/optionsdialog.ui" line="1439"/>
+        <location filename="../../ui/include/optionsdialog.ui" line="1458"/>
         <source>Verbosity</source>
         <translation>Деталізація</translation>
     </message>
@@ -3941,34 +4034,34 @@ Working folder: %2
         <translation>LogSquirl не пропонується для цих файлів.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="886"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="887"/>
         <source>Turned off when LogSquirl was installed. Run the installer again to turn it back on.</source>
         <translation>Вимкнено під час встановлення LogSquirl. Запустіть інсталятор ще раз, щоб увімкнути знову.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1159"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1161"/>
         <source>LogSquirl needs to be restarted to apply some changes. </source>
         <translation>LogSquirl потрібно перезапустити для застосування деяких змін. </translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1348"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1350"/>
         <source>Click or press Enter to record a shortcut, Escape cancels.
 Backspace or Delete clears the shortcut.</source>
         <translation>Клацніть або натисніть Enter, щоб записати комбінацію клавіш, Escape — скасувати.
 Backspace або Delete очищає комбінацію.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1363"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1365"/>
         <source>Action</source>
         <translation>Дія</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1364"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1366"/>
         <source>Primary shortcut</source>
         <translation>Основна комбінація</translation>
     </message>
     <message>
-        <location filename="../../ui/src/optionsdialog.cpp" line="1366"/>
+        <location filename="../../ui/src/optionsdialog.cpp" line="1368"/>
         <source>Secondary shortcut</source>
         <translation>Додаткова комбінація</translation>
     </message>
@@ -4337,7 +4430,7 @@ Restart LogSquirl to try again.</source>
         <translation>Перемістити фільтр вниз</translation>
     </message>
     <message>
-        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="75"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="76"/>
         <source>Filters</source>
         <translation>Фільтри</translation>
     </message>
@@ -6278,272 +6371,343 @@ Without a date, %1 is used.</source>
 <context>
     <name>ValueNamesDialog</name>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="100"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="123"/>
         <source>tab</source>
         <translation>табуляція</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="103"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="126"/>
         <source>semicolon</source>
         <translation>крапка з комою</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="105"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="128"/>
         <source>comma</source>
         <translation>кома</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="115"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="138"/>
         <source>Rule &quot;%1&quot;: the regex is not valid: %2</source>
         <translation>Правило «%1»: регулярний вираз недійсний: %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="118"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="141"/>
         <source>Table &quot;%1&quot;, row %2: the key is not a valid regex: %3</source>
         <translation>Таблиця «%1», рядок %2: ключ не є дійсним регулярним виразом: %3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="121"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="144"/>
         <source>Table &quot;%1&quot;, row %2: the key &quot;%3&quot; is already in row %4, so this row is never used</source>
         <translation>Таблиця «%1», рядок %2: ключ «%3» уже є в рядку %4, тому цей рядок ніколи не використовується</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="127"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="150"/>
         <source>Table &quot;%1&quot;, row %2: the name uses %3, but the key has no such group</source>
         <translation>Таблиця «%1», рядок %2: назва використовує %3, але ключ не має такої групи</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="131"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="154"/>
         <source>Rule &quot;%1&quot;: this group has no Name Table &quot;%2&quot;</source>
         <translation>Правило «%1»: у цій групі немає таблиці назв «%2»</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="134"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="157"/>
         <source>Rule &quot;%1&quot;: the regex has no capture group %2</source>
         <translation>Правило «%1»: регулярний вираз не має групи захоплення %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="137"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="160"/>
         <source>Rule &quot;%1&quot;: capture group %2 is given a Name Table more than once; only the first is used</source>
         <translation>Правило «%1»: групі захоплення %2 призначено більше однієї таблиці назв; використовується лише перша</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="141"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="164"/>
         <source>Rule &quot;%1&quot;: another rule of the group has this name</source>
         <translation>Правило «%1»: інше правило групи має таку саму назву</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="144"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="167"/>
         <source>Rule &quot;%1&quot;: the template holds a line break or control character, which is shown as a space</source>
         <translation>Правило «%1»: шаблон містить розрив рядка або керівний символ, що показується як пробіл</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="148"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="171"/>
         <source>Table &quot;%1&quot;, row %2: the name holds a line break or control character, which is shown as a space</source>
         <translation>Таблиця «%1», рядок %2: назва містить розрив рядка або керівний символ, що показується як пробіл</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="159"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="182"/>
         <source>CSV line %1: the key &quot;%2&quot; was already read on line %3; the first wins</source>
         <translation>Рядок CSV %1: ключ «%2» уже прочитано в рядку %3; діє перший</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="164"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="187"/>
         <source>CSV line %1: no key or no name; the line is skipped</source>
         <translation>Рядок CSV %1: немає ключа або назви; рядок пропущено</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="167"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="190"/>
         <source>CSV line %1: the name of &quot;%2&quot; is empty</source>
         <translation>Рядок CSV %1: назва для «%2» порожня</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="170"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="193"/>
         <source>CSV line %1: the name of &quot;%2&quot; holds a line break or control character, which is shown as a space</source>
         <translation>Рядок CSV %1: назва для «%2» містить розрив рядка або керівний символ, що показується як пробіл</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="370"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="521"/>
         <source>Value Names</source>
         <translation>Назви значень</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="382"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="533"/>
         <source>Naming Group name:</source>
         <translation>Назва групи іменування:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="419"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="571"/>
         <source>Paste rows</source>
         <translation>Вставити рядки</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="423"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="575"/>
         <source>Add Name Table</source>
         <translation>Додати таблицю назв</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="424"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="576"/>
         <source>Remove Name Table</source>
         <translation>Вилучити таблицю назв</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="437"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="544"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="589"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="790"/>
         <source>More</source>
         <translation>Більше</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="469"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="517"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="624"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="747"/>
         <source>Name:</source>
         <translation>Назва:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="474"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="662"/>
         <source>Test...</source>
         <translation>Перевірити...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="476"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="664"/>
         <source>Test the regex of the rule on Log Lines in the Regex Lab</source>
         <translation>Перевірити регулярний вираз правила на рядках журналу в Лабораторії регулярних виразів</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="563"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="666"/>
+        <source>Find:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="667"/>
+        <source>a regex; each capture group is one value to name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="697"/>
+        <source>Look up:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="698"/>
+        <source>each capture group in a Name Table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="708"/>
+        <source>Show as:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="709"/>
+        <source>what the Text View shows in place of the value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="716"/>
+        <source>Insert {value}, the raw value, at the cursor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="718"/>
+        <source>Insert {name}, the name from the Name Table, at the cursor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="808"/>
         <source>Preview:</source>
         <translation>Попередній перегляд:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="584"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="828"/>
         <source>Naming Rules</source>
         <translation>Правила іменування</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="530"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="776"/>
         <source>Name</source>
         <translation>Назва</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="486"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="679"/>
         <source>Capture group</source>
         <translation>Група захоплення</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="486"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="679"/>
         <source>Name Table</source>
         <translation>Таблиця назв</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="586"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="830"/>
         <source>Name Tables</source>
         <translation>Таблиці назв</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="519"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="749"/>
         <source>Keys are case-sensitive</source>
         <translation>Ключі враховують регістр</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="530"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="776"/>
         <source>Key regex</source>
         <translation>Regex ключа</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="417"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="569"/>
         <source>Add a row</source>
         <translation>Додати рядок</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="418"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="570"/>
         <source>Remove the selected rows</source>
         <translation>Видалити вибрані рядки</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="421"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="573"/>
         <source>Import CSV...</source>
         <translation>Імпорт CSV...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="422"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="574"/>
         <source>Export CSV...</source>
         <translation>Експорт CSV...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="420"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="572"/>
         <source>Adds the rows copied from a spreadsheet: key, then name.</source>
         <translation>Додає рядки, скопійовані з електронної таблиці: ключ, потім назва.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="395"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="547"/>
         <source>Add Naming Rule</source>
         <translation>Додати правило іменування</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="396"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="548"/>
         <source>Remove Naming Rule</source>
         <translation>Видалити правило іменування</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="397"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="549"/>
         <source>Move Naming Rule Up</source>
         <translation>Перемістити правило іменування вгору</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="398"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="550"/>
         <source>Move Naming Rule Down</source>
         <translation>Перемістити правило іменування вниз</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="504"/>
-        <source>Template:</source>
-        <translation>Шаблон:</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="477"/>
-        <source>Regex:</source>
-        <translation>Regex:</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="494"/>
-        <source>Choose the Name Table of each capture group:</source>
-        <translation>Виберіть таблицю назв для кожної групи захоплення:</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="561"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="806"/>
         <source>Paste a sample Log Line here: all rules of the group run on it, checked or not</source>
         <translation>Вставте сюди приклад рядка журналу: до нього застосовуються всі правила групи, вибрані чи ні</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="795"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="819"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="829"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1074"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1098"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1108"/>
         <source>New Naming Group</source>
         <translation>Нова група іменування</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1070"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1106"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1366"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1402"/>
         <source>Rule</source>
         <translation>Правило</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1171"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1474"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1474"/>
         <source>whole match</source>
         <translation>увесь збіг</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1193"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1519"/>
+        <source>Capture group %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1523"/>
+        <source>The regex has no capture group: its whole match is looked up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1529"/>
         <source>(none)</source>
         <translation>(немає)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1209"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1545"/>
         <source>New Name Table...</source>
         <translation>Нова таблиця назв...</translation>
     </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1562"/>
+        <source>Edit table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1564"/>
+        <source>Select the Name Table %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1642"/>
+        <source>%1, whole match</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1643"/>
+        <source>%1, group %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1648"/>
+        <source>Select the Naming Rule %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1656"/>
+        <source>Used by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1656"/>
+        <source>Used by no Naming Rule</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message numerus="yes">
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1304"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1737"/>
         <source>%n row(s)</source>
         <translation>
             <numerusform>%n рядок</numerusform>
@@ -6552,58 +6716,74 @@ Without a date, %1 is used.</source>
         </translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1590"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1596"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2024"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2030"/>
         <source>Import CSV</source>
         <translation>Імпорт CSV</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1590"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2024"/>
         <source>CSV files (*.csv *.tsv *.txt);;All files (*)</source>
         <translation>Файли CSV (*.csv *.tsv *.txt);;Усі файли (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1597"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2031"/>
         <source>The file %1 could not be read.</source>
         <translation>Не вдалося прочитати файл %1.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1618"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1627"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2052"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2061"/>
         <source>Export CSV</source>
         <translation>Експорт CSV</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1620"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2054"/>
         <source>CSV files (*.csv);;All files (*)</source>
         <translation>Файли CSV (*.csv);;Усі файли (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1628"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1806"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2062"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2282"/>
         <source>The file %1 could not be written.</source>
         <translation>Не вдалося записати файл %1.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1797"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1805"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2125"/>
+        <source>A sample Log Line in the preview below shows what a value becomes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2134"/>
+        <source>The sample Log Line gives this rule no value to name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2137"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2139"/>
+        <source>%1 becomes %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2273"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2281"/>
         <source>Export Naming Group</source>
         <translation>Експортувати групу іменування</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1798"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1836"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2274"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2312"/>
         <source>Value Names (*.conf)</source>
         <translation>Назви значень (*.conf)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1817"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1841"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2293"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2317"/>
         <source>Import Naming Groups</source>
         <translation>Імпортувати групи іменування</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1836"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2312"/>
         <source>Select one or more files to open</source>
         <translation>Виберіть один або кілька файлів для відкриття</translation>
     </message>
