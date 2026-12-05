@@ -148,7 +148,14 @@ class QWidget;
     X( Series7 )                                                                                   \
     X( Series8 )                                                                                   \
     X( Series9 )                                                                                   \
-    X( Series10 )
+    X( Series10 )                                                                                  \
+    /* The capture groups of a Naming Rule, in its regex and its Look up */                        \
+    /* rows: each readable on the Base, and each lighter or darker than */                         \
+    /* the others, not only of another hue (#1016). */                                             \
+    X( CaptureGroup1 )                                                                             \
+    X( CaptureGroup2 )                                                                             \
+    X( CaptureGroup3 )                                                                             \
+    X( CaptureGroup4 )
 
 // Non-color Tokens: sizes, paddings, border styles and icon images, as
 // stylesheet values.
@@ -221,6 +228,10 @@ struct RegexMatchColors {
 
 // The number of colors in a Theme's series palette of charts (#1009).
 inline constexpr std::size_t SeriesColorCount = 10;
+
+// The number of colors a Theme gives the capture groups of a Naming Rule
+// (#1016).
+inline constexpr std::size_t CaptureGroupColorCount = 4;
 
 // The number of basic ANSI colors a Theme gives: 8 normal and 8 bright.
 inline constexpr std::size_t AnsiBasicColorCount = 16;
@@ -334,6 +345,12 @@ public:
     // and beyond reuse them. Only a new series asks: a series keeps the color
     // it was given, across a Theme switch too (#1009).
     QColor seriesColor( std::size_t seriesBefore ) const;
+
+    // The color the Value Names dialog marks a Naming Rule's capture group in,
+    // in its regex and in its Look up row, groups numbered from 0 in turn:
+    // the CaptureGroup Tokens, the four in turn, so that a fifth capture
+    // group and beyond reuse them (#1016).
+    QColor captureGroupColor( std::size_t group ) const;
 
     // Whether these are the colors a built-in Theme gives the Color Label of
     // slot, and the Color Label may therefore follow the Theme. Colors the

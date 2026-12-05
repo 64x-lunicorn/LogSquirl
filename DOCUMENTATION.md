@@ -969,20 +969,36 @@ selected group, in the order they are filled in:
   *Name* field renames it, and the rules using it follow; a new table is called
   *Name Table 1*, *Name Table 2*, ..., with its name field ready for typing.
   Removed, the rules use no table where they used it. A rule only uses the
-  tables of its own group.
-- **Naming Rules**, each with a *Name*, a *Regex* and a *Template*, which the
-  selected rule also has fields of its own for. The template says how a named
-  value is shown: `{name}` is the name and `{value}` the raw value;
-  `{name}({value})` unless changed. Below the rules, every capture group of the
-  selected rule's regex gets its Name Table, chosen from the group's tables, or
-  *(none)* to leave it as it is: unnamed groups by their number, named groups
-  such as `(?<ecu>...)` by their name. *New Name Table...* at the end of the
-  choice creates a table named after the capture group (`(?<state>\d+)` gives
-  `state`), assigns it and selects it, so that its rows can be filled in at
-  once. A regex without capture groups looks up its whole match. When the regex
-  changes, a table stays with its capture group: a named group renamed keeps
-  it, the whole match's moves to the first capture group added, and that of a
-  group removed goes. A rule's name is unique in its group.
+  tables of its own group. *Used by*, beside *Keys are case-sensitive*, lists
+  each rule and capture group that uses the selected table (`State, group 2`);
+  clicking one selects that rule.
+- **Naming Rules**, each listed with its name and its regex; a rule that one of
+  the warnings below names shows a warning sign, with the warning as its
+  tooltip. The selected rule has its *Name* and the three steps a rule takes,
+  numbered, each with a hint:
+  1. **Find:** the regex, with *Test...* beside it to try it in the Regex Lab.
+     Each capture group is marked in the field in a color of its own, which
+     the Theme sets: the colors also differ in lightness, so they are told
+     apart in every Theme.
+  2. **Look up:** a row per capture group -- its number and its text, in the
+     same color as in the regex -- and its Name Table, chosen from the group's
+     tables, or *(none)* to leave it as it is: unnamed groups by their number,
+     named groups such as `(?<ecu>...)` by their name. *Edit table* selects the
+     chosen table, so that its rows can be edited. *New Name Table...* at the
+     end of the choice creates a table named after the capture group
+     (`(?<state>\d+)` gives `state`), assigns it and selects it, so that its
+     rows can be filled in at once. A regex without capture groups looks up its
+     whole match. When the regex changes, a table stays with its capture group:
+     a named group renamed keeps it, the whole match's moves to the first
+     capture group added, and that of a group removed goes.
+  3. **Show as:** the template, which says how a named value is shown:
+     `{name}` is the name and `{value}` the raw value; `{name}({value})` unless
+     changed. The buttons `{value}` and `{name}` beside it put that placeholder
+     at the cursor. Below it, the first value the sample Log Line of the
+     preview gives for the rule, and what it becomes (`2 becomes 2 (EXPIRING)`),
+     following the sample and the template as they change.
+
+  A rule's name is unique in its group.
 - **Preview**: paste a sample Log Line and see it as the group shows it, with
   all its rules, whether the group is checked or not. Below it the dialog warns of what is wrong: a regex or key
   that is not valid, a key already in an earlier row (that row is never used),

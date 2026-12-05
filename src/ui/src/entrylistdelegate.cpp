@@ -19,9 +19,12 @@
 
 #include "entrylistdelegate.h"
 
+#include <algorithm>
+
 #include <QApplication>
 #include <QFontDatabase>
 #include <QFontMetrics>
+#include <QIcon>
 #include <QPainter>
 
 #include "spacing.h"
@@ -40,6 +43,13 @@ constexpr int LineSpacing = 1;
 QFont detailFont( const QStyleOptionViewItem& option )
 {
     return Theme::textRoleFont( TextRole::Secondary, option.font );
+}
+
+// The side of the icon after a name (a warning): a little smaller than its
+// line.
+int iconSize( const QFontMetrics& nameMetrics )
+{
+    return nameMetrics.ascent();
 }
 
 } // namespace
@@ -72,6 +82,10 @@ void EntryListDelegate::paint( QPainter* painter, const QStyleOptionViewItem& op
     initStyleOption( &item, index );
     const auto name = item.text;
     item.text.clear();
+    // The icon is drawn after the name, not by the style before it.
+    const auto icon = item.icon;
+    item.icon = QIcon();
+    item.features.setFlag( QStyleOptionViewItem::HasDecoration, false );
     const auto* widget = option.widget;
     auto* style = widget ? widget->style() : QApplication::style();
     style->drawControl( QStyle::CE_ItemViewItem, &item, painter, widget );
@@ -102,12 +116,24 @@ void EntryListDelegate::paint( QPainter* painter, const QStyleOptionViewItem& op
         text.setRight( text.right() - width - Spacing::Small );
     }
 
+    // The icon right after the name, which is elided to leave room for it.
+    const auto iconExtent = iconSize( nameMetrics );
+    const auto nameWidth
+        = icon.isNull() ? text.width() : std::max( 0, text.width() - iconExtent - Spacing::XSmall );
+    const auto shownName = nameMetrics.elidedText( name, Qt::ElideRight, nameWidth );
     painter->setFont( item.font );
     painter->setPen(
         option.palette.color( group, selected ? QPalette::HighlightedText : QPalette::Text ) );
-    painter->drawText( QRect( text.left(), text.top(), text.width(), nameMetrics.height() ),
-                       Qt::AlignLeft | Qt::AlignVCenter,
-                       nameMetrics.elidedText( name, Qt::ElideRight, text.width() ) );
+    painter->drawText( QRect( text.left(), text.top(), nameWidth, nameMetrics.height() ),
+                       Qt::AlignLeft | Qt::AlignVCenter, shownName );
+    if ( !icon.isNull() ) {
+        const QRect iconRect( text.left() + nameMetrics.horizontalAdvance( shownName )
+                                  + Spacing::XSmall,
+                              text.top() + ( nameMetrics.height() - iconExtent ) / 2, iconExtent,
+                              iconExtent );
+        icon.paint( painter, iconRect, Qt::AlignCenter,
+                    group == QPalette::Disabled ? QIcon::Disabled : QIcon::Normal );
+    }
 
     if ( !pattern.isEmpty() ) {
         const auto font = patternFont_;
@@ -131,6 +157,9 @@ QSize EntryListDelegate::sizeHint( const QStyleOptionViewItem& option,
     const QFontMetrics nameMetrics( item.font );
     auto height = nameMetrics.height();
     auto width = nameMetrics.horizontalAdvance( item.text );
+    if ( !item.icon.isNull() ) {
+        width += Spacing::XSmall + iconSize( nameMetrics );
+    }
     if ( const auto detail = index.data( DetailRole ).toString(); !detail.isEmpty() ) {
         width += Spacing::Small + QFontMetrics( detailFont( option ) ).horizontalAdvance( detail );
     }

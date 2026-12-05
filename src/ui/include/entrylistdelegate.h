@@ -28,7 +28,9 @@ class QListWidgetItem;
 // The rows of an Entry List of a group dialog (#1014, #1015): the entry's
 // name (the item's text), and below it, when there is one, its pattern in the
 // Log Font (a filter's pattern, a Naming Rule's regex), or beside it, when
-// there is one, a detail as secondary text (a Name Table's row count).
+// there is one, a detail as secondary text (a Name Table's row count). The
+// item's icon, when it has one, follows the name (a Naming Rule's warning,
+// #1016).
 class EntryListDelegate : public QStyledItemDelegate {
     Q_OBJECT
 

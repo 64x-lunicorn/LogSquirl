@@ -79,6 +79,21 @@ struct NamingRule {
     bool operator==( const NamingRule& ) const = default;
 };
 
+// Where one capture group is written in a regex: from its opening to its
+// closing parenthesis, both included.
+struct CaptureGroupSpan {
+    qsizetype start = 0;
+    qsizetype length = 0;
+
+    bool operator==( const CaptureGroupSpan& ) const = default;
+};
+
+// The capture groups written in the regex, in the order QRegularExpression
+// numbers them -- group 1 first -- named ones included; none when the regex
+// is not valid or numbers its groups in a way not read here (a branch
+// reset). What the Value Names dialog marks each group of a rule by (#1016).
+QList<CaptureGroupSpan> captureGroupSpans( const QString& pattern );
+
 // A named group of Naming Rules and the Name Tables they use; the unit that
 // is enabled, exported and shared. A rule only ever uses the tables of its
 // own group, found by name.

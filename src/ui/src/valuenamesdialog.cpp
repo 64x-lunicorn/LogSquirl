@@ -41,6 +41,9 @@
 #include <QListWidget>
 #include <QMenu>
 #include <QMessageBox>
+#include <QPainter>
+#include <QPen>
+#include <QPolygonF>
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QSignalBlocker>
@@ -48,12 +51,15 @@
 #include <QSplitter>
 #include <QStackedWidget>
 #include <QStringDecoder>
+#include <QStyleOptionFrame>
 #include <QTableWidget>
+#include <QTextLayout>
 #include <QToolButton>
 #include <QVBoxLayout>
 
 #include <algorithm>
 #include <initializer_list>
+#include <tuple>
 #include <utility>
 
 #ifdef Q_OS_WIN
@@ -90,6 +96,22 @@ namespace {
 
 enum RuleColumn { RuleName = 0, RuleRegex = 1, RuleTemplate = 2 };
 enum RowColumn { RowKey = 0, RowName = 1 };
+// The columns of a rule's Look up rows: the capture group, its Name Table,
+// and Edit table.
+enum CaptureColumn {
+    CaptureGroupColumn = 0,
+    CaptureTableColumn = 1,
+    CaptureEditColumn = 2,
+    CaptureColumnCount = 3
+};
+
+// The side of a step's number in the rule editor, and of a capture group's.
+constexpr int StepBadgeExtent = 18;
+constexpr int GroupBadgeExtent = 16;
+// How much of a capture group's color tints its text in the regex.
+constexpr double GroupTint = 0.22;
+// The height of the line under a capture group in the regex.
+constexpr int GroupUnderline = 2;
 
 // Marks the item of a capture group's Name Table choice that makes a new
 // table: a table of the group may have that item's text as its name.
@@ -234,7 +256,135 @@ QList<GroupTable> adaptedGroupTables( const QList<GroupTable>& groupTables,
     return adapted;
 }
 
+// A number in a filled shape, extent pixels on each side: a step of the rule
+// editor in a circle, a capture group in a rounded square of its color.
+QPixmap numberBadge( const QString& number, const QColor& fill, const QColor& text,
+                     const QColor& border, const QFont& font, int extent, bool round,
+                     qreal ratio )
+{
+    QPixmap pixmap( QSize( extent, extent ) * ratio );
+    pixmap.setDevicePixelRatio( ratio );
+    pixmap.fill( Qt::transparent );
+    QPainter painter( &pixmap );
+    painter.setRenderHint( QPainter::Antialiasing );
+    painter.setPen( border.isValid() ? QPen( border, 1 ) : QPen( Qt::NoPen ) );
+    painter.setBrush( fill );
+    const QRectF shape( 0.5, 0.5, extent - 1.0, extent - 1.0 );
+    constexpr qreal CornerRadius = 3;
+    if ( round ) {
+        painter.drawEllipse( shape );
+    }
+    else {
+        painter.drawRoundedRect( shape, CornerRadius, CornerRadius );
+    }
+    auto numberFont = font;
+    numberFont.setBold( true );
+    // A number of one or two digits fits in the shape.
+    numberFont.setPixelSize( std::max( 8, extent * 5 / 8 ) );
+    painter.setFont( numberFont );
+    painter.setPen( text );
+    painter.drawText( QRectF( 0, 0, extent, extent ), Qt::AlignCenter, number );
+    return pixmap;
+}
+
+// The warning sign after a Naming Rule that has a warning: a triangle with an
+// exclamation mark, in the Theme's warning color.
+QIcon warningSign( const QColor& color, int extent, qreal ratio )
+{
+    QPixmap pixmap( QSize( extent, extent ) * ratio );
+    pixmap.setDevicePixelRatio( ratio );
+    pixmap.fill( Qt::transparent );
+    QPainter painter( &pixmap );
+    painter.setRenderHint( QPainter::Antialiasing );
+    // Drawn on a 16 x 16 grid.
+    constexpr qreal Grid = 16;
+    painter.scale( extent / Grid, extent / Grid );
+    QPen pen( color, 1.6 );
+    pen.setJoinStyle( Qt::RoundJoin );
+    pen.setCapStyle( Qt::RoundCap );
+    painter.setPen( pen );
+    painter.setBrush( Qt::NoBrush );
+    const QPolygonF triangle{ QPointF( 8, 2.5 ), QPointF( 14.5, 13.5 ), QPointF( 1.5, 13.5 ) };
+    painter.drawPolygon( triangle );
+    painter.drawLine( QPointF( 8, 6.5 ), QPointF( 8, 9.5 ) );
+    painter.drawPoint( QPointF( 8, 11.6 ) );
+    return QIcon( pixmap );
+}
+
 } // namespace
+
+// The regex field of a Naming Rule (#1016): each capture group marked where
+// it is written, tinted and underlined in its color. Painted over the line
+// edit's own text, so that it edits, selects and scrolls as any other.
+class CaptureGroupField : public QLineEdit {
+public:
+    struct Mark {
+        qsizetype start = 0;
+        qsizetype length = 0;
+        QColor color;
+    };
+
+    using QLineEdit::QLineEdit;
+
+    void setMarks( QList<Mark> marks )
+    {
+        marks_ = std::move( marks );
+        update();
+    }
+
+protected:
+    void paintEvent( QPaintEvent* event ) override;
+
+private:
+    QList<Mark> marks_;
+};
+
+void CaptureGroupField::paintEvent( QPaintEvent* event )
+{
+    QLineEdit::paintEvent( event );
+    const auto shown = displayText();
+    if ( marks_.isEmpty() || !isEnabled() || shown.isEmpty() ) {
+        return;
+    }
+
+    // Where the text is: laid out as the line edit lays it out, in its font,
+    // and placed where its cursor shows that it is, scrolled or not.
+    QTextLayout layout( shown, font(), this );
+    QTextOption option;
+    option.setWrapMode( QTextOption::NoWrap );
+    layout.setTextOption( option );
+    layout.beginLayout();
+    auto line = layout.createLine();
+    constexpr qreal Unbounded = 1e6;
+    line.setLineWidth( Unbounded );
+    layout.endLayout();
+    // The line edit's cursor rectangle starts 5 pixels before the cursor.
+    constexpr int CursorRectOffset = 5;
+    const auto origin = cursorRect().left() + CursorRectOffset
+                        - qRound( line.cursorToX( cursorPosition() ) );
+
+    QStyleOptionFrame panel;
+    initStyleOption( &panel );
+    const auto contents = style()
+                              ->subElementRect( QStyle::SE_LineEditContents, &panel, this )
+                              .marginsRemoved( textMargins() );
+    const QFontMetrics metrics( font() );
+    const auto top = contents.top() + ( contents.height() - metrics.height() + 1 ) / 2;
+    // The line below the text, inside the field if there is no room under it.
+    const auto underline = std::min( top + metrics.height(), contents.bottom() + 1 - GroupUnderline );
+
+    QPainter painter( this );
+    painter.setClipRect( contents );
+    for ( const auto& mark : std::as_const( marks_ ) ) {
+        const auto left = origin + qRound( line.cursorToX( static_cast<int>( mark.start ) ) );
+        const auto right
+            = origin + qRound( line.cursorToX( static_cast<int>( mark.start + mark.length ) ) );
+        auto tint = mark.color;
+        tint.setAlphaF( static_cast<float>( GroupTint ) );
+        painter.fillRect( QRect( left, top, right - left, metrics.height() ), tint );
+        painter.fillRect( QRect( left, underline, right - left, GroupUnderline ), mark.color );
+    }
+}
 
 QString decodeCsvFile( const QByteArray& bytes )
 {
@@ -459,8 +609,11 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
         return label;
     };
 
-    // A rule: its name, its regex with Test... beside it, the Name Table of
-    // each capture group, and its template.
+    // A rule: its name, then the three steps a rule takes (#1016), each
+    // numbered, with a hint, and its fields below it: Find, its regex with
+    // Test... beside it; Look up, the Name Table of each capture group; Show
+    // as, its template with buttons that insert the placeholders, and an
+    // example from the sample Log Line.
     ruleEditor_ = new QWidget( entryEditors_ );
     ruleEditor_->setObjectName( QStringLiteral( "ruleEditor" ) );
     auto* ruleLayout = new QVBoxLayout( ruleEditor_ );
@@ -470,40 +623,115 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     ruleName_->setObjectName( QStringLiteral( "ruleName" ) );
     ruleLayout->addWidget( labeled( tr( "Name:" ), ruleName_, ruleEditor_ ) );
     ruleLayout->addWidget( ruleName_ );
-    ruleRegex_ = new QLineEdit( ruleEditor_ );
+
+    // A step's heading: its number, its name, which names the field, and
+    // its hint; below it, indented under the name, its fields.
+    const auto addStep = [ this, ruleLayout ]( const char* stepName, const QString& title,
+                                               const QString& hint, QWidget* field ) {
+        auto* heading = new QHBoxLayout;
+        heading->setSpacing( Spacing::ControlSpacing );
+        auto* badge = new QLabel( ruleEditor_ );
+        badge->setObjectName( QString::fromLatin1( stepName ) + QStringLiteral( "Number" ) );
+        badge->setProperty( "stepNumber", stepBadges_.size() + 1 );
+        stepBadges_.append( badge );
+        auto* titleLabel = new QLabel( title, ruleEditor_ );
+        titleLabel->setObjectName( QString::fromLatin1( stepName ) );
+        titleLabel->setBuddy( field );
+        auto titleFont = titleLabel->font();
+        titleFont.setBold( true );
+        titleLabel->setFont( titleFont );
+        auto* hintLabel = new QLabel( hint, ruleEditor_ );
+        hintLabel->setObjectName( QString::fromLatin1( stepName ) + QStringLiteral( "Hint" ) );
+        hintLabel->setWordWrap( true );
+        Theme::setTextRole( *hintLabel, TextRole::Secondary );
+        heading->addWidget( badge, 0, Qt::AlignTop );
+        heading->addWidget( titleLabel, 0, Qt::AlignTop );
+        heading->addWidget( hintLabel, 1, Qt::AlignTop );
+        ruleLayout->addSpacing( BetweenFieldGroups );
+        ruleLayout->addLayout( heading );
+        auto* fields = new QVBoxLayout;
+        fields->setSpacing( Spacing::ControlSpacing );
+        fields->setContentsMargins( StepBadgeExtent + Spacing::ControlSpacing, 0, 0, 0 );
+        ruleLayout->addLayout( fields );
+        return fields;
+    };
+
+    // 1. Find: the regex, each capture group marked in its color.
+    ruleRegex_ = new CaptureGroupField( ruleEditor_ );
     ruleRegex_->setObjectName( QStringLiteral( "ruleRegex" ) );
     testRuleButton_ = new QPushButton( tr( "Test..." ), ruleEditor_ );
     testRuleButton_->setObjectName( QStringLiteral( "testRuleButton" ) );
     testRuleButton_->setToolTip( tr( "Test the regex of the rule on Log Lines in the Regex Lab" ) );
-    ruleLayout->addWidget( labeled( tr( "Regex:" ), ruleRegex_, ruleEditor_ ) );
+    auto* findFields = addStep( "findStep", tr( "Find:" ),
+                                tr( "a regex; each capture group is one value to name" ),
+                                ruleRegex_ );
     auto* regexRow = new QHBoxLayout;
     regexRow->setSpacing( Spacing::ControlSpacing );
     regexRow->addWidget( ruleRegex_, 1 );
     regexRow->addWidget( testRuleButton_ );
-    ruleLayout->addLayout( regexRow );
-    // Which Name Table each capture group is looked up in: a choice per row.
-    captureGroups_ = new QTableWidget( 0, 2, ruleEditor_ );
+    findFields->addLayout( regexRow );
+
+    // 2. Look up: which Name Table each capture group is looked up in, a row
+    // each -- the group in its color, the choice of its table, and Edit
+    // table, which selects that table.
+    captureGroups_ = new QTableWidget( 0, CaptureColumnCount, ruleEditor_ );
     captureGroups_->setObjectName( QStringLiteral( "captureGroups" ) );
-    captureGroups_->setHorizontalHeaderLabels( { tr( "Capture group" ), tr( "Name Table" ) } );
+    captureGroups_->setHorizontalHeaderLabels( { tr( "Capture group" ), tr( "Name Table" ), {} } );
     captureGroups_->setEditTriggers( QAbstractItemView::NoEditTriggers );
     captureGroups_->setSelectionMode( QAbstractItemView::NoSelection );
     captureGroups_->setFocusPolicy( Qt::NoFocus );
     captureGroups_->setShowGrid( false );
-    captureGroups_->horizontalHeader()->setSectionResizeMode( 0, QHeaderView::ResizeToContents );
-    captureGroups_->horizontalHeader()->setStretchLastSection( true );
+    captureGroups_->setTextElideMode( Qt::ElideMiddle );
+    captureGroups_->horizontalHeader()->setSectionResizeMode( CaptureGroupColumn,
+                                                              QHeaderView::ResizeToContents );
+    captureGroups_->horizontalHeader()->setSectionResizeMode( CaptureTableColumn,
+                                                              QHeaderView::Stretch );
+    captureGroups_->horizontalHeader()->setSectionResizeMode( CaptureEditColumn,
+                                                              QHeaderView::ResizeToContents );
+    // A long capture group is elided rather than pushing its table aside.
+    constexpr int CaptureGroupChars = 24;
+    captureGroups_->horizontalHeader()->setMaximumSectionSize(
+        CaptureGroupChars * QFontMetrics( EntryListDelegate::defaultPatternFont() ).averageCharWidth() );
     captureGroups_->verticalHeader()->hide();
-    auto* captureLabel = labeled( tr( "Choose the Name Table of each capture group:" ),
-                                  captureGroups_, ruleEditor_ );
-    captureLabel->setWordWrap( true );
-    ruleLayout->addSpacing( BetweenFieldGroups );
-    ruleLayout->addWidget( captureLabel );
-    ruleLayout->addWidget( captureGroups_, 1 );
+    auto* lookUpFields = addStep( "lookUpStep", tr( "Look up:" ),
+                                  tr( "each capture group in a Name Table" ), captureGroups_ );
+    lookUpFields->addWidget( captureGroups_ );
+    ruleLayout->setStretchFactor( lookUpFields, 1 );
+
+    // 3. Show as: the template, the buttons that insert its placeholders at
+    // the cursor, and what the first value of the sample becomes.
     ruleTemplate_ = new QLineEdit( ruleEditor_ );
     ruleTemplate_->setObjectName( QStringLiteral( "ruleTemplate" ) );
     ruleTemplate_->setPlaceholderText( NamingRule::defaultTemplate() );
-    ruleLayout->addSpacing( BetweenFieldGroups );
-    ruleLayout->addWidget( labeled( tr( "Template:" ), ruleTemplate_, ruleEditor_ ) );
-    ruleLayout->addWidget( ruleTemplate_ );
+    auto* showAsFields
+        = addStep( "showAsStep", tr( "Show as:" ),
+                   tr( "what the Text View shows in place of the value" ), ruleTemplate_ );
+    auto* templateRow = new QHBoxLayout;
+    templateRow->setSpacing( Spacing::ControlSpacing );
+    templateRow->addWidget( ruleTemplate_, 1 );
+    // The placeholders are not translated: the template is written with them.
+    for ( auto [ button, placeholder, buttonName, tip ] :
+          { std::tuple{ &insertValueButton_, QStringLiteral( "{value}" ), "insertValue",
+                        tr( "Insert {value}, the raw value, at the cursor" ) },
+            std::tuple{ &insertNameButton_, QStringLiteral( "{name}" ), "insertName",
+                        tr( "Insert {name}, the name from the Name Table, at the cursor" ) } } ) {
+        *button = new QPushButton( placeholder, ruleEditor_ );
+        ( *button )->setObjectName( QString::fromLatin1( buttonName ) );
+        ( *button )->setToolTip( tip );
+        // Clicked, it leaves the focus, the cursor and the selection in the
+        // template.
+        ( *button )->setFocusPolicy( Qt::TabFocus );
+        templateRow->addWidget( *button );
+        connect( *button, &QPushButton::clicked, this,
+                 [ this, text = placeholder ] { insertPlaceholder( text ); } );
+    }
+    showAsFields->addLayout( templateRow );
+    ruleExample_ = new QLabel( ruleEditor_ );
+    ruleExample_->setObjectName( QStringLiteral( "ruleExample" ) );
+    ruleExample_->setTextFormat( Qt::RichText );
+    ruleExample_->setWordWrap( true );
+    Theme::setTextRole( *ruleExample_, TextRole::Secondary );
+    showAsFields->addWidget( ruleExample_ );
     entryEditors_->addWidget( ruleEditor_ );
 
     // A table: its name, how its keys match, and its rows with a Button Bar
@@ -524,7 +752,23 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     tableOptions->setHorizontalSpacing( Spacing::ControlSpacing );
     tableOptions->setColumnStretch( 0, 1 );
     tableOptions->setColumnStretch( 1, 1 );
-    tableOptions->addWidget( caseSensitive_, 0, 0 );
+    tableOptions->addWidget( caseSensitive_, 0, 0, Qt::AlignTop );
+    // Beside it, the rules that use the table, each a link that selects the
+    // rule (#1016).
+    usedBy_ = new QWidget( tableEditor_ );
+    usedBy_->setObjectName( QStringLiteral( "usedBy" ) );
+    auto* usedByLayout = new QHBoxLayout( usedBy_ );
+    usedByLayout->setContentsMargins( 0, 0, 0, 0 );
+    usedByLayout->setSpacing( Spacing::ControlSpacing );
+    usedByCaption_ = new QLabel( usedBy_ );
+    usedByCaption_->setObjectName( QStringLiteral( "usedByCaption" ) );
+    usedByCaption_->setWordWrap( true );
+    Theme::setTextRole( *usedByCaption_, TextRole::Secondary );
+    usedByLayout->addWidget( usedByCaption_, 0, Qt::AlignTop );
+    usedByLinks_ = new QVBoxLayout;
+    usedByLinks_->setSpacing( 0 );
+    usedByLayout->addLayout( usedByLinks_, 1 );
+    tableOptions->addWidget( usedBy_, 0, 1, Qt::AlignTop );
     tableLayout->addLayout( tableOptions );
     rowsTable_ = new QTableWidget( 0, 2, tableEditor_ );
     rowsTable_->setObjectName( QStringLiteral( "rowsTable" ) );
@@ -607,7 +851,7 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     connect( downRuleAction_, &QAction::triggered, this, &ValueNamesDialog::moveRuleDown );
     connect( rulesList_, &QListWidget::currentRowChanged, this, &ValueNamesDialog::ruleSelected );
     for ( const auto& [ field, column ] :
-          { std::pair{ ruleName_, RuleName }, std::pair{ ruleRegex_, RuleRegex },
+          { std::pair{ ruleName_, RuleName }, std::pair{ static_cast<QLineEdit*>( ruleRegex_ ), RuleRegex },
             std::pair{ ruleTemplate_, RuleTemplate } } ) {
         connect( field, &QLineEdit::textEdited, this,
                  [ this, column ]( const QString& text ) { ruleFieldEdited( column, text ); } );
@@ -635,20 +879,27 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     connect( buttonBox_, &QDialogButtonBox::clicked, this, &ValueNamesDialog::resolveDialog );
 
     setLogFont( EntryListDelegate::defaultPatternFont() );
+    // Before the rules are listed: a rule with a warning shows its sign.
+    loadIcons();
 
     // A copy: OK and Apply hand it back, Cancel drops it.
     groups_ = ValueNamesCollection::getSynced().ownGroups();
     populateGroups( groups_.isEmpty() ? -1 : 0 );
 
-    loadIcons();
-    Theme::whenApplied( this, [ this ] { loadIcons(); } );
+    // The icons and the colors of the capture groups follow the Theme.
+    Theme::whenApplied( this, [ this ] {
+        loadIcons();
+        populateCaptureGroups();
+        updatePreview();
+    } );
 }
 
 ValueNamesDialog::~ValueNamesDialog()
 {
     // ~QDialog hides the dialog after the groups are gone, which takes the
     // focus from a field and finishes its editing.
-    for ( auto* field : { groupName_, ruleName_, ruleRegex_, ruleTemplate_, tableName_ } ) {
+    for ( auto* field : std::initializer_list<QLineEdit*>{ groupName_, ruleName_, ruleRegex_,
+                                                           ruleTemplate_, tableName_ } ) {
         disconnect( field, &QLineEdit::editingFinished, this, nullptr );
     }
 }
@@ -664,6 +915,20 @@ void ValueNamesDialog::loadIcons()
     const auto more = IconLoader().load( QStringLiteral( "more-16" ) );
     rowsMoreButton_->setIcon( more );
     tablesMoreButton_->setIcon( more );
+
+    // The numbers of the rule editor's steps, and the sign of a rule with a
+    // warning, in the Theme's colors.
+    const auto& theme = Theme::active();
+    const auto ratio = devicePixelRatioF();
+    for ( auto* badge : std::as_const( stepBadges_ ) ) {
+        badge->setPixmap( numberBadge( badge->property( "stepNumber" ).toString(),
+                                       theme.color( ColorToken::Panel ),
+                                       theme.color( ColorToken::WindowText ),
+                                       theme.color( ColorToken::Border ), font(), StepBadgeExtent,
+                                       true, ratio ) );
+    }
+    warningIcon_ = warningSign( theme.color( ColorToken::StatusWarning ),
+                                QFontMetrics( rulesList_->font() ).ascent(), ratio );
 }
 
 void ValueNamesDialog::setLogFont( const QFont& font )
@@ -671,9 +936,12 @@ void ValueNamesDialog::setLogFont( const QFont& font )
     rulesDelegate_->setPatternFont( font );
     const auto logFont = rulesDelegate_->patternFont();
     for ( auto* widget :
-          std::initializer_list<QWidget*>{ ruleRegex_, previewInput_, previewResult_ } ) {
+          std::initializer_list<QWidget*>{ ruleRegex_, previewInput_, previewResult_,
+                                           insertValueButton_, insertNameButton_ } ) {
         widget->setFont( logFont );
     }
+    // The capture groups of the Look up rows are written in it too.
+    populateCaptureGroups();
 }
 
 void ValueNamesDialog::setRegexLabAccess( RegexLabAccess access )
@@ -906,7 +1174,11 @@ void ValueNamesDialog::updateRuleRow( int row )
     const auto& rule = group->rules()[ row ];
     item->setText( rule.name );
     item->setData( EntryListDelegate::PatternRole, rule.pattern );
-    item->setToolTip( rule.pattern );
+    // A rule that a warning of the group names shows the warning sign, and
+    // the warning as its tooltip (#1016).
+    const auto warnings = ruleWarnings_.value( rule.name );
+    item->setIcon( warnings.isEmpty() ? QIcon() : warningIcon_ );
+    item->setToolTip( warnings.isEmpty() ? rule.pattern : warnings.join( QLatin1Char( '\n' ) ) );
 }
 
 void ValueNamesDialog::ruleSelected()
@@ -980,6 +1252,19 @@ void ValueNamesDialog::populateRuleFields()
     // A rule of a group that cannot be changed is still tested, without
     // Apply.
     testRuleButton_->setEnabled( selected );
+    insertValueButton_->setEnabled( selected && editable() );
+    insertNameButton_->setEnabled( selected && editable() );
+}
+
+void ValueNamesDialog::insertPlaceholder( const QString& placeholder )
+{
+    if ( ruleRow_ < 0 || ruleTemplate_->isReadOnly() || !ruleTemplate_->isEnabled() ) {
+        return;
+    }
+    // At the cursor, in place of what is selected, as if typed (#1016).
+    ruleTemplate_->insert( placeholder );
+    ruleFieldEdited( RuleTemplate, ruleTemplate_->text() );
+    ruleTemplate_->setFocus();
 }
 
 // A rule or a table is selected, never both: selecting one takes the
@@ -1159,6 +1444,7 @@ void ValueNamesDialog::moveRule( int offset )
 void ValueNamesDialog::populateCaptureGroups()
 {
     captureGroups_->setRowCount( 0 );
+    ruleRegex_->setMarks( {} );
     const auto* group = currentGroup();
     if ( group == nullptr || ruleRow_ < 0 || ruleRow_ >= group->rules().size() ) {
         return;
@@ -1170,6 +1456,11 @@ void ValueNamesDialog::populateCaptureGroups()
     }
 
     struct CaptureGroup {
+        // Its number, 0 for the whole match.
+        int number = 0;
+        // As written in the regex, or "whole match".
+        QString text;
+        // Its number, and its name if it has one, as the warnings give it.
         QString label;
         // What the rule names it by: its name if it has one, else its number.
         QString key;
@@ -1179,25 +1470,58 @@ void ValueNamesDialog::populateCaptureGroups()
     QList<CaptureGroup> captureGroups;
     const auto count = regex.captureCount();
     if ( count == 0 ) {
-        captureGroups.append( CaptureGroup{ tr( "whole match" ), QStringLiteral( "0" ), {} } );
+        captureGroups.append( CaptureGroup{
+            0, tr( "whole match" ), tr( "whole match" ), QStringLiteral( "0" ), {} } );
     }
     const auto names = regex.namedCaptureGroups();
+    // Where each group is written, which the regex field marks in the color
+    // its Look up row shows it in (#1016).
+    const auto spans = logsquirl::valuenames::captureGroupSpans( rule.pattern );
+    const auto& theme = Theme::active();
+    QList<CaptureGroupField::Mark> marks;
     for ( int number = 1; number <= count; ++number ) {
         const auto name = names.value( number );
         const auto numberText = QString::number( number );
+        const auto span = spans.value( number - 1 );
+        const auto text = span.length > 0 ? rule.pattern.mid( span.start, span.length )
+                                          : numberText;
+        if ( span.length > 0 ) {
+            marks.append( CaptureGroupField::Mark{
+                span.start, span.length,
+                theme.captureGroupColor( static_cast<std::size_t>( number - 1 ) ) } );
+        }
         if ( name.isEmpty() ) {
-            captureGroups.append( CaptureGroup{ numberText, numberText, {} } );
+            captureGroups.append( CaptureGroup{ number, text, numberText, numberText, {} } );
         }
         else {
-            captureGroups.append(
-                { QStringLiteral( "%1 (%2)" ).arg( numberText, name ), name, numberText } );
+            captureGroups.append( CaptureGroup{
+                number, text, QStringLiteral( "%1 (%2)" ).arg( numberText, name ), name,
+                numberText } );
         }
     }
+    ruleRegex_->setMarks( marks );
 
+    const auto ratio = devicePixelRatioF();
     captureGroups_->setRowCount( static_cast<int>( captureGroups.size() ) );
     for ( int row = 0; row < captureGroups.size(); ++row ) {
         const auto& captureGroup = captureGroups[ row ];
-        captureGroups_->setItem( row, 0, new QTableWidgetItem( captureGroup.label ) );
+        // Its number and its text, in the color of its mark in the regex.
+        const auto color
+            = theme.captureGroupColor( static_cast<std::size_t>( std::max( captureGroup.number, 1 ) - 1 ) );
+        auto* item = new QTableWidgetItem( captureGroup.text );
+        item->setFlags( Qt::ItemIsEnabled );
+        item->setForeground( color );
+        item->setFont( rulesDelegate_->patternFont() );
+        if ( captureGroup.number > 0 ) {
+            item->setIcon( QIcon( numberBadge( QString::number( captureGroup.number ), color,
+                                               theme.color( ColorToken::Base ), QColor(), font(),
+                                               GroupBadgeExtent, false, ratio ) ) );
+            item->setToolTip( tr( "Capture group %1" ).arg( captureGroup.label ) );
+        }
+        else {
+            item->setToolTip( tr( "The regex has no capture group: its whole match is looked up" ) );
+        }
+        captureGroups_->setItem( row, CaptureGroupColumn, item );
 
         auto* combo = new QComboBox( captureGroups_ );
         combo->setObjectName( QStringLiteral( "captureGroupTable" ) );
@@ -1221,17 +1545,115 @@ void ValueNamesDialog::populateCaptureGroups()
         combo->setItemData( combo->count() - 1, true, NewTableRole );
         combo->setCurrentIndex( std::max( index, 0 ) );
         combo->setEnabled( editable() );
+
+        // Edit table selects the chosen table in its Entry List; there is
+        // none to edit, and it shows nothing, while no table of the group is
+        // chosen. (The view shows a cell widget whatever it was set to.)
+        auto* editTable = new QPushButton( captureGroups_ );
+        editTable->setObjectName( QStringLiteral( "editTable" ) );
+        editTable->setProperty( "linkButton", true );
+        editTable->setCursor( Qt::PointingHandCursor );
+        const auto showEditTable = [ this, editTable, combo ] {
+            const auto table = combo->currentData().toString();
+            const auto* shown = currentGroup();
+            const bool exists
+                = !table.isEmpty() && shown != nullptr && shown->table( table ) != nullptr;
+            editTable->setText( exists ? tr( "Edit table" ) : QString() );
+            editTable->setEnabled( exists );
+            editTable->setToolTip( exists ? tr( "Select the Name Table %1" ).arg( table )
+                                          : QString() );
+        };
+        showEditTable();
+        connect( editTable, &QPushButton::clicked, this,
+                 [ this, combo ] { selectTable( combo->currentData().toString() ); } );
+
         connect( combo, &QComboBox::currentIndexChanged, this,
-                 [ this, combo, key = captureGroup.key, numbered = captureGroup.numbered ] {
+                 [ this, combo, showEditTable, key = captureGroup.key,
+                   numbered = captureGroup.numbered ] {
                      if ( combo->currentData( NewTableRole ).toBool() ) {
                          newTableForCaptureGroup( key, numbered );
                      }
                      else {
                          captureGroupTableChosen( key, numbered, combo->currentData().toString() );
+                         showEditTable();
                      }
                  } );
-        captureGroups_->setCellWidget( row, 1, combo );
+        captureGroups_->setCellWidget( row, CaptureTableColumn, combo );
+        captureGroups_->setCellWidget( row, CaptureEditColumn, editTable );
     }
+}
+
+void ValueNamesDialog::selectTable( const QString& name )
+{
+    const auto* group = currentGroup();
+    if ( group == nullptr ) {
+        return;
+    }
+    for ( int row = 0; row < group->tables().size(); ++row ) {
+        if ( group->tables()[ row ].name == name ) {
+            // As if clicked in its Entry List: the rule is deselected.
+            tablesList_->setCurrentRow( row );
+            tablesList_->setFocus();
+            return;
+        }
+    }
+}
+
+void ValueNamesDialog::selectRule( int row )
+{
+    const auto* group = currentGroup();
+    if ( group == nullptr || row < 0 || row >= group->rules().size() ) {
+        return;
+    }
+    rulesList_->setCurrentRow( row );
+    rulesList_->setFocus();
+}
+
+void ValueNamesDialog::updateUsedBy()
+{
+    // The links shown so far go: the rules have changed or another table
+    // is selected.
+    while ( auto* item = usedByLinks_->takeAt( 0 ) ) {
+        if ( auto* widget = item->widget() ) {
+            widget->hide();
+            widget->deleteLater();
+        }
+        delete item;
+    }
+
+    const auto* group = currentGroup();
+    const auto* table = currentTable();
+    if ( group == nullptr || table == nullptr ) {
+        usedByCaption_->clear();
+        return;
+    }
+
+    // One link per rule and capture group that use the table, in the order
+    // of the rules.
+    int links = 0;
+    for ( int row = 0; row < group->rules().size(); ++row ) {
+        const auto& rule = group->rules()[ row ];
+        for ( const auto& groupTable : rule.groupTables ) {
+            if ( groupTable.table != table->name ) {
+                continue;
+            }
+            const auto text
+                = groupTable.group == QStringLiteral( "0" )
+                      ? tr( "%1, whole match" ).arg( rule.name )
+                      : tr( "%1, group %2" ).arg( rule.name, groupTable.group );
+            auto* link = new QPushButton( text, usedBy_ );
+            link->setObjectName( QStringLiteral( "usedByLink" ) );
+            link->setProperty( "linkButton", true );
+            link->setCursor( Qt::PointingHandCursor );
+            link->setToolTip( tr( "Select the Naming Rule %1" ).arg( rule.name ) );
+            connect( link, &QPushButton::clicked, this, [ this, row ] { selectRule( row ); } );
+            usedByLinks_->addWidget( link, 0, Qt::AlignLeft );
+            // Shown with the editor, or at once if it is shown already.
+            link->show();
+            ++links;
+        }
+    }
+    usedByCaption_->setText( links > 0 ? tr( "Used by" ) : tr( "Used by no Naming Rule" ) );
 }
 
 void ValueNamesDialog::captureGroupTableChosen( const QString& group, const QString& numbered,
@@ -1459,6 +1881,7 @@ void ValueNamesDialog::populateRows()
     caseSensitive_->setChecked( table != nullptr && table->caseSensitive );
     caseSensitive_->setEnabled( table != nullptr && editable() );
     rowsTable_->setEnabled( table != nullptr );
+    updateUsedBy();
     updating_ = wasUpdating;
 }
 
@@ -1658,6 +2081,7 @@ void ValueNamesDialog::showCsvWarnings( const QList<CsvImportWarning>& warnings 
 void ValueNamesDialog::updatePreview()
 {
     warnings_->clear();
+    ruleWarnings_.clear();
     const auto* group = currentGroup();
     if ( group == nullptr ) {
         previewNamer_ = {};
@@ -1666,9 +2090,18 @@ void ValueNamesDialog::updatePreview()
     }
 
     for ( const auto& problem : logsquirl::valuenames::validate( *group ) ) {
-        warnings_->addItem( problemMessage( problem ) );
+        const auto message = problemMessage( problem );
+        warnings_->addItem( message );
+        if ( !problem.rule.isEmpty() ) {
+            ruleWarnings_[ problem.rule ].append( message );
+        }
     }
     warnings_->addItems( csvWarnings_ );
+    // The rows of the rules show which have a warning.
+    for ( int row = 0; row < rulesList_->count(); ++row ) {
+        updateRuleRow( row );
+    }
+    updateUsedBy();
 
     // The group checked or not: the preview shows what the group does.
     auto previewed = *group;
@@ -1678,17 +2111,48 @@ void ValueNamesDialog::updatePreview()
     showPreviewLine();
 }
 
+void ValueNamesDialog::showRuleExample( const QList<logsquirl::valuenames::NamedValue>& namedValues )
+{
+    shownExample_.clear();
+    const auto* group = currentGroup();
+    if ( group == nullptr || ruleRow_ < 0 || ruleRow_ >= group->rules().size() ) {
+        ruleExample_->clear();
+        return;
+    }
+    if ( previewInput_->text().isEmpty() ) {
+        ruleExample_->setText(
+            tr( "A sample Log Line in the preview below shows what a value becomes." ) );
+        return;
+    }
+    // The first value the sample gives for the rule, and what it is shown as.
+    const auto& ruleName = group->rules()[ ruleRow_ ].name;
+    const auto first = std::find_if(
+        namedValues.begin(), namedValues.end(),
+        [ &ruleName ]( const auto& namedValue ) { return namedValue.rule == ruleName; } );
+    if ( first == namedValues.end() ) {
+        ruleExample_->setText( tr( "The sample Log Line gives this rule no value to name." ) );
+        return;
+    }
+    shownExample_ = tr( "%1 becomes %2" ).arg( first->value, first->shown );
+    ruleExample_->setText(
+        tr( "%1 becomes %2" )
+            .arg( first->value.toHtmlEscaped(),
+                  QStringLiteral( "<u>%1</u>" ).arg( first->shown.toHtmlEscaped() ) ) );
+}
+
 void ValueNamesDialog::showPreviewLine()
 {
     const auto sample = previewInput_->text();
     if ( sample.isEmpty() || currentGroup() == nullptr ) {
         shownPreview_ = sample;
         previewResult_->clear();
+        showRuleExample( {} );
         return;
     }
 
     const auto namedValues = previewNamer_.namedValues( sample );
     shownPreview_ = logsquirl::valuenames::shownLine( sample, namedValues );
+    showRuleExample( namedValues );
 
     // The Named Values underlined, as the views mark them.
     QString html = QStringLiteral( "<span style=\"white-space: pre-wrap\">" );

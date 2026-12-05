@@ -25,6 +25,7 @@
 #include "valuenamer.h"
 
 #include <QSettings>
+#include <QStringList>
 #include <QTemporaryDir>
 
 #include <catch2/catch_test_macros.hpp>
@@ -740,5 +741,46 @@ TEST_CASE( "A value two Naming Rules capture follows the one the Text View shows
         REQUIRE( captured.has_value() );
         CHECK( captured->groupIndex == 0 );
         CHECK( captured->row == 0 );
+    }
+}
+
+// The Value Names dialog marks each capture group of a rule where it is
+// written in the regex (#1016).
+TEST_CASE( "Where the capture groups of a regex are written", "[valuenames][capturegroups]" )
+{
+    const auto texts = []( const QString& pattern ) {
+        QStringList written;
+        for ( const auto& span : captureGroupSpans( pattern ) ) {
+            written.append( pattern.mid( span.start, span.length ) );
+        }
+        return written;
+    };
+
+    SECTION( "the groups in the order they are numbered, nested ones included" )
+    {
+        CHECK( texts( "state=(\\w+) plan=((\\d+)x)" )
+               == QStringList{ "(\\w+)", "((\\d+)x)", "(\\d+)" } );
+    }
+
+    SECTION( "named groups, in each way of writing them" )
+    {
+        CHECK( texts( "(?<a>x)(?P<b>y)(?'c'z)" ) == QStringList{ "(?<a>x)", "(?P<b>y)", "(?'c'z)" } );
+    }
+
+    SECTION( "no group that captures nothing" )
+    {
+        CHECK( texts( "(?:a)(?=b)(?!c)(?<=d)(?<!e)(?i)(?#note)(f)" ) == QStringList{ "(f)" } );
+    }
+
+    SECTION( "no parenthesis that is escaped, quoted or in a character class" )
+    {
+        CHECK( texts( "\\(a\\) [()] []()] [^]()] \\Q(b)\\E (c)" ) == QStringList{ "(c)" } );
+    }
+
+    SECTION( "none for a regex without groups, one that is not valid, or a branch reset" )
+    {
+        CHECK( captureGroupSpans( "id=\\d+" ).isEmpty() );
+        CHECK( captureGroupSpans( "id=(\\d+" ).isEmpty() );
+        CHECK( captureGroupSpans( "(?|(a)|(b))" ).isEmpty() );
     }
 }
