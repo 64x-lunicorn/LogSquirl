@@ -361,8 +361,7 @@ TEST_CASE( "A template added after n series takes the colors from n of the activ
 
     SECTION( "after two series a one-series template takes color 2" )
     {
-        panel.setSeriesDefinitions(
-            { seriesNamed( "a", "First" ), seriesNamed( "b", "Second" ) } );
+        panel.setSeriesDefinitions( { seriesNamed( "a", "First" ), seriesNamed( "b", "Second" ) } );
         actionNamed( panel, QStringLiteral( "per Second" ) )->trigger();
         CHECK( colorsOf( panel )
                == QVector<QColor>{ theme.seriesColor( 0 ), theme.seriesColor( 1 ),

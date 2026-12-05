@@ -1261,8 +1261,8 @@ SCENARIO( "Every Theme gives four capture group colors that differ in lightness"
                 for ( std::size_t first = 0; first < CaptureGroupColorCount; ++first ) {
                     for ( std::size_t second = first + 1; second < CaptureGroupColorCount;
                           ++second ) {
-                        INFO( name.toStdString() << " capture group colors " << first + 1
-                                                 << " and " << second + 1 );
+                        INFO( name.toStdString()
+                              << " capture group colors " << first + 1 << " and " << second + 1 );
                         REQUIRE( std::abs( lightness( theme.captureGroupColor( first ) )
                                            - lightness( theme.captureGroupColor( second ) ) )
                                  >= 8.0 );

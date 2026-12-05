@@ -294,7 +294,8 @@ namespace {
 
 QString linesText( qint64 count )
 {
-    return QApplication::translate( "MergeDialog", "%1 line(s)", nullptr, static_cast<int>( count ) )
+    return QApplication::translate( "MergeDialog", "%1 line(s)", nullptr,
+                                    static_cast<int>( count ) )
         .arg( QLocale().toString( count ) );
 }
 
@@ -416,8 +417,7 @@ SCENARIO( "The Merge dialog opened for a drop offers to merge the dropped files 
             REQUIRE( parts.names()
                      == QStringList{ "new-b.log", "new-a.log", "a.log", "Standard input",
                                      "Renamed c" } );
-            REQUIRE( dialog.checkedPaths()
-                     == QStringList{ "/drop/new-b.log", "/drop/new-a.log" } );
+            REQUIRE( dialog.checkedPaths() == QStringList{ "/drop/new-b.log", "/drop/new-a.log" } );
             REQUIRE( parts.list->item( 0 )->data( MergeDialog::DroppedRole ).toBool() );
             REQUIRE( parts.list->item( 1 )->data( MergeDialog::DroppedRole ).toBool() );
             REQUIRE_FALSE( parts.list->item( 2 )->data( MergeDialog::DroppedRole ).toBool() );

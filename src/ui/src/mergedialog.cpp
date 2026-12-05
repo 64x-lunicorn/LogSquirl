@@ -121,7 +121,7 @@ public:
         check.rect = checkRect;
         check.state = check.state & ~QStyle::State_HasFocus;
         check.state |= index.data( Qt::CheckStateRole ).toInt() == Qt::Checked ? QStyle::State_On
-                                                                                 : QStyle::State_Off;
+                                                                               : QStyle::State_Off;
         style->drawPrimitive( QStyle::PE_IndicatorItemViewItemCheck, &check, painter, widget );
 
         const bool checked = index.data( Qt::CheckStateRole ).toInt() == Qt::Checked;
@@ -189,8 +189,8 @@ public:
                                         : 0;
 
         const auto name = index.data( Qt::DisplayRole ).toString();
-        const auto elided
-            = nameMetrics.elidedText( name, Qt::ElideMiddle, std::max( text.width() - badgeWidth, 0 ) );
+        const auto elided = nameMetrics.elidedText( name, Qt::ElideMiddle,
+                                                    std::max( text.width() - badgeWidth, 0 ) );
         painter->setFont( item.font );
         painter->setPen( textColor );
         painter->drawText( text, Qt::AlignLeft | Qt::AlignVCenter, elided );
@@ -215,9 +215,9 @@ public:
                                     rect.right() - text.left(), detailMetrics.height() );
             painter->setFont( font2 );
             painter->setPen( secondary );
-            painter->drawText( detailRect, Qt::AlignLeft | Qt::AlignVCenter,
-                               detailMetrics.elidedText( detail, Qt::ElideMiddle,
-                                                         detailRect.width() ) );
+            painter->drawText(
+                detailRect, Qt::AlignLeft | Qt::AlignVCenter,
+                detailMetrics.elidedText( detail, Qt::ElideMiddle, detailRect.width() ) );
         }
         painter->restore();
     }
@@ -229,7 +229,8 @@ public:
         const QFontMetrics detailMetrics( secondaryFont( item.font ) );
         const auto height = nameMetrics.height() + detailMetrics.height();
         // Wide enough for a short name; a longer one is elided to the list.
-        const auto width = GripWidth + 3 * Spacing::Small + nameMetrics.horizontalAdvance( 'x' ) * 40;
+        const auto width
+            = GripWidth + 3 * Spacing::Small + nameMetrics.horizontalAdvance( 'x' ) * 40;
         return { width + 2 * HorizontalPadding, height + 2 * VerticalPadding };
     }
 

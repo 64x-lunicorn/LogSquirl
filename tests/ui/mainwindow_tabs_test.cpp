@@ -479,8 +479,7 @@ void dropFiles( QWidget& target, const QStringList& paths )
 #endif
     QApplication::sendEvent( &target, &enter );
     REQUIRE( enter.isAccepted() );
-    QDropEvent drop( QPointF( 10, 10 ), Qt::CopyAction, &mimeData, Qt::LeftButton,
-                     Qt::NoModifier );
+    QDropEvent drop( QPointF( 10, 10 ), Qt::CopyAction, &mimeData, Qt::LeftButton, Qt::NoModifier );
     QApplication::sendEvent( &target, &drop );
 }
 
@@ -1891,8 +1890,8 @@ SCENARIO( "Dropping several Log Files offers to merge them while the setting say
             THEN( "the dialog offered the dropped files in the order of the drop, and one merged "
                   "tab opens" )
             {
-                REQUIRE( waitUiState( [ & ] { return logFileTabTexts().size() == 1; },
-                                      UiTimeoutMs ) );
+                REQUIRE(
+                    waitUiState( [ & ] { return logFileTabTexts().size() == 1; }, UiTimeoutMs ) );
                 REQUIRE( fromDrop );
                 REQUIRE( offered == dropped );
                 REQUIRE( logFileTabTexts().front().contains( merged ) );
@@ -1914,8 +1913,8 @@ SCENARIO( "Dropping several Log Files offers to merge them while the setting say
 
             THEN( "the merged tab and a tab for each dropped file open" )
             {
-                REQUIRE( waitUiState( [ & ] { return logFileTabTexts().size() == 3; },
-                                      UiTimeoutMs ) );
+                REQUIRE(
+                    waitUiState( [ & ] { return logFileTabTexts().size() == 3; }, UiTimeoutMs ) );
                 const auto paths = window.logFileTabPaths();
                 for ( const auto& file : dropped ) {
                     REQUIRE( paths.contains( file ) );

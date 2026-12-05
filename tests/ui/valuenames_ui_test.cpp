@@ -477,7 +477,8 @@ SCENARIO( "The Value Names dialog edits the Naming Groups", "[ui][valuenames][va
             REQUIRE( captureGroups->rowCount() == 1 );
             // The group as written in the regex, its number and name in its tooltip.
             REQUIRE( captureGroups->item( 0, 0 )->text() == QStringLiteral( "(?<ecu>0x\\d+)" ) );
-            REQUIRE( captureGroups->item( 0, 0 )->toolTip().contains( QStringLiteral( "1 (ecu)" ) ) );
+            REQUIRE(
+                captureGroups->item( 0, 0 )->toolTip().contains( QStringLiteral( "1 (ecu)" ) ) );
             auto* combo = qobject_cast<QComboBox*>( captureGroups->cellWidget( 0, 1 ) );
             REQUIRE( combo != nullptr );
             combo->setCurrentIndex( combo->findText( QStringLiteral( "ECU" ) ) );
@@ -1681,7 +1682,8 @@ SCENARIO( "The capture groups of a Naming Rule have the same color in the regex 
             const QFontMetrics metrics( ruleRegex->font() );
             const auto width = metrics.horizontalAdvance( QStringLiteral( "(\\w+)" ) )
                                * ruleRegex->devicePixelRatio();
-            CHECK( std::abs( ( firstRight - firstLeft + 1 ) - width ) <= 2 * ruleRegex->devicePixelRatio() );
+            CHECK( std::abs( ( firstRight - firstLeft + 1 ) - width )
+                   <= 2 * ruleRegex->devicePixelRatio() );
         }
 
         WHEN( "the regex is typed with a third capture group" )
@@ -1980,7 +1982,8 @@ SCENARIO( "A Naming Rule with a warning shows a warning sign and the warning as 
         auto* rules = dialog.findChild<QListWidget*>( QStringLiteral( "rulesList" ) );
         REQUIRE( rules != nullptr );
         REQUIRE( rules->count() == 2 );
-        const auto warning = QStringLiteral( "Rule \"Plan\": this group has no Name Table \"Missing\"" );
+        const auto warning
+            = QStringLiteral( "Rule \"Plan\": this group has no Name Table \"Missing\"" );
 
         THEN( "only its row has the warning sign, and the warning as its tooltip" )
         {
@@ -1992,8 +1995,8 @@ SCENARIO( "A Naming Rule with a warning shows a warning sign and the warning as 
 
         THEN( "the sign is drawn after the rule's name in the Theme's warning color" )
         {
-            const auto image = rules->viewport()->grab().toImage().convertToFormat(
-                QImage::Format_RGB32 );
+            const auto image
+                = rules->viewport()->grab().toImage().convertToFormat( QImage::Format_RGB32 );
             const auto warningColor = Theme::active().color( ColorToken::StatusWarning );
             const auto near = [ &warningColor ]( const QColor& color ) {
                 return std::abs( color.red() - warningColor.red() )

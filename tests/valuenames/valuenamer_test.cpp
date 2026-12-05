@@ -764,7 +764,8 @@ TEST_CASE( "Where the capture groups of a regex are written", "[valuenames][capt
 
     SECTION( "named groups, in each way of writing them" )
     {
-        CHECK( texts( "(?<a>x)(?P<b>y)(?'c'z)" ) == QStringList{ "(?<a>x)", "(?P<b>y)", "(?'c'z)" } );
+        CHECK( texts( "(?<a>x)(?P<b>y)(?'c'z)" )
+               == QStringList{ "(?<a>x)", "(?P<b>y)", "(?'c'z)" } );
     }
 
     SECTION( "no group that captures nothing" )

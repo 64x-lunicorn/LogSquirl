@@ -3292,8 +3292,7 @@ void MainWindow::openDroppedFiles( const QStringList& paths )
     // opens in its own tab, as a drop has always opened it.
     QStringList files;
     for ( const auto& path : paths ) {
-        if ( QFileInfo( path ).isDir()
-             || Decompressor::action( path ) != DecompressAction::None ) {
+        if ( QFileInfo( path ).isDir() || Decompressor::action( path ) != DecompressAction::None ) {
             loadFile( path );
         }
         else {
@@ -3350,7 +3349,7 @@ QString MainWindow::sourceKindOf( const QString& path ) const
 {
     if ( const auto source = commandSources_.find( path ); source != commandSources_.end() ) {
         return source->second->kind() == CommandSource::Kind::Command ? tr( "Command Output" )
-                                                                       : tr( "Standard Input" );
+                                                                      : tr( "Standard Input" );
     }
     const auto tab = mainTabWidget_.tabOfPath( path );
     if ( tab >= 0 && mainTabWidget_.widget( tab )->findChild<MergeController*>() != nullptr ) {

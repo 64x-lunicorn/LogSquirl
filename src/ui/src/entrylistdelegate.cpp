@@ -127,10 +127,9 @@ void EntryListDelegate::paint( QPainter* painter, const QStyleOptionViewItem& op
     painter->drawText( QRect( text.left(), text.top(), nameWidth, nameMetrics.height() ),
                        Qt::AlignLeft | Qt::AlignVCenter, shownName );
     if ( !icon.isNull() ) {
-        const QRect iconRect( text.left() + nameMetrics.horizontalAdvance( shownName )
-                                  + Spacing::XSmall,
-                              text.top() + ( nameMetrics.height() - iconExtent ) / 2, iconExtent,
-                              iconExtent );
+        const QRect iconRect(
+            text.left() + nameMetrics.horizontalAdvance( shownName ) + Spacing::XSmall,
+            text.top() + ( nameMetrics.height() - iconExtent ) / 2, iconExtent, iconExtent );
         icon.paint( painter, iconRect, Qt::AlignCenter,
                     group == QPalette::Disabled ? QIcon::Disabled : QIcon::Normal );
     }
