@@ -2002,7 +2002,7 @@ SCENARIO( "A Naming Rule with a warning shows a warning sign and the warning as 
             const auto image
                 = rules->viewport()->grab().toImage().convertToFormat( QImage::Format_RGB32 );
             const auto warningColor = Theme::active().color( ColorToken::StatusWarning );
-            const auto near = [ &warningColor ]( const QColor& color ) {
+            const auto nearWarning = [ &warningColor ]( const QColor& color ) {
                 return std::abs( color.red() - warningColor.red() )
                            + std::abs( color.green() - warningColor.green() )
                            + std::abs( color.blue() - warningColor.blue() )
@@ -2013,7 +2013,7 @@ SCENARIO( "A Naming Rule with a warning shows a warning sign and the warning as 
                 const auto ratio = qRound( rules->devicePixelRatio() );
                 for ( int y = rect.top() * ratio; y < ( rect.bottom() + 1 ) * ratio; ++y ) {
                     for ( int x = rect.left() * ratio; x < ( rect.right() + 1 ) * ratio; ++x ) {
-                        if ( near( image.pixelColor( x, y ) ) ) {
+                        if ( nearWarning( image.pixelColor( x, y ) ) ) {
                             return true;
                         }
                     }
