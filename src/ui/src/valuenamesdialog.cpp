@@ -711,7 +711,7 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     templateRow->setSpacing( Spacing::ControlSpacing );
     templateRow->addWidget( ruleTemplate_, 1 );
     // The placeholders are not translated: the template is written with them.
-    for ( auto [ button, placeholder, buttonName, tip ] :
+    for ( const auto& [ button, placeholder, buttonName, tip ] :
           { std::tuple{ &insertValueButton_, QStringLiteral( "{value}" ), "insertValue",
                         tr( "Insert {value}, the raw value, at the cursor" ) },
             std::tuple{ &insertNameButton_, QStringLiteral( "{name}" ), "insertName",
