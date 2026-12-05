@@ -312,6 +312,75 @@ TEST_CASE( "A series added after n others gets color n of the active Theme's ser
     }
 }
 
+namespace {
+
+// A Log Format with a level field of three levels, for the level templates.
+LogFormatDefinition levelFormat()
+{
+    LogFormatDefinition format;
+    format.setName( "levels" );
+    format.setTitle( "Levels" );
+    format.setRegexPatterns(
+        { { "basic", R"(^(?<timestamp>\d{2}:\d{2}:\d{2}) (?<level>[EWI]) (?<body>.*)$)" } } );
+    format.setTimestampField( "timestamp" );
+    format.setTimestampFormats( { "%H:%M:%S" } );
+    format.setLevelField( "level" );
+    format.setLevelMappings( { { "error", "E" }, { "warning", "W" }, { "info", "I" } } );
+    QHash<QString, LogFormatValueDef> values;
+    values[ "timestamp" ] = { "string", false, false };
+    values[ "level" ] = { "string", false, false };
+    values[ "body" ] = { "string", false, false };
+    format.setValueDefinitions( values );
+    format.setValueFieldOrder( { "timestamp", "level", "body" } );
+    return format;
+}
+
+} // namespace
+
+// A template added to a chart with series takes the next colors (#1045).
+TEST_CASE( "A template added after n series takes the colors from n of the active Theme's "
+           "series palette",
+           "[chartpanel][theme]" )
+{
+    const QString name = GENERATE( as<QString>{}, Theme::LightKey, Theme::DarkKey );
+    INFO( name.toStdString() );
+    const AppliedTheme applied( name );
+    const auto& theme = Theme::active();
+    const auto format = levelFormat();
+    ChartPanel panel;
+    panel.setLogFormat( &format );
+
+    SECTION( "after one series the level template's series take colors 1, 2 and 3" )
+    {
+        panel.setSeriesDefinitions( { seriesNamed( "a", "First" ) } );
+        actionNamed( panel, QStringLiteral( "All Levels (1 s buckets)" ) )->trigger();
+        CHECK( colorsOf( panel )
+               == QVector<QColor>{ theme.seriesColor( 0 ), theme.seriesColor( 1 ),
+                                   theme.seriesColor( 2 ), theme.seriesColor( 3 ) } );
+    }
+
+    SECTION( "after two series a one-series template takes color 2" )
+    {
+        panel.setSeriesDefinitions(
+            { seriesNamed( "a", "First" ), seriesNamed( "b", "Second" ) } );
+        actionNamed( panel, QStringLiteral( "per Second" ) )->trigger();
+        CHECK( colorsOf( panel )
+               == QVector<QColor>{ theme.seriesColor( 0 ), theme.seriesColor( 1 ),
+                                   theme.seriesColor( 2 ) } );
+    }
+
+    SECTION( "on an empty chart the level template keeps its color per level" )
+    {
+        actionNamed( panel, QStringLiteral( "All Levels (1 s buckets)" ) )->trigger();
+        // error red, warning orange, info green, in the template's level order.
+        CHECK( colorsOf( panel )
+               == QVector<QColor>{ theme.seriesColor( 0 ), theme.seriesColor( 3 ),
+                                   theme.seriesColor( 1 ) } );
+    }
+
+    panel.setLogFormat( nullptr );
+}
+
 TEST_CASE( "A series keeps its color across a Theme switch and in a saved chart opened under "
            "another Theme",
            "[chartpanel][theme]" )
