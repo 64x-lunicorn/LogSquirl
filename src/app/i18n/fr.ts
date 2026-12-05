@@ -2820,22 +2820,22 @@ Dossier de travail : %2
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="3351"/>
         <source>Command Output</source>
-        <translation type="unfinished"></translation>
+        <translation>Sortie de commande</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="3352"/>
         <source>Standard Input</source>
-        <translation type="unfinished"></translation>
+        <translation>Entrée standard</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="3356"/>
         <source>Merged Log Files</source>
-        <translation type="unfinished"></translation>
+        <translation>Fichiers journaux fusionnés</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="3358"/>
         <source>Transient Log File</source>
-        <translation type="unfinished"></translation>
+        <translation>Fichier journal temporaire</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="3439"/>
@@ -2994,15 +2994,15 @@ Dossier de travail : %2
     <message numerus="yes">
         <location filename="../../ui/src/mergedialog.cpp" line="70"/>
         <source>%1 line(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%1 ligne</numerusform>
+            <numerusform>%1 lignes</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="185"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>Nouveau</translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="270"/>
@@ -3012,17 +3012,17 @@ Dossier de travail : %2
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="279"/>
         <source>One merged tab, in the order of the list</source>
-        <translation type="unfinished"></translation>
+        <translation>Un seul onglet fusionné, dans l&apos;ordre de la liste</translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="280"/>
         <source>Open separately</source>
-        <translation type="unfinished"></translation>
+        <translation>Ouvrir séparément</translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="282"/>
         <source>Every dropped file in its own tab</source>
-        <translation type="unfinished"></translation>
+        <translation>Chaque fichier déposé dans son propre onglet</translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="298"/>
@@ -3052,27 +3052,27 @@ Dossier de travail : %2
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="359"/>
         <source>Also open the Log Files separately</source>
-        <translation type="unfinished"></translation>
+        <translation>Ouvrir aussi les fichiers journaux séparément</translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="362"/>
         <source>Opens each dropped file in its own tab next to the merged tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ouvre chaque fichier déposé dans son propre onglet à côté de l&apos;onglet fusionné.</translation>
     </message>
     <message numerus="yes">
         <location filename="../../ui/src/mergedialog.cpp" line="498"/>
         <source>Open %n Tabs</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Ouvrir %n onglet</numerusform>
+            <numerusform>Ouvrir %n onglets</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../../ui/src/mergedialog.cpp" line="532"/>
         <source>Merge %n Log Files</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Fusionner %n fichier journal</numerusform>
+            <numerusform>Fusionner %n fichiers journaux</numerusform>
         </translation>
     </message>
     <message>
@@ -3548,17 +3548,17 @@ Dossier de travail : %2
     <message>
         <location filename="../../ui/include/optionsdialog.ui" line="1102"/>
         <source>Drag and drop</source>
-        <translation type="unfinished"></translation>
+        <translation>Glisser-déposer</translation>
     </message>
     <message>
         <location filename="../../ui/include/optionsdialog.ui" line="1108"/>
         <source>When off, each of the dropped files opens in its own tab</source>
-        <translation type="unfinished"></translation>
+        <translation>Si désactivé, chacun des fichiers déposés s&apos;ouvre dans son propre onglet</translation>
     </message>
     <message>
         <location filename="../../ui/include/optionsdialog.ui" line="1111"/>
         <source>Offer to merge when several Log Files are dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>Proposer la fusion quand plusieurs fichiers journaux sont déposés</translation>
     </message>
     <message>
         <location filename="../../ui/include/optionsdialog.ui" line="1862"/>
@@ -6498,42 +6498,42 @@ Sans date, %1 est utilisé.</translation>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="666"/>
         <source>Find:</source>
-        <translation type="unfinished"></translation>
+        <translation>Trouver :</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="667"/>
         <source>a regex; each capture group is one value to name</source>
-        <translation type="unfinished"></translation>
+        <translation>une expression régulière ; chaque groupe de capture est une valeur à nommer</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="697"/>
         <source>Look up:</source>
-        <translation type="unfinished"></translation>
+        <translation>Rechercher :</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="698"/>
         <source>each capture group in a Name Table</source>
-        <translation type="unfinished"></translation>
+        <translation>chaque groupe de capture dans une table de noms</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="708"/>
         <source>Show as:</source>
-        <translation type="unfinished"></translation>
+        <translation>Afficher comme :</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="709"/>
         <source>what the Text View shows in place of the value</source>
-        <translation type="unfinished"></translation>
+        <translation>ce que la vue texte affiche à la place de la valeur</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="716"/>
         <source>Insert {value}, the raw value, at the cursor</source>
-        <translation type="unfinished"></translation>
+        <translation>Insérer {value}, la valeur brute, au curseur</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="718"/>
         <source>Insert {name}, the name from the Name Table, at the cursor</source>
-        <translation type="unfinished"></translation>
+        <translation>Insérer {name}, le nom tiré de la table de noms, au curseur</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="808"/>
@@ -6647,12 +6647,12 @@ Sans date, %1 est utilisé.</translation>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1519"/>
         <source>Capture group %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Groupe de capture %1</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1523"/>
         <source>The regex has no capture group: its whole match is looked up</source>
-        <translation type="unfinished"></translation>
+        <translation>L&apos;expression régulière n&apos;a aucun groupe de capture : sa correspondance entière est recherchée</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1529"/>
@@ -6667,37 +6667,37 @@ Sans date, %1 est utilisé.</translation>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1562"/>
         <source>Edit table</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifier la table</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1564"/>
         <source>Select the Name Table %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Sélectionner la table de noms %1</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1642"/>
         <source>%1, whole match</source>
-        <translation type="unfinished"></translation>
+        <translation>%1, correspondance entière</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1643"/>
         <source>%1, group %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1, groupe %2</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1648"/>
         <source>Select the Naming Rule %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Sélectionner la règle de nommage %1</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1656"/>
         <source>Used by</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilisée par</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1656"/>
         <source>Used by no Naming Rule</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilisée par aucune règle de nommage</translation>
     </message>
     <message numerus="yes">
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1737"/>
@@ -6743,18 +6743,18 @@ Sans date, %1 est utilisé.</translation>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="2125"/>
         <source>A sample Log Line in the preview below shows what a value becomes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Une ligne de journal d&apos;exemple dans l&apos;aperçu ci-dessous montre ce que devient une valeur.</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="2134"/>
         <source>The sample Log Line gives this rule no value to name.</source>
-        <translation type="unfinished"></translation>
+        <translation>La ligne de journal d&apos;exemple ne donne à cette règle aucune valeur à nommer.</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="2137"/>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="2139"/>
         <source>%1 becomes %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 devient %2</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="2273"/>

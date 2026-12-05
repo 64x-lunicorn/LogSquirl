@@ -2617,22 +2617,22 @@ Do you want to replace it?</source>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="3351"/>
         <source>Command Output</source>
-        <translation type="unfinished"></translation>
+        <translation>命令输出</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="3352"/>
         <source>Standard Input</source>
-        <translation type="unfinished"></translation>
+        <translation>标准输入</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="3356"/>
         <source>Merged Log Files</source>
-        <translation type="unfinished"></translation>
+        <translation>合并的日志文件</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="3358"/>
         <source>Transient Log File</source>
-        <translation type="unfinished"></translation>
+        <translation>临时日志文件</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="3439"/>
@@ -2991,14 +2991,14 @@ Working folder: %2
     <message numerus="yes">
         <location filename="../../ui/src/mergedialog.cpp" line="70"/>
         <source>%1 line(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%1 行</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="185"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>新</translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="270"/>
@@ -3008,17 +3008,17 @@ Working folder: %2
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="279"/>
         <source>One merged tab, in the order of the list</source>
-        <translation type="unfinished"></translation>
+        <translation>一个合并的标签页，按列表顺序</translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="280"/>
         <source>Open separately</source>
-        <translation type="unfinished"></translation>
+        <translation>分别打开</translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="282"/>
         <source>Every dropped file in its own tab</source>
-        <translation type="unfinished"></translation>
+        <translation>每个拖放的文件各占一个标签页</translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="298"/>
@@ -3048,25 +3048,25 @@ Working folder: %2
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="359"/>
         <source>Also open the Log Files separately</source>
-        <translation type="unfinished"></translation>
+        <translation>同时分别打开这些日志文件</translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="362"/>
         <source>Opens each dropped file in its own tab next to the merged tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>在合并的标签页旁边，以各自的标签页打开每个拖放的文件。</translation>
     </message>
     <message numerus="yes">
         <location filename="../../ui/src/mergedialog.cpp" line="498"/>
         <source>Open %n Tabs</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>打开 %n 个标签页</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../../ui/src/mergedialog.cpp" line="532"/>
         <source>Merge %n Log Files</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>合并 %n 个日志文件</numerusform>
         </translation>
     </message>
     <message>
@@ -3607,17 +3607,17 @@ Working folder: %2
     <message>
         <location filename="../../ui/include/optionsdialog.ui" line="1102"/>
         <source>Drag and drop</source>
-        <translation type="unfinished"></translation>
+        <translation>拖放</translation>
     </message>
     <message>
         <location filename="../../ui/include/optionsdialog.ui" line="1108"/>
         <source>When off, each of the dropped files opens in its own tab</source>
-        <translation type="unfinished"></translation>
+        <translation>关闭时，每个拖放的文件在各自的标签页中打开</translation>
     </message>
     <message>
         <location filename="../../ui/include/optionsdialog.ui" line="1111"/>
         <source>Offer to merge when several Log Files are dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>拖放多个日志文件时提供合并</translation>
     </message>
     <message>
         <location filename="../../ui/include/optionsdialog.ui" line="1121"/>
@@ -6491,42 +6491,42 @@ Without a date, %1 is used.</source>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="666"/>
         <source>Find:</source>
-        <translation type="unfinished"></translation>
+        <translation>查找：</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="667"/>
         <source>a regex; each capture group is one value to name</source>
-        <translation type="unfinished"></translation>
+        <translation>正则表达式；每个捕获组是一个要命名的值</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="697"/>
         <source>Look up:</source>
-        <translation type="unfinished"></translation>
+        <translation>查询：</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="698"/>
         <source>each capture group in a Name Table</source>
-        <translation type="unfinished"></translation>
+        <translation>在名称表中查询每个捕获组</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="708"/>
         <source>Show as:</source>
-        <translation type="unfinished"></translation>
+        <translation>显示为：</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="709"/>
         <source>what the Text View shows in place of the value</source>
-        <translation type="unfinished"></translation>
+        <translation>文本视图中代替该值显示的内容</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="716"/>
         <source>Insert {value}, the raw value, at the cursor</source>
-        <translation type="unfinished"></translation>
+        <translation>在光标处插入 {value}，即原始值</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="718"/>
         <source>Insert {name}, the name from the Name Table, at the cursor</source>
-        <translation type="unfinished"></translation>
+        <translation>在光标处插入 {name}，即名称表中的名称</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="808"/>
@@ -6640,12 +6640,12 @@ Without a date, %1 is used.</source>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1519"/>
         <source>Capture group %1</source>
-        <translation type="unfinished"></translation>
+        <translation>捕获组 %1</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1523"/>
         <source>The regex has no capture group: its whole match is looked up</source>
-        <translation type="unfinished"></translation>
+        <translation>该正则表达式没有捕获组：将查询其整个匹配</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1529"/>
@@ -6660,37 +6660,37 @@ Without a date, %1 is used.</source>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1562"/>
         <source>Edit table</source>
-        <translation type="unfinished"></translation>
+        <translation>编辑表</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1564"/>
         <source>Select the Name Table %1</source>
-        <translation type="unfinished"></translation>
+        <translation>选择名称表 %1</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1642"/>
         <source>%1, whole match</source>
-        <translation type="unfinished"></translation>
+        <translation>%1，整个匹配</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1643"/>
         <source>%1, group %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1，组 %2</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1648"/>
         <source>Select the Naming Rule %1</source>
-        <translation type="unfinished"></translation>
+        <translation>选择命名规则 %1</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1656"/>
         <source>Used by</source>
-        <translation type="unfinished"></translation>
+        <translation>被以下规则使用</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1656"/>
         <source>Used by no Naming Rule</source>
-        <translation type="unfinished"></translation>
+        <translation>未被任何命名规则使用</translation>
     </message>
     <message numerus="yes">
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1737"/>
@@ -6735,18 +6735,18 @@ Without a date, %1 is used.</source>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="2125"/>
         <source>A sample Log Line in the preview below shows what a value becomes.</source>
-        <translation type="unfinished"></translation>
+        <translation>下方预览中的示例日志行显示值会变成什么。</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="2134"/>
         <source>The sample Log Line gives this rule no value to name.</source>
-        <translation type="unfinished"></translation>
+        <translation>示例日志行没有为此规则提供要命名的值。</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="2137"/>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="2139"/>
         <source>%1 becomes %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 变为 %2</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="2273"/>

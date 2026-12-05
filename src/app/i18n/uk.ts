@@ -2823,22 +2823,22 @@ Working folder: %2
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="3351"/>
         <source>Command Output</source>
-        <translation type="unfinished"></translation>
+        <translation>Вивід команди</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="3352"/>
         <source>Standard Input</source>
-        <translation type="unfinished"></translation>
+        <translation>Стандартний ввід</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="3356"/>
         <source>Merged Log Files</source>
-        <translation type="unfinished"></translation>
+        <translation>Об’єднані файли журналу</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="3358"/>
         <source>Transient Log File</source>
-        <translation type="unfinished"></translation>
+        <translation>Тимчасовий файл журналу</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="3439"/>
@@ -2997,16 +2997,16 @@ Working folder: %2
     <message numerus="yes">
         <location filename="../../ui/src/mergedialog.cpp" line="70"/>
         <source>%1 line(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%1 рядок</numerusform>
+            <numerusform>%1 рядки</numerusform>
+            <numerusform>%1 рядків</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="185"/>
         <source>New</source>
-        <translation type="unfinished"></translation>
+        <translation>Новий</translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="270"/>
@@ -3016,17 +3016,17 @@ Working folder: %2
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="279"/>
         <source>One merged tab, in the order of the list</source>
-        <translation type="unfinished"></translation>
+        <translation>Одна об’єднана вкладка, у порядку списку</translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="280"/>
         <source>Open separately</source>
-        <translation type="unfinished"></translation>
+        <translation>Відкрити окремо</translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="282"/>
         <source>Every dropped file in its own tab</source>
-        <translation type="unfinished"></translation>
+        <translation>Кожен перетягнутий файл в окремій вкладці</translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="298"/>
@@ -3056,29 +3056,29 @@ Working folder: %2
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="359"/>
         <source>Also open the Log Files separately</source>
-        <translation type="unfinished"></translation>
+        <translation>Також відкрити файли журналу окремо</translation>
     </message>
     <message>
         <location filename="../../ui/src/mergedialog.cpp" line="362"/>
         <source>Opens each dropped file in its own tab next to the merged tab.</source>
-        <translation type="unfinished"></translation>
+        <translation>Відкриває кожен перетягнутий файл в окремій вкладці поруч з об’єднаною вкладкою.</translation>
     </message>
     <message numerus="yes">
         <location filename="../../ui/src/mergedialog.cpp" line="498"/>
         <source>Open %n Tabs</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Відкрити %n вкладку</numerusform>
+            <numerusform>Відкрити %n вкладки</numerusform>
+            <numerusform>Відкрити %n вкладок</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../../ui/src/mergedialog.cpp" line="532"/>
         <source>Merge %n Log Files</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Об’єднати %n файл журналу</numerusform>
+            <numerusform>Об’єднати %n файли журналу</numerusform>
+            <numerusform>Об’єднати %n файлів журналу</numerusform>
         </translation>
     </message>
     <message>
@@ -3554,17 +3554,17 @@ Working folder: %2
     <message>
         <location filename="../../ui/include/optionsdialog.ui" line="1102"/>
         <source>Drag and drop</source>
-        <translation type="unfinished"></translation>
+        <translation>Перетягування</translation>
     </message>
     <message>
         <location filename="../../ui/include/optionsdialog.ui" line="1108"/>
         <source>When off, each of the dropped files opens in its own tab</source>
-        <translation type="unfinished"></translation>
+        <translation>Якщо вимкнено, кожен із перетягнутих файлів відкривається в окремій вкладці</translation>
     </message>
     <message>
         <location filename="../../ui/include/optionsdialog.ui" line="1111"/>
         <source>Offer to merge when several Log Files are dropped</source>
-        <translation type="unfinished"></translation>
+        <translation>Пропонувати об’єднання, коли перетягнуто кілька файлів журналу</translation>
     </message>
     <message>
         <location filename="../../ui/include/optionsdialog.ui" line="1862"/>
@@ -6505,42 +6505,42 @@ Without a date, %1 is used.</source>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="666"/>
         <source>Find:</source>
-        <translation type="unfinished"></translation>
+        <translation>Знайти:</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="667"/>
         <source>a regex; each capture group is one value to name</source>
-        <translation type="unfinished"></translation>
+        <translation>регулярний вираз; кожна група захоплення — одне значення для іменування</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="697"/>
         <source>Look up:</source>
-        <translation type="unfinished"></translation>
+        <translation>Шукати:</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="698"/>
         <source>each capture group in a Name Table</source>
-        <translation type="unfinished"></translation>
+        <translation>кожну групу захоплення в таблиці назв</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="708"/>
         <source>Show as:</source>
-        <translation type="unfinished"></translation>
+        <translation>Показувати як:</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="709"/>
         <source>what the Text View shows in place of the value</source>
-        <translation type="unfinished"></translation>
+        <translation>що текстовий вигляд показує замість значення</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="716"/>
         <source>Insert {value}, the raw value, at the cursor</source>
-        <translation type="unfinished"></translation>
+        <translation>Вставити {value}, необроблене значення, у позицію курсора</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="718"/>
         <source>Insert {name}, the name from the Name Table, at the cursor</source>
-        <translation type="unfinished"></translation>
+        <translation>Вставити {name}, назву з таблиці назв, у позицію курсора</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="808"/>
@@ -6654,12 +6654,12 @@ Without a date, %1 is used.</source>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1519"/>
         <source>Capture group %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Група захоплення %1</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1523"/>
         <source>The regex has no capture group: its whole match is looked up</source>
-        <translation type="unfinished"></translation>
+        <translation>Регулярний вираз не має групи захоплення: шукається увесь збіг</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1529"/>
@@ -6674,37 +6674,37 @@ Without a date, %1 is used.</source>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1562"/>
         <source>Edit table</source>
-        <translation type="unfinished"></translation>
+        <translation>Редагувати таблицю</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1564"/>
         <source>Select the Name Table %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Вибрати таблицю назв %1</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1642"/>
         <source>%1, whole match</source>
-        <translation type="unfinished"></translation>
+        <translation>%1, увесь збіг</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1643"/>
         <source>%1, group %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1, група %2</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1648"/>
         <source>Select the Naming Rule %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Вибрати правило іменування %1</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1656"/>
         <source>Used by</source>
-        <translation type="unfinished"></translation>
+        <translation>Використовується правилами</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1656"/>
         <source>Used by no Naming Rule</source>
-        <translation type="unfinished"></translation>
+        <translation>Не використовується жодним правилом іменування</translation>
     </message>
     <message numerus="yes">
         <location filename="../../ui/src/valuenamesdialog.cpp" line="1737"/>
@@ -6751,18 +6751,18 @@ Without a date, %1 is used.</source>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="2125"/>
         <source>A sample Log Line in the preview below shows what a value becomes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Приклад рядка журналу в попередньому перегляді нижче показує, чим стає значення.</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="2134"/>
         <source>The sample Log Line gives this rule no value to name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Приклад рядка журналу не дає цьому правилу значення для іменування.</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="2137"/>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="2139"/>
         <source>%1 becomes %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 стає %2</translation>
     </message>
     <message>
         <location filename="../../ui/src/valuenamesdialog.cpp" line="2273"/>
