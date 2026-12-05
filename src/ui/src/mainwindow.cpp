@@ -3287,9 +3287,13 @@ void MainWindow::dropEvent( QDropEvent* event )
 void MainWindow::openDroppedFiles( const QStringList& paths )
 {
     // A folder is not expanded into its files: it is opened as it always was.
+    // Nor is a compressed file or an archive offered for a merge: the open
+    // decompresses or extracts it, a merge would concatenate its raw bytes. It
+    // opens in its own tab, as a drop has always opened it.
     QStringList files;
     for ( const auto& path : paths ) {
-        if ( QFileInfo( path ).isDir() ) {
+        if ( QFileInfo( path ).isDir()
+             || Decompressor::action( path ) != DecompressAction::None ) {
             loadFile( path );
         }
         else {

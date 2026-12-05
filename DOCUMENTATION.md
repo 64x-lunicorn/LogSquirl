@@ -1492,7 +1492,9 @@ default) opens each dropped file in its own tab next to the merged tab.
 without the dialog; the list and the options are hidden while it is chosen, and
 the button reads, for example, *Open 3 Tabs*. *Cancel* or `Escape` opens
 nothing. A drop of a single file opens it directly, and a dropped folder is
-handled as before. The dialog is offered while *Offer to merge when several Log
+handled as before. A dropped compressed file or archive is never offered for
+the merge: it opens in its own tab as before, and the dialog appears only when
+at least two other files came with it. The dialog is offered while *Offer to merge when several Log
 Files are dropped* is checked on the *File* tab of *Tools → Preferences...* (it
 is by default); unchecked, a drop of several files opens each in its own tab.
 The dropped files are counted when they are opened, so the dialog shows their

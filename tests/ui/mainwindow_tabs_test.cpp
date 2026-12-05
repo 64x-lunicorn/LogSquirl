@@ -62,6 +62,8 @@
 #include <optional>
 #include <utility>
 
+#include <kcompressiondevice.h>
+
 #include "applicationplugins.h"
 #include "commandoutputdialog.h"
 #include "commandsource.h"
@@ -1973,6 +1975,70 @@ SCENARIO( "Dropping several Log Files offers to merge them while the setting say
                                       UiTimeoutMs ) );
                 REQUIRE( window.logFileTabPaths() == QStringList{ files.paths[ 1 ] } );
                 REQUIRE_FALSE( asked );
+            }
+        }
+
+        // A compressed file is decompressed when it opens: merged, it would be
+        // concatenated as its raw bytes. It is never offered for a merge and
+        // opens in its own tab as a drop opens it.
+        AND_GIVEN( "a gzip-compressed Log File beside the plain ones" )
+        {
+            const auto gzPath = files.dir.filePath( QStringLiteral( "compressed.log.gz" ) );
+            {
+                KCompressionDevice device( gzPath, KCompressionDevice::GZip );
+                REQUIRE( device.open( QIODevice::WriteOnly ) );
+                const QByteArray lines = "a compressed Log Line\n";
+                REQUIRE( device.write( lines ) == lines.size() );
+            }
+            // The question whether to extract it is answered Yes.
+            QuestionAnswerer yes;
+
+            WHEN( "it is dropped with two plain files and the dialog confirmed" )
+            {
+                QStringList offeredPaths;
+                QStringList checked;
+                MergeDialogAnswerer answerer( [ & ]( MergeDialog& dialog ) {
+                    auto* list = dialog.findChild<QListWidget*>();
+                    for ( int row = 0; row < list->count(); ++row ) {
+                        offeredPaths.append(
+                            list->item( row )->data( MergeDialog::PathRole ).toString() );
+                    }
+                    checked = dialog.checkedPaths();
+                    mergeButtonOf( dialog )->click();
+                } );
+                dropFiles( *target, { files.paths[ 2 ], gzPath, files.paths[ 0 ] } );
+
+                THEN( "the dialog offered only the plain files, and the compressed one opens in "
+                      "its own tab beside the merged tab" )
+                {
+                    REQUIRE( waitUiState( [ & ] { return logFileTabTexts().size() == 2; },
+                                          UiTimeoutMs ) );
+                    REQUIRE( checked == dropped );
+                    REQUIRE_FALSE( offeredPaths.contains( gzPath ) );
+                    REQUIRE( logFileTabTexts().filter( merged ).size() == 1 );
+                    QTest::qWait( 200 );
+                    REQUIRE( logFileTabTexts().size() == 2 );
+                }
+            }
+
+            WHEN( "it is dropped with one plain file" )
+            {
+                bool asked = false;
+                MergeDialogAnswerer answerer( [ &asked ]( MergeDialog& dialog ) {
+                    asked = true;
+                    dialog.reject();
+                } );
+                dropFiles( *target, { gzPath, files.paths[ 1 ] } );
+
+                THEN( "each opens in its own tab, without the dialog" )
+                {
+                    REQUIRE( waitUiState( [ & ] { return logFileTabTexts().size() == 2; },
+                                          UiTimeoutMs ) );
+                    REQUIRE( window.logFileTabPaths().contains( files.paths[ 1 ] ) );
+                    REQUIRE( logFileTabTexts().filter( merged ).isEmpty() );
+                    QTest::qWait( 100 );
+                    REQUIRE_FALSE( asked );
+                }
             }
         }
     }
