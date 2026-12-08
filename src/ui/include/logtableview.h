@@ -396,6 +396,11 @@ protected:
     void selectionChanged( const QItemSelection& selected,
                            const QItemSelection& deselected ) override;
     void currentChanged( const QModelIndex& current, const QModelIndex& previous ) override;
+    // A Row this view selects itself, with no click or key handed along, is
+    // selected alone: a modifier key held down, or the last one Qt saw, does
+    // not extend or toggle the selection (#1054).
+    QItemSelectionModel::SelectionFlags selectionCommand( const QModelIndex& index,
+                                                          const QEvent* event ) const override;
 
 private:
     void rowSelectionChanged();

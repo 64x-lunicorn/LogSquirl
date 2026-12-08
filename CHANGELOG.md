@@ -136,6 +136,21 @@
   starting at the first. They now get color n after n series, as *Add
   Series* and the wizard do; on an empty chart the level templates keep
   their color per level. (#1045)
+- **Enter in a field of the Highlighters dialog no longer closes it**: it
+  pressed OK and stored everything changed so far. Enter in the Matching
+  Pattern, the color variance, the Highlighter Set's name or a Quick
+  Highlighter's name now ends the typing only, as in the Predefined Filters
+  and Value Names dialogs. (#1053)
+- **The capture group marks of a Naming Rule sit exactly under their
+  characters**: they could be one pixel off, and they relied on a hidden Qt
+  offset that a Qt update or another style could change. They now cover
+  the same columns as a selection of the group, also in a scrolled regex.
+  (#1056)
+- **Go to line in the Table View selects just that row right after a
+  shortcut with Ctrl or Shift**: a Go to line, a plugin's go-to, a Find
+  result or Ctrl+Home/End could select no row or every row from the last
+  one, because the Table View read the modifiers of the last key pressed.
+  (#1054)
 
 ## Build and packaging
 
@@ -144,6 +159,12 @@
   6.11.3 and does not install there, so the whole package site stayed at
   26.10.0. The check now upgrades from the oldest older release that
   installs, and installs the newest when none does.
+- **bzip2 comes from its release tarball**: CI jobs without cached third-party
+  sources failed when sourceware.org refused a runner the git clone. bzip2
+  1.0.8 is now downloaded as its release tarball, checked against its
+  SHA-256, with a Debian mirror as fallback. The SBOM keeps naming the same
+  commit and tag, and lists the SHA-256 as bzip2's checksum; Renovate
+  follows the tarball. (#1058)
 
 ## Internal
 

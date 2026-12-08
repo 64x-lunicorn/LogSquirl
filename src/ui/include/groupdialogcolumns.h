@@ -73,6 +73,11 @@ QFrame* layOutGroup( QWidget& groupWidget, QLabel* nameLabel, QLineEdit* nameEdi
 // list leaves.
 void layOutDialog( QSplitter& splitter, QWidget& groupList, QWidget& groupWidget );
 
+// Enter in field, a line edit or spin box of an Entry Editor, ends the typing
+// and nothing more (#1053): the field takes it as it always does, but it does
+// not reach the dialog, whose OK it would press.
+void endTypingOnEnter( QWidget& field );
+
 } // namespace GroupDialogColumns
 
 #endif

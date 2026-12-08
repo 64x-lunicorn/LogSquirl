@@ -108,6 +108,9 @@ HighlighterSetEdit::HighlighterSetEdit( QWidget* parent )
                                               highlighterEdit_ } );
 
     connect( nameEdit, &QLineEdit::textEdited, this, &HighlighterSetEdit::setName );
+    // The name is taken as it is typed; Enter ends the typing and does not
+    // press the dialog's OK (#1053).
+    GroupDialogColumns::endTypingOnEnter( *nameEdit );
 
     connect( addHighlighterAction_, &QAction::triggered, this,
              &HighlighterSetEdit::addHighlighter );

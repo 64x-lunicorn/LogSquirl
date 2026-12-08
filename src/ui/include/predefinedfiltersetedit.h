@@ -83,7 +83,6 @@ private Q_SLOTS:
     void moveFilterDown();
 
 private:
-    bool eventFilter( QObject* watched, QEvent* event ) override;
     void populateList();
     void loadIcons();
     // Shows the selected filter in the Entry Editor, or none.

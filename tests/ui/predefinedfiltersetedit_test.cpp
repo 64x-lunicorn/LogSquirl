@@ -396,23 +396,5 @@ SCENARIO( "The Predefined Filters dialog shows Group List, filters and the filte
     }
 }
 
-// Enter in a field of the Entry Editor ends the typing, as it ended a cell's
-// edit before, and does not press OK (#1014).
-SCENARIO( "Enter in the filter's Entry Editor does not close the Predefined Filters dialog",
-          "[ui][predefinedfilters]" )
-{
-    PredefinedFiltersDialog dialog;
-    showUntilExposed( dialog );
-    auto* edit = dialog.findChild<PredefinedFilterSetEdit*>();
-    REQUIRE( edit != nullptr );
-    edit->setFilterSet( twoFilters() );
-    edit->filtersListWidget->setCurrentRow( 0 );
-
-    for ( auto* field : { edit->filterNameEdit, edit->filterPatternEdit } ) {
-        QTest::keyClick( field, Qt::Key_Return );
-        QTest::keyClick( field, Qt::Key_Enter );
-    }
-
-    CHECK( dialog.isVisible() );
-    CHECK( dialog.result() == QDialog::Rejected );
-}
+// Enter in the Entry Editor is checked with the other group dialogs in
+// group_dialog_enter_test.cpp (#1014, #1053).

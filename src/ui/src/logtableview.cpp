@@ -938,6 +938,19 @@ void LogTableView::showLogLine( LineNumber line )
     }
 }
 
+QItemSelectionModel::SelectionFlags LogTableView::selectionCommand( const QModelIndex& index,
+                                                                    const QEvent* event ) const
+{
+    // Without an event this view selects a Row itself: Go to line, a
+    // plugin's go-to, a Find, Ctrl+Home. QTableView would read the keyboard
+    // modifiers Qt last saw: with a Ctrl left from a shortcut no Row ended up
+    // selected, with a Shift every Row from the anchor to it.
+    if ( event == nullptr ) {
+        return QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows;
+    }
+    return QTableView::selectionCommand( index, event );
+}
+
 void LogTableView::showLogLinePortion( LineNumber line, LinesCount, LineColumn, LineLength )
 {
     showLogLine( line );

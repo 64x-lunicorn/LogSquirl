@@ -56,9 +56,11 @@
 #include <QTextLayout>
 #include <QToolButton>
 #include <QVBoxLayout>
+#include <QtMath>
 
 #include <algorithm>
 #include <initializer_list>
+#include <optional>
 #include <tuple>
 #include <utility>
 
@@ -335,8 +337,48 @@ protected:
     void paintEvent( QPaintEvent* event ) override;
 
 private:
+    std::optional<int> textOrigin( const QTextLine& line );
+
     QList<Mark> marks_;
 };
+
+// The x at which the line edit starts its text, scrolled and aligned as it
+// is (#1056), from public API only. The line edit does not say where its
+// text starts, but it says which cursor position a click at any x gives
+// (cursorPositionAt), measured from where it draws its text. The first x at
+// which a click goes past the first character is found by bisection; the
+// text starts at the one x from which the same line, laid out here, puts
+// that click past the first character and a click one pixel left of it not.
+std::optional<int> CaptureGroupField::textOrigin( const QTextLine& line )
+{
+    const auto clicked = [ this ]( int column ) { return cursorPositionAt( QPoint( column, 0 ) ); };
+    const auto textWidth = qCeil( line.naturalTextWidth() );
+    // Scrolled or aligned, the text starts at most its width left of the
+    // field and at most at its right edge.
+    auto low = -textWidth - 1;
+    auto high = width() + textWidth + 1;
+    if ( clicked( low ) > 0 || clicked( high ) == 0 ) {
+        return std::nullopt;
+    }
+    while ( high - low > 1 ) {
+        const auto middle = low + ( high - low ) / 2;
+        if ( clicked( middle ) > 0 ) {
+            high = middle;
+        }
+        else {
+            low = middle;
+        }
+    }
+    const auto past = high;
+    const auto atPosition = [ &line ]( int column ) { return line.xToCursor( column ); };
+    const auto firstWidth = qCeil( line.cursorToX( 1 ) );
+    for ( auto origin = past - firstWidth - 1; origin <= past + 1; ++origin ) {
+        if ( atPosition( past - origin ) > 0 && atPosition( past - 1 - origin ) == 0 ) {
+            return origin;
+        }
+    }
+    return std::nullopt;
+}
 
 void CaptureGroupField::paintEvent( QPaintEvent* event )
 {
@@ -346,21 +388,21 @@ void CaptureGroupField::paintEvent( QPaintEvent* event )
         return;
     }
 
-    // Where the text is: laid out as the line edit lays it out, in its font,
-    // and placed where its cursor shows that it is, scrolled or not.
+    // Where the text is: laid out as the line edit lays it out, in its font.
     QTextLayout layout( shown, font(), this );
     QTextOption option;
     option.setWrapMode( QTextOption::NoWrap );
+    option.setFlags( QTextOption::IncludeTrailingSpaces );
     layout.setTextOption( option );
     layout.beginLayout();
     auto line = layout.createLine();
     constexpr qreal Unbounded = 1e6;
     line.setLineWidth( Unbounded );
     layout.endLayout();
-    // The line edit's cursor rectangle starts 5 pixels before the cursor.
-    constexpr int CursorRectOffset = 5;
-    const auto origin
-        = cursorRect().left() + CursorRectOffset - qRound( line.cursorToX( cursorPosition() ) );
+    const auto origin = textOrigin( line );
+    if ( !origin ) {
+        return;
+    }
 
     QStyleOptionFrame panel;
     initStyleOption( &panel );
@@ -376,9 +418,10 @@ void CaptureGroupField::paintEvent( QPaintEvent* event )
     QPainter painter( this );
     painter.setClipRect( contents );
     for ( const auto& mark : std::as_const( marks_ ) ) {
-        const auto left = origin + qRound( line.cursorToX( static_cast<int>( mark.start ) ) );
+        // Every column the group's characters reach into, as their selection.
+        const auto left = *origin + qFloor( line.cursorToX( static_cast<int>( mark.start ) ) );
         const auto right
-            = origin + qRound( line.cursorToX( static_cast<int>( mark.start + mark.length ) ) );
+            = *origin + qCeil( line.cursorToX( static_cast<int>( mark.start + mark.length ) ) );
         auto tint = mark.color;
         tint.setAlphaF( static_cast<float>( GroupTint ) );
         painter.fillRect( QRect( left, top, right - left, metrics.height() ), tint );

@@ -27,6 +27,7 @@
 #include <QAction>
 #include <QDir>
 #include <QFile>
+#include <QGuiApplication>
 #include <QLibrary>
 #include <QMainWindow>
 #include <QMenu>
@@ -34,6 +35,7 @@
 #include <QTemporaryDir>
 #include <QTemporaryFile>
 #include <QTest>
+#include <QWidget>
 
 #include <memory>
 #include <thread>
@@ -286,6 +288,27 @@ struct PluginLibrary {
     QLibrary library;
 };
 
+/// A key pressed with modifier and not released, as Qt's keyboard modifiers
+/// stay after a shortcut: pressed on a widget of its own, so no view takes
+/// it. Released, with no modifier, when this goes.
+class ModifierLeft {
+public:
+    explicit ModifierLeft( Qt::KeyboardModifier modifier )
+    {
+        QTest::keyPress( &elsewhere_, Qt::Key_A, modifier );
+        REQUIRE( QGuiApplication::keyboardModifiers() == modifier );
+    }
+    ~ModifierLeft()
+    {
+        QTest::keyRelease( &elsewhere_, Qt::Key_A, Qt::NoModifier );
+    }
+    ModifierLeft( const ModifierLeft& ) = delete;
+    ModifierLeft& operator=( const ModifierLeft& ) = delete;
+
+private:
+    QWidget elsewhere_;
+};
+
 /// The action of the menu with the given text, or nullptr.
 QAction* menuAction( const QMenu& menu, const QString& text )
 {
@@ -490,6 +513,46 @@ SCENARIO( "A plugin goes to a Log Line and reads the selected Log Lines of the t
                 REQUIRE( tableView.selectedLogLines()
                          == logsquirl::vector<LineNumber>{ 1499_lnum } );
                 REQUIRE( CrawlerAccess::showsTableView( crawler ) );
+            }
+        }
+
+        // Qt keeps the modifiers of the last key it saw: a test before this
+        // one, or a shortcut that ran the plugin's action, leaves them set.
+        WHEN( "A key was last pressed with Ctrl, and the plugin goes to line number 1500 in the "
+              "Table View" )
+        {
+            auto& tableView = CrawlerAccess::showTableView( crawler );
+            REQUIRE( waitUiState( [ & ] {
+                return tableView.model() != nullptr
+                       && tableView.model()->rowCount() == LogLineCount;
+            } ) );
+            const ModifierLeft ctrl( Qt::ControlModifier );
+            const auto result = plugin.goTo( 1500 );
+
+            THEN( "Its row alone is selected" )
+            {
+                REQUIRE( result == LOGSQUIRL_LOG_LINES_OK );
+                REQUIRE( tableView.selectedLogLines()
+                         == logsquirl::vector<LineNumber>{ 1499_lnum } );
+            }
+        }
+
+        WHEN( "A key was last pressed with Shift, and the plugin goes to line number 1500 in the "
+              "Table View" )
+        {
+            auto& tableView = CrawlerAccess::showTableView( crawler );
+            REQUIRE( waitUiState( [ & ] {
+                return tableView.model() != nullptr
+                       && tableView.model()->rowCount() == LogLineCount;
+            } ) );
+            const ModifierLeft shift( Qt::ShiftModifier );
+            const auto result = plugin.goTo( 1500 );
+
+            THEN( "Its row alone is selected, not every row up to it" )
+            {
+                REQUIRE( result == LOGSQUIRL_LOG_LINES_OK );
+                REQUIRE( tableView.selectedLogLines()
+                         == logsquirl::vector<LineNumber>{ 1499_lnum } );
             }
         }
 

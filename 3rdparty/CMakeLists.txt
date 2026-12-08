@@ -19,7 +19,8 @@ include(CPM)
 
 set(_TMP_CPM_USE_LOCAL_PACKAGES ${CPM_USE_LOCAL_PACKAGES})
 
-# Every package below is fetched by a full 40-character commit SHA (#209).
+# Every package below is fetched by a full 40-character commit SHA (#209),
+# or, where git is unreliable, as a release tarball by its SHA-256 (below).
 # A tag or a bare VERSION (which CPM turns into the tag v<VERSION>) can be
 # moved upstream, and CPM verifies nothing, so the same LogSquirl commit could
 # build different third-party code. Packages cut from a release keep VERSION
@@ -30,10 +31,21 @@ set(_TMP_CPM_USE_LOCAL_PACKAGES ${CPM_USE_LOCAL_PACKAGES})
 #   git ls-remote https://github.com/<repo> 'refs/tags/<tag>' 'refs/tags/<tag>^{}'
 # (the ^{} line, when present, is the commit of an annotated tag).
 #
+# The one exception is a package whose git host is unreliable: it may be
+# fetched as its release tarball instead, URL (with a mirror of the same file
+# as the second URL) plus URL_HASH SHA256=<hash>, which pins the content as the
+# commit SHA does for a clone. bzip2 is taken so (#1058): sourceware.org refuses
+# git clones from CI runners at times, and a job without the CPM source cache
+# then fails. Such a package names the commit its tarball was cut from on a
+# "# git <repository> <commit> <tag>" line inside the call, for the SBOM and
+# Renovate.
+#
 # The release SBOM is generated from the CPMAddPackage calls in this file
 # (scripts/sbom/logsquirl_sbom.py, #212). Keep the NAME/GITHUB_REPOSITORY or
-# GIT_REPOSITORY/GIT_TAG form; a package under a new if() condition fails the
-# SBOM job until the condition is classified in CONDITION_EFFECTS there.
+# GIT_REPOSITORY/GIT_TAG form, or for a release tarball the URL/URL_HASH form
+# above (the SBOM generator refuses a URL without a SHA-256); a package under a
+# new if() condition fails the SBOM job until the condition is classified in
+# CONDITION_EFFECTS there.
 
 cpmaddpackage(
   NAME simdutf
@@ -354,8 +366,7 @@ if(NOT _KARCHIVE_FOUND)
   # its copies: zlib's CMakeLists.txt includes CPack and rewrites zconf.h in
   # the source tree, and bzip2's release has no CMake files at all. Neither
   # needs configuring; the headers in the source tree are the ones to build
-  # with. bzip2 comes from its home at sourceware.org (the GitHub mirrors are
-  # third parties); the tag's commit is the same there as in them.
+  # with.
   #
   # Not NAME zlib or bzip2: CPM writes a Find<NAME>.cmake for every package
   # into CPM_modules/ on the module path, and on a case-insensitive file
@@ -393,11 +404,26 @@ if(NOT _KARCHIVE_FOUND)
     logsquirl_zlib PRIVATE $<$<BOOL:${MSVC}>:_CRT_SECURE_NO_DEPRECATE> $<$<BOOL:${MSVC}>:_CRT_NONSTDC_NO_DEPRECATE>
   )
 
+  # bzip2 is the release tarball from its home at sourceware.org, not a clone
+  # of its git repository there: sourceware.org refuses git clones from CI
+  # runners now and then (HTTP 403), and a job without the CPM source cache
+  # then fails (#1058). The second URL is Debian's copy of the same tarball,
+  # tried when the first fails; the SHA-256 pins the bytes whichever answers.
+  # The tarball holds the files of the tag's commit (the library sources
+  # byte for byte) plus the generated manuals, without .gitignore and the two
+  # release scripts. The "# git <repository> <commit> <tag>" line names that
+  # commit for the SBOM and Renovate (scripts/sbom/logsquirl_sbom.py); a new
+  # version moves VERSION, both URLs, URL_HASH and that line together.
+  # No GIT_TAG: CPM would hand it on and check a cached copy as a git
+  # checkout. URL_HASH ahead of URL: CPM collects everything after URL up to
+  # its next own keyword as URLs, URL_HASH included.
   cpmaddpackage(
     NAME bzip2_sources
-    GIT_REPOSITORY https://sourceware.org/git/bzip2.git
     VERSION 1.0.8
-    GIT_TAG 6a8690fc8d26c815e798c588f796eabe9d684cf0 # bzip2-1.0.8
+    URL_HASH SHA256=ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269
+    URL https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz
+        https://deb.debian.org/debian/pool/main/b/bzip2/bzip2_1.0.8.orig.tar.gz
+    # git https://sourceware.org/git/bzip2.git 6a8690fc8d26c815e798c588f796eabe9d684cf0 bzip2-1.0.8
     DOWNLOAD_ONLY YES
   )
   # The library's sources, as its Makefile lists them; the bzip2 tool and

@@ -1257,6 +1257,10 @@ Both wait until a release is seven days old and run weekly; Renovate lists every
 - **build tools** (CMake, Ninja, Ragel, sccache) in one PR, since a bump in `docker/` rebuilds every build image;
 - **linuxdeploy** and its Qt plugin together;
 - a CPM package pinned to a release updates `VERSION`, the commit SHA and the `# <tag>` comment in one change;
+- a CPM package taken as a release tarball (bzip2, #1058: sourceware.org refuses git clones from CI runners at times)
+  updates `VERSION`, the URLs and its `# git <repository> <commit> <tag>` line, which the SBOM lists it by; the
+  `URL_HASH SHA256=` stays stale, so the download fails until it is set to the new tarball's hash by hand (compare
+  it with the one upstream publishes);
 - a CPM package without releases (forks such as `variar/oneTBB`, `KDAB/KDToolBox`) tracks
   its default branch and only gets a PR once its checkbox on the Dependency Dashboard is ticked.
 

@@ -21,14 +21,49 @@
 
 #include "spacing.h"
 
+#include <QEvent>
 #include <QFrame>
 #include <QHBoxLayout>
+#include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
 #include <QSplitter>
 #include <QVBoxLayout>
 
+namespace {
+
+// Hands Enter to the field it watches and lets it go no further.
+class EnterEndsTyping : public QObject {
+public:
+    using QObject::QObject;
+
+protected:
+    bool eventFilter( QObject* watched, QEvent* event ) override
+    {
+        if ( event->type() == QEvent::KeyPress ) {
+            const auto key = static_cast<QKeyEvent*>( event )->key();
+            if ( key == Qt::Key_Return || key == Qt::Key_Enter ) {
+                // The field does with Enter what it always does (a line edit
+                // says its editing is finished, a spin box takes the typed
+                // value), but ignores it then, and the dialog would press
+                // its default button; accepted, the key stops here.
+                watched->event( event );
+                event->accept();
+                return true;
+            }
+        }
+        return QObject::eventFilter( watched, event );
+    }
+};
+
+} // namespace
+
 namespace GroupDialogColumns {
+
+void endTypingOnEnter( QWidget& field )
+{
+    field.installEventFilter( new EnterEndsTyping( &field ) );
+}
 
 QFrame* layOutGroup( QWidget& groupWidget, const Group& group )
 {
