@@ -6,7 +6,10 @@ knows it:
 
 ``generate`` (CI Build, every run, same commit as the binaries)
     * every ``CPMAddPackage`` of ``3rdparty/CMakeLists.txt`` with its version,
-      pinned commit (#209), purl and the CMake condition it is added under;
+      pinned commit (#209), purl and the CMake condition it is added under; a
+      release tarball (``URL`` with ``URL_HASH SHA256=``) by the commit its
+      ``# git <repository> <commit> <tag>`` line names, plus its download
+      URLs and hash (#1058);
     * the platform components that are not CPM packages: Qt (version from the
       CI matrix and the Linux build images, which must agree), Boost (the
       version agent-setup downloads for macOS/Windows; Linux builds use the
@@ -106,6 +109,8 @@ class Command:
     name: str
     args: list[Arg]
     line: int
+    # "# ..." lines of their own between the parentheses, after no argument
+    notes: list[Arg] = dataclasses.field(default_factory=list)
 
 
 _BRACKET_OPEN = re.compile(r"\[(=*)\[")
@@ -150,6 +155,7 @@ def parse_cmake(text: str) -> list[Command]:
                 raise SbomError(f"line {line}: command {name} without '('")
             i += 1
             args: list[Arg] = []
+            notes: list[Arg] = []
             depth = 1
             while True:
                 if i >= n:
@@ -164,6 +170,8 @@ def parse_cmake(text: str) -> list[Command]:
                     i, new_line, comment = skip_comment(i, line)
                     if comment is not None and args and args[-1].line == line:
                         args[-1].comment = comment
+                    elif comment is not None:
+                        notes.append(Arg(comment, line))
                     line = new_line
                 elif c == "(":
                     depth += 1
@@ -195,22 +203,28 @@ def parse_cmake(text: str) -> list[Command]:
                     assert m
                     args.append(Arg(m.group(0), line))
                     i = m.end()
-            commands.append(Command(name, args, cmd_line))
+            commands.append(Command(name, args, cmd_line, notes))
     return commands
 
 
 # ── CPM packages ────────────────────────────────────────────────────────────
 
 # cmake/CPM.cmake (0.38.1) keyword lists; OPTIONS and URL collect values up
-# to the next keyword, like cmake_parse_arguments does.
+# to the next keyword, like cmake_parse_arguments does. URL_HASH is not CPM's:
+# CPM hands it on to FetchContent with the arguments it does not know.
 _CPM_SINGLE = {"NAME", "FORCE", "VERSION", "GIT_TAG", "DOWNLOAD_ONLY", "GITHUB_REPOSITORY",
                "GITLAB_REPOSITORY", "BITBUCKET_REPOSITORY", "GIT_REPOSITORY", "SOURCE_DIR",
                "DOWNLOAD_COMMAND", "FIND_PACKAGE_ARGUMENTS", "NO_CACHE", "SYSTEM", "GIT_SHALLOW",
-               "EXCLUDE_FROM_ALL", "SOURCE_SUBDIR"}
+               "EXCLUDE_FROM_ALL", "SOURCE_SUBDIR", "URL_HASH"}
 _CPM_MULTI = {"URL", "OPTIONS"}
 # Sources the SBOM cannot describe with a pinned commit (#209 pins by git SHA).
-_CPM_UNSUPPORTED = {"GITLAB_REPOSITORY", "BITBUCKET_REPOSITORY", "SOURCE_DIR", "DOWNLOAD_COMMAND", "URL"}
+_CPM_UNSUPPORTED = {"GITLAB_REPOSITORY", "BITBUCKET_REPOSITORY", "SOURCE_DIR", "DOWNLOAD_COMMAND"}
 _SHA = re.compile(r"^[0-9a-f]{40}$")
+_URL_HASH = re.compile(r"^SHA256=([0-9a-f]{64})$")
+# A release tarball (URL) names the git commit it was cut from on a line of
+# its own inside the call, "# git <repository> <commit> <tag>" (#1058): the
+# SBOM lists it by that commit like a git source, and OSV is queried by it.
+_GIT_NOTE = re.compile(r"^git\s+(https://\S+)\s+([0-9a-f]{40})\s+(\S+)$")
 
 
 @dataclasses.dataclass(frozen=True)
@@ -224,6 +238,8 @@ class CpmPackage:
     conditions: tuple[str, ...]
     download_only: bool
     line: int
+    urls: tuple[str, ...] = ()  # release tarball and its mirrors, for a URL source
+    sha256: str | None = None  # URL_HASH of a URL source
 
 
 def _join_condition(args: list[Arg]) -> str:
@@ -277,6 +293,7 @@ def _cpm_package(cmd: Command, conditions: tuple[str, ...]) -> CpmPackage:
         raise SbomError(f"{where}: CPMAddPackage shorthand {cmd.args[0].value!r} is not supported; "
                         "use NAME/GITHUB_REPOSITORY/GIT_TAG")
     values: dict[str, Arg] = {}
+    multi: dict[str, list[str]] = {}
     i, args = 0, cmd.args
     while i < len(args):
         key = args[i].value
@@ -287,8 +304,10 @@ def _cpm_package(cmd: Command, conditions: tuple[str, ...]) -> CpmPackage:
             i += 2
         elif key in _CPM_MULTI:
             values[key] = args[i]
+            multi[key] = []
             i += 1
             while i < len(args) and args[i].value not in _CPM_SINGLE | _CPM_MULTI:
+                multi[key].append(args[i].value)
                 i += 1
         else:
             raise SbomError(f"{where}: unexpected CPMAddPackage argument {key!r}")
@@ -300,6 +319,13 @@ def _cpm_package(cmd: Command, conditions: tuple[str, ...]) -> CpmPackage:
     for key in _CPM_UNSUPPORTED:
         if key in values:
             raise SbomError(f"{where}: {key} sources are not supported by the SBOM generator")
+    version = values["VERSION"].value if "VERSION" in values else None
+    download_only = "DOWNLOAD_ONLY" in values and values["DOWNLOAD_ONLY"].value.upper() in ("YES", "ON", "TRUE", "1")
+
+    if "URL" in values:
+        return _cpm_url_package(cmd, values, multi["URL"], name, where, version, download_only, conditions)
+    if "URL_HASH" in values:
+        raise SbomError(f"{where}: URL_HASH without URL")
 
     if "GITHUB_REPOSITORY" in values:
         owner_repo = values["GITHUB_REPOSITORY"].value
@@ -321,11 +347,39 @@ def _cpm_package(cmd: Command, conditions: tuple[str, ...]) -> CpmPackage:
     if not _SHA.match(git_tag.value):
         raise SbomError(f"{where}: GIT_TAG {git_tag.value!r} is not a full commit SHA (#209)")
 
-    version = values["VERSION"].value if "VERSION" in values else None
-    download_only = "DOWNLOAD_ONLY" in values and values["DOWNLOAD_ONLY"].value.upper() in ("YES", "ON", "TRUE", "1")
     return CpmPackage(name=name, repository_url=url, github=github, commit=git_tag.value, version=version,
                       tag=git_tag.comment or None, conditions=conditions, download_only=download_only,
                       line=cmd.line)
+
+
+def _github(url: str) -> tuple[str, str] | None:
+    m = re.fullmatch(r"https://github\.com/([\w.-]+)/([\w.-]+)", url)
+    return (m.group(1), m.group(2)) if m else None
+
+
+def _cpm_url_package(cmd: Command, values: dict[str, Arg], urls: list[str], name: str, where: str,
+                     version: str | None, download_only: bool, conditions: tuple[str, ...]) -> CpmPackage:
+    """A release tarball: pinned by its SHA-256, listed by the commit its
+    "# git" line names (#1058)."""
+    for key in ("GIT_TAG", "GIT_REPOSITORY", "GITHUB_REPOSITORY"):
+        if key in values:
+            # CPM would hand a GIT_TAG on and check a cached copy as a git checkout.
+            raise SbomError(f"{where}: URL source with {key}; name the commit on a '# git' line instead")
+    if not urls or not all(re.fullmatch(r"https://\S+", u) for u in urls):
+        raise SbomError(f"{where}: URL needs one or more https:// URLs, found {urls!r}")
+    url_hash = values["URL_HASH"].value if "URL_HASH" in values else ""
+    sha256 = _URL_HASH.match(url_hash)
+    if not sha256:
+        raise SbomError(f"{where}: URL source without URL_HASH SHA256=<hash>; the hash pins the content")
+    notes = [m for m in (_GIT_NOTE.match(n.value) for n in cmd.notes) if m]
+    if len(notes) != 1:
+        raise SbomError(f"{where}: URL source needs exactly one '# git <repository> <commit> <tag>' line "
+                        f"naming the commit the tarball was cut from, found {len(notes)}")
+    repository, commit, tag = notes[0].groups()
+    repository = repository.removesuffix(".git")
+    return CpmPackage(name=name, repository_url=repository, github=_github(repository), commit=commit,
+                      version=version, tag=tag, conditions=conditions, download_only=download_only,
+                      line=cmd.line, urls=tuple(urls), sha256=sha256.group(1))
 
 
 @dataclasses.dataclass(frozen=True)
@@ -388,10 +442,14 @@ def cpm_component(pkg: CpmPackage) -> dict:
         "cmake-condition": " AND ".join(pkg.conditions) or None,
         "excluded-reason": excluded,
     }
+    # A release tarball is listed where it is downloaded from, with the
+    # SHA-256 the build checks it against (#1058).
+    distribution = [{"type": "distribution", "url": url, "hashes": [{"alg": "SHA-256", "content": pkg.sha256}]}
+                    for url in pkg.urls]
     return _component(
         ref=f"cpm:{pkg.name}", name=pkg.name, version=version, purl_=package_url,
         scope="excluded" if excluded else "required",
-        external=[{"type": "vcs", "url": pkg.repository_url}], props=props)
+        external=[{"type": "vcs", "url": pkg.repository_url}] + distribution, props=props)
 
 
 def _component(*, ref: str, name: str, version: str | None, purl_: str | None, scope: str = "required",

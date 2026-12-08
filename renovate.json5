@@ -104,6 +104,22 @@
       extractVersionTemplate: "^v?(?<version>\\d+(?:\\.\\d+)*)$",
     },
     {
+      // A CPM package taken as a release tarball (bzip2, #1058): VERSION,
+      // URL_HASH, the URLs and a `# git <repository> <commit> <tag>` line.
+      // The tags are looked up in the repository; Renovate replaces the
+      // version everywhere in the block (both URLs and the tag) and the commit
+      // with the new tag's. The SHA-256 is not among them: the download fails
+      // on the stale hash until it is set to the new tarball's by hand.
+      customType: "regex",
+      description: "CPM packages pinned to a release tarball",
+      managerFilePatterns: ["/^3rdparty/CMakeLists\\.txt$/"],
+      matchStrings: [
+        "VERSION\\s+(?<currentValue>\\S+)\\s+URL_HASH\\s+SHA256=[0-9a-f]{64}\\s+URL\\s+[^#]+#\\s*git\\s+(?<packageName>https://\\S+/(?<depName>[\\w.-]+?))(?:\\.git)?\\s+(?<currentDigest>[0-9a-f]{40})\\s+\\S+",
+      ],
+      datasourceTemplate: "git-tags",
+      extractVersionTemplate: "^v?(?<version>\\d+(?:\\.\\d+)*)$",
+    },
+    {
       // VectorCamp/vectorscan has no VERSION argument; its tags read
       // vectorscan/<version>, the form its comment keeps.
       customType: "regex",
@@ -228,7 +244,8 @@
       minimumReleaseAgeBehaviour: "timestamp-optional",
     },
     {
-      // bzip2's tags read bzip2-<version> (#834).
+      // bzip2's tags read bzip2-<version> (#834); its sources are the
+      // release tarball, its tags come from the git repository (#1058).
       matchDatasources: ["git-tags"],
       matchPackageNames: ["https://sourceware.org/git/bzip2"],
       extractVersion: "^bzip2-(?<version>\\d+(?:\\.\\d+)*)$",

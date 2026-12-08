@@ -158,6 +158,57 @@ cpmaddpackage(
     assert bar.github == ("o", "bar") and bar.tag is None and bar.download_only
 
 
+def test_a_release_tarball_is_listed_by_the_commit_its_git_line_names():
+    # #1058: a URL source carries its SHA-256 and a "# git" line; the URL
+    # list ends at the next keyword, URL_HASH may stand on either side.
+    digest = "ab" * 32
+    text = f"""
+cpmaddpackage(
+  NAME t
+  VERSION 2.0
+  URL https://example.org/t-2.0.tar.gz
+      https://mirror.example.net/t_2.0.orig.tar.gz
+  URL_HASH SHA256={digest}
+  # git https://example.org/git/t.git {SHA} t-2.0
+  DOWNLOAD_ONLY YES
+)"""
+    (pkg,) = cpm(text)
+    assert (pkg.repository_url, pkg.github, pkg.commit, pkg.tag, pkg.version, pkg.download_only) == (
+        "https://example.org/git/t", None, SHA, "t-2.0", "2.0", True)
+    assert pkg.urls == ("https://example.org/t-2.0.tar.gz", "https://mirror.example.net/t_2.0.orig.tar.gz")
+    assert pkg.sha256 == digest
+    comp = sb.cpm_component(pkg)
+    assert prop(comp, "git-commit") == SHA and prop(comp, "git-tag") == "t-2.0"
+    assert comp["externalReferences"] == [
+        {"type": "vcs", "url": "https://example.org/git/t"},
+        {"type": "distribution", "url": "https://example.org/t-2.0.tar.gz",
+         "hashes": [{"alg": "SHA-256", "content": digest}]},
+        {"type": "distribution", "url": "https://mirror.example.net/t_2.0.orig.tar.gz",
+         "hashes": [{"alg": "SHA-256", "content": digest}]},
+    ]
+
+
+def test_real_bzip2_is_the_release_tarball_of_the_tag_commit():
+    # #1058: the tarball replaced the git clone sourceware.org refuses CI
+    # runners at times; the SBOM still lists bzip2 by the tag's commit, which
+    # the OSV scan queries.
+    bzip2 = by_ref(base_bom())["cpm:bzip2_sources"]
+    assert bzip2["version"] == "1.0.8"
+    assert prop(bzip2, "git-commit") == "6a8690fc8d26c815e798c588f796eabe9d684cf0"
+    assert prop(bzip2, "git-tag") == "bzip2-1.0.8"
+    assert bzip2["purl"] == PackageURL(
+        type="generic", name="bzip2", version="1.0.8",
+        qualifiers={"vcs_url": "git+https://sourceware.org/git/bzip2@6a8690fc8d26c815e798c588f796eabe9d684cf0"}
+    ).to_string()
+    refs = bzip2["externalReferences"]
+    assert refs[0] == {"type": "vcs", "url": "https://sourceware.org/git/bzip2"}
+    downloads = [r["url"] for r in refs if r["type"] == "distribution"]
+    assert downloads[0] == "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz"
+    assert len(downloads) >= 2, "a mirror to fall back on"
+    hashes = {h["content"] for r in refs if r["type"] == "distribution" for h in r["hashes"]}
+    assert hashes == {"ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"}
+
+
 def test_else_and_elseif_negate_the_earlier_branches():
     text = f"""
 if(A)
@@ -178,7 +229,15 @@ endif(A)
     ("CPMAddPackage(NAME r GITHUB_REPOSITORY o/r VERSION 1.0)", "no GIT_TAG"),
     ("CPMAddPackage(NAME r GITHUB_REPOSITORY o/r GIT_TAG v1.0)", "not a full commit SHA"),
     ("CPMAddPackage(NAME r GITHUB_REPOSITORY o/r GIT_TAG %s PATCH_COMMAND x)" % SHA, "unexpected"),
-    ("CPMAddPackage(NAME r URL https://x/r.tgz GIT_TAG %s)" % SHA, "URL sources"),
+    ("CPMAddPackage(NAME r URL https://x/r.tgz GIT_TAG %s)" % SHA, "URL source with GIT_TAG"),
+    ("CPMAddPackage(NAME r URL https://x/r.tgz\n# git https://x/r.git %s v1\n)" % SHA, "without URL_HASH"),
+    ("CPMAddPackage(NAME r URL https://x/r.tgz URL_HASH MD5=%s\n# git https://x/r.git %s v1\n)" % (SHA[:32], SHA),
+     "without URL_HASH SHA256"),
+    ("CPMAddPackage(NAME r URL_HASH SHA256=%s URL https://x/r.tgz)" % ("a" * 64), "exactly one '# git"),
+    ("CPMAddPackage(NAME r URL_HASH SHA256=%s URL http://x/r.tgz\n# git https://x/r.git %s v1\n)" % ("a" * 64, SHA),
+     "https:// URLs"),
+    ("CPMAddPackage(NAME r GITHUB_REPOSITORY o/r GIT_TAG %s URL_HASH SHA256=%s)" % (SHA, "a" * 64),
+     "URL_HASH without URL"),
     ("CPMAddPackage(NAME r GIT_TAG %s)" % SHA, "no GITHUB_REPOSITORY"),
     ("CPMAddPackage(NAME r GITHUB_REPOSITORY o/r GIT_TAG %s" % SHA, "unterminated"),
     ("if(A)\n", "unterminated if"),
