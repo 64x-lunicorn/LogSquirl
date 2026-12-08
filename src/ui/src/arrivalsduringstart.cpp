@@ -24,14 +24,14 @@
 void ArrivalsDuringStart::open( std::function<void()> opening )
 {
     waiting_.push_back( std::move( opening ) );
-    if ( startIsOver_ ) {
+    if ( startEnded_ ) {
         openWaiting();
     }
 }
 
-void ArrivalsDuringStart::startIsOver()
+void ArrivalsDuringStart::endStart()
 {
-    startIsOver_ = true;
+    startEnded_ = true;
     openWaiting();
 }
 

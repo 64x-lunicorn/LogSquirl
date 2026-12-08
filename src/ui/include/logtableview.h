@@ -406,6 +406,8 @@ protected:
                                                           const QEvent* event ) const override;
 
 private:
+    // The Row that shows line, if this view has a model and a Row for it.
+    std::optional<int> rowShowing( LineNumber line ) const;
     void rowSelectionChanged();
     void showContextMenu( const QPoint& pos );
     // The context menu of a column header, opened at pos in header coordinates.

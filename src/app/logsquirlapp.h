@@ -430,9 +430,9 @@ public:
     // The windows of the start are there, and what the command line opens is
     // open in them: what arrived meanwhile opens now, in the order it
     // arrived, and from here on all opens as it arrives (#1063).
-    void startIsOver()
+    void endStart()
     {
-        arrivalsDuringStart_.startIsOver();
+        arrivalsDuringStart_.endStart();
     }
 
     void startBackgroundTasks()

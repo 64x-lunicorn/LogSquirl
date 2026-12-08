@@ -41,17 +41,17 @@ SCENARIO( "What arrives during the start opens once the start is over", "[arriva
 
         THEN( "nothing opens yet" )
         {
-            REQUIRE_FALSE( arrivals.isStartOver() );
+            REQUIRE_FALSE( arrivals.hasStartEnded() );
             REQUIRE( opened.empty() );
         }
 
         AND_WHEN( "the start is over" )
         {
-            arrivals.startIsOver();
+            arrivals.endStart();
 
             THEN( "all open, in the order they arrived" )
             {
-                REQUIRE( arrivals.isStartOver() );
+                REQUIRE( arrivals.hasStartEnded() );
                 REQUIRE(
                     opened
                     == std::vector<std::string>{ "first.log", "second.log", "standard input" } );
@@ -59,7 +59,7 @@ SCENARIO( "What arrives during the start opens once the start is over", "[arriva
 
             AND_WHEN( "the start is told over again" )
             {
-                arrivals.startIsOver();
+                arrivals.endStart();
 
                 THEN( "nothing opens twice" )
                 {
@@ -71,7 +71,7 @@ SCENARIO( "What arrives during the start opens once the start is over", "[arriva
 
     WHEN( "nothing arrives during the start" )
     {
-        arrivals.startIsOver();
+        arrivals.endStart();
 
         THEN( "nothing opens" )
         {
@@ -84,7 +84,7 @@ SCENARIO( "What arrives after the start opens at once", "[arrivalsduringstart]" 
 {
     ArrivalsDuringStart arrivals;
     std::vector<std::string> opened;
-    arrivals.startIsOver();
+    arrivals.endStart();
 
     arrivals.open( [ &opened ] { opened.emplace_back( "later.log" ); } );
     REQUIRE( opened == std::vector<std::string>{ "later.log" } );
@@ -107,7 +107,7 @@ SCENARIO( "A Log File that arrives while the kept ones open waits behind them",
     } );
     arrivals.open( [ &opened ] { opened.emplace_back( "second.log" ); } );
 
-    arrivals.startIsOver();
+    arrivals.endStart();
 
     REQUIRE( opened
              == std::vector<std::string>{ "first.log", "second.log", "arrived meanwhile.log" } );

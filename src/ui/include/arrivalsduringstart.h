@@ -40,17 +40,17 @@ public:
     void open( std::function<void()> opening );
 
     // The windows of the start are there: opens what was kept.
-    void startIsOver();
+    void endStart();
 
-    bool isStartOver() const
+    bool hasStartEnded() const
     {
-        return startIsOver_;
+        return startEnded_;
     }
 
 private:
     void openWaiting();
 
-    bool startIsOver_ = false;
+    bool startEnded_ = false;
     bool opening_ = false;
     std::deque<std::function<void()>> waiting_;
 };
