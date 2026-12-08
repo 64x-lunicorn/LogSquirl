@@ -409,11 +409,11 @@ SCENARIO( "After Enter in a Filter Group's name OK still stores the changes and 
     REQUIRE( dialog.isVisible() );
 
     const auto storedName = [ &group ] {
-        const auto sets = PredefinedFiltersCollection::get().filterSets();
-        const auto found = std::find_if( sets.cbegin(), sets.cend(), [ &group ]( const auto& set ) {
-            return set.id() == group.id();
-        } );
-        REQUIRE( found != sets.cend() );
+        const auto storedSets = PredefinedFiltersCollection::get().filterSets();
+        const auto found
+            = std::find_if( storedSets.cbegin(), storedSets.cend(),
+                            [ &group ]( const auto& set ) { return set.id() == group.id(); } );
+        REQUIRE( found != storedSets.cend() );
         return found->name();
     };
 
