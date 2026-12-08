@@ -136,10 +136,11 @@
   starting at the first. They now get color n after n series, as *Add
   Series* and the wizard do; on an empty chart the level templates keep
   their color per level. (#1045)
-- **Enter in a Highlighter's Matching Pattern no longer closes the
-  Highlighters dialog**: it pressed OK and stored everything changed so far.
-  Enter in the Matching Pattern or color variance field now ends the typing
-  only, as in the Predefined Filters and Value Names dialogs. (#1053)
+- **Enter in a field of the Highlighters dialog no longer closes it**: it
+  pressed OK and stored everything changed so far. Enter in the Matching
+  Pattern, the color variance, the Highlighter Set's name or a Quick
+  Highlighter's name now ends the typing only, as in the Predefined Filters
+  and Value Names dialogs. (#1053)
 - **The capture group marks of a Naming Rule sit exactly under their
   characters**: they could be one pixel off, and they relied on a hidden Qt
   offset that a Qt update or another style could change. They now cover

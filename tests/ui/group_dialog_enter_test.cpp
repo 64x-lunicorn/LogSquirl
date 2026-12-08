@@ -25,11 +25,14 @@
 
 #include <QCoreApplication>
 #include <QDialog>
+#include <QDialogButtonBox>
 #include <QLineEdit>
 #include <QList>
 #include <QListWidget>
+#include <QPushButton>
 #include <QSignalSpy>
 #include <QSpinBox>
+#include <QTabWidget>
 #include <QTest>
 
 #include <utility>
@@ -49,18 +52,20 @@
 
 namespace {
 
-// The user's Highlighter Sets, stored again as they were when this goes: a
-// dialog closed by Enter stores what it shows.
+// The user's Highlighter Sets and Quick Highlighters, stored again as they
+// were when this goes: a dialog closed by Enter or OK stores what it shows.
 class KeepHighlighterSets {
 public:
     KeepHighlighterSets()
         : sets_( HighlighterSetCollection::get().highlighterSets() )
+        , quick_( HighlighterSetCollection::get().quickHighlighters() )
     {
     }
     ~KeepHighlighterSets()
     {
         auto& collection = HighlighterSetCollection::get();
         collection.setHighlighterSets( sets_ );
+        collection.setQuickHighlighters( quick_ );
         collection.save();
     }
 
@@ -69,7 +74,16 @@ public:
 
 private:
     QList<HighlighterSet> sets_;
+    QList<QuickHighlighter> quick_;
 };
+
+// The name fields of the Quick Highlighters, on the dialog's second tab.
+QList<QLineEdit*> quickHighlighterNames( HighlightersDialog& dialog )
+{
+    dialog.tabWidget->setCurrentIndex( 1 );
+    QCoreApplication::processEvents();
+    return dialog.tabWidget->widget( 1 )->findChildren<QLineEdit*>();
+}
 
 // The Naming Groups, the user's own and the Team's, stored again as they were
 // when this goes.
@@ -117,7 +131,8 @@ void checkEnterIsNoOk( QDialog& dialog, QWidget& field )
 SCENARIO( "Enter in a field of a group dialog's Entry Editor does not press OK",
           "[ui][groupDialogColumns][highlighters][predefinedfilters][valuenames]" )
 {
-    SECTION( "Highlighters: the pattern and the color variance" )
+    SECTION( "Highlighters: the pattern, the color variance, the set's name and the Quick "
+             "Highlighters' names" )
     {
         const KeepHighlighterSets keep;
         auto mine = HighlighterSet::createNewSet( "Mine" );
@@ -150,6 +165,23 @@ SCENARIO( "Enter in a field of a group dialog's Entry Editor does not press OK",
         CHECK( setEdit->highlighterListWidget->item( 0 )->text() == "ERRORS" );
         CHECK( form->highlighter().pattern() == "ERRORS" );
         CHECK( form->highlighter().colorVariance() == 42 );
+
+        // The Highlighter Set's name.
+        QTest::keyClicks( setEdit->nameEdit, " renamed" );
+        checkEnterIsNoOk( dialog, *setEdit->nameEdit );
+        CHECK( setEdit->nameEdit->text() == "Mine renamed" );
+        CHECK( setEdit->highlighters().name() == "Mine renamed" );
+
+        // Every Quick Highlighter's name.
+        const auto quickNames = quickHighlighterNames( dialog );
+        REQUIRE_FALSE( quickNames.isEmpty() );
+        CHECK( quickNames.size() == HighlighterSetCollection::get().quickHighlighters().size() );
+        for ( auto* quickName : quickNames ) {
+            const auto typed = quickName->text() + QStringLiteral( " x" );
+            QTest::keyClicks( quickName, " x" );
+            checkEnterIsNoOk( dialog, *quickName );
+            CHECK( quickName->text() == typed );
+        }
     }
 
     SECTION( "Predefined Filters: the filter's name and pattern" )
@@ -197,5 +229,89 @@ SCENARIO( "Enter in a field of a group dialog's Entry Editor does not press OK",
         REQUIRE( tables != nullptr );
         tables->setCurrentRow( 0 );
         checkEnterIsNoOk( dialog, field( "tableName" ) );
+    }
+}
+
+SCENARIO( "After Enter in the Highlighters dialog OK still stores the changes and Cancel or "
+          "Escape discard them",
+          "[ui][groupDialogColumns][highlighters]" )
+{
+    const KeepHighlighterSets keep;
+    auto mine = HighlighterSet::createNewSet( "Mine" );
+    mine.addHighlighter( Highlighter( "ERROR", false, true, Qt::red, Qt::white ) );
+    auto& stored = HighlighterSetCollection::get();
+    stored.setHighlighterSets( { mine } );
+    stored.save();
+    const auto quickBefore = stored.quickHighlighters();
+    REQUIRE_FALSE( quickBefore.isEmpty() );
+
+    HighlightersDialog dialog;
+    showUntilExposed( dialog );
+    dialog.groupList()->setCurrent( GroupList::Section::Own, 0 );
+    QCoreApplication::processEvents();
+    auto* setEdit = dialog.findChild<HighlighterSetEdit*>();
+    REQUIRE( setEdit != nullptr );
+    auto* form = setEdit->findChild<HighlighterEdit*>();
+    REQUIRE( form != nullptr );
+    REQUIRE( setEdit->highlighterListWidget->currentRow() == 0 );
+
+    // Each field typed in and ended with Enter.
+    QTest::keyClicks( setEdit->nameEdit, " renamed" );
+    QTest::keyClick( setEdit->nameEdit, Qt::Key_Return );
+    QTest::keyClicks( form->patternEdit, "S" );
+    QTest::keyClick( form->patternEdit, Qt::Key_Return );
+    const auto quickNames = quickHighlighterNames( dialog );
+    REQUIRE_FALSE( quickNames.isEmpty() );
+    QTest::keyClicks( quickNames.front(), " x" );
+    QTest::keyClick( quickNames.front(), Qt::Key_Return );
+    QCoreApplication::processEvents();
+    REQUIRE( dialog.isVisible() );
+
+    const auto storedSet = [] {
+        const auto sets = HighlighterSetCollection::get().highlighterSets();
+        REQUIRE( sets.size() == 1 );
+        REQUIRE( sets.front().highlighters().size() == 1 );
+        return sets.front();
+    };
+    const auto storedQuickName = [] {
+        const auto quick = HighlighterSetCollection::get().quickHighlighters();
+        REQUIRE_FALSE( quick.isEmpty() );
+        return quick.front().name;
+    };
+
+    SECTION( "OK stores what was typed" )
+    {
+        dialog.buttonBox->button( QDialogButtonBox::Ok )->click();
+        QCoreApplication::processEvents();
+        CHECK_FALSE( dialog.isVisible() );
+        CHECK( dialog.result() == QDialog::Accepted );
+        const auto set = storedSet();
+        CHECK( set.name() == "Mine renamed" );
+        CHECK( set.highlighters().front().pattern() == "ERRORS" );
+        CHECK( storedQuickName() == quickBefore.front().name + QStringLiteral( " x" ) );
+    }
+
+    SECTION( "Cancel discards it" )
+    {
+        dialog.buttonBox->button( QDialogButtonBox::Cancel )->click();
+        QCoreApplication::processEvents();
+        CHECK_FALSE( dialog.isVisible() );
+        CHECK( dialog.result() == QDialog::Rejected );
+        const auto set = storedSet();
+        CHECK( set.name() == "Mine" );
+        CHECK( set.highlighters().front().pattern() == "ERROR" );
+        CHECK( storedQuickName() == quickBefore.front().name );
+    }
+
+    SECTION( "Escape discards it" )
+    {
+        QTest::keyClick( quickNames.front(), Qt::Key_Escape );
+        QCoreApplication::processEvents();
+        CHECK_FALSE( dialog.isVisible() );
+        CHECK( dialog.result() == QDialog::Rejected );
+        const auto set = storedSet();
+        CHECK( set.name() == "Mine" );
+        CHECK( set.highlighters().front().pattern() == "ERROR" );
+        CHECK( storedQuickName() == quickBefore.front().name );
     }
 }

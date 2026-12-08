@@ -118,6 +118,10 @@ HighlightersDialog::HighlightersDialog( QWidget* parent )
     for ( int i = 0; i < quickHighlighters.size(); ++i ) {
         const auto row = i + 1;
         auto nameEdit = new QLineEdit( quickHighlighters[ i ].name );
+        nameEdit->setObjectName( QStringLiteral( "quickHighlighterName%1" ).arg( i ) );
+        // The name is taken as it is typed; Enter ends the typing and does
+        // not press the dialog's OK (#1053).
+        GroupDialogColumns::endTypingOnEnter( *nameEdit );
         auto foreButton = new QPushButton;
         auto backButton = new QPushButton;
         auto cycleCheckbox = new QCheckBox;
