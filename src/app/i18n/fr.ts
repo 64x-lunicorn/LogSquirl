@@ -1161,12 +1161,12 @@ Motif : %2</translation>
 <context>
     <name>CrawlerWidget</name>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="833"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="838"/>
         <source>logsquirl</source>
         <translation>logsquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="834"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="839"/>
         <source>Search history:</source>
         <translation>Historique de recherche :</translation>
     </message>
@@ -1186,27 +1186,27 @@ Motif : %2</translation>
         <translation> %1 correspondance trouvée jusqu&apos;à présent.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1491"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1496"/>
         <source>Marks and matches</source>
         <translation>Marquages et correspondances</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1497"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1502"/>
         <source>Marks, matches + breadcrumbs</source>
         <translation>Marquages, correspondances + contexte</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1502"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1507"/>
         <source>Matches + breadcrumbs</source>
         <translation>Correspondances + contexte</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1507"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1512"/>
         <source>Marks</source>
         <translation>Marquages</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1511"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1516"/>
         <source>Matches</source>
         <translation>Correspondances</translation>
     </message>
@@ -1250,27 +1250,27 @@ Motif : %2</translation>
         <translation>Motif de recherche</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1554"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1559"/>
         <source>Clear search history</source>
         <translation>Effacer l&apos;historique de recherche</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1555"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1560"/>
         <source>Edit search history</source>
         <translation>Modifier l&apos;historique de recherche</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1560"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1565"/>
         <source>Open in Regex Lab...</source>
         <translation>Ouvrir dans le Labo regex...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1562"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1567"/>
         <source>Try out the pattern and its options on Log Lines in the Regex Lab</source>
         <translation>Essayer le motif et ses options sur des lignes du journal dans le Labo regex</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1568"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1573"/>
         <source>Count values of capture group</source>
         <translation>Compter les valeurs du groupe de capture</translation>
     </message>
@@ -1295,47 +1295,47 @@ Motif : %2</translation>
         <translation>Conserver ces résultats et afficher les résultats suivants dans une nouvelle fenêtre</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1557"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1562"/>
         <source>Add as Predefined Filter...</source>
         <translation>Ajouter comme filtre prédéfini...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1559"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1564"/>
         <source>Add the pattern to a Filter Group, read as the Search reads it</source>
         <translation>Ajouter le motif à un groupe de filtres, lu comme la recherche le lit</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1583"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1588"/>
         <source>Toggle table/text view</source>
         <translation>Basculer entre vue tableau et vue texte</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1584"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1589"/>
         <source>Toggle table view</source>
         <translation>Basculer la vue tableau</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2022"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2027"/>
         <source>Group %1</source>
         <translation>Groupe %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2023"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2028"/>
         <source>Group %1 (%2)</source>
         <translation>Groupe %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2051"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2056"/>
         <source>group %1 of &quot;%2&quot;</source>
         <translation>groupe %1 de &quot;%2&quot;</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2064"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2069"/>
         <source>Value</source>
         <translation>Valeur</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2465"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2470"/>
         <source>Toggle table/text view (%1)</source>
         <translation>Basculer entre vue tableau et vue texte (%1)</translation>
     </message>
@@ -1375,12 +1375,12 @@ Motif : %2</translation>
         <translation>Fichier tronqué sur le disque</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2337"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2342"/>
         <source>Displayed as %1</source>
         <translation>Affiché en %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2337"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2342"/>
         <source>Detected as %1</source>
         <translation>Détecté en %1</translation>
     </message>
@@ -2208,17 +2208,17 @@ Voulez-vous le remplacer ?</translation>
         <translation>Fond...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlighteredit.cpp" line="76"/>
+        <location filename="../../ui/src/highlighteredit.cpp" line="77"/>
         <source>Extended Regexp</source>
         <translation>Regexp étendue</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlighteredit.cpp" line="76"/>
+        <location filename="../../ui/src/highlighteredit.cpp" line="77"/>
         <source>Fixed Strings</source>
         <translation>Chaînes fixes</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlighteredit.cpp" line="264"/>
+        <location filename="../../ui/src/highlighteredit.cpp" line="270"/>
         <source>Color presets:</source>
         <translation>Préréglages de couleur :</translation>
     </message>
@@ -2286,34 +2286,34 @@ Voulez-vous le remplacer ?</translation>
         <translation>Inclure dans le cycle</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="238"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="242"/>
         <source>New Highlighter Set</source>
         <translation>Nouveau jeu de surligneurs</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="360"/>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="369"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="364"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="373"/>
         <source>Export highlighters configuration</source>
         <translation>Exporter la configuration des surligneurs</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="370"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="374"/>
         <source>The file %1 could not be written.</source>
         <translation>Le fichier %1 n&apos;a pas pu être écrit.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="379"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="383"/>
         <source>Select one or more files to open</source>
         <translation>Sélectionner un ou plusieurs fichiers à ouvrir</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="386"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="390"/>
         <source>Import highlighters configuration</source>
         <translation>Importer la configuration des surligneurs</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="361"/>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="379"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="365"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="383"/>
         <source>Highlighters (*.conf)</source>
         <translation>Surligneurs (*.conf)</translation>
     </message>
@@ -2365,22 +2365,22 @@ Voulez-vous le remplacer ?</translation>
         <translation>%1 (tri %2%)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/logtableview.cpp" line="1286"/>
+        <location filename="../../ui/src/logtableview.cpp" line="1305"/>
         <source>Matches Only</source>
         <translation>Correspondances uniquement</translation>
     </message>
     <message>
-        <location filename="../../ui/src/logtableview.cpp" line="1301"/>
+        <location filename="../../ui/src/logtableview.cpp" line="1320"/>
         <source>Count values</source>
         <translation>Compter les valeurs</translation>
     </message>
     <message>
-        <location filename="../../ui/src/logtableview.cpp" line="1324"/>
+        <location filename="../../ui/src/logtableview.cpp" line="1343"/>
         <source>Reset columns</source>
         <translation>Réinitialiser les colonnes</translation>
     </message>
     <message>
-        <location filename="../../ui/src/logtableview.cpp" line="1730"/>
+        <location filename="../../ui/src/logtableview.cpp" line="1749"/>
         <source>Line</source>
         <translation>Ligne</translation>
     </message>
@@ -3085,52 +3085,52 @@ Dossier de travail : %2
 <context>
     <name>NameTableCsvImportDialog</name>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="424"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="467"/>
         <source>Import CSV</source>
         <translation>Importer un CSV</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="433"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="476"/>
         <source>Separator detected: %1</source>
         <translation>Séparateur détecté : %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="443"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="486"/>
         <source>Key column:</source>
         <translation>Colonne de la clé :</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="444"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="487"/>
         <source>Name column:</source>
         <translation>Colonne du nom :</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="446"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="489"/>
         <source>New table (named after the file)</source>
         <translation>Nouvelle table (nommée d’après le fichier)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="449"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="492"/>
         <source>Replace the rows of &quot;%1&quot;</source>
         <translation>Remplacer les lignes de « %1 »</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="451"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="494"/>
         <source>Append to &quot;%1&quot;</source>
         <translation>Ajouter à « %1 »</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="454"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="497"/>
         <source>Import into:</source>
         <translation>Importer dans :</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="457"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="500"/>
         <source>The key and the name need different columns.</source>
         <translation>La clé et le nom doivent être dans des colonnes différentes.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="460"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="503"/>
         <source>The first line is a header</source>
         <translation>La première ligne est un en-tête</translation>
     </message>
@@ -4404,27 +4404,27 @@ Redémarrez LogSquirl pour réessayer.</translation>
         <translation>Lire le motif comme une expression régulière lorsque la ligne de recherche utilise les expressions régulières</translation>
     </message>
     <message>
-        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="44"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="42"/>
         <source>Add Filter</source>
         <translation>Ajouter un filtre</translation>
     </message>
     <message>
-        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="45"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="43"/>
         <source>Remove Filter</source>
         <translation>Supprimer le filtre</translation>
     </message>
     <message>
-        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="46"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="44"/>
         <source>Move Filter Up</source>
         <translation>Déplacer le filtre vers le haut</translation>
     </message>
     <message>
-        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="47"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="45"/>
         <source>Move Filter Down</source>
         <translation>Déplacer le filtre vers le bas</translation>
     </message>
     <message>
-        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="76"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="74"/>
         <source>Filters</source>
         <translation>Filtres</translation>
     </message>
@@ -5345,12 +5345,12 @@ Redémarrez LogSquirl pour réessayer.</translation>
         <translation>o</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="341"/>
+        <location filename="../main.cpp" line="342"/>
         <source>Loading settings...</source>
         <translation>Chargement des paramètres...</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="346"/>
+        <location filename="../main.cpp" line="347"/>
         <source>Restoring session...</source>
         <translation>Restauration de la session...</translation>
     </message>
@@ -6364,343 +6364,343 @@ Sans date, %1 est utilisé.</translation>
 <context>
     <name>ValueNamesDialog</name>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="123"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="125"/>
         <source>tab</source>
         <translation>tabulation</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="126"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="128"/>
         <source>semicolon</source>
         <translation>point-virgule</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="128"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="130"/>
         <source>comma</source>
         <translation>virgule</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="138"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="140"/>
         <source>Rule &quot;%1&quot;: the regex is not valid: %2</source>
         <translation>Règle « %1 » : l’expression régulière n’est pas valide : %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="141"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="143"/>
         <source>Table &quot;%1&quot;, row %2: the key is not a valid regex: %3</source>
         <translation>Table « %1 », ligne %2 : la clé n’est pas une expression régulière valide : %3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="144"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="146"/>
         <source>Table &quot;%1&quot;, row %2: the key &quot;%3&quot; is already in row %4, so this row is never used</source>
         <translation>Table « %1 », ligne %2 : la clé « %3 » est déjà à la ligne %4, cette ligne n’est donc jamais utilisée</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="150"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="152"/>
         <source>Table &quot;%1&quot;, row %2: the name uses %3, but the key has no such group</source>
         <translation>Table « %1 », ligne %2 : le nom utilise %3, mais la clé n’a pas ce groupe</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="154"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="156"/>
         <source>Rule &quot;%1&quot;: this group has no Name Table &quot;%2&quot;</source>
         <translation>Règle « %1 » : ce groupe n’a pas de table de noms « %2 »</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="157"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="159"/>
         <source>Rule &quot;%1&quot;: the regex has no capture group %2</source>
         <translation>Règle « %1 » : l’expression régulière n’a pas de groupe de capture %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="160"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="162"/>
         <source>Rule &quot;%1&quot;: capture group %2 is given a Name Table more than once; only the first is used</source>
         <translation>Règle « %1 » : le groupe de capture %2 reçoit plus d’une table de noms ; seule la première est utilisée</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="164"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="166"/>
         <source>Rule &quot;%1&quot;: another rule of the group has this name</source>
         <translation>Règle « %1 » : une autre règle du groupe porte ce nom</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="167"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="169"/>
         <source>Rule &quot;%1&quot;: the template holds a line break or control character, which is shown as a space</source>
         <translation>Règle « %1 » : le modèle contient un saut de ligne ou un caractère de contrôle, affiché comme une espace</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="171"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="173"/>
         <source>Table &quot;%1&quot;, row %2: the name holds a line break or control character, which is shown as a space</source>
         <translation>Table « %1 », ligne %2 : le nom contient un saut de ligne ou un caractère de contrôle, affiché comme une espace</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="182"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="184"/>
         <source>CSV line %1: the key &quot;%2&quot; was already read on line %3; the first wins</source>
         <translation>Ligne CSV %1 : la clé « %2 » a déjà été lue à la ligne %3 ; la première l’emporte</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="187"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="189"/>
         <source>CSV line %1: no key or no name; the line is skipped</source>
         <translation>Ligne CSV %1 : pas de clé ou pas de nom ; la ligne est ignorée</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="190"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="192"/>
         <source>CSV line %1: the name of &quot;%2&quot; is empty</source>
         <translation>Ligne CSV %1 : le nom de « %2 » est vide</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="193"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="195"/>
         <source>CSV line %1: the name of &quot;%2&quot; holds a line break or control character, which is shown as a space</source>
         <translation>Ligne CSV %1 : le nom de « %2 » contient un saut de ligne ou un caractère de contrôle, affiché comme une espace</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="521"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="564"/>
         <source>Value Names</source>
         <translation>Noms de valeurs</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="533"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="576"/>
         <source>Naming Group name:</source>
         <translation>Nom du groupe de nommage :</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="571"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="614"/>
         <source>Paste rows</source>
         <translation>Coller des lignes</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="575"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="618"/>
         <source>Add Name Table</source>
         <translation>Ajouter une table de noms</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="576"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="619"/>
         <source>Remove Name Table</source>
         <translation>Supprimer la table de noms</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="589"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="790"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="632"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="833"/>
         <source>More</source>
         <translation>Plus</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="624"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="747"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="667"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="790"/>
         <source>Name:</source>
         <translation>Nom :</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="662"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="705"/>
         <source>Test...</source>
         <translation>Tester...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="664"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="707"/>
         <source>Test the regex of the rule on Log Lines in the Regex Lab</source>
         <translation>Tester l&apos;expression régulière de la règle sur des lignes du journal dans le Labo regex</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="666"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="709"/>
         <source>Find:</source>
         <translation>Trouver :</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="667"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="710"/>
         <source>a regex; each capture group is one value to name</source>
         <translation>une expression régulière ; chaque groupe de capture est une valeur à nommer</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="697"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="740"/>
         <source>Look up:</source>
         <translation>Rechercher :</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="698"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="741"/>
         <source>each capture group in a Name Table</source>
         <translation>chaque groupe de capture dans une table de noms</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="708"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="751"/>
         <source>Show as:</source>
         <translation>Afficher comme :</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="709"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="752"/>
         <source>what the Text View shows in place of the value</source>
         <translation>ce que la vue texte affiche à la place de la valeur</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="716"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="759"/>
         <source>Insert {value}, the raw value, at the cursor</source>
         <translation>Insérer {value}, la valeur brute, au curseur</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="718"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="761"/>
         <source>Insert {name}, the name from the Name Table, at the cursor</source>
         <translation>Insérer {name}, le nom tiré de la table de noms, au curseur</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="808"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="851"/>
         <source>Preview:</source>
         <translation>Aperçu :</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="828"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="871"/>
         <source>Naming Rules</source>
         <translation>Règles de nommage</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="776"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="819"/>
         <source>Name</source>
         <translation>Nom</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="679"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="722"/>
         <source>Capture group</source>
         <translation>Groupe de capture</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="679"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="722"/>
         <source>Name Table</source>
         <translation>Table de noms</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="830"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="873"/>
         <source>Name Tables</source>
         <translation>Tables de noms</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="749"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="792"/>
         <source>Keys are case-sensitive</source>
         <translation>Les clés respectent la casse</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="776"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="819"/>
         <source>Key regex</source>
         <translation>Regex de la clé</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="569"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="612"/>
         <source>Add a row</source>
         <translation>Ajouter une ligne</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="570"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="613"/>
         <source>Remove the selected rows</source>
         <translation>Supprimer les lignes sélectionnées</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="573"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="616"/>
         <source>Import CSV...</source>
         <translation>Importer un CSV...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="574"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="617"/>
         <source>Export CSV...</source>
         <translation>Exporter en CSV...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="572"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="615"/>
         <source>Adds the rows copied from a spreadsheet: key, then name.</source>
         <translation>Ajoute les lignes copiées d’un tableur : la clé, puis le nom.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="547"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="590"/>
         <source>Add Naming Rule</source>
         <translation>Ajouter une règle de nommage</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="548"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="591"/>
         <source>Remove Naming Rule</source>
         <translation>Supprimer la règle de nommage</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="549"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="592"/>
         <source>Move Naming Rule Up</source>
         <translation>Déplacer la règle de nommage vers le haut</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="550"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="593"/>
         <source>Move Naming Rule Down</source>
         <translation>Déplacer la règle de nommage vers le bas</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="806"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="849"/>
         <source>Paste a sample Log Line here: all rules of the group run on it, checked or not</source>
         <translation>Collez ici une ligne de journal d’exemple : toutes les règles du groupe s’y appliquent, cochées ou non</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1074"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1098"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1108"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1120"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1144"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1154"/>
         <source>New Naming Group</source>
         <translation>Nouveau groupe de nommage</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1366"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1402"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1412"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1448"/>
         <source>Rule</source>
         <translation>Règle</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1474"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1474"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1520"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1520"/>
         <source>whole match</source>
         <translation>correspondance entière</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1519"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1565"/>
         <source>Capture group %1</source>
         <translation>Groupe de capture %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1523"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1569"/>
         <source>The regex has no capture group: its whole match is looked up</source>
         <translation>L&apos;expression régulière n&apos;a aucun groupe de capture : sa correspondance entière est recherchée</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1529"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1575"/>
         <source>(none)</source>
         <translation>(aucune)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1545"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1591"/>
         <source>New Name Table...</source>
         <translation>Nouvelle table de noms...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1562"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1608"/>
         <source>Edit table</source>
         <translation>Modifier la table</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1564"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1610"/>
         <source>Select the Name Table %1</source>
         <translation>Sélectionner la table de noms %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1642"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1688"/>
         <source>%1, whole match</source>
         <translation>%1, correspondance entière</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1643"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1689"/>
         <source>%1, group %2</source>
         <translation>%1, groupe %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1648"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1694"/>
         <source>Select the Naming Rule %1</source>
         <translation>Sélectionner la règle de nommage %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1656"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1702"/>
         <source>Used by no Naming Rule</source>
         <translation>Utilisée par aucune règle de nommage</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1656"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1702"/>
         <source>Used by:</source>
         <translation>Utilisée par :</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1737"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1783"/>
         <source>%n row(s)</source>
         <translation>
             <numerusform>%n ligne</numerusform>
@@ -6708,74 +6708,74 @@ Sans date, %1 est utilisé.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2024"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2030"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2070"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2076"/>
         <source>Import CSV</source>
         <translation>Importer un CSV</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2024"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2070"/>
         <source>CSV files (*.csv *.tsv *.txt);;All files (*)</source>
         <translation>Fichiers CSV (*.csv *.tsv *.txt);;Tous les fichiers (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2031"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2077"/>
         <source>The file %1 could not be read.</source>
         <translation>Le fichier %1 n&apos;a pas pu être lu.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2052"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2061"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2098"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2107"/>
         <source>Export CSV</source>
         <translation>Exporter en CSV</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2054"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2100"/>
         <source>CSV files (*.csv);;All files (*)</source>
         <translation>Fichiers CSV (*.csv);;Tous les fichiers (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2062"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2282"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2108"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2328"/>
         <source>The file %1 could not be written.</source>
         <translation>Le fichier %1 n&apos;a pas pu être écrit.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2125"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2171"/>
         <source>A sample Log Line in the preview below shows what a value becomes.</source>
         <translation>Une ligne de journal d&apos;exemple dans l&apos;aperçu ci-dessous montre ce que devient une valeur.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2134"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2180"/>
         <source>The sample Log Line gives this rule no value to name.</source>
         <translation>La ligne de journal d&apos;exemple ne donne à cette règle aucune valeur à nommer.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2137"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2139"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2183"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2185"/>
         <source>%1 becomes %2</source>
         <translation>%1 devient %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2273"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2281"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2319"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2327"/>
         <source>Export Naming Group</source>
         <translation>Exporter le groupe de nommage</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2274"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2312"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2320"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2358"/>
         <source>Value Names (*.conf)</source>
         <translation>Noms de valeurs (*.conf)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2293"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2317"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2339"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2363"/>
         <source>Import Naming Groups</source>
         <translation>Importer des groupes de nommage</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2312"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2358"/>
         <source>Select one or more files to open</source>
         <translation>Sélectionner un ou plusieurs fichiers à ouvrir</translation>
     </message>

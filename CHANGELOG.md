@@ -151,6 +151,22 @@
   result or Ctrl+Home/End could select no row or every row from the last
   one, because the Table View read the modifiers of the last key pressed.
   (#1054)
+- **Enter in the name of a Filter Group or a Naming Group no longer closes
+  the dialog**: it pressed OK and stored everything changed so far. Enter in
+  the name in Predefined Filters and Value Names now ends the typing only, as
+  in the Highlighters dialog; in Value Names it still makes the name unique.
+  (#1060)
+- **A plugin's go-to reports a Log Line the view in front does not show**:
+  with Matches Only in the Table View, a go-to to a Log Line that is no Match
+  selected nothing and still returned `LOGSQUIRL_LOG_LINES_OK`, and it moved
+  the Filtered View's selection. It now returns the new
+  `LOGSQUIRL_LOG_LINES_NOT_SHOWN` and changes neither view. (#1061)
+- **A Log File opened while the splash screen shows opens in the start's
+  window**: LogSquirl came up with two windows, the Log File in one and
+  nothing in the other. A Log File or standard input that arrives during the
+  start, from a double-click on macOS or from a second LogSquirl on any
+  platform, now waits for the windows of the start and opens in one of them,
+  in the order it arrived. (#1063)
 
 ## Build and packaging
 
@@ -177,6 +193,12 @@
 - **A test checks that small secondary text follows an application font
   changed at runtime**: an open dialog's hint grows with a larger
   application font, as the Theme's font follower of #1012 makes it. (#1044)
+- **Every UI test case starts with no keyboard modifier held down**: a test
+  that pressed Ctrl could leave it set for the next one, so a test's outcome
+  depended on the random order the cases ran in. (#1062)
+- **The Regex Lab's length-bound test no longer stops at the time limit on a
+  loaded machine**: it sets its own generous time limit, as it checks only
+  the length bound. (#1064)
 
 # v26.12.1 (2026-12-03)
 

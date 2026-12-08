@@ -1159,12 +1159,12 @@ Pattern: %2</source>
 <context>
     <name>CrawlerWidget</name>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="833"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="838"/>
         <source>logsquirl</source>
         <translation>logsquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="834"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="839"/>
         <source>Search history:</source>
         <translation>搜索历史：</translation>
     </message>
@@ -1184,27 +1184,27 @@ Pattern: %2</source>
         <translation> 目前已找到 %1 个匹配。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1491"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1496"/>
         <source>Marks and matches</source>
         <translation>标记和匹配</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1497"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1502"/>
         <source>Marks, matches + breadcrumbs</source>
         <translation>标记、匹配 + 上下文行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1502"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1507"/>
         <source>Matches + breadcrumbs</source>
         <translation>匹配 + 上下文行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1507"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1512"/>
         <source>Marks</source>
         <translation>仅标记</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1511"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1516"/>
         <source>Matches</source>
         <translation>仅匹配</translation>
     </message>
@@ -1248,27 +1248,27 @@ Pattern: %2</source>
         <translation>搜索表达式</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1554"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1559"/>
         <source>Clear search history</source>
         <translation>清空搜索历史</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1555"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1560"/>
         <source>Edit search history</source>
         <translation>编辑搜索历史</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1560"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1565"/>
         <source>Open in Regex Lab...</source>
         <translation>在正则实验室中打开...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1562"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1567"/>
         <source>Try out the pattern and its options on Log Lines in the Regex Lab</source>
         <translation>在正则实验室中用日志行试用该模式及其选项</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1568"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1573"/>
         <source>Count values of capture group</source>
         <translation>统计捕获组的值</translation>
     </message>
@@ -1293,47 +1293,47 @@ Pattern: %2</source>
         <translation>保留这些结果，并在新窗口中显示后续结果</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1557"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1562"/>
         <source>Add as Predefined Filter...</source>
         <translation>添加为预定义过滤器...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1559"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1564"/>
         <source>Add the pattern to a Filter Group, read as the Search reads it</source>
         <translation>将表达式添加到过滤器分组，按搜索的读取方式解读</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1583"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1588"/>
         <source>Toggle table/text view</source>
         <translation>切换表格/文本视图</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1584"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1589"/>
         <source>Toggle table view</source>
         <translation>切换表格视图</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2022"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2027"/>
         <source>Group %1</source>
         <translation>分组 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2023"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2028"/>
         <source>Group %1 (%2)</source>
         <translation>分组 %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2051"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2056"/>
         <source>group %1 of &quot;%2&quot;</source>
         <translation>“%2”的分组 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2064"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2069"/>
         <source>Value</source>
         <translation>值</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2465"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2470"/>
         <source>Toggle table/text view (%1)</source>
         <translation>切换表格/文本视图 (%1)</translation>
     </message>
@@ -1373,12 +1373,12 @@ Pattern: %2</source>
         <translation>磁盘上的文件已被截断</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2337"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2342"/>
         <source>Displayed as %1</source>
         <translation>显示编码：%1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2337"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2342"/>
         <source>Detected as %1</source>
         <translation>检测到编码：%1</translation>
     </message>
@@ -2206,17 +2206,17 @@ Do you want to replace it?</source>
         <translation>背景...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlighteredit.cpp" line="76"/>
+        <location filename="../../ui/src/highlighteredit.cpp" line="77"/>
         <source>Extended Regexp</source>
         <translation>扩展正则表达式</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlighteredit.cpp" line="76"/>
+        <location filename="../../ui/src/highlighteredit.cpp" line="77"/>
         <source>Fixed Strings</source>
         <translation>固定字符串</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlighteredit.cpp" line="264"/>
+        <location filename="../../ui/src/highlighteredit.cpp" line="270"/>
         <source>Color presets:</source>
         <translation>颜色预设：</translation>
     </message>
@@ -2284,34 +2284,34 @@ Do you want to replace it?</source>
         <translation>加入颜色循环</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="238"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="242"/>
         <source>New Highlighter Set</source>
         <translation>新建高亮规则集</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="360"/>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="369"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="364"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="373"/>
         <source>Export highlighters configuration</source>
         <translation>导出高亮规则配置</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="370"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="374"/>
         <source>The file %1 could not be written.</source>
         <translation>无法写入文件 %1。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="379"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="383"/>
         <source>Select one or more files to open</source>
         <translation>选择一个或多个要打开的文件</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="386"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="390"/>
         <source>Import highlighters configuration</source>
         <translation>导入高亮规则配置</translation>
     </message>
     <message>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="361"/>
-        <location filename="../../ui/src/highlightersdialog.cpp" line="379"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="365"/>
+        <location filename="../../ui/src/highlightersdialog.cpp" line="383"/>
         <source>Highlighters (*.conf)</source>
         <translation>高亮规则 (*.conf)</translation>
     </message>
@@ -2363,22 +2363,22 @@ Do you want to replace it?</source>
         <translation>%1（排序中 %2%）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/logtableview.cpp" line="1286"/>
+        <location filename="../../ui/src/logtableview.cpp" line="1305"/>
         <source>Matches Only</source>
         <translation>仅匹配项</translation>
     </message>
     <message>
-        <location filename="../../ui/src/logtableview.cpp" line="1301"/>
+        <location filename="../../ui/src/logtableview.cpp" line="1320"/>
         <source>Count values</source>
         <translation>统计值</translation>
     </message>
     <message>
-        <location filename="../../ui/src/logtableview.cpp" line="1324"/>
+        <location filename="../../ui/src/logtableview.cpp" line="1343"/>
         <source>Reset columns</source>
         <translation>重置列</translation>
     </message>
     <message>
-        <location filename="../../ui/src/logtableview.cpp" line="1730"/>
+        <location filename="../../ui/src/logtableview.cpp" line="1749"/>
         <source>Line</source>
         <translation>行号</translation>
     </message>
@@ -3079,52 +3079,52 @@ Working folder: %2
 <context>
     <name>NameTableCsvImportDialog</name>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="424"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="467"/>
         <source>Import CSV</source>
         <translation>导入 CSV</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="433"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="476"/>
         <source>Separator detected: %1</source>
         <translation>检测到的分隔符：%1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="443"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="486"/>
         <source>Key column:</source>
         <translation>键列：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="444"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="487"/>
         <source>Name column:</source>
         <translation>名称列：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="446"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="489"/>
         <source>New table (named after the file)</source>
         <translation>新建表（以文件命名）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="449"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="492"/>
         <source>Replace the rows of &quot;%1&quot;</source>
         <translation>替换“%1”的行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="451"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="494"/>
         <source>Append to &quot;%1&quot;</source>
         <translation>追加到“%1”</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="454"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="497"/>
         <source>Import into:</source>
         <translation>导入到：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="457"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="500"/>
         <source>The key and the name need different columns.</source>
         <translation>键和名称需要不同的列。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="460"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="503"/>
         <source>The first line is a header</source>
         <translation>第一行是标题行</translation>
     </message>
@@ -4398,27 +4398,27 @@ Restart LogSquirl to try again.</source>
         <translation>当搜索行使用正则表达式时，将该模式作为正则表达式读取</translation>
     </message>
     <message>
-        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="44"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="42"/>
         <source>Add Filter</source>
         <translation>添加过滤器</translation>
     </message>
     <message>
-        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="45"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="43"/>
         <source>Remove Filter</source>
         <translation>删除过滤器</translation>
     </message>
     <message>
-        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="46"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="44"/>
         <source>Move Filter Up</source>
         <translation>上移过滤器</translation>
     </message>
     <message>
-        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="47"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="45"/>
         <source>Move Filter Down</source>
         <translation>下移过滤器</translation>
     </message>
     <message>
-        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="76"/>
+        <location filename="../../ui/src/predefinedfiltersetedit.cpp" line="74"/>
         <source>Filters</source>
         <translation>过滤器</translation>
     </message>
@@ -5339,12 +5339,12 @@ Restart LogSquirl to try again.</source>
         <translation>B</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="341"/>
+        <location filename="../main.cpp" line="342"/>
         <source>Loading settings...</source>
         <translation>正在加载设置...</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="346"/>
+        <location filename="../main.cpp" line="347"/>
         <source>Restoring session...</source>
         <translation>正在恢复会话...</translation>
     </message>
@@ -6357,417 +6357,417 @@ Without a date, %1 is used.</source>
 <context>
     <name>ValueNamesDialog</name>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="123"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="125"/>
         <source>tab</source>
         <translation>制表符</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="126"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="128"/>
         <source>semicolon</source>
         <translation>分号</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="128"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="130"/>
         <source>comma</source>
         <translation>逗号</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="138"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="140"/>
         <source>Rule &quot;%1&quot;: the regex is not valid: %2</source>
         <translation>规则“%1”：正则表达式无效：%2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="141"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="143"/>
         <source>Table &quot;%1&quot;, row %2: the key is not a valid regex: %3</source>
         <translation>表“%1”第 %2 行：键不是有效的正则表达式：%3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="144"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="146"/>
         <source>Table &quot;%1&quot;, row %2: the key &quot;%3&quot; is already in row %4, so this row is never used</source>
         <translation>表“%1”第 %2 行：键“%3”已在第 %4 行出现，因此此行永远不会被使用</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="150"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="152"/>
         <source>Table &quot;%1&quot;, row %2: the name uses %3, but the key has no such group</source>
         <translation>表“%1”第 %2 行：名称使用了 %3，但键没有这样的组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="154"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="156"/>
         <source>Rule &quot;%1&quot;: this group has no Name Table &quot;%2&quot;</source>
         <translation>规则“%1”：此组没有名称表“%2”</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="157"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="159"/>
         <source>Rule &quot;%1&quot;: the regex has no capture group %2</source>
         <translation>规则“%1”：正则表达式没有捕获组 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="160"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="162"/>
         <source>Rule &quot;%1&quot;: capture group %2 is given a Name Table more than once; only the first is used</source>
         <translation>规则“%1”：捕获组 %2 被指定了多个名称表；只使用第一个</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="164"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="166"/>
         <source>Rule &quot;%1&quot;: another rule of the group has this name</source>
         <translation>规则“%1”：组中另一条规则使用了这个名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="167"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="169"/>
         <source>Rule &quot;%1&quot;: the template holds a line break or control character, which is shown as a space</source>
         <translation>规则“%1”：模板包含换行符或控制字符，将显示为空格</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="171"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="173"/>
         <source>Table &quot;%1&quot;, row %2: the name holds a line break or control character, which is shown as a space</source>
         <translation>表“%1”第 %2 行：名称包含换行符或控制字符，将显示为空格</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="182"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="184"/>
         <source>CSV line %1: the key &quot;%2&quot; was already read on line %3; the first wins</source>
         <translation>CSV 第 %1 行：键“%2”已在第 %3 行读取；以第一个为准</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="187"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="189"/>
         <source>CSV line %1: no key or no name; the line is skipped</source>
         <translation>CSV 第 %1 行：缺少键或名称；已跳过该行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="190"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="192"/>
         <source>CSV line %1: the name of &quot;%2&quot; is empty</source>
         <translation>CSV 第 %1 行：“%2”的名称为空</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="193"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="195"/>
         <source>CSV line %1: the name of &quot;%2&quot; holds a line break or control character, which is shown as a space</source>
         <translation>CSV 第 %1 行：“%2”的名称包含换行符或控制字符，将显示为空格</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="521"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="564"/>
         <source>Value Names</source>
         <translation>值名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="533"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="576"/>
         <source>Naming Group name:</source>
         <translation>命名组名称：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="571"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="614"/>
         <source>Paste rows</source>
         <translation>粘贴行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="575"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="618"/>
         <source>Add Name Table</source>
         <translation>添加名称表</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="576"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="619"/>
         <source>Remove Name Table</source>
         <translation>删除名称表</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="589"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="790"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="632"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="833"/>
         <source>More</source>
         <translation>更多</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="624"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="747"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="667"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="790"/>
         <source>Name:</source>
         <translation>名称：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="662"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="705"/>
         <source>Test...</source>
         <translation>测试...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="664"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="707"/>
         <source>Test the regex of the rule on Log Lines in the Regex Lab</source>
         <translation>在正则实验室中用日志行测试该规则的正则表达式</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="666"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="709"/>
         <source>Find:</source>
         <translation>查找：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="667"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="710"/>
         <source>a regex; each capture group is one value to name</source>
         <translation>正则表达式；每个捕获组是一个要命名的值</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="697"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="740"/>
         <source>Look up:</source>
         <translation>查询：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="698"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="741"/>
         <source>each capture group in a Name Table</source>
         <translation>在名称表中查询每个捕获组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="708"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="751"/>
         <source>Show as:</source>
         <translation>显示为：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="709"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="752"/>
         <source>what the Text View shows in place of the value</source>
         <translation>文本视图中代替该值显示的内容</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="716"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="759"/>
         <source>Insert {value}, the raw value, at the cursor</source>
         <translation>在光标处插入 {value}，即原始值</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="718"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="761"/>
         <source>Insert {name}, the name from the Name Table, at the cursor</source>
         <translation>在光标处插入 {name}，即名称表中的名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="808"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="851"/>
         <source>Preview:</source>
         <translation>预览：</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="828"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="871"/>
         <source>Naming Rules</source>
         <translation>命名规则</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="776"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="819"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="679"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="722"/>
         <source>Capture group</source>
         <translation>捕获组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="679"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="722"/>
         <source>Name Table</source>
         <translation>名称表</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="830"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="873"/>
         <source>Name Tables</source>
         <translation>名称表</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="749"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="792"/>
         <source>Keys are case-sensitive</source>
         <translation>键区分大小写</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="776"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="819"/>
         <source>Key regex</source>
         <translation>键正则表达式</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="569"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="612"/>
         <source>Add a row</source>
         <translation>添加行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="570"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="613"/>
         <source>Remove the selected rows</source>
         <translation>删除所选行</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="573"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="616"/>
         <source>Import CSV...</source>
         <translation>导入 CSV...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="574"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="617"/>
         <source>Export CSV...</source>
         <translation>导出 CSV...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="572"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="615"/>
         <source>Adds the rows copied from a spreadsheet: key, then name.</source>
         <translation>添加从电子表格复制的行：先键，后名称。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="547"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="590"/>
         <source>Add Naming Rule</source>
         <translation>添加命名规则</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="548"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="591"/>
         <source>Remove Naming Rule</source>
         <translation>删除命名规则</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="549"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="592"/>
         <source>Move Naming Rule Up</source>
         <translation>上移命名规则</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="550"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="593"/>
         <source>Move Naming Rule Down</source>
         <translation>下移命名规则</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="806"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="849"/>
         <source>Paste a sample Log Line here: all rules of the group run on it, checked or not</source>
         <translation>在此粘贴一条示例日志行：组中所有规则都会应用，无论是否勾选</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1074"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1098"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1108"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1120"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1144"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1154"/>
         <source>New Naming Group</source>
         <translation>新建命名组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1366"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1402"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1412"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1448"/>
         <source>Rule</source>
         <translation>规则</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1474"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1474"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1520"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1520"/>
         <source>whole match</source>
         <translation>整个匹配</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1519"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1565"/>
         <source>Capture group %1</source>
         <translation>捕获组 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1523"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1569"/>
         <source>The regex has no capture group: its whole match is looked up</source>
         <translation>该正则表达式没有捕获组：将查询其整个匹配</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1529"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1575"/>
         <source>(none)</source>
         <translation>（无）</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1545"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1591"/>
         <source>New Name Table...</source>
         <translation>新建名称表...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1562"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1608"/>
         <source>Edit table</source>
         <translation>编辑表</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1564"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1610"/>
         <source>Select the Name Table %1</source>
         <translation>选择名称表 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1642"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1688"/>
         <source>%1, whole match</source>
         <translation>%1，整个匹配</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1643"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1689"/>
         <source>%1, group %2</source>
         <translation>%1，组 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1648"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1694"/>
         <source>Select the Naming Rule %1</source>
         <translation>选择命名规则 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1656"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1702"/>
         <source>Used by no Naming Rule</source>
         <translation>未被任何命名规则使用</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1656"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1702"/>
         <source>Used by:</source>
         <translation>被以下规则使用：</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="1737"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="1783"/>
         <source>%n row(s)</source>
         <translation>
             <numerusform>%n 行</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2024"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2030"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2070"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2076"/>
         <source>Import CSV</source>
         <translation>导入 CSV</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2024"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2070"/>
         <source>CSV files (*.csv *.tsv *.txt);;All files (*)</source>
         <translation>CSV 文件 (*.csv *.tsv *.txt);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2031"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2077"/>
         <source>The file %1 could not be read.</source>
         <translation>无法读取文件 %1。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2052"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2061"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2098"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2107"/>
         <source>Export CSV</source>
         <translation>导出 CSV</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2054"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2100"/>
         <source>CSV files (*.csv);;All files (*)</source>
         <translation>CSV 文件 (*.csv);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2062"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2282"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2108"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2328"/>
         <source>The file %1 could not be written.</source>
         <translation>无法写入文件 %1。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2125"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2171"/>
         <source>A sample Log Line in the preview below shows what a value becomes.</source>
         <translation>下方预览中的示例日志行显示值会变成什么。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2134"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2180"/>
         <source>The sample Log Line gives this rule no value to name.</source>
         <translation>示例日志行没有为此规则提供要命名的值。</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2137"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2139"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2183"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2185"/>
         <source>%1 becomes %2</source>
         <translation>%1 变为 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2273"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2281"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2319"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2327"/>
         <source>Export Naming Group</source>
         <translation>导出命名组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2274"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2312"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2320"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2358"/>
         <source>Value Names (*.conf)</source>
         <translation>值名称 (*.conf)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2293"/>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2317"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2339"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2363"/>
         <source>Import Naming Groups</source>
         <translation>导入命名组</translation>
     </message>
     <message>
-        <location filename="../../ui/src/valuenamesdialog.cpp" line="2312"/>
+        <location filename="../../ui/src/valuenamesdialog.cpp" line="2358"/>
         <source>Select one or more files to open</source>
         <translation>选择一个或多个要打开的文件</translation>
     </message>
