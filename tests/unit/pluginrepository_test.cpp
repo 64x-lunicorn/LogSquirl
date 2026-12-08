@@ -21,19 +21,25 @@
 
 #include "pluginrepository.h"
 
+#include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QHostAddress>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
+#include <QPointer>
 #include <QSignalSpy>
+#include <QTcpServer>
 #include <QTemporaryDir>
 
 #include <kzip.h>
+
+#include <memory>
 
 using logsquirl::plugins::PluginRepository;
 using logsquirl::plugins::ReleaseAsset;
@@ -700,6 +706,77 @@ SCENARIO( "A downloaded plugin archive is kept only when its SHA-256 matches the
                 CHECK( failed.front().front().toString().contains( "mismatch" ) );
                 CHECK( finished.isEmpty() );
                 CHECK_FALSE( QFile::exists( archivePath ) );
+            }
+        }
+    }
+}
+
+SCENARIO(
+    "A repository destroyed while its catalog request is in flight aborts it without an error",
+    "[pluginrepository][plugins]" )
+{
+    // A server that takes the connection and never answers, so the request
+    // stays open in Qt's HTTP thread until the repository goes (#1067).
+    QTcpServer server;
+    REQUIRE( server.listen( QHostAddress::LocalHost ) );
+    const QUrl indexUrl(
+        QStringLiteral( "http://127.0.0.1:%1/plugins.json" ).arg( server.serverPort() ) );
+
+    int errors = 0;
+    // Sends the catalog request and waits until it reaches the server; the
+    // reply is found among the children of the manager's owner.
+    const auto fetchUntilConnected
+        = [ & ]( PluginRepository& repository, const QObject& managerOwner ) {
+              QObject::connect( &repository, &PluginRepository::fetchError, [ & ] { ++errors; } );
+              repository.setIndexUrl( indexUrl );
+              repository.fetchCatalog();
+              REQUIRE( server.waitForNewConnection( 5000 ) );
+              const auto replies = managerOwner.findChildren<QNetworkReply*>();
+              REQUIRE( replies.size() == 1 );
+              REQUIRE_FALSE( replies.front()->isFinished() );
+              return QPointer<QNetworkReply>( replies.front() );
+          };
+
+    GIVEN( "a repository fetching through the caller's network" )
+    {
+        auto network = std::make_unique<QNetworkAccessManager>();
+        auto repository = std::make_unique<PluginRepository>( *network );
+        const auto reply = fetchUntilConnected( *repository, *network );
+
+        WHEN( "the repository is destroyed, and then the network" )
+        {
+            repository.reset();
+            REQUIRE( reply );
+            const auto error = reply->error();
+            network.reset();
+            QCoreApplication::sendPostedEvents( nullptr, QEvent::DeferredDelete );
+
+            THEN( "the request was aborted, no error is reported, and the reply is gone" )
+            {
+                CHECK( error == QNetworkReply::OperationCanceledError );
+                CHECK( errors == 0 );
+                CHECK( reply.isNull() );
+            }
+        }
+    }
+
+    GIVEN( "a repository fetching through its own network" )
+    {
+        auto repository = std::make_unique<PluginRepository>();
+        const auto reply = fetchUntilConnected( *repository, *repository );
+
+        WHEN( "the repository is destroyed" )
+        {
+            repository.reset();
+
+            THEN( "the request was aborted, no error is reported, and the reply goes after its "
+                  "network" )
+            {
+                REQUIRE( reply );
+                CHECK( reply->error() == QNetworkReply::OperationCanceledError );
+                CHECK( errors == 0 );
+                QCoreApplication::sendPostedEvents( nullptr, QEvent::DeferredDelete );
+                CHECK( reply.isNull() );
             }
         }
     }
