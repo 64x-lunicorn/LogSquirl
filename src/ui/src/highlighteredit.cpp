@@ -31,6 +31,7 @@
 #include <QToolButton>
 #include <qcolor.h>
 
+#include "groupdialogcolumns.h"
 #include "highlighterpresets.h"
 #include "spacing.h"
 
@@ -104,6 +105,11 @@ HighlighterEdit::HighlighterEdit( Highlighter defaultHighlighter, QWidget* paren
     connect( patternTypeComboBox, QOverload<int>::of( &QComboBox::currentIndexChanged ), this,
              &HighlighterEdit::setPatternType );
     connect( testPatternButton, &QPushButton::clicked, this, &HighlighterEdit::testPattern );
+
+    // What is typed is taken at once; Enter ends the typing and does not
+    // press the dialog's OK, as in the other group dialogs.
+    GroupDialogColumns::endTypingOnEnter( *patternEdit );
+    GroupDialogColumns::endTypingOnEnter( *variationSpinBox );
 }
 
 void HighlighterEdit::setRegexLabAccess( RegexLabAccess access )
