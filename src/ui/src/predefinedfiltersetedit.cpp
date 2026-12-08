@@ -100,7 +100,9 @@ PredefinedFilterSetEdit::PredefinedFilterSetEdit( QWidget* parent )
     } );
     connect( testFilterButton, &QPushButton::clicked, this, &PredefinedFilterSetEdit::testFilter );
     // Enter in a field ends nothing but the typing, as it ended a cell's edit
-    // before: what is typed is taken at once, and OK stays a click away.
+    // before: what is typed is taken at once, and OK stays a click away. The
+    // Filter Group's name is no different (#1060).
+    GroupDialogColumns::endTypingOnEnter( *nameEdit );
     GroupDialogColumns::endTypingOnEnter( *filterNameEdit );
     GroupDialogColumns::endTypingOnEnter( *filterPatternEdit );
 
