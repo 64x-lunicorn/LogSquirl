@@ -138,7 +138,7 @@ typedef enum {
     LOGSQUIRL_LOG_LINES_NO_SELECTION = -4,     /**< No Log Line is selected                  */
     LOGSQUIRL_LOG_LINES_INVALID_ARGUMENT = -5, /**< A NULL handle or text                    */
     LOGSQUIRL_LOG_LINES_NO_LOG_FORMAT = -6,    /**< No Log Format applies (LogSquirl 26.12)  */
-    LOGSQUIRL_LOG_LINES_NOT_SHOWN = -7         /**< Not shown in the view in front (26.12.2) */
+    LOGSQUIRL_LOG_LINES_NOT_SHOWN = -7         /**< Not shown in the view in front (27.01.0) */
 } LogSquirlLogLinesResult;
 
 /**
@@ -483,7 +483,7 @@ typedef struct {
      *         LOGSQUIRL_LOG_LINES_NOT_SHOWN when the Log File has the line but
      *         the Presentation shown has no place for it -- the Table View
      *         under Matches Only, for a line that is no Match -- and nothing
-     *         changed, in neither view (LogSquirl 26.12.2; an older host
+     *         changed, in neither view (LogSquirl 27.01.0; an older host
      *         returns LOGSQUIRL_LOG_LINES_OK then);
      *         LOGSQUIRL_LOG_LINES_OUT_OF_RANGE when the Log File has no such
      *         line (yet); LOGSQUIRL_LOG_LINES_NO_LOG_FILE without an open Log

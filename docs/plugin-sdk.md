@@ -1071,7 +1071,7 @@ The result of `go_to_log_line`, `get_selected_log_lines`,
 returns, the most line numbers one call of `add_marks` or `remove_marks`
 takes, and the change and the callback of `register_log_lines_callback`.
 `LOGSQUIRL_LOG_LINES_NO_LOG_FORMAT` came with LogSquirl 26.12, and
-`LOGSQUIRL_LOG_LINES_NOT_SHOWN` with LogSquirl 26.12.2; an older host never
+`LOGSQUIRL_LOG_LINES_NOT_SHOWN` with LogSquirl 27.01.0; an older host never
 returns either:
 
 ```c
@@ -1626,7 +1626,7 @@ Presentation shown has no place for it -- the Table View under *Matches Only*,
 for a Log Line that is no Match -- it returns `LOGSQUIRL_LOG_LINES_NOT_SHOWN`:
 the selection and scroll position of the Presentation and of the Filtered View
 stay as they were, and *Matches Only* stays on. A host older than LogSquirl
-26.12.2 never returns `LOGSQUIRL_LOG_LINES_NOT_SHOWN`; it returns
+27.01.0 never returns `LOGSQUIRL_LOG_LINES_NOT_SHOWN`; it returns
 `LOGSQUIRL_LOG_LINES_OK` then, though no Row was selected. A `NULL` handle is
 `LOGSQUIRL_LOG_LINES_INVALID_ARGUMENT`.
 
