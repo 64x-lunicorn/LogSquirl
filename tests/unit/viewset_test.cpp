@@ -108,6 +108,10 @@ public:
     {
         return {};
     }
+    bool canShowLogLine( LineNumber ) const override
+    {
+        return true;
+    }
     void showLogLine( LineNumber ) override {}
     void showLogLinePortion( LineNumber, LinesCount, LineColumn, LineLength ) override {}
     void updateDecorations() override

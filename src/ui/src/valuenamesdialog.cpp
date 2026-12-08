@@ -888,6 +888,9 @@ ValueNamesDialog::ValueNamesDialog( QWidget* parent )
     connect( groupList_, &GroupList::importRequested, this, &ValueNamesDialog::importGroups );
     connect( groupName_, &QLineEdit::textEdited, this, &ValueNamesDialog::groupRenamed );
     connect( groupName_, &QLineEdit::editingFinished, this, &ValueNamesDialog::groupNameFinished );
+    // Enter ends the typing and is no OK (#1060). The field sees it first, so
+    // it still says its editing is finished, and the name is made unique.
+    GroupDialogColumns::endTypingOnEnter( *groupName_ );
 
     connect( addRuleAction_, &QAction::triggered, this, &ValueNamesDialog::addRule );
     connect( removeRuleAction_, &QAction::triggered, this, &ValueNamesDialog::removeRule );

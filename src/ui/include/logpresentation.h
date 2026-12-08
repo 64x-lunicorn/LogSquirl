@@ -53,6 +53,12 @@ public:
     // viewport; nothing where no Log Line is shown.
     virtual OptionalLineNumber logLineAt( const QPoint& pos ) const = 0;
 
+    // Whether showLogLine would select the Log Line, which the Log File has:
+    // not when the Presentation has no place for it, as the Table View has
+    // no Row for a Log Line that is no Match under Matches Only (#1061).
+    // Asks only; nothing changes.
+    virtual bool canShowLogLine( LineNumber line ) const = 0;
+
     // Select the Log Line and bring it into view.
     virtual void showLogLine( LineNumber line ) = 0;
     // Select nSymbols characters from startCol of the Log Line, and bring it

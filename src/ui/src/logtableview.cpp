@@ -925,17 +925,31 @@ void LogTableView::removeOverviewHighlight()
     }
 }
 
-void LogTableView::showLogLine( LineNumber line )
+std::optional<int> LogTableView::rowShowing( LineNumber line ) const
 {
     if ( !model_ ) {
+        return std::nullopt;
+    }
+    const auto row = rows_->rowOf( line );
+    if ( !row || *row < 0 || *row >= model_->rowCount() ) {
+        return std::nullopt;
+    }
+    return row;
+}
+
+bool LogTableView::canShowLogLine( LineNumber line ) const
+{
+    return rowShowing( line ).has_value();
+}
+
+void LogTableView::showLogLine( LineNumber line )
+{
+    const auto row = rowShowing( line );
+    if ( !row ) {
         return;
     }
-
-    const auto row = rows_->rowOf( line );
-    if ( row && *row >= 0 && *row < model_->rowCount() ) {
-        scrollTo( model_->index( *row, 0 ), QAbstractItemView::PositionAtCenter );
-        selectRow( *row );
-    }
+    scrollTo( model_->index( *row, 0 ), QAbstractItemView::PositionAtCenter );
+    selectRow( *row );
 }
 
 QItemSelectionModel::SelectionFlags LogTableView::selectionCommand( const QModelIndex& index,

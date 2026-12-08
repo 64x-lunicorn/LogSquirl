@@ -19,6 +19,7 @@
 
 #include "commandpalette.h"
 #include "configuration.h"
+#include "keyboard_modifiers.h"
 #include "logformatcatalog.h"
 #include "mainwindow.h"
 #include "session.h"
@@ -124,6 +125,7 @@ SCENARIO( "The Command Palette opens from the Tools menu and its shortcut",
             hidePalette( window );
             REQUIRE( visiblePalette( window ) == nullptr );
             QTest::keyClick( &window, Qt::Key_P, Qt::ControlModifier | Qt::ShiftModifier );
+            keyboard_modifiers::release();
             QTest::qWait( 50 );
 
             THEN( "the palette is open" )
@@ -147,6 +149,7 @@ SCENARIO( "The Command Palette opens from the Tools menu and its shortcut",
         WHEN( "the old key is pressed" )
         {
             QTest::keyClick( &window, Qt::Key_P, Qt::ControlModifier | Qt::ShiftModifier );
+            keyboard_modifiers::release();
             QTest::qWait( 50 );
 
             THEN( "nothing opens" )
@@ -158,6 +161,7 @@ SCENARIO( "The Command Palette opens from the Tools menu and its shortcut",
         WHEN( "the new key is pressed" )
         {
             QTest::keyClick( &window, Qt::Key_K, Qt::ControlModifier | Qt::AltModifier );
+            keyboard_modifiers::release();
             QTest::qWait( 50 );
 
             THEN( "the palette is open" )

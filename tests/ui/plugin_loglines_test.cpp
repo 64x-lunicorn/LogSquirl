@@ -31,6 +31,7 @@
 #include <QLibrary>
 #include <QMainWindow>
 #include <QMenu>
+#include <QScrollBar>
 #include <QTabWidget>
 #include <QTemporaryDir>
 #include <QTemporaryFile>
@@ -45,6 +46,7 @@
 #include "crawler_children.h"
 #include "crawlerwidget.h"
 #include "filteredview.h"
+#include "keyboard_modifiers.h"
 #include "logfiltereddata.h"
 #include "logformatcatalog.h"
 #include "logformatdefinition.h"
@@ -286,27 +288,6 @@ struct PluginLibrary {
     }
 
     QLibrary library;
-};
-
-/// A key pressed with modifier and not released, as Qt's keyboard modifiers
-/// stay after a shortcut: pressed on a widget of its own, so no view takes
-/// it. Released, with no modifier, when this goes.
-class ModifierLeft {
-public:
-    explicit ModifierLeft( Qt::KeyboardModifier modifier )
-    {
-        QTest::keyPress( &elsewhere_, Qt::Key_A, modifier );
-        REQUIRE( QGuiApplication::keyboardModifiers() == modifier );
-    }
-    ~ModifierLeft()
-    {
-        QTest::keyRelease( &elsewhere_, Qt::Key_A, Qt::NoModifier );
-    }
-    ModifierLeft( const ModifierLeft& ) = delete;
-    ModifierLeft& operator=( const ModifierLeft& ) = delete;
-
-private:
-    QWidget elsewhere_;
 };
 
 /// The action of the menu with the given text, or nullptr.
@@ -596,6 +577,81 @@ SCENARIO( "A plugin goes to a Log Line and reads the selected Log Lines of the t
             {
                 REQUIRE( plugin.goTo( 1 ) == LOGSQUIRL_LOG_LINES_NO_LOG_FILE );
                 REQUIRE( plugin.readSelected().result == LOGSQUIRL_LOG_LINES_NO_LOG_FILE );
+            }
+        }
+
+        // Line numbers 5, 50 to 59 and 500 to 599 are the Matches (#1061).
+        const auto showMatchesOnly = [ & ]() -> LogTableView& {
+            auto& tableView = CrawlerAccess::showTableView( crawler );
+            CrawlerAccess::search( crawler, QStringLiteral( "number 5" ) );
+            REQUIRE( waitUiState(
+                [ & ] { return openLogFileOf( crawler ).filteredData()->getNbLine().get() == 111; },
+                10'000 ) );
+            crawler.setMatchesOnly( true );
+            REQUIRE( waitUiState( [ & ] {
+                return tableView.model() != nullptr && tableView.model()->rowCount() == 111;
+            } ) );
+            REQUIRE( tableView.matchesOnly() );
+            REQUIRE( CrawlerAccess::showsTableView( crawler ) );
+            QTest::qWait( 100 );
+            return tableView;
+        };
+
+        WHEN( "The Table View shows Matches Only and the plugin goes to a Log Line that is no "
+              "Match" )
+        {
+            auto& tableView = showMatchesOnly();
+            auto* filteredView = frontFilteredViewOf( crawler );
+            tableView.showLogLine( 54_lnum );
+            filteredView->trySelectLine( 4_lnum );
+            const auto tableSelection = tableView.selectedLogLines();
+            const auto tableScroll = tableView.verticalScrollBar()->value();
+            const auto filteredSelection = filteredView->selectedLogLines();
+            const auto filteredTop = filteredView->getTopLine();
+            REQUIRE_FALSE( tableSelection.empty() );
+            REQUIRE_FALSE( filteredSelection.empty() );
+
+            const auto result = plugin.goTo( 1500 );
+
+            THEN( "It is told the Log Line is not shown, and nothing changes" )
+            {
+                REQUIRE( result == LOGSQUIRL_LOG_LINES_NOT_SHOWN );
+                REQUIRE( tableView.selectedLogLines() == tableSelection );
+                REQUIRE( tableView.verticalScrollBar()->value() == tableScroll );
+                REQUIRE( filteredView->selectedLogLines() == filteredSelection );
+                REQUIRE( filteredView->getTopLine() == filteredTop );
+                REQUIRE( tableView.matchesOnly() );
+                REQUIRE( CrawlerAccess::showsTableView( crawler ) );
+            }
+        }
+
+        WHEN( "The Table View shows Matches Only and the plugin goes to a Match" )
+        {
+            auto& tableView = showMatchesOnly();
+            const auto result = plugin.goTo( 550 );
+
+            THEN( "Its Row is selected" )
+            {
+                REQUIRE( result == LOGSQUIRL_LOG_LINES_OK );
+                REQUIRE( tableView.selectedLogLines()
+                         == logsquirl::vector<LineNumber>{ 549_lnum } );
+                REQUIRE( tableView.matchesOnly() );
+            }
+        }
+
+        WHEN( "The Text View is in front of a Table View showing Matches Only, and the plugin goes "
+              "to a Log Line that is no Match" )
+        {
+            showMatchesOnly();
+            tableViewToggleOf( crawler ).setChecked( false );
+            REQUIRE_FALSE( CrawlerAccess::showsTableView( crawler ) );
+            const auto result = plugin.goTo( 1500 );
+
+            THEN( "That Log Line is selected in the Text View" )
+            {
+                REQUIRE( result == LOGSQUIRL_LOG_LINES_OK );
+                REQUIRE( textView.selectedLogLines()
+                         == logsquirl::vector<LineNumber>{ 1499_lnum } );
             }
         }
 

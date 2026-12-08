@@ -67,6 +67,11 @@ OptionalLineNumber LogMainView::logLineAt( const QPoint& pos ) const
     return logLineAtPoint( pos );
 }
 
+bool LogMainView::canShowLogLine( LineNumber ) const
+{
+    return true;
+}
+
 void LogMainView::showLogLine( LineNumber line )
 {
     selectAndDisplayLine( line );

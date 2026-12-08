@@ -2767,6 +2767,16 @@ SCENARIO( "A plugin goes to a Log Line and reads the selected Log Lines through 
             }
         }
 
+        WHEN( "The view in front does not show that Log Line" )
+        {
+            port.jump = PluginLogLineJump::NotShown;
+
+            THEN( "The plugin is told it is not shown" )
+            {
+                REQUIRE( api->go_to_log_line( handle, 1500 ) == LOGSQUIRL_LOG_LINES_NOT_SHOWN );
+            }
+        }
+
         WHEN( "No Log File is open" )
         {
             port.jump = PluginLogLineJump::NoLogFile;

@@ -18,6 +18,7 @@
  */
 
 #include "configuration.h"
+#include "keyboard_modifiers.h"
 #include "logformatcatalog.h"
 #include "optionsdialog.h"
 #include "recentfiles.h"
@@ -154,6 +155,7 @@ SCENARIO( "A shortcut is recorded by clicking its cell", "[ui][options][shortcut
             REQUIRE( recorder != nullptr );
 
             QTest::keyClick( recorder, Qt::Key_K, Qt::ControlModifier | Qt::ShiftModifier );
+            keyboard_modifiers::release();
             QCoreApplication::processEvents();
 
             THEN( "the cell shows the new shortcut and recording has ended" )

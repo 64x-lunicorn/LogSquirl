@@ -330,6 +330,7 @@ int main( int argc, char* argv[] )
     // and starts no background task.
     if ( benchmark ) {
         benchmark->start( app );
+        app.endStart();
         return benchmark->end( app.exec() );
     }
 
@@ -377,6 +378,11 @@ int main( int argc, char* argv[] )
     if ( startNewSession ) {
         app.clearInactiveSessions();
     }
+
+    // A Log File macOS delivered or a secondary instance handed over while
+    // the splash screen showed opens now, in one of the windows above, after
+    // what the command line opens (#1063).
+    app.endStart();
 
     app.startBackgroundTasks();
     app.checkFileAssociations( !parameters.filenames.empty() || parameters.read_stdin );

@@ -18,7 +18,10 @@
  */
 
 #include <catch2/catch_session.hpp>
+#include <catch2/catch_test_case_info.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/reporters/catch_reporter_event_listener.hpp>
+#include <catch2/reporters/catch_reporter_registrars.hpp>
 
 #include <QApplication>
 #include <QtConcurrent>
@@ -32,9 +35,25 @@
 #include <logger.h>
 
 #include "isolated_settings.h"
+#include "keyboard_modifiers.h"
 #include "tbbworkersjoinedatexit.h"
 
 const bool DataLocation::ForcePortable = true;
+
+/// Every test case starts with no keyboard modifier held down, whatever the
+/// one before it pressed (#1062): Catch2 runs them in random order, and a
+/// modifier left set changes what a later case does.
+class KeyboardModifiersReleased : public Catch::EventListenerBase {
+public:
+    using Catch::EventListenerBase::EventListenerBase;
+
+    void testCaseStarting( const Catch::TestCaseInfo& ) override
+    {
+        keyboard_modifiers::release();
+    }
+};
+
+CATCH_REGISTER_LISTENER( KeyboardModifiersReleased )
 
 class TestRunner : public QObject {
     Q_OBJECT

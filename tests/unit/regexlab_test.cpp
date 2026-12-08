@@ -381,7 +381,13 @@ SCENARIO( "A Regex Lab evaluation keeps to its bounds and says where it stopped"
             QString( 10'005, QChar( 'x' ) ),
             QStringLiteral( "short error" ),
         };
-        const auto result = evaluate( searched, sample, engine );
+        // This checks the length bound, not the time bound ("no time left"
+        // below): the long lines backtrack, and under load they may take
+        // longer than the default time limit, which would stop the evaluation
+        // before the last line (#1064).
+        regexlab::Bounds bounds;
+        bounds.timeLimit = std::chrono::hours{ 1 };
+        const auto result = evaluate( searched, sample, engine, bounds );
 
         THEN( "the verdict is the Search's on the whole line, and only the marks are cut" )
         {
@@ -395,7 +401,7 @@ SCENARIO( "A Regex Lab evaluation keeps to its bounds and says where it stopped"
                        == matcher->hasMatch( std::string_view(
                            utf8.constData(), static_cast<std::size_t>( utf8.size() ) ) ) );
                 for ( const auto& match : result.lines[ i ].matches ) {
-                    CHECK( match.start + match.length <= regexlab::Bounds{}.maxLineLength );
+                    CHECK( match.start + match.length <= bounds.maxLineLength );
                 }
             }
             CHECK( result.lines[ 0 ].isCut );

@@ -17,9 +17,9 @@
  * along with LogSquirl.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-// Enter in a field of a group dialog's Entry Editor ends the typing and
-// nothing more: it does not press OK, in none of the three group dialogs
-// (#1014, #1053).
+// Enter in a group's name field or in a field of a group dialog's Entry
+// Editor ends the typing and nothing more: it does not press OK, in none of
+// the three group dialogs (#1014, #1053, #1060).
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -35,6 +35,7 @@
 #include <QTabWidget>
 #include <QTest>
 
+#include <algorithm>
 #include <utility>
 
 #include "grouplist.h"
@@ -110,6 +111,27 @@ private:
     QList<logsquirl::valuenames::NamingGroup> team_;
 };
 
+// The user's Filter Groups, stored again as they were when this goes.
+class KeepFilterGroups {
+public:
+    KeepFilterGroups()
+        : sets_( PredefinedFiltersCollection::get().filterSets() )
+    {
+    }
+    ~KeepFilterGroups()
+    {
+        auto& collection = PredefinedFiltersCollection::get();
+        collection.setFilterSets( sets_ );
+        collection.save();
+    }
+
+    KeepFilterGroups( const KeepFilterGroups& ) = delete;
+    KeepFilterGroups& operator=( const KeepFilterGroups& ) = delete;
+
+private:
+    QList<PredefinedFilterSet> sets_;
+};
+
 // Presses Return, Enter and the keypad's Enter in field, sent to the field
 // itself, and checks after each that dialog is still open and not accepted.
 void checkEnterIsNoOk( QDialog& dialog, QWidget& field )
@@ -128,7 +150,7 @@ void checkEnterIsNoOk( QDialog& dialog, QWidget& field )
 
 } // namespace
 
-SCENARIO( "Enter in a field of a group dialog's Entry Editor does not press OK",
+SCENARIO( "Enter in a group's name field or in a field of its Entry Editor does not press OK",
           "[ui][groupDialogColumns][highlighters][predefinedfilters][valuenames]" )
 {
     SECTION( "Highlighters: the pattern, the color variance, the set's name and the Quick "
@@ -184,8 +206,9 @@ SCENARIO( "Enter in a field of a group dialog's Entry Editor does not press OK",
         }
     }
 
-    SECTION( "Predefined Filters: the filter's name and pattern" )
+    SECTION( "Predefined Filters: the Filter Group's name, the filter's name and pattern" )
     {
+        const KeepFilterGroups keep;
         auto group = PredefinedFilterSet::createNewSet( QStringLiteral( "Group" ) );
         group.addFilter( { QStringLiteral( "Errors" ), QStringLiteral( "err.r" ), false } );
 
@@ -198,9 +221,16 @@ SCENARIO( "Enter in a field of a group dialog's Entry Editor does not press OK",
 
         checkEnterIsNoOk( dialog, *edit->filterNameEdit );
         checkEnterIsNoOk( dialog, *edit->filterPatternEdit );
+
+        // The Filter Group's name; what was typed before Enter is kept.
+        QTest::keyClicks( edit->nameEdit, " renamed" );
+        checkEnterIsNoOk( dialog, *edit->nameEdit );
+        CHECK( edit->nameEdit->text() == "Group renamed" );
+        CHECK( edit->filterSet().name() == "Group renamed" );
     }
 
-    SECTION( "Value Names: a rule's fields, a table's name and the sample Log Line" )
+    SECTION( "Value Names: the Naming Group's name, a rule's fields, a table's name and the "
+             "sample Log Line" )
     {
         // The dialog starts from the groups as they are stored.
         const KeepNamingGroups keep;
@@ -217,6 +247,13 @@ SCENARIO( "Enter in a field of a group dialog's Entry Editor does not press OK",
             return *found;
         };
         dialog.groupList()->setCurrent( GroupList::Section::Own, 0 );
+
+        // The Naming Group's name; what was typed before Enter is kept.
+        auto& groupName = field( "groupName" );
+        QTest::keyClicks( &groupName, " renamed" );
+        checkEnterIsNoOk( dialog, groupName );
+        CHECK( groupName.text() == "BAP renamed" );
+
         auto* rules = dialog.findChild<QListWidget*>( QStringLiteral( "rulesList" ) );
         REQUIRE( rules != nullptr );
         rules->setCurrentRow( 0 );
@@ -229,6 +266,31 @@ SCENARIO( "Enter in a field of a group dialog's Entry Editor does not press OK",
         REQUIRE( tables != nullptr );
         tables->setCurrentRow( 0 );
         checkEnterIsNoOk( dialog, field( "tableName" ) );
+    }
+
+    SECTION( "Value Names: Enter makes a Naming Group's name unique and the dialog stays open" )
+    {
+        const KeepNamingGroups keep;
+        auto& collection = ValueNamesCollection::get();
+        collection.setTeamGroups( {} );
+        collection.setGroups(
+            { valuenamesfixture::exampleGroup(),
+              logsquirl::valuenames::NamingGroup::createNewGroup( QStringLiteral( "Other" ) ) } );
+        collection.save();
+
+        ValueNamesDialog dialog;
+        showUntilExposed( dialog );
+        dialog.groupList()->setCurrent( GroupList::Section::Own, 1 );
+        auto* groupName = dialog.findChild<QLineEdit*>( QStringLiteral( "groupName" ) );
+        REQUIRE( groupName != nullptr );
+        REQUIRE( groupName->text() == "Other" );
+
+        // The first group's name, typed into the second's.
+        groupName->selectAll();
+        QTest::keyClicks( groupName, "BAP" );
+        checkEnterIsNoOk( dialog, *groupName );
+        CHECK( groupName->text() == "BAP (2)" );
+        CHECK( dialog.groupList()->name( GroupList::Section::Own, 1 ) == "BAP (2)" );
     }
 }
 
@@ -313,5 +375,131 @@ SCENARIO( "After Enter in the Highlighters dialog OK still stores the changes an
         CHECK( set.name() == "Mine" );
         CHECK( set.highlighters().front().pattern() == "ERROR" );
         CHECK( storedQuickName() == quickBefore.front().name );
+    }
+}
+
+SCENARIO( "After Enter in a Filter Group's name OK still stores the changes and Cancel or "
+          "Escape discard them",
+          "[ui][groupDialogColumns][predefinedfilters]" )
+{
+    const KeepFilterGroups keep;
+    const auto group = PredefinedFilterSet::createNewSet( QStringLiteral( "Group" ) );
+    auto& stored = PredefinedFiltersCollection::get();
+    stored.setFilterSets( { group } );
+    stored.save();
+
+    PredefinedFiltersDialog dialog;
+    showUntilExposed( dialog );
+    // The Default group comes first.
+    const auto sets = stored.filterSets();
+    const auto row = static_cast<int>(
+        std::find_if( sets.cbegin(), sets.cend(),
+                      [ &group ]( const auto& set ) { return set.id() == group.id(); } )
+        - sets.cbegin() );
+    REQUIRE( row < sets.size() );
+    dialog.groupList()->setCurrent( GroupList::Section::Own, row );
+    auto* edit = dialog.findChild<PredefinedFilterSetEdit*>();
+    REQUIRE( edit != nullptr );
+    REQUIRE( edit->nameEdit->text() == "Group" );
+
+    // The name typed in and ended with Enter.
+    QTest::keyClicks( edit->nameEdit, " renamed" );
+    QTest::keyClick( edit->nameEdit, Qt::Key_Return );
+    QCoreApplication::processEvents();
+    REQUIRE( dialog.isVisible() );
+
+    const auto storedName = [ &group ] {
+        const auto storedSets = PredefinedFiltersCollection::get().filterSets();
+        const auto found
+            = std::find_if( storedSets.cbegin(), storedSets.cend(),
+                            [ &group ]( const auto& set ) { return set.id() == group.id(); } );
+        REQUIRE( found != storedSets.cend() );
+        return found->name();
+    };
+
+    SECTION( "OK stores what was typed" )
+    {
+        dialog.buttonBox->button( QDialogButtonBox::Ok )->click();
+        QCoreApplication::processEvents();
+        CHECK_FALSE( dialog.isVisible() );
+        CHECK( dialog.result() == QDialog::Accepted );
+        CHECK( storedName() == "Group renamed" );
+    }
+
+    SECTION( "Cancel discards it" )
+    {
+        dialog.buttonBox->button( QDialogButtonBox::Cancel )->click();
+        QCoreApplication::processEvents();
+        CHECK_FALSE( dialog.isVisible() );
+        CHECK( dialog.result() == QDialog::Rejected );
+        CHECK( storedName() == "Group" );
+    }
+
+    SECTION( "Escape discards it" )
+    {
+        QTest::keyClick( edit->nameEdit, Qt::Key_Escape );
+        QCoreApplication::processEvents();
+        CHECK_FALSE( dialog.isVisible() );
+        CHECK( dialog.result() == QDialog::Rejected );
+        CHECK( storedName() == "Group" );
+    }
+}
+
+SCENARIO( "After Enter in a Naming Group's name OK still stores the changes and Cancel or "
+          "Escape discard them",
+          "[ui][groupDialogColumns][valuenames]" )
+{
+    const KeepNamingGroups keep;
+    auto& stored = ValueNamesCollection::get();
+    stored.setTeamGroups( {} );
+    stored.setGroups( { valuenamesfixture::exampleGroup() } );
+    stored.save();
+
+    ValueNamesDialog dialog;
+    showUntilExposed( dialog );
+    dialog.groupList()->setCurrent( GroupList::Section::Own, 0 );
+    auto* groupName = dialog.findChild<QLineEdit*>( QStringLiteral( "groupName" ) );
+    REQUIRE( groupName != nullptr );
+    REQUIRE( groupName->text() == "BAP" );
+
+    // The name typed in and ended with Enter.
+    QTest::keyClicks( groupName, " renamed" );
+    QTest::keyClick( groupName, Qt::Key_Return );
+    QCoreApplication::processEvents();
+    REQUIRE( dialog.isVisible() );
+
+    auto* buttons = dialog.findChild<QDialogButtonBox*>();
+    REQUIRE( buttons != nullptr );
+    const auto storedName = [] {
+        const auto groups = ValueNamesCollection::get().ownGroups();
+        REQUIRE( groups.size() == 1 );
+        return groups.front().name();
+    };
+
+    SECTION( "OK stores what was typed" )
+    {
+        buttons->button( QDialogButtonBox::Ok )->click();
+        QCoreApplication::processEvents();
+        CHECK_FALSE( dialog.isVisible() );
+        CHECK( dialog.result() == QDialog::Accepted );
+        CHECK( storedName() == "BAP renamed" );
+    }
+
+    SECTION( "Cancel discards it" )
+    {
+        buttons->button( QDialogButtonBox::Cancel )->click();
+        QCoreApplication::processEvents();
+        CHECK_FALSE( dialog.isVisible() );
+        CHECK( dialog.result() == QDialog::Rejected );
+        CHECK( storedName() == "BAP" );
+    }
+
+    SECTION( "Escape discards it" )
+    {
+        QTest::keyClick( groupName, Qt::Key_Escape );
+        QCoreApplication::processEvents();
+        CHECK_FALSE( dialog.isVisible() );
+        CHECK( dialog.result() == QDialog::Rejected );
+        CHECK( storedName() == "BAP" );
     }
 }

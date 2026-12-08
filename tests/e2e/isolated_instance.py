@@ -171,7 +171,7 @@ class IsolatedLogSquirl:
 
             config_dir = appdata / "logsquirl"
             config_dir.mkdir(parents=True)
-            (config_dir / "logsquirl.ini").write_text(_SETTINGS)
+            self.settings_file = config_dir / "logsquirl.ini"
 
             self.binary = binary
             # Test mode puts "/qttest" between the known folder and the
@@ -189,7 +189,7 @@ class IsolatedLogSquirl:
                               capture_output=True).returncode != 0:
                 shutil.copytree(bundle, clone, symlinks=True)
             self.binary = clone / binary.relative_to(bundle)
-            (self.binary.parent / "logsquirl.conf").write_text(_SETTINGS)
+            self.settings_file = self.binary.parent / "logsquirl.conf"
             # See the module docstring: HOME alone does not move macOS's
             # QStandardPaths locations, CFFIXED_USER_HOME does.
             self.env["CFFIXED_USER_HOME"] = str(self.home)
@@ -200,7 +200,7 @@ class IsolatedLogSquirl:
         else:
             config = self.home / ".config"
             (config / "logsquirl").mkdir(parents=True)
-            (config / "logsquirl" / "logsquirl.conf").write_text(_SETTINGS)
+            self.settings_file = config / "logsquirl" / "logsquirl.conf"
             self.env["XDG_CONFIG_HOME"] = str(config)
             self.env["XDG_CACHE_HOME"] = str(self.home / ".cache")
             self.env["XDG_DATA_HOME"] = str(self.home / ".local" / "share")
@@ -211,6 +211,8 @@ class IsolatedLogSquirl:
             self.env["XDG_RUNTIME_DIR"] = str(runtime)
             self.binary = binary
             self.app_data_dir = self.home / ".local" / "share" / "logsquirl"
+
+        self.settings_file.write_text(_SETTINGS)
 
         # Exists so the application logs the directory it scans for plugins:
         # that line is how a test sees which plugins an instance would load.
@@ -227,6 +229,18 @@ class IsolatedLogSquirl:
             if parent.suffix == ".app":
                 return parent
         raise RuntimeError(f"{binary} is not inside an app bundle")
+
+    def change_settings(self, values: dict[str, str]) -> None:
+        """Sets settings for every instance started from here on.
+
+        ``change_settings({"view.showSplashScreen": "true"})`` shows the
+        splash screen.
+        """
+        lines = self.settings_file.read_text().splitlines()
+        for key, value in values.items():
+            lines = [line for line in lines if not line.startswith(f"{key}=")]
+            lines.append(f"{key}={value}")
+        self.settings_file.write_text("\n".join(lines) + "\n")
 
     # -- starting instances --------------------------------------------------
 
