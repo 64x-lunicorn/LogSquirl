@@ -6,6 +6,7 @@ single-instance lock (see isolated_instance.py), so a LogSquirl the user runs
 is not involved.
 """
 
+import contextlib
 import platform
 import re
 import signal
@@ -141,3 +142,97 @@ def test_piped_standard_input_twice_opens_two_tabs_beside_a_log_file(instances, 
 
     assert len(spools) == 2
     instances.wait_for_primary_line(instances.opened_line(log_file), timeout=15)
+
+
+# -- handed over while the splash screen shows (#1063) -----------------------
+
+_WINDOW_CREATED = re.compile(r"Window .* created")
+
+
+@contextlib.contextmanager
+def _primary_stopped_before_its_splash_screen(env):
+    """Starts a primary that shows the splash screen and keeps it stopped.
+
+    "LogSquirl instance" is logged once the primary listens for secondary
+    instances and before it shows the splash screen. What is handed over while
+    it is stopped waits on its socket, and the splash screen reads it when it
+    processes events, before the first window exists.
+    """
+    env.change_settings({"view.showSplashScreen": "true"})
+    env.start_primary(ready="LogSquirl instance")
+    env.primary.send_signal(signal.SIGSTOP)
+    try:
+        yield
+    finally:
+        env.primary.send_signal(signal.SIGCONT)
+
+
+def _windows_created(env) -> list[str]:
+    # The start is over once this is logged: every window it makes is there.
+    env.wait_for_primary_line("startBackgroundTasks", timeout=60)
+    return [line for line in env.log_lines if _WINDOW_CREATED.search(line)]
+
+
+def _wait_for_opened(env, log_file: Path) -> None:
+    if not any(env.opened_line(log_file) in line for line in env.log_lines):
+        env.wait_for_primary_line(env.opened_line(log_file), timeout=15)
+
+
+@pytest.mark.skipif(
+    platform.system() == "Windows",
+    reason="Windows has no SIGSTOP/SIGCONT to pause a process",
+)
+@pytest.mark.parametrize("load_last_session", ["false", "true"])
+def test_log_file_handed_over_behind_the_splash_screen_opens_no_second_window(
+    logsquirl_binary, load_last_session
+):
+    # A double-click on macOS reaches the primary the same way, as a
+    # QFileOpenEvent the splash screen processes.
+    with IsolatedLogSquirl(logsquirl_binary) as env:
+        env.change_settings({"session.loadLast": load_last_session})
+        log_file = env.root / "handed_over.log"
+        log_file.write_text("first line\nsecond line\n")
+
+        with _primary_stopped_before_its_splash_screen(env):
+            secondary = env.launch_secondary(str(log_file))
+            assert secondary.wait(timeout=15) == 0
+
+        windows = _windows_created(env)
+        _wait_for_opened(env, log_file)
+        assert len(windows) == 1, windows
+
+
+@pytest.mark.skipif(
+    platform.system() == "Windows",
+    reason="Windows has no SIGSTOP/SIGCONT, and standard input redirected into the "
+    "Windows GUI executable is not verified",
+)
+def test_standard_input_handed_over_behind_the_splash_screen_opens_no_second_window(
+    logsquirl_binary,
+):
+    with IsolatedLogSquirl(logsquirl_binary) as env:
+        log_file = env.root / "handed_over.log"
+        log_file.write_text("first line\nsecond line\n")
+        spool_folder = env.root / "t"
+
+        with _primary_stopped_before_its_splash_screen(env):
+            secondary = env.launch_secondary(str(log_file), "-", stdin=subprocess.PIPE)
+            # The secondary makes its spool file and then hands it over; it
+            # waits seconds for the primary to take it over.
+            deadline = time.monotonic() + 15
+            while not list(spool_folder.rglob("*stream.log")):
+                assert time.monotonic() < deadline, "the secondary made no spool file"
+                time.sleep(0.05)
+            time.sleep(0.5)
+
+        try:
+            output, _ = secondary.communicate(input="from standard input\n", timeout=15)
+            assert secondary.returncode == 0, output
+        finally:
+            if secondary.poll() is None:
+                secondary.kill()
+
+        windows = _windows_created(env)
+        _wait_for_spool_opened(env, set())
+        _wait_for_opened(env, log_file)
+        assert len(windows) == 1, windows

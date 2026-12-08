@@ -54,6 +54,7 @@
 #endif
 
 #include "applicationplugins.h"
+#include "arrivalsduringstart.h"
 #include "configuration.h"
 #include "crashhandler.h"
 #include "fileassociationchoice.h"
@@ -408,32 +409,30 @@ public:
         return window;
     }
 
+    // A Log File from macOS or handed over by a secondary instance. One that
+    // arrives during the start waits for its windows (#1063).
     void loadFileNonInteractive( const QString& file )
     {
-        while ( !activeWindows_.empty() && activeWindows_.top().isNull() ) {
-            activeWindows_.pop();
-        }
-
-        if ( activeWindows_.empty() ) {
-            newWindow();
-        }
-
-        activeWindows_.top()->loadFileNonInteractive( file );
+        arrivalsDuringStart_.open(
+            [ this, file ] { windowToOpenIn()->loadFileNonInteractive( file ); } );
     }
 
     // Opens standard input a secondary instance spools to `spoolPath` in the
-    // window the Log Files handed over open in (#623).
+    // window the Log Files handed over open in (#623), once the start is over
+    // (#1063).
     void openHandedOverStandardInput( const QString& spoolPath, const QString& displayName )
     {
-        while ( !activeWindows_.empty() && activeWindows_.top().isNull() ) {
-            activeWindows_.pop();
-        }
+        arrivalsDuringStart_.open( [ this, spoolPath, displayName ] {
+            windowToOpenIn()->openHandedOverStandardInput( spoolPath, displayName );
+        } );
+    }
 
-        if ( activeWindows_.empty() ) {
-            newWindow();
-        }
-
-        activeWindows_.top()->openHandedOverStandardInput( spoolPath, displayName );
+    // The windows of the start are there, and what the command line opens is
+    // open in them: what arrived meanwhile opens now, in the order it
+    // arrived, and from here on all opens as it arrives (#1063).
+    void startIsOver()
+    {
+        arrivalsDuringStart_.startIsOver();
     }
 
     void startBackgroundTasks()
@@ -487,6 +486,21 @@ public:
 #endif
 
 private:
+    // The window a Log File from outside opens in: the one active last, or a
+    // new one when every window is closed.
+    MainWindow* windowToOpenIn()
+    {
+        while ( !activeWindows_.empty() && activeWindows_.top().isNull() ) {
+            activeWindows_.pop();
+        }
+
+        if ( activeWindows_.empty() ) {
+            newWindow();
+        }
+
+        return activeWindows_.top();
+    }
+
     MainWindow* newWindow( WindowSession&& session )
     {
         mainWindows_.emplace_back( session, new MainWindow( session, plugins_ ) );
@@ -631,6 +645,11 @@ private:
 
     std::list<std::pair<WindowSession, MainWindow*>> mainWindows_;
     std::stack<QPointer<MainWindow>> activeWindows_;
+
+    // The splash screen processes events before the first window exists: a
+    // Log File or standard input that arrives by then waits here for the
+    // windows of the start instead of getting a window of its own (#1063).
+    ArrivalsDuringStart arrivalsDuringStart_;
 
     std::unique_ptr<VersionChecker> versionChecker_;
 
