@@ -1550,6 +1550,23 @@ std::pair<int, int> columnsOf( const QImage& image, const QColor& color )
     return { left, right };
 }
 
+// The leftmost and rightmost columns in which two images of the same size
+// differ, or -1 if they do not.
+std::pair<int, int> columnsChanged( const QImage& before, const QImage& after )
+{
+    int left = -1;
+    int right = -1;
+    for ( int y = 0; y < before.height(); ++y ) {
+        for ( int x = 0; x < before.width(); ++x ) {
+            if ( before.pixel( x, y ) != after.pixel( x, y ) ) {
+                left = left < 0 ? x : std::min( left, x );
+                right = std::max( right, x );
+            }
+        }
+    }
+    return { left, right };
+}
+
 // A group whose rule State has two capture groups, each with a Name Table,
 // whose rule Plan uses a table the group does not have, and with a table no
 // rule uses.
@@ -1699,6 +1716,81 @@ SCENARIO( "The capture groups of a Naming Rule have the same color in the regex 
                 const auto image
                     = ruleRegex->grab().toImage().convertToFormat( QImage::Format_RGB32 );
                 CHECK( columnsOf( image, third ).first > columnsOf( image, second ).second );
+            }
+        }
+    }
+}
+
+// A capture group's mark sits exactly under the characters of the group, to
+// the pixel, wherever the line edit puts its text (#1056). Where the
+// characters are is what the line edit shows when the group is selected: its
+// selection covers exactly their columns.
+SCENARIO( "The mark of a capture group covers exactly the columns of its characters",
+          "[ui][valuenames][valuenamesdialog][namingruleeditor]" )
+{
+    const StoredValueNamesGuard guard;
+    storeGroups( { twoCaptureGroups() } );
+    const AppliedTheme light{ QString( Theme::LightKey ) };
+
+    struct Field {
+        std::string name;
+        bool frame = true;
+        Qt::Alignment alignment = Qt::AlignLeft;
+        // A regex wider than the field, scrolled to its end.
+        bool scrolled = false;
+    };
+    const auto field = GENERATE( Field{ "framed, left aligned", true, Qt::AlignLeft, false },
+                                 Field{ "without frame", false, Qt::AlignLeft, false },
+                                 Field{ "right aligned", true, Qt::AlignRight, false },
+                                 Field{ "centered", true, Qt::AlignHCenter, false },
+                                 Field{ "scrolled to the end", true, Qt::AlignLeft, true },
+                                 Field{ "scrolled, without frame", false, Qt::AlignLeft, true } );
+
+    GIVEN( "the dialog, the rule State selected, its regex field " + field.name )
+    {
+        ValueNamesDialog dialog;
+        showUntilExposed( dialog );
+        auto* ruleRegex = dialog.findChild<QLineEdit*>( QStringLiteral( "ruleRegex" ) );
+        REQUIRE( ruleRegex != nullptr );
+        ruleRegex->setFrame( field.frame );
+        ruleRegex->setAlignment( field.alignment );
+        if ( field.scrolled ) {
+            ruleRegex->setText( QStringLiteral( "state=(\\w+) " )
+                                + QStringLiteral( "pad=\\S+ " ).repeated( 40 )
+                                + QStringLiteral( "level=(\\d+)" ) );
+            Q_EMIT ruleRegex->textEdited( ruleRegex->text() );
+        }
+        const auto pattern = ruleRegex->text();
+        const auto group = QStringLiteral( "(\\d+)" );
+        const auto start = static_cast<int>( pattern.lastIndexOf( group ) );
+        const auto length = static_cast<int>( group.size() );
+        REQUIRE( start > 0 );
+        if ( field.scrolled ) {
+            REQUIRE( QFontMetrics( ruleRegex->font() ).horizontalAdvance( pattern )
+                     > ruleRegex->width() );
+        }
+
+        WHEN( "the second group is selected" )
+        {
+            // The cursor where the selection puts it, so that the text
+            // scrolls the same way, and not drawn.
+            ruleRegex->clearFocus();
+            ruleRegex->setCursorPosition( start + length );
+            const auto unselected
+                = ruleRegex->grab().toImage().convertToFormat( QImage::Format_RGB32 );
+            ruleRegex->setSelection( start, length );
+            REQUIRE( ruleRegex->selectedText() == group );
+            const auto selected
+                = ruleRegex->grab().toImage().convertToFormat( QImage::Format_RGB32 );
+
+            THEN( "its mark spans the columns the selection does" )
+            {
+                const auto characters = columnsChanged( unselected, selected );
+                const auto mark = columnsOf( unselected, Theme::active().captureGroupColor( 1 ) );
+                REQUIRE( characters.first >= 0 );
+                REQUIRE( mark.first >= 0 );
+                CHECK( mark.first == characters.first );
+                CHECK( mark.second == characters.second );
             }
         }
     }
