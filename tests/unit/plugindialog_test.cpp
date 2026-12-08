@@ -707,7 +707,9 @@ SCENARIO( "Plugin Management closed while its catalog is loading aborts the requ
     {
         auto dialog = std::make_unique<PluginDialog>( plugins, *network );
         showUntilExposed( *dialog );
-        REQUIRE( server.waitForNewConnection( 5000 ) );
+        // With the event loop running: the request may need a turn of it to
+        // start, and TSan makes everything slower.
+        REQUIRE( QTest::qWaitFor( [ & ] { return server.hasPendingConnections(); }, 10000 ) );
         const auto replies = network->findChildren<QNetworkReply*>();
         REQUIRE( replies.size() == 1 );
         const QPointer<QNetworkReply> reply( replies.front() );

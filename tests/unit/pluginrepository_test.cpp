@@ -36,6 +36,7 @@
 #include <QSignalSpy>
 #include <QTcpServer>
 #include <QTemporaryDir>
+#include <QTest>
 
 #include <kzip.h>
 
@@ -730,7 +731,9 @@ SCENARIO(
               QObject::connect( &repository, &PluginRepository::fetchError, [ & ] { ++errors; } );
               repository.setIndexUrl( indexUrl );
               repository.fetchCatalog();
-              REQUIRE( server.waitForNewConnection( 5000 ) );
+              // With the event loop running: the request may need a turn of it to
+              // start, and TSan makes everything slower.
+              REQUIRE( QTest::qWaitFor( [ & ] { return server.hasPendingConnections(); }, 10000 ) );
               const auto replies = managerOwner.findChildren<QNetworkReply*>();
               REQUIRE( replies.size() == 1 );
               REQUIRE_FALSE( replies.front()->isFinished() );
