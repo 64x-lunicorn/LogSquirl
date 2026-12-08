@@ -149,9 +149,12 @@ struct PluginContextMenuAction {
 
 /** How going to a Log Line a plugin asked for ended (#663). */
 enum class PluginLogLineJump {
-    Shown,     ///< Selected and scrolled into view.
-    NoLogFile, ///< The tab in front shows no Log File, or there is no window.
-    OutOfRange ///< The Log File has no such line.
+    Shown,      ///< Selected and scrolled into view.
+    NoLogFile,  ///< The tab in front shows no Log File, or there is no window.
+    OutOfRange, ///< The Log File has no such line.
+    /// The Log File has the line, but the Presentation in front has no place
+    /// for it (#1061); nothing changed.
+    NotShown
 };
 
 /**

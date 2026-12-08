@@ -558,8 +558,15 @@ PluginLogLineJump PluginUiAdapter::goToLogLine( std::uint64_t logLine )
     if ( tab == nullptr ) {
         return PluginLogLineJump::NoLogFile;
     }
-    return tab->goToLogLine( LineNumber( logLine ) ) ? PluginLogLineJump::Shown
-                                                     : PluginLogLineJump::OutOfRange;
+    switch ( tab->goToLogLine( LineNumber( logLine ) ) ) {
+    case CrawlerWidget::LogLineJump::Shown:
+        return PluginLogLineJump::Shown;
+    case CrawlerWidget::LogLineJump::NotShown:
+        return PluginLogLineJump::NotShown;
+    case CrawlerWidget::LogLineJump::OutOfRange:
+        break;
+    }
+    return PluginLogLineJump::OutOfRange;
 }
 
 std::optional<PluginSelectedLogLines> PluginUiAdapter::selectedLogLines( std::size_t maxLines,

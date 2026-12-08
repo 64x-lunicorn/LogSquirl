@@ -141,11 +141,19 @@ public:
     };
     SelectedLogLineTexts selectedLogLineTexts( LinesCount count, qint64 maxBytes ) const;
 
+    // How goToLogLine ended.
+    enum class LogLineJump {
+        Shown,     // Selected in the Presentation shown.
+        NotShown,  // The Log File has it, the Presentation shown has no place for it.
+        OutOfRange // The Log File has no such line.
+    };
+
     // Selects the Log Line and shows it, as Go to line does, for a plugin
     // (#663): in the Presentation shown, and the nearest line the Filtered
-    // View shows in that. False, and nothing changes, when the Log File has
-    // no such line.
-    bool goToLogLine( LineNumber line );
+    // View shows in that. Nothing changes, in neither view, when the Log File
+    // has no such line, or the Presentation shown has no place for it: the
+    // Table View under Matches Only, for a Log Line that is no Match (#1061).
+    LogLineJump goToLogLine( LineNumber line );
 
     // Marks the Log Lines for a plugin, as the user marks them, or removes
     // their Marks (#866): the views and the Session show it as they would

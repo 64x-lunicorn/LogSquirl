@@ -60,6 +60,8 @@ public:
     // LogPresentation
     QString selectedText() const override;
     OptionalLineNumber logLineAt( const QPoint& pos ) const override;
+    // The Text View shows every Log Line of the Log File.
+    bool canShowLogLine( LineNumber line ) const override;
     void showLogLine( LineNumber line ) override;
     void showLogLinePortion( LineNumber line, LinesCount nLines, LineColumn startCol,
                              LineLength nSymbols ) override;

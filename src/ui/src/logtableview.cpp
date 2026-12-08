@@ -925,17 +925,23 @@ void LogTableView::removeOverviewHighlight()
     }
 }
 
-void LogTableView::showLogLine( LineNumber line )
+bool LogTableView::canShowLogLine( LineNumber line ) const
 {
     if ( !model_ ) {
+        return false;
+    }
+    const auto row = rows_->rowOf( line );
+    return row && *row >= 0 && *row < model_->rowCount();
+}
+
+void LogTableView::showLogLine( LineNumber line )
+{
+    if ( !canShowLogLine( line ) ) {
         return;
     }
-
-    const auto row = rows_->rowOf( line );
-    if ( row && *row >= 0 && *row < model_->rowCount() ) {
-        scrollTo( model_->index( *row, 0 ), QAbstractItemView::PositionAtCenter );
-        selectRow( *row );
-    }
+    const auto row = *rows_->rowOf( line );
+    scrollTo( model_->index( row, 0 ), QAbstractItemView::PositionAtCenter );
+    selectRow( row );
 }
 
 QItemSelectionModel::SelectionFlags LogTableView::selectionCommand( const QModelIndex& index,

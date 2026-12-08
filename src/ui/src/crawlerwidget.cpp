@@ -492,14 +492,19 @@ CrawlerWidget::SelectedLogLineTexts CrawlerWidget::selectedLogLineTexts( LinesCo
                                  .more = read.more };
 }
 
-bool CrawlerWidget::goToLogLine( LineNumber line )
+CrawlerWidget::LogLineJump CrawlerWidget::goToLogLine( LineNumber line )
 {
     if ( line.get() >= openLogFile_->lineCount().get() ) {
-        return false;
+        return LogLineJump::OutOfRange;
+    }
+    // Asked before the Filtered View is touched: its selection moves the
+    // Presentation's too.
+    if ( !presentation_->canShowLogLine( line ) ) {
+        return LogLineJump::NotShown;
     }
     currentFilteredView()->trySelectLine( line );
     presentation_->showLogLine( line );
-    return true;
+    return LogLineJump::Shown;
 }
 
 void CrawlerWidget::exportAsCsv()

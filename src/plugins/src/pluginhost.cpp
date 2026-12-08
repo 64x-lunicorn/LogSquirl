@@ -1770,6 +1770,8 @@ int PluginHost::hostGoToLogLine( void* handle, uint64_t lineNumber )
         return LOGSQUIRL_LOG_LINES_OK;
     case PluginLogLineJump::OutOfRange:
         return LOGSQUIRL_LOG_LINES_OUT_OF_RANGE;
+    case PluginLogLineJump::NotShown:
+        return LOGSQUIRL_LOG_LINES_NOT_SHOWN;
     case PluginLogLineJump::NoLogFile:
         break;
     }

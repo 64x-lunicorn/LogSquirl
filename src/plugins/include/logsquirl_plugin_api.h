@@ -137,7 +137,8 @@ typedef enum {
     LOGSQUIRL_LOG_LINES_OUT_OF_RANGE = -3,     /**< The Log File has no line of that number  */
     LOGSQUIRL_LOG_LINES_NO_SELECTION = -4,     /**< No Log Line is selected                  */
     LOGSQUIRL_LOG_LINES_INVALID_ARGUMENT = -5, /**< A NULL handle or text                    */
-    LOGSQUIRL_LOG_LINES_NO_LOG_FORMAT = -6     /**< No Log Format applies (LogSquirl 26.12)  */
+    LOGSQUIRL_LOG_LINES_NO_LOG_FORMAT = -6,    /**< No Log Format applies (LogSquirl 26.12)  */
+    LOGSQUIRL_LOG_LINES_NOT_SHOWN = -7         /**< Not shown in the view in front (26.12.2) */
 } LogSquirlLogLinesResult;
 
 /**
@@ -477,7 +478,13 @@ typedef struct {
      * Call on the UI thread only.
      * @param line_number  The line number the view shows: the first Log Line
      *                     is 1, as in Go to line.  0 is out of range.
-     * @return LOGSQUIRL_LOG_LINES_OK when the line is shown;
+     * @return LOGSQUIRL_LOG_LINES_OK when the Presentation shown selected the
+     *         line;
+     *         LOGSQUIRL_LOG_LINES_NOT_SHOWN when the Log File has the line but
+     *         the Presentation shown has no place for it -- the Table View
+     *         under Matches Only, for a line that is no Match -- and nothing
+     *         changed, in neither view (LogSquirl 26.12.2; an older host
+     *         returns LOGSQUIRL_LOG_LINES_OK then);
      *         LOGSQUIRL_LOG_LINES_OUT_OF_RANGE when the Log File has no such
      *         line (yet); LOGSQUIRL_LOG_LINES_NO_LOG_FILE without an open Log
      *         File; LOGSQUIRL_LOG_LINES_NOT_ON_UI_THREAD off the UI thread;

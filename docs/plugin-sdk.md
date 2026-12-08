@@ -1070,8 +1070,9 @@ The result of `go_to_log_line`, `get_selected_log_lines`,
 `get_log_lines` return and of the Log Lines and values `get_log_line_fields`
 returns, the most line numbers one call of `add_marks` or `remove_marks`
 takes, and the change and the callback of `register_log_lines_callback`.
-`LOGSQUIRL_LOG_LINES_NO_LOG_FORMAT` came with LogSquirl 26.12, which an older
-host never returns:
+`LOGSQUIRL_LOG_LINES_NO_LOG_FORMAT` came with LogSquirl 26.12, and
+`LOGSQUIRL_LOG_LINES_NOT_SHOWN` with LogSquirl 26.12.2; an older host never
+returns either:
 
 ```c
 typedef enum {
@@ -1082,7 +1083,8 @@ typedef enum {
     LOGSQUIRL_LOG_LINES_OUT_OF_RANGE = -3,
     LOGSQUIRL_LOG_LINES_NO_SELECTION = -4,
     LOGSQUIRL_LOG_LINES_INVALID_ARGUMENT = -5,
-    LOGSQUIRL_LOG_LINES_NO_LOG_FORMAT = -6
+    LOGSQUIRL_LOG_LINES_NO_LOG_FORMAT = -6,
+    LOGSQUIRL_LOG_LINES_NOT_SHOWN = -7
 } LogSquirlLogLinesResult;
 
 #define LOGSQUIRL_SELECTED_LOG_LINES_MAX_LINES 1000
@@ -1617,9 +1619,16 @@ if ( LOGSQUIRL_HOST_API_HAS( api_size, get_selected_log_lines ) ) {
 scrolls it into view in the Presentation shown -- the Text View or the Table
 View -- and the Filtered View selects the nearest line it shows. The
 `line_number` is the one LogSquirl shows: the first Log Line is 1. It returns
-`LOGSQUIRL_LOG_LINES_OK`, or `LOGSQUIRL_LOG_LINES_OUT_OF_RANGE` for 0 or a
-number past the last line indexed so far, and changes nothing then. A `NULL`
-handle is `LOGSQUIRL_LOG_LINES_INVALID_ARGUMENT`.
+`LOGSQUIRL_LOG_LINES_OK` when the Presentation shown selected the Log Line, or
+`LOGSQUIRL_LOG_LINES_OUT_OF_RANGE` for 0 or a number past the last line indexed
+so far, and changes nothing then. When the Log File has the Log Line but the
+Presentation shown has no place for it -- the Table View under *Matches Only*,
+for a Log Line that is no Match -- it returns `LOGSQUIRL_LOG_LINES_NOT_SHOWN`:
+the selection and scroll position of the Presentation and of the Filtered View
+stay as they were, and *Matches Only* stays on. A host older than LogSquirl
+26.12.2 never returns `LOGSQUIRL_LOG_LINES_NOT_SHOWN`; it returns
+`LOGSQUIRL_LOG_LINES_OK` then, though no Row was selected. A `NULL` handle is
+`LOGSQUIRL_LOG_LINES_INVALID_ARGUMENT`.
 
 `get_selected_log_lines` returns the Log Lines selected in the view the user
 was last in -- the Filtered View or the Presentation shown -- in the order of

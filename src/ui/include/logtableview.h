@@ -235,6 +235,9 @@ public:
     // selected Rows, each as its cells separated by tabs.
     QString selectedText() const override;
     OptionalLineNumber logLineAt( const QPoint& pos ) const override;
+    // Whether the Log Line has a Row: not without a model, nor under Matches
+    // Only for a Log Line that is no Match.
+    bool canShowLogLine( LineNumber line ) const override;
     // Scroll the Log Line's Row to the middle and select it.
     void showLogLine( LineNumber line ) override;
     // Selects the Log Line's Row: the Table View selects no characters for
