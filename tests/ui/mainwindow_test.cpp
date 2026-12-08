@@ -25,6 +25,7 @@
 
 #include <QToolBar>
 
+#include "keyboard_modifiers.h"
 #include "test_utils.h"
 
 #include <algorithm>
@@ -115,6 +116,7 @@ SCENARIO( "Main window tests", "[ui]" )
             runInUiThread( [ &mainWindow ] {
                 LOG_INFO << "ExitFromMainMenu";
                 QTest::keyPress( mainWindow.get(), Qt::Key_Q, Qt::ControlModifier );
+                keyboard_modifiers::release();
             } );
 
             THEN( "Exit signalled" )
@@ -147,6 +149,7 @@ SCENARIO( "Main window tests", "[ui]" )
                 runInUiThread( [ &mainWindow ] {
                     LOG_INFO << "Close tab";
                     QTest::keyPress( mainWindow.get(), Qt::Key_W, Qt::ControlModifier );
+                    keyboard_modifiers::release();
                 } );
 
                 THEN( "Has no tabs" )

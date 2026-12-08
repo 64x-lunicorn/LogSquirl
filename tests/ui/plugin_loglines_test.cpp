@@ -46,6 +46,7 @@
 #include "crawler_children.h"
 #include "crawlerwidget.h"
 #include "filteredview.h"
+#include "keyboard_modifiers.h"
 #include "logfiltereddata.h"
 #include "logformatcatalog.h"
 #include "logformatdefinition.h"
@@ -287,27 +288,6 @@ struct PluginLibrary {
     }
 
     QLibrary library;
-};
-
-/// A key pressed with modifier and not released, as Qt's keyboard modifiers
-/// stay after a shortcut: pressed on a widget of its own, so no view takes
-/// it. Released, with no modifier, when this goes.
-class ModifierLeft {
-public:
-    explicit ModifierLeft( Qt::KeyboardModifier modifier )
-    {
-        QTest::keyPress( &elsewhere_, Qt::Key_A, modifier );
-        REQUIRE( QGuiApplication::keyboardModifiers() == modifier );
-    }
-    ~ModifierLeft()
-    {
-        QTest::keyRelease( &elsewhere_, Qt::Key_A, Qt::NoModifier );
-    }
-    ModifierLeft( const ModifierLeft& ) = delete;
-    ModifierLeft& operator=( const ModifierLeft& ) = delete;
-
-private:
-    QWidget elsewhere_;
 };
 
 /// The action of the menu with the given text, or nullptr.

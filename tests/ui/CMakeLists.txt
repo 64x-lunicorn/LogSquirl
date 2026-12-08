@@ -1,5 +1,6 @@
 set(UI_TEST_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/qtests_main.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/keyboard_modifiers_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/filewatcher_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/logview_font_test.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/filteredviewscrolling_test.cpp
