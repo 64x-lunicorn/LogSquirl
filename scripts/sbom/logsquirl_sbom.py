@@ -443,22 +443,25 @@ def cpm_component(pkg: CpmPackage) -> dict:
         "excluded-reason": excluded,
     }
     # A release tarball is listed where it is downloaded from, with the
-    # SHA-256 the build checks it against (#1058).
-    distribution = [{"type": "distribution", "url": url, "hashes": [{"alg": "SHA-256", "content": pkg.sha256}]}
-                    for url in pkg.urls]
+    # SHA-256 the build checks it against (#1058), which is also the
+    # package's checksum. A git package has none: its commit pins it.
+    hashes = [{"alg": "SHA-256", "content": pkg.sha256}] if pkg.sha256 else None
+    distribution = [{"type": "distribution", "url": url, "hashes": hashes} for url in pkg.urls]
     return _component(
         ref=f"cpm:{pkg.name}", name=pkg.name, version=version, purl_=package_url,
-        scope="excluded" if excluded else "required",
+        scope="excluded" if excluded else "required", hashes=hashes,
         external=[{"type": "vcs", "url": pkg.repository_url}] + distribution, props=props)
 
 
 def _component(*, ref: str, name: str, version: str | None, purl_: str | None, scope: str = "required",
                cpe: str | None = None, external: list[dict] | None = None, props: dict[str, str | None],
-               type_: str = "library") -> dict:
+               type_: str = "library", hashes: list[dict] | None = None) -> dict:
     comp: dict = {"bom-ref": ref, "type": type_, "name": name}
     if version:
         comp["version"] = version
     comp["scope"] = scope
+    if hashes:
+        comp["hashes"] = hashes
     if cpe:
         comp["cpe"] = cpe
     if purl_:

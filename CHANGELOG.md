@@ -163,7 +163,8 @@
   sources failed when sourceware.org refused a runner the git clone. bzip2
   1.0.8 is now downloaded as its release tarball, checked against its
   SHA-256, with a Debian mirror as fallback. The SBOM keeps naming the same
-  commit and tag, and Renovate follows the tarball. (#1058)
+  commit and tag, and lists the SHA-256 as bzip2's checksum; Renovate
+  follows the tarball. (#1058)
 
 ## Internal
 

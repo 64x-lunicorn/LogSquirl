@@ -186,6 +186,18 @@ cpmaddpackage(
         {"type": "distribution", "url": "https://mirror.example.net/t_2.0.orig.tar.gz",
          "hashes": [{"alg": "SHA-256", "content": digest}]},
     ]
+    # The hash is the package's checksum, on the component itself.
+    assert comp["hashes"] == [{"alg": "SHA-256", "content": digest}]
+
+
+def test_a_git_package_has_no_component_hashes():
+    # #1058: only a release tarball has a checksum; a git package's
+    # component stays as it was, without "hashes".
+    (pkg,) = cpm(f"cpmaddpackage(NAME r GITHUB_REPOSITORY o/r VERSION 1.0 GIT_TAG {SHA})")
+    assert "hashes" not in sb.cpm_component(pkg)
+    for comp in base_bom()["components"]:
+        if prop(comp, "source") == "cpm" and comp["bom-ref"] != "cpm:bzip2_sources":
+            assert "hashes" not in comp, comp["bom-ref"]
 
 
 def test_real_bzip2_is_the_release_tarball_of_the_tag_commit():
@@ -207,6 +219,8 @@ def test_real_bzip2_is_the_release_tarball_of_the_tag_commit():
     assert len(downloads) >= 2, "a mirror to fall back on"
     hashes = {h["content"] for r in refs if r["type"] == "distribution" for h in r["hashes"]}
     assert hashes == {"ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"}
+    assert bzip2["hashes"] == [
+        {"alg": "SHA-256", "content": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"}]
 
 
 def test_else_and_elseif_negate_the_earlier_branches():
