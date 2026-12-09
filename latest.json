@@ -119,7 +119,7 @@
     },
     {
       "version": "27.01.0-beta1",
-      "description": "Predefined Filters, Highlighters and Value Names dialogs in three columns, Naming Rule editor in three steps, one bar under every list, one spacing scale, Merge dialog and dropping several Log Files to merge, Theme colors for the Plugin dialog, Command Palette, Regex Lab and charts, sidebar without title row, 9 bug fixes"
+      "description": "Predefined Filters, Highlighters and Value Names dialogs in three columns, Naming Rule editor in three steps, one bar under every list, one spacing scale, Merge dialog and dropping several Log Files to merge, Theme colors for the Plugin dialog, Command Palette, Regex Lab and charts, sidebar without title row, 10 bug fixes"
     }
   ],
   "stable_version": "26.12.1",

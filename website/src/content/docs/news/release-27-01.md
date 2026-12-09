@@ -1,6 +1,6 @@
 ---
 title: Version 27.01.0-beta1
-description: Predefined Filters, Highlighters and Value Names dialogs in three columns, a Naming Rule editor in three steps, one bar under every list, one spacing scale, a Merge dialog that drops several Log Files in, Theme colors for the Plugin dialog, Command Palette, Regex Lab and charts, a sidebar without title row, 9 bug fixes.
+description: Predefined Filters, Highlighters and Value Names dialogs in three columns, a Naming Rule editor in three steps, one bar under every list, one spacing scale, a Merge dialog that drops several Log Files in, Theme colors for the Plugin dialog, Command Palette, Regex Lab and charts, a sidebar without title row, 10 bug fixes.
 release:
   version: 27.01.0-beta1
   date: 2026-12-09
@@ -12,7 +12,7 @@ their groups, the entries of the selected group and the selected entry's setting
 side, and the Naming Rule editor reads as three steps: Find, Look up, Show as. Every list has one bar of icon
 buttons under it, every dialog spaces its controls on one scale, and the Plugin dialog, the Command Palette,
 the Regex Lab and the charts take their colors from the Theme. Several Log Files dropped at once can be
-merged in one step. 9 bug fixes.
+merged in one step. 10 bug fixes.
 
 This is a beta. Install it next to a stable version only if you want to try these changes early.
 
@@ -75,11 +75,12 @@ This is a beta. Install it next to a stable version only if you want to try thes
 
 ### Bug fixes
 
-9 fixes, among them: a Log File opened while the splash screen shows opens in the start's window instead of
+10 fixes, among them: a Log File opened while the splash screen shows opens in the start's window instead of
 a second one, Go to line in the Table View selects just that row right after a shortcut with Ctrl or Shift, a
 disabled icon is clearly dimmer than an enabled one in every Theme, a long command name in the Command
 Palette ends with "..." before its category and shortcut, and the capture group marks of a Naming Rule sit
-exactly under their characters.
+exactly under their characters. Closing Plugin Management while the plugin list is
+still loading stops the download cleanly.
 
 The APT and DNF repositories serve 26.12.1, and bzip2 is built from its release tarball.
 
