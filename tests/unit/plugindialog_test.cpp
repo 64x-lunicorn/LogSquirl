@@ -36,6 +36,7 @@
 #include <QFile>
 #include <QFont>
 #include <QFrame>
+#include <QHostAddress>
 #include <QImage>
 #include <QLabel>
 #include <QLibrary>
@@ -43,13 +44,16 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
+#include <QPointer>
 #include <QPushButton>
+#include <QTcpServer>
 #include <QTemporaryDir>
 #include <QTest>
 #include <QUrl>
 #include <QVersionNumber>
 #include <QtGlobal>
 
+#include <memory>
 #include <utility>
 
 using logsquirl::plugins::ApplicationPlugins;
@@ -134,6 +138,32 @@ protected:
 
 private:
     QString root_;
+};
+
+/// A network that sends every request to a local server instead, by http,
+/// so a request can stay open in Qt's HTTP thread (#1067).
+class LocalServerNetwork : public QNetworkAccessManager {
+public:
+    explicit LocalServerNetwork( quint16 port )
+        : port_( port )
+    {
+    }
+
+protected:
+    QNetworkReply* createRequest( Operation op, const QNetworkRequest& request,
+                                  QIODevice* outgoingData ) override
+    {
+        QNetworkRequest local( request );
+        QUrl url( request.url() );
+        url.setScheme( QStringLiteral( "http" ) );
+        url.setHost( QStringLiteral( "127.0.0.1" ) );
+        url.setPort( port_ );
+        local.setUrl( url );
+        return QNetworkAccessManager::createRequest( op, local, outgoingData );
+    }
+
+private:
+    quint16 port_;
 };
 
 /// Writes content to name in root and returns its SHA-256 as the catalog spells it.
@@ -656,6 +686,48 @@ SCENARIO( "Plugin Management gives a card its button back after a failed install
                 const auto* button = actionButton( dialog );
                 CHECK( button->isEnabled() );
                 CHECK( button->text() == "Install" );
+            }
+        }
+    }
+}
+
+// Closing Plugin Management while the catalog is still loading aborts the
+// request before the network goes, and says nothing of it (#1067).
+SCENARIO( "Plugin Management closed while its catalog is loading aborts the request quietly",
+          "[plugindialog][plugins]" )
+{
+    // Takes the connection and never answers, so the request stays open.
+    QTcpServer server;
+    REQUIRE( server.listen( QHostAddress::LocalHost ) );
+    auto network = std::make_unique<LocalServerNetwork>( server.serverPort() );
+    ApplicationPlugins plugins;
+    ModalAnswers modals;
+
+    GIVEN( "a shown dialog whose catalog request has reached the server" )
+    {
+        auto dialog = std::make_unique<PluginDialog>( plugins, *network );
+        showUntilExposed( *dialog );
+        // With the event loop running: the request may need a turn of it to
+        // start, and TSan makes everything slower.
+        REQUIRE( QTest::qWaitFor( [ & ] { return server.hasPendingConnections(); }, 10000 ) );
+        const auto replies = network->findChildren<QNetworkReply*>();
+        REQUIRE( replies.size() == 1 );
+        const QPointer<QNetworkReply> reply( replies.front() );
+        REQUIRE_FALSE( reply->isFinished() );
+
+        WHEN( "the dialog is destroyed, and then the network" )
+        {
+            dialog.reset();
+            REQUIRE( reply );
+            const auto error = reply->error();
+            network.reset();
+            QCoreApplication::sendPostedEvents( nullptr, QEvent::DeferredDelete );
+
+            THEN( "the request was aborted, its reply is gone and no message box showed" )
+            {
+                CHECK( error == QNetworkReply::OperationCanceledError );
+                CHECK( reply.isNull() );
+                CHECK( modals.unexpectedMessageBoxes() == 0 );
             }
         }
     }

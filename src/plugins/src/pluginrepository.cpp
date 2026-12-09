@@ -84,6 +84,37 @@ PluginRepository::PluginRepository( QNetworkAccessManager& network, QObject* par
 {
 }
 
+PluginRepository::~PluginRepository()
+{
+    for ( const auto& reply : openReplies_ ) {
+        if ( !reply || reply->isFinished() ) {
+            continue;
+        }
+        // Nothing is reported for a request the repository gave up on.
+        reply->disconnect( this );
+        reply->abort();
+        // Deleting the reply hands its teardown to Qt's HTTP thread, which
+        // destroys its side at the same time: ThreadSanitizer reports that
+        // race on the vptr (#1067). Taken from its network, the reply is not
+        // deleted with it: a network that goes with its owner, as ours and
+        // the Plugin dialog's do, stops that thread first. A caller's network
+        // that lives on leaves the reply to a later turn of the event loop.
+        reply->setParent( nullptr );
+        reply->deleteLater();
+    }
+}
+
+QNetworkReply* PluginRepository::sendGet( const QUrl& url )
+{
+    QNetworkRequest request( url );
+    request.setHeader( QNetworkRequest::UserAgentHeader, "LogSquirl-PluginRepo/2.0" );
+
+    std::erase_if( openReplies_, []( const auto& reply ) { return reply.isNull(); } );
+    auto* reply = network_->get( request );
+    openReplies_.emplace_back( reply );
+    return reply;
+}
+
 void PluginRepository::setIndexUrl( const QUrl& url )
 {
     indexUrl_ = url;
@@ -93,13 +124,14 @@ void PluginRepository::setIndexUrl( const QUrl& url )
 
 void PluginRepository::fetchCatalog()
 {
-    QNetworkRequest request( indexUrl_ );
-    request.setHeader( QNetworkRequest::UserAgentHeader, "LogSquirl-PluginRepo/2.0" );
-
-    auto* reply = network_->get( request );
+    auto* reply = sendGet( indexUrl_ );
     connect( reply, &QNetworkReply::finished, this, [ this, reply ]() {
         reply->deleteLater();
 
+        // Aborted by whoever gave up on it: not an error to show (#1067).
+        if ( reply->error() == QNetworkReply::OperationCanceledError ) {
+            return;
+        }
         if ( reply->error() != QNetworkReply::NoError ) {
             const auto msg = tr( "Failed to fetch plugin catalog: %1" ).arg( reply->errorString() );
             LOG_ERROR << msg;
@@ -303,11 +335,8 @@ void PluginRepository::fetchReleasesForAll()
 
 void PluginRepository::fetchReleases( const CatalogEntry& entry )
 {
-    QNetworkRequest request( entry.releasesUrl );
-    request.setHeader( QNetworkRequest::UserAgentHeader, "LogSquirl-PluginRepo/2.0" );
-
     const auto pluginId = entry.id;
-    auto* reply = network_->get( request );
+    auto* reply = sendGet( entry.releasesUrl );
     connect( reply, &QNetworkReply::finished, this, [ this, reply, pluginId ]() {
         reply->deleteLater();
 
@@ -379,11 +408,8 @@ void PluginRepository::parseReleases( const QString& pluginId, const QByteArray&
 
 void PluginRepository::fetchIcon( const CatalogEntry& entry )
 {
-    QNetworkRequest request( entry.iconUrl );
-    request.setHeader( QNetworkRequest::UserAgentHeader, "LogSquirl-PluginRepo/2.0" );
-
     const auto pluginId = entry.id;
-    auto* reply = network_->get( request );
+    auto* reply = sendGet( entry.iconUrl );
     connect( reply, &QNetworkReply::finished, this, [ this, reply, pluginId ]() {
         reply->deleteLater();
 
@@ -476,10 +502,7 @@ void PluginRepository::downloadPlugin( const ReleaseAsset& asset, const QString&
         return;
     }
 
-    QNetworkRequest request( asset.downloadUrl );
-    request.setHeader( QNetworkRequest::UserAgentHeader, "LogSquirl-PluginRepo/2.0" );
-
-    auto* reply = network_->get( request );
+    auto* reply = sendGet( asset.downloadUrl );
     connect( reply, &QNetworkReply::downloadProgress, this, &PluginRepository::downloadProgress );
 
     const auto expectedSha256 = asset.sha256.toLower();

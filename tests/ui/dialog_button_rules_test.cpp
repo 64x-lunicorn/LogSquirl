@@ -33,6 +33,9 @@
 #include <QLineEdit>
 #include <QListWidget>
 #include <QMenu>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QNetworkRequest>
 #include <QPushButton>
 #include <QTabBar>
 #include <QTabWidget>
@@ -41,6 +44,7 @@
 #include <QTest>
 #include <QToolBar>
 #include <QToolButton>
+#include <QUrl>
 
 #include <cstdlib>
 
@@ -119,6 +123,25 @@ void installPlugin( const QString& root )
                         .arg( QStringLiteral( LOGSQUIRL_TEST_LOG_LINES_PLUGIN_PATH ) )
                         .toUtf8() );
 }
+
+// A network that records what it is asked for and answers every request
+// with an error, so a test sees whether a dialog went to the internet (#1067).
+class RecordingNetwork : public QNetworkAccessManager {
+public:
+    QList<QUrl> requested;
+
+protected:
+    QNetworkReply* createRequest( Operation op, const QNetworkRequest& request,
+                                  QIODevice* outgoingData ) override
+    {
+        requested << request.url();
+        return QNetworkAccessManager::createRequest( op, QNetworkRequest(), outgoingData );
+    }
+};
+
+// A catalog without plugins: shown before the Plugin dialog is, it stops the
+// dialog from fetching the plugin index (#1067).
+const QByteArray EmptyPluginCatalog = R"({ "schema_version": 1, "plugins": [] })";
 
 // Timestamp, level and message, with a numeric duration.
 LogFormatDefinition chartFormat()
@@ -373,8 +396,15 @@ SCENARIO( "The Plugin dialog uses only the four button kinds and the spacing sca
     installPlugin( pluginRoot.path() );
     logsquirl::plugins::ApplicationPlugins plugins;
     plugins.catalog().discoverPluginsIn( pluginRoot.path() );
-    PluginDialog dialog( plugins );
+    RecordingNetwork network;
+    PluginDialog dialog( plugins, network );
+    dialog.showCatalog( EmptyPluginCatalog );
     showUntilExposed( dialog );
+
+    THEN( "it asked the network for nothing" )
+    {
+        CHECK( network.requested.isEmpty() );
+    }
 
     THEN( "its buttons and layouts follow the rules, with the dialog margins" )
     {
@@ -618,8 +648,11 @@ SCENARIO( "The places of the button rules are rendered to screenshots",
             installPlugin( pluginRoot.path() );
             logsquirl::plugins::ApplicationPlugins plugins;
             plugins.catalog().discoverPluginsIn( pluginRoot.path() );
-            PluginDialog dialog( plugins );
+            RecordingNetwork network;
+            PluginDialog dialog( plugins, network );
+            dialog.showCatalog( EmptyPluginCatalog );
             save( dialog, QStringLiteral( "dialog-plugins" ) );
+            CHECK( network.requested.isEmpty() );
         }
         {
             RegexLabWindow lab( RegexpEngine::Vectorscan );

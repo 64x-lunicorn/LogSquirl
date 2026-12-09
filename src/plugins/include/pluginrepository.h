@@ -23,11 +23,14 @@
 #include <QNetworkAccessManager>
 #include <QObject>
 #include <QPixmap>
+#include <QPointer>
 #include <QString>
 #include <QUrl>
 
 #include <map>
 #include <vector>
+
+class QNetworkReply;
 
 namespace logsquirl::plugins {
 
@@ -95,6 +98,10 @@ struct RepositoryEntry {
  * with an invalid id is, and never requested. A download is kept only when
  * its SHA-256 is the one the catalog carries; an asset without a
  * well-formed one is refused before any request (#818).
+ *
+ * A request still open when the repository is destroyed is aborted, and its
+ * reply is deleted only after its network has gone, so that Qt's HTTP
+ * thread is done with it; nothing is reported for it (#1067).
  */
 class PluginRepository : public QObject {
     Q_OBJECT
@@ -107,6 +114,14 @@ public:
      * must outlive it; the tests record and serve them (#818).
      */
     explicit PluginRepository( QNetworkAccessManager& network, QObject* parent = nullptr );
+
+    /** Aborts every request still open, without an error signal (#1067). */
+    ~PluginRepository() override;
+
+    PluginRepository( const PluginRepository& ) = delete;
+    PluginRepository& operator=( const PluginRepository& ) = delete;
+    PluginRepository( PluginRepository&& ) = delete;
+    PluginRepository& operator=( PluginRepository&& ) = delete;
 
     /** Set the URL of the plugins.json catalog. */
     void setIndexUrl( const QUrl& url );
@@ -208,6 +223,12 @@ Q_SIGNALS:
     void downloadError( const QString& errorMessage );
 
 private:
+    /**
+     * Sends a GET for url and holds the reply in openReplies_, so that the
+     * destructor can abort it while it is still open (#1067).
+     */
+    QNetworkReply* sendGet( const QUrl& url );
+
     void parseCatalogV1( const QJsonArray& plugins );
     void parseCatalogV2( const QJsonArray& plugins );
     void fetchReleasesForAll();
@@ -216,7 +237,8 @@ private:
     void fetchIcon( const CatalogEntry& entry );
     void checkAllFetched();
 
-    QNetworkAccessManager* network_; ///< Owned unless injected
+    QNetworkAccessManager* network_;                   ///< Owned unless injected
+    std::vector<QPointer<QNetworkReply>> openReplies_; ///< Aborted on destruction (#1067)
     QUrl indexUrl_;
 
     std::vector<CatalogEntry> catalog_;
