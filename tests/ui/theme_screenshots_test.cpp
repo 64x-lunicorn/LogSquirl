@@ -42,6 +42,7 @@
 #include "namevaluedialog.h"
 #include "optionsdialog.h"
 #include "pathline.h"
+#include "plugindialog.h"
 #include "predefinedfilters.h"
 #include "predefinedfiltersdialog.h"
 #include "recentfiles.h"
@@ -65,6 +66,7 @@
 #include <QDateTime>
 #include <QDialog>
 #include <QDir>
+#include <QEvent>
 #include <QFile>
 #include <QGridLayout>
 #include <QHBoxLayout>
@@ -104,6 +106,37 @@
 // together.
 
 namespace {
+
+// Gives every Plugin dialog a catalog without plugins as it is about to show,
+// so the dialog MainWindow opens does not fetch the plugin index from the
+// internet (#1067).
+class PluginDialogEmptyCatalogFilter : public QObject {
+public:
+    PluginDialogEmptyCatalogFilter()
+    {
+        QApplication::instance()->installEventFilter( this );
+    }
+    ~PluginDialogEmptyCatalogFilter() override
+    {
+        QApplication::instance()->removeEventFilter( this );
+    }
+    PluginDialogEmptyCatalogFilter( const PluginDialogEmptyCatalogFilter& ) = delete;
+    PluginDialogEmptyCatalogFilter& operator=( const PluginDialogEmptyCatalogFilter& ) = delete;
+
+    int dialogsGiven = 0;
+
+protected:
+    bool eventFilter( QObject* watched, QEvent* event ) override
+    {
+        if ( event->type() == QEvent::Show ) {
+            if ( auto* dialog = qobject_cast<PluginDialog*>( watched ) ) {
+                dialog->showCatalog( R"({ "schema_version": 1, "plugins": [] })" );
+                ++dialogsGiven;
+            }
+        }
+        return QObject::eventFilter( watched, event );
+    }
+};
 
 const QStringList RenderedThemes = Theme::builtInThemes();
 
@@ -803,7 +836,11 @@ void renderMainWindow( const QString& logFile, const Screenshots& screenshots )
 
     renderDialog( mainWindow, "options", "dialog-options", screenshots );
     renderDialog( mainWindow, "editHighlighters", "dialog-highlighters", screenshots );
-    renderDialog( mainWindow, "showPluginDialog", "dialog-plugins", screenshots );
+    {
+        PluginDialogEmptyCatalogFilter emptyCatalog;
+        renderDialog( mainWindow, "showPluginDialog", "dialog-plugins", screenshots );
+        CHECK( emptyCatalog.dialogsGiven == 1 );
+    }
     renderDialog( mainWindow, "manageTabGroups", "dialog-tab-groups", screenshots );
 
     mainWindow.close();

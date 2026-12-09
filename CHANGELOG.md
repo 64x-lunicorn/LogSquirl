@@ -122,6 +122,13 @@
 
 ## Bug fixes
 
+- **Closing Plugin Management while the plugin list is still loading stops
+  the download cleanly**: the request for the plugin index, and any release,
+  icon or plugin download still running, is aborted before the dialog's
+  network connection goes, without an error. Before, the open request was
+  torn down at the same time as Qt's network thread, which ThreadSanitizer
+  reported as a data race. The tests that show the dialog no longer fetch the
+  plugin index from the internet. (#1067)
 - **A long command name in the Command Palette ends with "..." before its
   category and shortcut**: it ran under the category badge and through the
   shortcut. It now ends before the leftmost of the two, with the gap that lies
