@@ -116,6 +116,10 @@
     {
       "version": "26.12.1",
       "description": "deb and rpm bring their own Qt and install on Ubuntu 24.04 and Fedora 44, Homebrew cask follows again, Filters tab keeps what you expand per tab, hidden Filter Groups, Uncheck All, buttons in four kinds at one height"
+    },
+    {
+      "version": "27.01.0-beta1",
+      "description": "Predefined Filters, Highlighters and Value Names dialogs in three columns, Naming Rule editor in three steps, one bar under every list, one spacing scale, Merge dialog and dropping several Log Files to merge, Theme colors for the Plugin dialog, Command Palette, Regex Lab and charts, sidebar without title row, 10 bug fixes"
     }
   ],
   "stable_version": "26.12.1",
