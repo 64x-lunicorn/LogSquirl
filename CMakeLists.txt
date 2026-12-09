@@ -12,7 +12,7 @@ endif()
 
 project(
   logsquirl
-  VERSION 26.12.1
+  VERSION 27.01.0
   DESCRIPTION "logsquirl log viewer"
   LANGUAGES C CXX ASM
 )
