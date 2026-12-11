@@ -1248,6 +1248,10 @@ here. Dependabot keeps an override when it updates the lockfile, but never propo
 - `postcss-nested` → `postcss-selector-parser` `^7.1.6` (#768): GHSA-rj75-hqrm-r3gf has no patched 6.x, and
   `@expressive-code/core` 0.44.2 still asks for `postcss-nested` `^6`. The built site was byte-identical with 7.1.6.
   Remove the override once `@expressive-code/core` asks for `postcss-nested` 7 or later.
+- `css-what` `^8.1.0` (#1073): GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4 and GHSA-9j36-46c5-8qff have no patched 7.x,
+  and `svgo` 4.1.0 (under Astro) and its `css-select` 6.0.0 still ask for `css-what` `^7.0.0`. The built site was
+  byte-identical with 8.1.0, and so was svgo's output for an SVG whose `<style>` uses child, attribute, `:not()`,
+  sibling and `:nth-child()` selectors. Remove the override once `svgo` asks for `css-what` 8 or later.
 
 Both wait until a release is seven days old and run weekly; Renovate lists everything it tracks on its
 **Dependency Dashboard** issue. Renovate's grouping:
