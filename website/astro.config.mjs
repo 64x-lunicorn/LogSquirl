@@ -43,6 +43,7 @@ export default defineConfig({
       plugins: [starlightLinksValidator()],
       sidebar: [
         { label: 'Install', slug: 'install' },
+        { label: 'Coming from klogg', slug: 'klogg-alternative' },
         {
           label: 'Documentation',
           items: [

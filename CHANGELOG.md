@@ -1,3 +1,15 @@
+# Unreleased
+
+## Documentation
+
+- **The website says what LogSquirl offers as a klogg alternative**: A new
+  page, *Coming from klogg*, compares the two, names what LogSquirl does not
+  have and tells how to bring highlighters and predefined filters along. The
+  home page's title and description say what LogSquirl is.
+- **The README shows the differences from klogg openly**: The section is no
+  longer folded, lists what the stable releases have today and is linked from
+  the top.
+
 # v27.01.0-beta1 (2026-12-09)
 
 ## Changes

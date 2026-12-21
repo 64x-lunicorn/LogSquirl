@@ -13,6 +13,8 @@
 
 Search huge files, follow live logs, and turn noisy output into something you can actually work with.
 
+An actively maintained fork of klogg: [what is different](#differences-from-klogg)
+
 [![Download LogSquirl](https://img.shields.io/badge/Download-LogSquirl-f97316?style=for-the-badge)](https://github.com/64x-lunicorn/LogSquirl/releases/latest)
 [![Read the docs](https://img.shields.io/badge/Read_the-Docs-334155?style=for-the-badge)](https://logsquirl.lunicorn-lab.de/docs/)
 
@@ -249,26 +251,22 @@ Since the original klogg project is no longer actively maintained, LogSquirl con
 development under a new name, building on the excellent foundation laid by both glogg and klogg.
 LogSquirl is standing on the shoulders of giants.
 
-<details>
-<summary><b>Differences from klogg</b></summary>
+### Differences from klogg
 
 klogg's last stable release is 22.06, from June 2022. LogSquirl picks up from
 there and should still feel like klogg: open, search, filter, follow. New
 capabilities are meant to come as optional plugins, so you choose what you add.
 
-**In stable releases:**
+**What it adds:**
 
-- Log format detection and a column-based Table View
+- Log format detection and a column-based Table View, JSON and logfmt logs included
 - The Chart Panel, with format-aware templates
 - The Filters Panel and Filter Groups
-- Plugins for data sources, format converters, and UI extensions
-
-**Coming in the next release (on master, in the next beta):**
-
 - Time navigation: go to a timestamp, or limit a search to a time range
-- A Table View for JSON and logfmt logs
 - Reading a log from standard input: `journalctl -f | logsquirl -`
 - A Team Folder that shares Filter Groups and Highlighter Sets via a repository
+- Plugins for data sources, format converters, and UI extensions
+- A signed and notarized build for Apple Silicon
 - APT and DNF repositories for Ubuntu, Fedora, and Oracle Linux
 
 **What it gives up:**
@@ -277,9 +275,11 @@ capabilities are meant to come as optional plugins, so you choose what you add.
 - The macOS build is Apple Silicon only and needs macOS 15 or later.
 - There is no Chocolatey package; its unpublished package source was removed.
 
-The [changelog](CHANGELOG.md) has the details.
+**Switching:** export your highlighters and predefined filters in klogg, then
+use *Import...* in the same dialogs of LogSquirl. Both apps can be installed
+side by side.
 
-</details>
+The [changelog](CHANGELOG.md) has the details.
 
 <details>
 <summary><b>Acknowledgements and license</b></summary>
