@@ -33,6 +33,9 @@ export default defineConfig({
         { tag: 'meta', attrs: { property: 'og:image:alt', content: 'LogSquirl, a fast, smart log file explorer' } },
         { tag: 'meta', attrs: { name: 'twitter:image', content: 'https://logsquirl.lunicorn-lab.de/og.png' } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+        // Proves to Google Search Console that the site is ours. It has to stay:
+        // Google checks it again from time to time.
+        { tag: 'meta', attrs: { name: 'google-site-verification', content: '6x6NoSu4vafEPkJaUKdThlZkEbNtRRESi3x76R3pstQ' } },
       ],
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/64x-lunicorn/LogSquirl' },
