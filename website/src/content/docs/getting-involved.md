@@ -3,6 +3,17 @@ title: Getting Involved
 description: How to contribute to LogSquirl — report bugs, join the community, and support development.
 ---
 
+## Maintenance mode
+
+LogSquirl is in maintenance mode. It is still maintained: bugs and vulnerabilities are fixed. The focus is on
+stability, new features are the exception, and releases become rarer.
+
+- **Feature requests** go into the backlog and are always reviewed. The review decides whether a request belongs in
+  LogSquirl itself, or whether it is useful and important enough to become a plugin or part of an existing plugin.
+- **Planned releases** come at most once every three months.
+- **Bug fixes and security patches** ship whenever they are needed, as a patch version of the current stable release.
+- **Betas** appear only before a planned release, not before a patch release.
+
 ## Questions and ideas
 
 - **Bugs and feature requests**: open an [issue](https://github.com/64x-lunicorn/LogSquirl/issues/new/choose).
@@ -11,7 +22,7 @@ description: How to contribute to LogSquirl — report bugs, join the community,
 
 ## Contributing
 
-Pull requests are welcome. [CONTRIBUTING.md](https://github.com/64x-lunicorn/LogSquirl/blob/master/CONTRIBUTING.md)
+Pull requests are welcome; for a new feature, open a feature request first and wait until it is accepted. [CONTRIBUTING.md](https://github.com/64x-lunicorn/LogSquirl/blob/master/CONTRIBUTING.md)
 explains how to build LogSquirl, the coding rules and how a change is reviewed. Issues labelled
 [good first issue](https://github.com/64x-lunicorn/LogSquirl/labels/good%20first%20issue) are a good place to start.
 

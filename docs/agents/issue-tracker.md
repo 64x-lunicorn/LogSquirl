@@ -17,12 +17,17 @@ Infer the repo from `git remote -v`; `gh` does this automatically when run insid
 
 Which release a ticket is planned for is its **milestone**, never a label. Labels say what kind of ticket it is and where it stands in triage.
 
+LogSquirl is in maintenance mode (`CONTRIBUTING.md`, *Maintenance mode*): bugs and vulnerabilities are fixed, new features are the exception.
+
+- **A new milestone takes fixes and maintenance, plus features the maintainer has accepted after review.** Nothing else goes in.
+- **A feature request starts in the backlog**, without a milestone, and is always reviewed. The review decides whether it belongs in LogSquirl itself, or whether it is useful and important enough to become a plugin or part of an existing plugin. Only the maintainer accepts one and gives it a milestone.
+- **Planned releases come at most once every three months.** Urgent bug fixes and security patches do not wait for one: they ship as a patch version of the current stable release, without a beta.
 - **One milestone per planned release**, named like the release tag without the `v`: `26.11.0`, `26.12.0`, …
 - **No milestone means backlog**: wanted, but not planned for a release yet. There is no "Later" milestone.
-- **Every ticket gets its milestone when it is filed**: the release it is planned for. Whoever files it, the maintainer or an agent, sets it; if that release has no milestone yet, they create it (`gh api repos/<owner>/<repo>/milestones -f title=<release>`). An agent that finishes a ticket leaves its milestone as it is.
+- **Every other ticket gets its milestone when it is filed**: the release it is planned for. Whoever files it, the maintainer or an agent, sets it; if that release has no milestone yet, they create it (`gh api repos/<owner>/<repo>/milestones -f title=<release>`). An agent that finishes a ticket leaves its milestone as it is.
 - **Only the maintainer moves a ticket to another milestone or removes it.**
 - **An agent may filter by milestone** to find the planned work: `gh issue list --milestone "26.11.0" --state open`. Among `ready-for-agent` tickets, those in the nearest open milestone come first.
-- **A release that has gone into beta takes fixes only.** New features go into the next milestone.
+- **A release that has gone into beta takes fixes only.** Accepted features go into the next milestone.
 - **Milestone work goes to `dev`**, not to `master` (`BUILD.md`, *Branches*). `Closes #N` takes effect only on `master`, so a ticket merged to `dev` stays open until the release; whoever merges it comments with the pull request. Before picking up a ticket, check that no merged pull request already covers it, and treat a blocker whose pull request is merged to `dev` as done.
 - **At release** the maintainer closes the milestone. Anything still open is moved to the next milestone or back to the backlog, deliberately.
 

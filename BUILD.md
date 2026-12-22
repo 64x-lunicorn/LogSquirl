@@ -905,6 +905,13 @@ running it on master without that publishes any hash tag still missing.
 
 ### Release Process
 
+LogSquirl is in maintenance mode (`CONTRIBUTING.md`, *Maintenance mode*), which sets when a release is made:
+
+- **A planned release**, the release of a milestone, comes at most once every three months.
+- **A patch release** ships bug fixes and security patches whenever they are needed, as a patch version of the current
+  stable release (27.03.1, 27.03.2, ...).
+- **Betas** come only before a planned release, not before a patch release.
+
 A milestone's release is prepared on dev, which is then merged into master; a patch is prepared on master (see
 *Branches*). A release is prepared in one pull request that sets the version in `CMakeLists.txt`, turns `# Unreleased` in
 `CHANGELOG.md` into the release's section, adds the release's `changelog` entry to `latest.json` and its page on
@@ -1302,6 +1309,10 @@ here. Dependabot keeps an override when it updates the lockfile, but never propo
   and `svgo` 4.1.0 (under Astro) and its `css-select` 6.0.0 still ask for `css-what` `^7.0.0`. The built site was
   byte-identical with 8.1.0, and so was svgo's output for an SVG whose `<style>` uses child, attribute, `:not()`,
   sibling and `:nth-child()` selectors. Remove the override once `svgo` asks for `css-what` 8 or later.
+- `parse5` `^8.1.1` (#1101): GHSA-wp8c-jm64-5g84 has no patched 7.x, and `starlight-links-validator` 0.27.1 still
+  brings `hast-util-from-html` 2.0.3, which asks for `parse5` `^7.0.0`. The built site was byte-identical with 8.1.1,
+  and the validator still reported a broken link. Remove the override once `starlight-links-validator` brings
+  `hast-util-from-html` 2.1 or later.
 
 Both open their pull requests against dev (*Branches*). Dependabot's security updates ignore that and go to master;
 a finding of the daily vulnerability scan in what Renovate tracks is fixed on master by hand when it cannot wait.

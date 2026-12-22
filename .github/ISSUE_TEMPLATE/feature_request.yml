@@ -5,6 +5,15 @@ body:
   - type: markdown
     attributes:
       value: |
+        **LogSquirl is in maintenance mode.** Bugs and vulnerabilities are still fixed, but
+        new features are the exception. Your request goes into the backlog and is always
+        reviewed. The review decides whether it belongs in LogSquirl itself, or whether it
+        is useful and important enough to become a plugin or part of an existing plugin.
+        Planned releases come at most once every three months, so even an accepted request
+        can take a while. The
+        [contributing guide](https://github.com/64x-lunicorn/LogSquirl/blob/master/CONTRIBUTING.md#maintenance-mode)
+        has the details.
+
         LogSquirl is a log *viewing* tool: it helps you navigate large text files, extract
         information and reconstruct a chain of events.
 

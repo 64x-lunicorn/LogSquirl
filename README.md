@@ -15,6 +15,8 @@ Search huge files, follow live logs, and turn noisy output into something you ca
 
 An actively maintained fork of klogg: [what is different](#differences-from-klogg)
 
+LogSquirl is in [maintenance mode](#maintenance-mode): bugs and vulnerabilities are fixed, new features are the exception.
+
 [![Download LogSquirl](https://img.shields.io/badge/Download-LogSquirl-f97316?style=for-the-badge)](https://github.com/64x-lunicorn/LogSquirl/releases/latest)
 [![Read the docs](https://img.shields.io/badge/Read_the-Docs-334155?style=for-the-badge)](https://logsquirl.lunicorn-lab.de/docs/)
 
@@ -202,8 +204,8 @@ and CMake 3.16+, along with the platform-specific dependencies.
 ## Contributing
 
 Help make the next log investigation a little easier.
-Bug reports, feature ideas, documentation improvements, plugins, and code contributions
-are all welcome.
+Bug reports, fixes, documentation improvements and plugins are all welcome. Feature ideas
+are too, but new features are the exception: see [maintenance mode](#maintenance-mode).
 
 Read the [contributing guide](CONTRIBUTING.md) to get started.
 If LogSquirl helps you, **give it a star** or share it with someone who spends too much
@@ -248,8 +250,24 @@ only if you agree, for each crash. Nothing else is sent unless you ask for it. S
 LogSquirl is a fork of [klogg](https://github.com/variar/klogg), which itself started as a fork of
 [glogg](https://github.com/nickbnf/glogg) - the fast, smart log explorer.
 Since the original klogg project is no longer actively maintained, LogSquirl continues
-development under a new name, building on the excellent foundation laid by both glogg and klogg.
+its work under a new name, building on the excellent foundation laid by both glogg and klogg.
 LogSquirl is standing on the shoulders of giants.
+
+### Maintenance mode
+
+LogSquirl is still maintained, with the focus on stability: bugs and vulnerabilities are
+fixed, and new features are the exception.
+
+- **Feature requests** go into the backlog and are always reviewed. The review decides
+  whether a request belongs in LogSquirl itself, or whether it is useful and important
+  enough to become a plugin or part of an existing plugin.
+- **Planned releases** come at most once every three months. Betas appear only before a
+  planned release.
+- **Bug fixes and security patches** ship whenever they are needed, as a patch version of
+  the current stable release.
+
+The [contributing guide](CONTRIBUTING.md#maintenance-mode) says what this means for a
+contribution.
 
 ### Differences from klogg
 

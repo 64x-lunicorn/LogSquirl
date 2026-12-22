@@ -12,6 +12,22 @@ There are many ways to contribute, from writing tutorials or blog posts,
 improving the documentation, submitting bug reports and feature requests
 to writing code which can be incorporated into LogSquirl itself.
 
+# Maintenance mode
+
+LogSquirl is in maintenance mode. It is still maintained: bugs and vulnerabilities are fixed.
+The focus is on stability, new features are the exception, and releases become rarer.
+
+ * **Feature requests go into the backlog and are always reviewed.** The review decides whether
+   a request belongs in LogSquirl itself, or whether it is useful and important enough to become
+   a plugin or part of an existing plugin.
+ * **Planned releases come at most once every three months.**
+ * **Bug fixes and security patches ship whenever they are needed**, as a patch version of the
+   current stable release (27.03.1, 27.03.2, ...).
+ * **Betas appear only before a planned release**, not before a patch release.
+
+Fixes, tests, documentation and translations are welcome at any time. Before you write code for a
+new feature, open a feature request and wait until the maintainer has accepted it.
+
 # Ground Rules
 
  * Keep pull requests and issues as small as possible, preferably one new feature or bug description per request.
@@ -28,6 +44,8 @@ navigate through text files, extract information and reconstruct chain of events
 If you find yourself wishing for a feature that doesn't exist in LogSquirl,
 you are probably not alone. There are bound to be others out there with similar needs.
 Many of the features that LogSquirl has today have been added because our users saw the need.
+New features are now the exception (see *Maintenance mode*), but every request is reviewed: it goes
+into the backlog, and the review decides whether it belongs in LogSquirl itself or in a plugin.
 Open an issue on GitHub with the **Feature request** form, which asks what you are trying
 to find out in your logs, how you answer that question today, and where LogSquirl stops
 being able to help. Start there rather than with the feature you had in mind: the question

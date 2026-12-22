@@ -2,6 +2,12 @@
 
 ## Documentation
 
+- **LogSquirl is in maintenance mode**: Bugs and vulnerabilities are still
+  fixed, as a patch version whenever needed. New features are the exception:
+  requests go into the backlog and are always reviewed. Planned releases come
+  at most once every three months, and betas only before a planned release.
+  The README, the contribution guide, the build guide, the website and the
+  feature request form say so. (#1079)
 - **The website says what LogSquirl offers as a klogg alternative**: A new
   page, *Coming from klogg*, compares the two, names what LogSquirl does not
   have and tells how to bring highlighters and predefined filters along. The

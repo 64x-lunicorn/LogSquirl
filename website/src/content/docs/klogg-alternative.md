@@ -5,7 +5,8 @@ description: Looking for a klogg alternative? LogSquirl is an actively maintaine
 
 LogSquirl is a free, open source fork of [klogg](https://github.com/variar/klogg) for Windows, macOS and Linux.
 It opens, searches, filters and follows log files the way you know it from klogg, and it still gets releases,
-bug fixes and security updates.
+bug fixes and security updates. New features are the exception: LogSquirl is in
+[maintenance mode](/getting-involved/#maintenance-mode).
 
 klogg is a great tool, and LogSquirl would not exist without it. But its last stable release, 22.06, is from
 June 2022, and the last commit on its main branch is from November 2024.
@@ -16,7 +17,7 @@ June 2022, and the last commit on its main branch is from November 2024.
 
 | | LogSquirl | klogg |
 | :--- | :--- | :--- |
-| Stable releases | Regularly, see the [latest](/news/) | Last one: 22.06, June 2022 |
+| Stable releases | At most every three months, fixes [when needed](/getting-involved/#maintenance-mode); see the [latest](/news/) | Last one: 22.06, June 2022 |
 | License | GPL-3.0 | GPL-3.0 |
 | Files larger than memory | Yes | Yes |
 | Fast regular expressions, combined with `and`, `or`, `not` | Yes | Yes |
