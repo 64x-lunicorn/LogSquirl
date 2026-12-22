@@ -219,7 +219,9 @@ Do **not** remove existing copyright headers from forked files. Add a new block 
 
 ## Git and Contribution Workflow
 
-- **Branch**: `master` is the main branch.
+- **Branch**: `dev` holds the next milestone, `master` the released state. Milestone work starts from
+  `dev` and its PR targets `dev` (`gh pr create --base dev`). Only urgent fixes, security patches,
+  CI-only changes and documentation of the released state target `master` (`BUILD.md`, *Branches*).
 - **Commit messages**: Use imperative mood, concise subject line (≤72 chars). Add a body for
   non-trivial changes explaining *what* and *why*.
 - **Skip CI**: Add `[skip ci]` to commit message to bypass CI builds.

@@ -38,13 +38,16 @@ DEPENDENCY_BOTS = ("dependabot[bot]", "renovate[bot]")
 # maintainer to open as a pull request; the release's entry is already in
 # the CHANGELOG.
 FEED_BRANCH_PREFIX = "feed/"
+# A sync/ branch merges master into dev and brings entries that master's pull
+# requests already had (#1097).
+SYNC_BRANCH_PREFIX = "sync/"
 
 
 def changelog_entry_problem(*, base: str, head: str, labels: list[str], author: str,
                             branch: str = "") -> str | None:
     """Why a pull request lacks its CHANGELOG entry, or None when it has one or needs none."""
     if (NO_CHANGELOG_LABEL in labels or author in DEPENDENCY_BOTS
-            or branch.startswith(FEED_BRANCH_PREFIX)):
+            or branch.startswith((FEED_BRANCH_PREFIX, SYNC_BRANCH_PREFIX))):
         return None
     base_sections = dict(sections(base))
     head_sections = sections(head)

@@ -75,7 +75,7 @@ runs:
       if: steps.cosign-2.outcome == 'failure'
       uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
 
-    # Only the Docker Images workflow on master may have produced a pulled
+    # Only the Docker Images workflow on master or dev may have produced a pulled
     # image; anything else on GHCR under this hash (an unsigned push, a
     # signature from another workflow or branch) fails the job rather than
     # silently falling back to a local build, which would hide the tampering.
@@ -91,7 +91,7 @@ runs:
       env:
         IMAGE: ${{ inputs.image }}
         DIGEST: ${{ steps.resolve.outputs.digest }}
-        CERT_IDENTITY_REGEXP: '^https://github\.com/64x-lunicorn/LogSquirl/\.github/workflows/ci-docker\.yml@refs/heads/master$'
+        CERT_IDENTITY_REGEXP: '^https://github\.com/64x-lunicorn/LogSquirl/\.github/workflows/ci-docker\.yml@refs/heads/(master|dev)$'
         CERT_OIDC_ISSUER: https://token.actions.githubusercontent.com
       run: | # zizmor: ignore[github-env]
         set -euo pipefail
@@ -100,7 +100,7 @@ runs:
         if ! cosign verify "$CONTAINER" \
             --certificate-identity-regexp "$CERT_IDENTITY_REGEXP" \
             --certificate-oidc-issuer "$CERT_OIDC_ISSUER" > /dev/null; then
-          echo "::error::$CONTAINER has no valid signature from the Docker Images workflow on master; refusing to use it"
+          echo "::error::$CONTAINER has no valid signature from the Docker Images workflow on master or dev; refusing to use it"
           exit 1
         fi
         echo "Signature of $CONTAINER verified"

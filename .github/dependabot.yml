@@ -8,6 +8,9 @@ version: 2
 # Every entry has a cooldown: a release is only proposed once it is a week
 # old, so a compromised or broken version is usually yanked before it reaches
 # a pull request. Security updates ignore the cooldown (#204).
+#
+# Every entry targets dev, the next milestone (#1097). Security updates ignore
+# target-branch: Dependabot opens them against the default branch, master.
 updates:
   # "/" only scans .github/workflows; the composite actions under
   # .github/actions/* pin their own third-party actions.
@@ -15,6 +18,7 @@ updates:
     directories:
       - "/"
       - "/.github/actions/*"
+    target-branch: "dev"
     schedule:
       interval: "weekly"
     cooldown:
@@ -36,6 +40,7 @@ updates:
     directories:
       - "/docker/ubuntu24.04"
       - "/docker/ubuntu24.04-tsan"
+    target-branch: "dev"
     schedule:
       interval: "weekly"
     cooldown:
@@ -51,6 +56,7 @@ updates:
 
   - package-ecosystem: "docker"
     directory: "/docker/oracle10"
+    target-branch: "dev"
     schedule:
       interval: "weekly"
     cooldown:
@@ -66,6 +72,7 @@ updates:
 
   - package-ecosystem: "docker"
     directory: "/docker/fedora44"
+    target-branch: "dev"
     schedule:
       interval: "weekly"
     cooldown:
@@ -83,6 +90,7 @@ updates:
 
   - package-ecosystem: "docker"
     directory: "/docker/ubuntu22.04"
+    target-branch: "dev"
     schedule:
       interval: "weekly"
     cooldown:
@@ -102,6 +110,7 @@ updates:
 
   - package-ecosystem: "npm"
     directory: "/website"
+    target-branch: "dev"
     schedule:
       interval: "weekly"
     cooldown:

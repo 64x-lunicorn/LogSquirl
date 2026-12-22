@@ -98,12 +98,21 @@ For something that is bigger than a ten line fix:
  of your bug fix or approval for your feature
  request this way before starting to code.
 1. Create your own fork of the code
-1. Do the changes in your fork
+1. Do the changes in your fork, on a branch that starts from `dev` (see *Which branch* below)
 1. If you like the change and think the project could use it:
     * Be sure you have followed the code style for the project (.clang-format file is provided; CI checks it with clang-format 23, the same version documented in BUILD.md, so format locally with a matching major version before pushing)
     * Note the [Code of Conduct](CODE_OF_CONDUCT.md).
     * **Run the test suites before creating a pull request** (see below)
-    * Create a pull request
+    * Create a pull request against `dev`
+
+## Which branch
+
+`dev` holds the work on the next milestone, `master` the released state (#1097). Open a pull
+request against **`dev`**, which GitHub does not preselect. Against **`master`** go only urgent bug
+fixes and security patches for the current release, changes to CI only, and documentation of the
+released state; the maintainer merges them into `dev` afterwards. If you picked the wrong one,
+the base can be changed on the pull request. An issue closes when the change reaches `master`,
+for milestone work with the release. BUILD.md, *Branches*, has the details.
 
 ## Tests for new functionality
 
