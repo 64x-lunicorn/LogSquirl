@@ -9,6 +9,10 @@ version: 2
 # old, so a compromised or broken version is usually yanked before it reaches
 # a pull request. Security updates ignore the cooldown (#204).
 #
+# Every entry runs on the first of the month, the day Renovate runs too, and
+# groups what is routine; a major update keeps a pull request of its own
+# (#1080). Security updates wait for neither: Dependabot opens them at once.
+#
 # Every entry targets dev, the next milestone (#1097). Security updates ignore
 # target-branch: Dependabot opens them against the default branch, master.
 updates:
@@ -20,7 +24,9 @@ updates:
       - "/.github/actions/*"
     target-branch: "dev"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+      time: "05:00"
+      timezone: "Europe/Berlin"
     cooldown:
       default-days: 7
     labels:
@@ -34,75 +40,41 @@ updates:
 
   # Keeps the digest-pinned FROM lines current (#215); a bump changes the
   # image inputs hash, so CI builds it on the PR and publishes it on merge.
-  # The TSan image (#510) starts from the same Ubuntu image; one entry keeps
-  # both FROM lines on one digest, in one pull request.
+  # One entry for all build images, so they move in one pull request (#1080);
+  # the TSan image (#510) also stays on the digest of the Ubuntu image.
   - package-ecosystem: "docker"
     directories:
+      - "/docker/ubuntu22.04"
       - "/docker/ubuntu24.04"
       - "/docker/ubuntu24.04-tsan"
+      - "/docker/oracle10"
+      - "/docker/fedora44"
     target-branch: "dev"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+      time: "05:00"
+      timezone: "Europe/Berlin"
     cooldown:
       default-days: 7
-    labels:
-      - "ci"
-      - "dependencies"
-    groups:
-      docker-minor-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "docker"
-    directory: "/docker/oracle10"
-    target-branch: "dev"
-    schedule:
-      interval: "weekly"
-    cooldown:
-      default-days: 7
-    labels:
-      - "ci"
-      - "dependencies"
-    groups:
-      docker-minor-patch:
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "docker"
-    directory: "/docker/fedora44"
-    target-branch: "dev"
-    schedule:
-      interval: "weekly"
-    cooldown:
-      default-days: 7
-    # A Fedora release bump is not a digest bump: the directory, the GHCR image
+    # A release bump is not a digest bump: the directory, the GHCR image
     # name and CI Build's os_version/check_container all name the release, so a
     # Dockerfile-only bump builds on one Fedora and install-checks on another
-    # (this is how fedora43 came to say FROM fedora:44). Move releases by hand (#198).
+    # (this is how fedora43 came to say FROM fedora:44). Move releases by hand
+    # (#198). Ubuntu's tags are code names, which Dependabot never moves.
     ignore:
       - dependency-name: "fedora"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "oraclelinux"
         update-types: ["version-update:semver-major"]
     labels:
       - "ci"
       - "dependencies"
-
-  - package-ecosystem: "docker"
-    directory: "/docker/ubuntu22.04"
-    target-branch: "dev"
-    schedule:
-      interval: "weekly"
-    cooldown:
-      default-days: 7
-    labels:
-      - "ci"
-      - "dependencies"
     groups:
-      docker-minor-patch:
-        update-types:
-          - "minor"
-          - "patch"
+      # No update-types here: a digest has no version to compare, so a group
+      # with update-types leaves every digest bump in a pull request of its own.
+      docker-images:
+        patterns:
+          - "*"
 
   # No pip entry: every pip requirements file is locked with hashes, and
   # Renovate's pip-compile manager keeps the pins and the hashes current
@@ -112,7 +84,9 @@ updates:
     directory: "/website"
     target-branch: "dev"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+      time: "05:00"
+      timezone: "Europe/Berlin"
     cooldown:
       default-days: 7
     labels:
