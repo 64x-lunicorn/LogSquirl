@@ -905,6 +905,13 @@ running it on master without that publishes any hash tag still missing.
 
 ### Release Process
 
+LogSquirl is in maintenance mode (`CONTRIBUTING.md`, *Maintenance mode*), which sets when a release is made:
+
+- **A planned release**, the release of a milestone, comes at most once every three months.
+- **A patch release** ships bug fixes and security patches whenever they are needed, as a patch version of the current
+  stable release (27.03.1, 27.03.2, ...).
+- **Betas** come only before a planned release, not before a patch release.
+
 A milestone's release is prepared on dev, which is then merged into master; a patch is prepared on master (see
 *Branches*). A release is prepared in one pull request that sets the version in `CMakeLists.txt`, turns `# Unreleased` in
 `CHANGELOG.md` into the release's section, adds the release's `changelog` entry to `latest.json` and its page on
@@ -1283,7 +1290,8 @@ hashes and passes `--require-hashes`: `docker/shared/aqtinstall-requirements.txt
 throwaway directory that is deleted once Qt is in the image), `.github/requirements/clang-format.txt`,
 `.github/requirements/clang-tidy.txt`, `.github/requirements/e2e.txt` and `scripts/sbom/requirements.txt`. Each is generated from the `.in` file next to it by
 the `uv pip compile --generate-hashes --universal` command in its header; after editing a `.in` file, rerun that
-command. Renovate bumps the pins and reruns the command, and re-locks the dependencies below them once a month.
+command. Renovate bumps the pins and reruns the command, and re-locks the dependencies below them in every monthly
+wave, in a PR of its own.
 
 **Website advisories.** CI's Website job checks every package in `website/package-lock.json` against OSV, the source
 Scorecard reads, and fails on any advisory (`scripts/sbom/logsquirl_vulns.py lockfile`, #772). Dependabot only bumps the
@@ -1301,13 +1309,31 @@ here. Dependabot keeps an override when it updates the lockfile, but never propo
   and `svgo` 4.1.0 (under Astro) and its `css-select` 6.0.0 still ask for `css-what` `^7.0.0`. The built site was
   byte-identical with 8.1.0, and so was svgo's output for an SVG whose `<style>` uses child, attribute, `:not()`,
   sibling and `:nth-child()` selectors. Remove the override once `svgo` asks for `css-what` 8 or later.
+- `parse5` `^8.1.1` (#1101): GHSA-wp8c-jm64-5g84 has no patched 7.x, and `starlight-links-validator` 0.27.1 still
+  brings `hast-util-from-html` 2.0.3, which asks for `parse5` `^7.0.0`. The built site was byte-identical with 8.1.1,
+  and the validator still reported a broken link. Remove the override once `starlight-links-validator` brings
+  `hast-util-from-html` 2.1 or later.
 
 Both open their pull requests against dev (*Branches*). Dependabot's security updates ignore that and go to master;
 a finding of the daily vulnerability scan in what Renovate tracks is fixed on master by hand when it cannot wait.
-Both wait until a release is seven days old and run weekly; Renovate lists everything it tracks on its
-**Dependency Dashboard** issue. Renovate's grouping:
 
-- one PR per dependency, with a major version in a PR of its own;
+**One wave a month** (#1080). Both run on the first of the month (Europe/Berlin) and propose only releases that are
+seven days old by then; a younger one waits for the next month. An open Renovate PR keeps its versions until the next
+wave; tick *rebase* on it to refresh it earlier. Security updates do not wait: Dependabot opens them at once, and the
+vulnerability scan stays daily. Both bots read their configuration from master only, so a change to it on dev takes
+effect with the release.
+
+Dependabot opens one PR each for the minor and patch updates of the actions and of the npm packages, and one for the
+`FROM` digests of all build images. A new Fedora or Oracle Linux release is moved by hand, and any other major update
+gets a PR of its own.
+
+Renovate lists everything it tracks on its **Dependency Dashboard** issue; to get an update before the next wave, tick
+its checkbox there. Renovate's grouping:
+
+- minor and patch updates in one PR each for the **CPM packages**, the **pip requirements**, the **CI and packaging
+  tools** (composite actions, Dockerfiles, packaging scripts, `cmake/`) and the **workflow pins** (the Renovate
+  validator and the digests of the install-check images), except for the groups below;
+- a major version in a PR of its own;
 - **Qt** in one PR across the CI matrices, CodeQL, the four Dockerfiles and this file (the SBOM job fails when they differ);
 - **build tools** (CMake, Ninja, Ragel, sccache) in one PR, since a bump in `docker/` rebuilds every build image;
 - **linuxdeploy** and its Qt plugin together;
@@ -1315,7 +1341,7 @@ Both wait until a release is seven days old and run weekly; Renovate lists every
 - a CPM package taken as a release tarball (bzip2, #1058: sourceware.org refuses git clones from CI runners at times)
   updates `VERSION`, the URLs and its `# git <repository> <commit> <tag>` line, which the SBOM lists it by; the
   `URL_HASH SHA256=` stays stale, so the download fails until it is set to the new tarball's hash by hand (compare
-  it with the one upstream publishes);
+  it with the one upstream publishes), and it therefore keeps a PR of its own;
 - a CPM package without releases (forks such as `variar/oneTBB`, `KDAB/KDToolBox`) tracks
   its default branch and only gets a PR once its checkbox on the Dependency Dashboard is ticked.
 

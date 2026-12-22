@@ -13,17 +13,26 @@
 // on the PR branch. See "Dependency updates" in BUILD.md.
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
-  extends: ["config:recommended", "schedule:weekly"],
+  extends: ["config:recommended"],
   enabledManagers: ["custom.regex", "pip-compile"],
   // The next milestone (#1097). Renovate still reads this file from master.
   baseBranchPatterns: ["dev"],
   dependencyDashboard: true,
   labels: ["ci", "dependencies"],
   timezone: "Europe/Berlin",
+  // One wave a month, on the day Dependabot runs too (#1080). The whole day,
+  // since the app looks at a repository only every few hours and a missed
+  // window would cost a month; no hourly limit, so all of the wave fits in.
+  schedule: ["* * 1 * *"],
+  prHourlyLimit: 0,
+  // An open pull request does not move to newer versions during the month,
+  // which would run the full CI each time. Its rebase checkbox still works.
+  updateNotScheduled: false,
   // Dependabot's cooldown (#204): a release is proposed once it is a week old.
   minimumReleaseAge: "7 days",
   separateMajorMinor: true,
-  // A pull request per dependency; the groups below are the exceptions.
+  // Minor and patch updates are grouped below; a major update gets a pull
+  // request of its own.
   prConcurrentLimit: 10,
 
   customDatasources: {
@@ -47,12 +56,12 @@
     ],
   },
   // A version bump re-locks only what the bumped package needs; this re-locks
-  // the dependencies below the pins (e.g. requests, urllib3) once a month, so
+  // the dependencies below the pins (e.g. requests, urllib3) in every wave, so
   // they do not go stale. Only pip-compile supports it among the enabled
   // managers (#317).
   lockFileMaintenance: {
     enabled: true,
-    schedule: ["* 0-6 1 * *"],
+    schedule: ["* * 1 * *"],
   },
 
   customManagers: [
@@ -199,6 +208,34 @@
   ],
 
   packageRules: [
+    // The routine groups (#1080). The rules after them win, so Qt, the build
+    // tools and linuxdeploy keep their own groups.
+    {
+      // Not the branch commits (cpm-branch): their updates are digests, and
+      // one that waits for approval would hold back the whole group.
+      matchFileNames: ["3rdparty/CMakeLists.txt"],
+      matchUpdateTypes: ["minor", "patch"],
+      groupName: "CPM packages",
+    },
+    {
+      matchManagers: ["pip-compile"],
+      matchUpdateTypes: ["minor", "patch"],
+      groupName: "pip requirements",
+    },
+    {
+      matchFileNames: [".github/actions/**", "docker/**", "packaging/**", "cmake/**"],
+      matchManagers: ["custom.regex"],
+      matchUpdateTypes: ["minor", "patch", "digest"],
+      groupName: "CI and packaging tools",
+    },
+    {
+      // Apart from the tools, whose checksums the Renovate Checksums workflow
+      // pushes: its GITHUB_TOKEN may not change .github/workflows/.
+      matchFileNames: [".github/workflows/**"],
+      matchManagers: ["custom.regex"],
+      matchUpdateTypes: ["minor", "patch", "digest"],
+      groupName: "workflow pins",
+    },
     {
       // All Qt occurrences in one PR, including a major/minor split: the
       // SBOM job fails when they disagree (scripts/sbom/logsquirl_sbom.py).
@@ -251,6 +288,8 @@
       matchDatasources: ["git-tags"],
       matchPackageNames: ["https://sourceware.org/git/bzip2"],
       extractVersion: "^bzip2-(?<version>\\d+(?:\\.\\d+)*)$",
+      // Its tarball hash is set by hand, which would hold back the group.
+      groupName: null,
     },
     {
       matchDepNames: ["nsis"],
@@ -262,15 +301,10 @@
     {
       // An install-check image names the same release as its build image,
       // the GHCR image name and os_version (#198); a new release is moved by
-      // hand, so only digest updates are proposed, all in one PR.
+      // hand, so only digest updates are proposed, with the workflow pins.
       matchDepTypes: ["check-container"],
       matchUpdateTypes: ["major", "minor", "patch"],
       enabled: false,
-    },
-    {
-      matchDepTypes: ["check-container"],
-      matchUpdateTypes: ["digest"],
-      groupName: "install-check images",
     },
     {
       // Branch heads of forks and release-less upstreams change without a
