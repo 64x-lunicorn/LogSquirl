@@ -2,7 +2,7 @@ name: "Docker Images"
 
 on:
   push:
-    branches: [master]
+    branches: [master, dev]
     paths:
       - 'docker/**'
   workflow_dispatch:
@@ -31,11 +31,14 @@ jobs:
   #
   # Each image is scanned before it is pushed, pushed with SBOM and provenance
   # attestations, and signed keyless by digest; CI Build refuses a pulled image
-  # whose signature does not come from this workflow on master (#216). Only
-  # master may push: a hash tag is never overwritten, so an image signed from
-  # a dispatched branch would stay unverifiable under that hash for good.
+  # whose signature does not come from this workflow on master or dev (#216).
+  # Only these two protected branches may push: a hash tag is never
+  # overwritten, so an image signed from any other branch would stay
+  # unverifiable under that hash for good. dev publishes too, or every pull
+  # request to it would build a changed image itself until the milestone is
+  # released (#1097).
   build-images:
-    if: github.ref == 'refs/heads/master' && ((github.event_name == 'push' && !contains(github.event.head_commit.message, '[skip ci]')) || (github.event_name == 'workflow_dispatch' && !inputs.propose_refresh))
+    if: (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/dev') && ((github.event_name == 'push' && !contains(github.event.head_commit.message, '[skip ci]')) || (github.event_name == 'workflow_dispatch' && !inputs.propose_refresh))
     runs-on: ubuntu-24.04
     # Slowest successful run 6 min before the scan and the attested push build
     # were added (#216); those roughly double a cold build, hence the margin
@@ -159,6 +162,8 @@ jobs:
       # buildx attaches the SBOM and the max-mode provenance to the pushed
       # image index; the step's digest output is that index digest, which is
       # what gets signed and what CI Build verifies and pulls (#216).
+      # :latest is for humans and only master sets it; an image dev published
+      # first does not move it when it reaches master.
       - name: Build and push
         id: push
         if: steps.image.outputs.exists != 'true'
@@ -171,7 +176,7 @@ jobs:
           provenance: mode=max
           tags: |
             ${{ env.IMAGE_PREFIX }}-${{ matrix.image_name }}:${{ steps.image.outputs.sha256 }}
-            ${{ env.IMAGE_PREFIX }}-${{ matrix.image_name }}:latest
+            ${{ github.ref == 'refs/heads/master' && format('{0}-{1}:latest', env.IMAGE_PREFIX, matrix.image_name) || '' }}
           labels: |
             dockerfile.sha256=${{ steps.image.outputs.sha256 }}
 

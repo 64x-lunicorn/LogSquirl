@@ -14,8 +14,10 @@ on:
   # Every pull request runs, so the required "CI passed" check always reports;
   # the Changes job skips the builds for a pull request that changes only the
   # files ignored for a push above (#310, #311).
+  # A merge to dev starts no run of its own: the pull request was built merged
+  # onto the tip of dev, and only master's packages are ever released (#1097).
   pull_request:
-    branches: [master]
+    branches: [master, dev]
   # No workflow_call: CI Release no longer rebuilds, it publishes the packages
   # of this workflow's push run on master for the tagged commit (#221). So a
   # push run on master is a release candidate: its packages are unsigned (the
@@ -59,6 +61,25 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
+
+      # A patch goes to master first; a milestone released without it would
+      # bring the bug back (#1097). Here because "CI passed" always needs this
+      # job. Asked of the API, as the checkout above has no history.
+      - name: Require dev to contain master before it is released
+        if: >-
+          github.event_name == 'pull_request' && github.base_ref == 'master' && github.head_ref == 'dev'
+          && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          missing=$(gh api "repos/$GITHUB_REPOSITORY/compare/master...$HEAD_SHA" --jq .behind_by)
+          if [ "$missing" != 0 ]; then
+            echo "::error::dev lacks $missing commit(s) that are on master. Merge master into dev first (BUILD.md, Branches)."
+            exit 1
+          fi
+          echo "dev contains everything on master."
 
       - name: Classify the changed files
         id: changes
@@ -173,8 +194,13 @@ jobs:
       # A pull request that changes the project version prepares a release:
       # the top CHANGELOG section, the feed's changelog entry and a website
       # release page must name it, or tagging after the merge fails (#314).
+      # Not when master is merged into dev: that brings the version of a patch
+      # already released, below dev's own `# Unreleased` (#1097).
       - name: Check a release preparation is complete
-        if: github.event_name == 'pull_request'
+        if: >-
+          github.event_name == 'pull_request'
+          && !(github.base_ref == 'dev' && github.event.pull_request.head.repo.full_name == github.repository
+               && startsWith(github.head_ref, 'sync/'))
         run: |
           set -euo pipefail
           git show HEAD^1:CMakeLists.txt > "$RUNNER_TEMP/base-CMakeLists.txt"
@@ -1211,7 +1237,8 @@ jobs:
           overwrite: true
 
   # ---------------------------------------------------------------------------
-  # Aggregate gate — the single required status check on master (#115).
+  # Aggregate gate — the required status check of all builds and tests on master and
+  # dev (#115, #1097).
   # Runs even when a dependency failed or was cancelled, so it can turn that
   # into its own failure; skipped only when the whole run is a [skip ci] run.
   # ---------------------------------------------------------------------------

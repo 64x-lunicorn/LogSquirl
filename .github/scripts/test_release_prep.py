@@ -72,9 +72,15 @@ def test_the_update_feed_pull_request_of_a_release_passes_without_an_entry():
                                       branch="feed/v26.10.0-beta1") is None
 
 
-def test_another_branch_still_needs_an_entry():
+def test_merging_master_into_dev_passes_without_an_entry():
     assert rp.changelog_entry_problem(base=RELEASED, head=RELEASED, labels=[], author="someone",
-                                      branch="feature/feed") is not None
+                                      branch="sync/master") is None
+
+
+@pytest.mark.parametrize("branch", ["feature/feed", "dev", "master", "synchronize", ""])
+def test_another_branch_still_needs_an_entry(branch):
+    assert rp.changelog_entry_problem(base=RELEASED, head=RELEASED, labels=[], author="someone",
+                                      branch=branch) is not None
 
 
 def test_a_release_preparation_that_turns_unreleased_into_the_release_passes():

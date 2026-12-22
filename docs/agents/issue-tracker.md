@@ -23,6 +23,7 @@ Which release a ticket is planned for is its **milestone**, never a label. Label
 - **Only the maintainer moves a ticket to another milestone or removes it.**
 - **An agent may filter by milestone** to find the planned work: `gh issue list --milestone "26.11.0" --state open`. Among `ready-for-agent` tickets, those in the nearest open milestone come first.
 - **A release that has gone into beta takes fixes only.** New features go into the next milestone.
+- **Milestone work goes to `dev`**, not to `master` (`BUILD.md`, *Branches*). `Closes #N` takes effect only on `master`, so a ticket merged to `dev` stays open until the release; whoever merges it comments with the pull request. Before picking up a ticket, check that no merged pull request already covers it, and treat a blocker whose pull request is merged to `dev` as done.
 - **At release** the maintainer closes the milestone. Anything still open is moved to the next milestone or back to the backlog, deliberately.
 
 ## Pull requests as a triage surface

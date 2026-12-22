@@ -2,8 +2,8 @@ name: "GHCR Cleanup"
 
 # Deletes the build image versions on GHCR no CI run uses any more (#230): the
 # images of earlier inputs hashes and commit SHA tags, their signatures and
-# the manifests below them. `latest`, the images of the default branch's
-# docker/ directories and inputs hashes pushed within 30 days stay. See
+# the manifests below them. `latest`, the images of the docker/
+# directories on the default branch and on dev and inputs hashes pushed within 30 days stay. See
 # .github/scripts/ghcr-cleanup.py for the rules.
 on:
   schedule:
@@ -41,6 +41,14 @@ jobs:
             .github/scripts
             docker
 
+      # What pull requests to dev pull (#1097).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: dev
+          path: dev-tree
+          persist-credentials: false
+          sparse-checkout: docker
+
       # The packages and directories of the Docker Images workflow's matrix.
       - name: Delete old image versions
         env:
@@ -53,7 +61,7 @@ jobs:
           if [ "$DRY_RUN" = "true" ]; then
             args+=(--dry-run)
           fi
-          python3 .github/scripts/ghcr-cleanup.py --owner "$OWNER" \
+          python3 .github/scripts/ghcr-cleanup.py --owner "$OWNER" --also-tree dev-tree \
             --image logsquirl-oracle10=docker/oracle10 \
             --image logsquirl-ubuntu-noble=docker/ubuntu24.04 \
             --image logsquirl-ubuntu-noble-tsan=docker/ubuntu24.04-tsan \

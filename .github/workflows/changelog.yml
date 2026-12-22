@@ -4,7 +4,7 @@ name: Changelog
 
 on:
   pull_request:
-    branches: [master]
+    branches: [master, dev]
     # Labelling a pull request `no-changelog` re-runs the check without a push.
     types: [opened, synchronize, reopened, labeled, unlabeled]
 
@@ -31,7 +31,10 @@ jobs:
         env:
           AUTHOR: ${{ github.event.pull_request.user.login }}
           LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
-          BRANCH: ${{ github.event.pull_request.head.ref }}
+          # Empty for a fork, whose branch may be called feed/... or sync/... too.
+          BRANCH: >-
+            ${{ github.event.pull_request.head.repo.full_name == github.repository
+                && github.event.pull_request.head.ref || '' }}
         run: |
           set -euo pipefail
           git show HEAD^1:CHANGELOG.md > "$RUNNER_TEMP/base-changelog.md"

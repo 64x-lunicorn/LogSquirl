@@ -15,7 +15,7 @@ name: "Fuzzing"
 # that image's inputs runs the fuzzers too.
 on:
   pull_request:
-    branches: [master]
+    branches: [master, dev]
     paths:
       - '.clusterfuzzlite/**'
       - '.github/actions/docker-pull-or-build/**'

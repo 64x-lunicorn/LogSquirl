@@ -592,7 +592,7 @@ Every pull request that CI Build builds also gets the **Instruction Counts** wor
 (`.github/workflows/instruction-counts.yml`, #671), which CI Build calls as its job
 *Instruction counts*: it builds the Catch2 benchmarks of
 `tests/benchmarks` in the noble build container as CI ships them (RelWithDebInfo with LTO), once
-for the master commit the pull request is merged onto and once for the merge, and counts the
+for the commit of the base branch the pull request is merged onto and once for the merge, and counts the
 instructions of each benchmark under Valgrind's Callgrind. The job summary and one pull request
 comment, updated on every push, show each benchmark's count before and after and the change in
 percent; the `instruction-counts` artifact holds the same as JSON, and `instruction-counts-dumps`
@@ -617,7 +617,8 @@ string functions by CPU, so counts compare only between runners of one model). A
 base was counted that way on a runner of the same model takes the before side from there and only
 builds and counts itself, in about 17 minutes with a warm sccache; otherwise it builds and counts
 both sides, which takes about twice that. Most of a side is the link time optimization of the
-twenty-odd benchmark executables and Vectorscan's runtime, which sccache does not cache.
+twenty-odd benchmark executables and Vectorscan's runtime, which sccache does not cache. dev has no kept
+counts, so a pull request to it always counts both sides.
 
 A count is reproducible where a time is not: two runs of the same commit differ by less than
 0.5 % for most benchmarks, on a shared runner whose times vary by 5–20 %. The exceptions wait for
@@ -853,24 +854,24 @@ with `install-qt-action`.
 
 The **GHCR Cleanup** workflow (`ghcr-cleanup.yml`, weekly) deletes the image versions no run uses any more: images
 of an earlier hash that are older than 30 days, the old commit SHA tags, and the signatures and manifests that
-belong to them. It keeps `:latest`, the hashes of master's `docker/` directories and anything younger than two days.
+belong to them. It keeps `:latest`, the hashes of the `docker/` directories of master and dev and anything younger than two days.
 A deleted image a PR still asks for is built locally, as for any new hash. Dispatch it with *dry run* (the default)
 to see what it would delete.
 
 Before pushing, the Docker Images workflow scans each image with Trivy (CRITICAL and HIGH, fixed upstream only) and
 uploads the result to code scanning under `trivy-image-<name>`; findings are reported there but do not fail the
 build. The pushed image carries buildx SBOM and provenance attestations and a keyless cosign signature. CI Build
-refuses a pulled image whose signature does not come from `ci-docker.yml` on master; to check one by hand:
+refuses a pulled image whose signature does not come from `ci-docker.yml` on master or dev; to check one by hand:
 
 ```sh
 cosign verify ghcr.io/64x-lunicorn/logsquirl-ubuntu-noble:<hash> \
-  --certificate-identity-regexp '^https://github\.com/64x-lunicorn/LogSquirl/\.github/workflows/ci-docker\.yml@refs/heads/master$' \
+  --certificate-identity-regexp '^https://github\.com/64x-lunicorn/LogSquirl/\.github/workflows/ci-docker\.yml@refs/heads/(master|dev)$' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
 Every `FROM` is pinned by digest (`image:tag@sha256:…`); Dependabot proposes digest bumps as pull requests.
 
-Images are published when files in `docker/` change on master. OS security patches arrive through a monthly
+Images are published when files in `docker/` change on master or dev (`:latest` is set by master only). OS security patches arrive through a monthly
 scheduled run that bumps `docker/shared/refresh-stamp` on the branch `ci/docker-image-refresh` and files an issue
 linking to it; opening and merging that pull request gives every image a new hash and so a fresh build. Workflows
 may not open pull requests in this repository, so the maintainer opens it, and CI Build runs on it as usual. To
@@ -904,7 +905,8 @@ running it on master without that publishes any hash tag still missing.
 
 ### Release Process
 
-A release is prepared in one pull request that sets the version in `CMakeLists.txt`, turns `# Unreleased` in
+A milestone's release is prepared on dev, which is then merged into master; a patch is prepared on master (see
+*Branches*). A release is prepared in one pull request that sets the version in `CMakeLists.txt`, turns `# Unreleased` in
 `CHANGELOG.md` into the release's section, adds the release's `changelog` entry to `latest.json` and its page on
 the website (*Release pages on the website*). CI Build's Format job checks a pull request that changes the version
 for all of these (`.github/scripts/release-prep.py release-preparation`) and names every missing piece.
@@ -1158,24 +1160,71 @@ any, and fails the release otherwise (#835). The shipped Plugins under `Contents
 bundle, so they would load even with library validation on; what the entitlement is for is a Plugin installed
 from the Plugin Catalog or copied into the user plugin directory by hand.
 
+### Branches
+
+Two permanent branches (#1097):
+
+- **`master`** is the released state. A patch can be released from it at any time.
+- **`dev`** holds the work on the next milestone. It keeps its name from one milestone to the next.
+
+| Change | Pull request to |
+|--------|-----------------|
+| Tickets of the next milestone that change the application | `dev` |
+| Routine dependency updates (Dependabot and Renovate open them there) | `dev` |
+| Urgent bug fixes and security patches, Dependabot's security updates | `master` |
+| CI only, or documentation of the released state | `master` |
+| The update feed after a release, the monthly refresh of the build images | `master` |
+| The release of a milestone | from `dev` to `master` |
+
+Both are protected alike (*Repository settings*): changes come by pull request, up to date with the branch and with
+**CI passed** and **Changelog** green. Pull requests are squashed, **except the two that join the branches: these need
+a merge commit** (*Create a merge commit*), or neither branch knows what it already has from the other.
+
+**After every merge to master, merge master into dev**, so that no patch is missing from the next release. A pull
+request has to be up to date with dev, so it comes from a `sync/` branch that starts there:
+
+```bash
+git fetch origin
+git switch -c sync/master origin/dev
+git merge origin/master          # in CHANGELOG.md, a patch's section goes below dev's `# Unreleased`
+git push -u origin sync/master
+gh pr create --base dev --title "Merge master into dev" --body "Brings dev up to date with master."
+```
+
+Several merges to master can share one. The Changelog check needs no entry for a `sync/` branch, and the check of a
+release preparation leaves it out, since the version it may bring was already released.
+
+**Releasing a milestone**: the last pull request to dev is the release preparation (*Release Process*). Then a pull
+request from dev to master, merged with a merge commit, and the tag goes on that commit once its CI Build passed. CI
+Build fails this pull request while dev lacks a commit of master. Its instruction counts compare the whole milestone
+with the last release, so small costs may add up to one the gate flags. dev itself stays: the ruleset *Keep dev* stops
+GitHub from deleting it as a merged head branch. Afterwards merge master into dev, which also brings the update feed.
+
+Worth knowing:
+
+- A merge to dev starts no CI Build; the pull request was built merged onto the tip of dev. CodeQL and zizmor do run
+  there, as the baseline its pull requests are compared with, and Docker Images publishes changed build images.
+- Scheduled workflows run from master, so a change to one has no effect before it is there.
+- `Closes #N` closes an issue when the change reaches master. For milestone work that is the release.
+
 ### Workflows
 
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
-| `ci-build.yml` | push/PR to master | Build + test all platforms, check the update feed; on a pull request also check a release preparation and build the website with its link check |
-| `changelog.yml` | PR to master (also on label changes) | Require a CHANGELOG entry under `# Unreleased`, or the `no-changelog` label |
+| `ci-build.yml` | push to master, PR to master or dev | Build + test all platforms, check the update feed; on a pull request also check a release preparation, that dev contains master before it is released, and build the website with its link check |
+| `changelog.yml` | PR to master or dev (also on label changes) | Require a CHANGELOG entry under `# Unreleased`, or the `no-changelog` label |
 | `deploy-website.yml` | dispatch only: by CI Release after a release is published, by the nightly Performance run (`performance_trend`), or by hand from the Actions tab | Build the website without the pages of unpublished releases, with the performance trend of the `perf-data` branch, and upload it; `performance_trend` rebuilds the last published release's site |
 | `ci-release.yml` | tag push `v*` | Sign and publish the CI Build packages of the tagged commit as a GitHub Release |
 | `publish-packages.yml` | called by CI Release after a stable release; dispatch from a release tag | Build the signed APT and DNF repositories from the last three stable releases and deploy them with GitHub Pages |
-| `ci-docker.yml` | `docker/**` changes | Build + push Docker images to GHCR |
+| `ci-docker.yml` | `docker/**` changes on master or dev | Build + push Docker images to GHCR |
 | `ghcr-cleanup.yml` | weekly schedule, dispatch | Delete the build image versions on GHCR that no CI run uses any more |
 | `renovate-checksums.yml` | PR from a `renovate/*` branch | Recompute the SHA-256 of every pinned download after a Renovate version bump |
-| `instruction-counts.yml` | called by CI Build for a push/PR to master it builds | Count the instructions of every Catch2 benchmark under Callgrind, with its allocations and peak heap: before and after a pull request, reported in the job summary and the artifact, and judged by CI Build's gate; a push to master keeps its counts for the pull requests based on it (see *Instruction counts*) |
+| `instruction-counts.yml` | called by CI Build for a push or PR it builds | Count the instructions of every Catch2 benchmark under Callgrind, with its allocations and peak heap: before and after a pull request, reported in the job summary and the artifact, and judged by CI Build's gate; a push to master keeps its counts for the pull requests based on it (see *Instruction counts*) |
 | `instruction-counts-comment.yml` | `workflow_run` of CI Build | Post the report and the gate's verdict as one pull request comment, updated on every run, with master's code only |
 | `instruction-counts-label.yml` | `perf-accepted` added to or removed from a PR | Re-run CI Build's instruction counts gate and update the comment (see *Instruction counts*) |
 | `performance.yml` | nightly schedule (02:41 UTC), dispatch | Measure master's e2e performance suite and the instruction counts of its benchmarks in an optimized build, find change points and broken Budgets, record the run on the `perf-data` branch and file an issue per scenario with a finding (see *Nightly performance*) |
 | `pgo.yml` | dispatch; pull requests changing the PGO/BOLT actions or what they run on (build only) | Build each platform without and with profile-guided optimization (and BOLT on Linux), measure the micro-benchmarks and the e2e performance suite of all of them on one runner, and report the A/B tables and the build times (see *Profile-guided optimization*) |
-| `codeql-analysis.yml` | push/PR + weekly schedule | CodeQL security analysis of the C++ code and the workflows; results in third-party code (`build/_deps`, `cpm_cache`) are dropped before upload, because `paths-ignore` has no effect for compiled languages. The C++ build runs on the runner with the Qt copied out of the `logsquirl-ubuntu-noble` image (`qt-from-build-image`, #850) |
+| `codeql-analysis.yml` | push/PR to master or dev + weekly schedule | CodeQL security analysis of the C++ code and the workflows; results in third-party code (`build/_deps`, `cpm_cache`) are dropped before upload, because `paths-ignore` has no effect for compiled languages. The C++ build runs on the runner with the Qt copied out of the `logsquirl-ubuntu-noble` image (`qt-from-build-image`, #850) |
 | `cflite.yml` | PR touching the fuzzers, their image or what they build; weekly schedule | Build and run the libFuzzer targets with ClusterFuzzLite, with the Qt of the `logsquirl-ubuntu-noble` image (see *Fuzzing*) |
 
 
@@ -1253,6 +1302,8 @@ here. Dependabot keeps an override when it updates the lockfile, but never propo
   byte-identical with 8.1.0, and so was svgo's output for an SVG whose `<style>` uses child, attribute, `:not()`,
   sibling and `:nth-child()` selectors. Remove the override once `svgo` asks for `css-what` 8 or later.
 
+Both open their pull requests against dev (*Branches*). Dependabot's security updates ignore that and go to master;
+a finding of the daily vulnerability scan in what Renovate tracks is fixed on master by hand when it cannot wait.
 Both wait until a release is seven days old and run weekly; Renovate lists everything it tracks on its
 **Dependency Dashboard** issue. Renovate's grouping:
 
@@ -1295,7 +1346,7 @@ one (the workflow then fixes the hashes again). Locally:
 ```bash
 .github/scripts/update-checksums.py --list                 # parse only: every pair has a URL rule (the Format job runs this)
 .github/scripts/update-checksums.py --check                # download and verify every hash
-.github/scripts/update-checksums.py --base origin/master   # rewrite the hashes of versions changed against master
+.github/scripts/update-checksums.py --base origin/dev      # rewrite the hashes of versions changed against dev
 ```
 
 The Format job also runs `renovate-config-validator` on `renovate.json5`.
@@ -1309,8 +1360,9 @@ simdutf, CMake). Merge them one at a time, closing and reopening each PR once th
 
 Some guarantees live in the repository settings rather than in a workflow file: `GITHUB_TOKEN` is read-only unless a
 job asks for more, workflows cannot create or approve pull requests, only GitHub-owned actions and an explicit list
-of third-party actions may run, SHA pinning is required, and `v*` tags can only be created by an admin and never
-moved or deleted. `.github/scripts/repo-settings.sh` holds that list and both checks and applies it (admin `gh` login
+of third-party actions may run, SHA pinning is required, `v*` tags can only be created by an admin and never
+moved or deleted, and master and dev change only by pull request with the required checks (*Branches*; an admin may
+merge a pull request past them, but nobody can delete dev). `.github/scripts/repo-settings.sh` holds that list and both checks and applies it (admin `gh` login
 needed):
 
 ```bash

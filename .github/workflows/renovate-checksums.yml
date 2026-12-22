@@ -15,7 +15,7 @@ name: "Renovate Checksums"
 # runs; the pull request diff shows each one for review.
 on:
   pull_request:
-    branches: [master]
+    branches: [master, dev]
 
 concurrency:
   group: renovate-checksums-${{ github.event.pull_request.number }}

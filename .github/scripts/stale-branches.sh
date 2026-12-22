@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Which branches and worktrees are left over from merged pull requests (#773).
 #
-# A squash merge leaves no trace of the branch in master, and master moves on,
+# A squash merge leaves no trace of the branch in master or dev, and they move on,
 # so comparing content proves nothing. A branch is "merged" when its pull
 # request was merged and the branch tip is the head that was merged, or an
 # ancestor of it: nothing on the branch is missing from the merge. Anything
@@ -13,7 +13,7 @@
 # Reports every worktree besides this checkout (the agents' under
 # .claude/worktrees/ among them), every local branch and every branch on
 # origin, then prints the commands that remove the merged
-# ones. It deletes nothing itself. master, release/* and the data branches on
+# ones. It deletes nothing itself. master, dev, release/* and the data branches on
 # origin (perf-data, assets/*) are never listed. Needs `gh` authenticated.
 #
 # Written for the bash 3.2 of macOS: no associative arrays, and an empty
@@ -25,19 +25,27 @@ git fetch -q --prune origin
 
 keep() { # branch -> 0 when the branch is never a candidate
   case "$1" in
-    master | release/* | perf-data | assets/*) return 0 ;;
+    master | dev | release/* | perf-data | assets/*) return 0 ;;
     *) return 1 ;;
   esac
 }
 
 # Prints "merged #N", "open #N", "closed #N", "unmerged commits #N", "in master"
-# (no pull request, but the tip is in master) or "no PR" for a branch and its tip.
+# or "in dev" (no pull request, but the tip is in there) or "no PR" for a branch
+# and its tip.
 classify() {
-  local branch=$1 tip=$2 pr number state head
+  local branch=$1 tip=$2 pr number state head base
   pr=$(gh pr list --head "$branch" --state all --limit 1 --json number,state,headRefOid \
     --jq '.[0] | select(.) | "\(.number) \(.state) \(.headRefOid)"')
   if [ -z "$pr" ]; then
-    if git merge-base --is-ancestor "$tip" origin/master; then echo "in master"; else echo "no PR"; fi
+    for base in master dev; do
+      if git rev-parse -q --verify "origin/$base" > /dev/null &&
+        git merge-base --is-ancestor "$tip" "origin/$base"; then
+        echo "in $base"
+        return
+      fi
+    done
+    echo "no PR"
     return
   fi
   read -r number state head <<<"$pr"
@@ -70,7 +78,7 @@ while read -r path branch; do
   fi
   if [ "$dirty" != 0 ]; then
     status="$status, $dirty uncommitted changes"
-  elif [[ "$status" == merged* || "$status" == "in master" ]]; then
+  elif [[ "$status" == merged* || "$status" == "in "* ]]; then
     remove_worktrees+=("$path")
   fi
   printf '  %-60s %s\n' "${path#"$PWD"/}" "$status"
@@ -82,7 +90,7 @@ while read -r branch; do
   keep "$branch" && continue
   status=$(classify "$branch" "$(git rev-parse "$branch")")
   wt=$(awk -v b="$branch" '$1 == b { print substr($0, length(b) + 2) }' <<<"$worktree_branches")
-  if [[ "$status" == merged* || "$status" == "in master" ]] && [ "$branch" != "$(git branch --show-current)" ]; then
+  if [[ "$status" == merged* || "$status" == "in "* ]] && [ "$branch" != "$(git branch --show-current)" ]; then
     # A worktree holding the branch must go first; one with changes keeps it.
     if [ -z "$wt" ] || [[ " ${remove_worktrees[*]+${remove_worktrees[*]}} " == *" $wt "* ]]; then
       delete_local+=("$branch")

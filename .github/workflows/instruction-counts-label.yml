@@ -19,7 +19,7 @@ name: "Instruction Counts Label"
 # *Instruction count gate*, describes the label.
 on:
   pull_request:
-    branches: [master]
+    branches: [master, dev]
     types: [labeled, unlabeled]
 
 permissions: {}

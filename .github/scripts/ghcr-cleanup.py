@@ -12,7 +12,8 @@ GHCR each of those manifests is a package version of its own.
 A version is kept when it
 
   - carries a protected tag: `latest`, or the inputs hash of the image
-    directory on the default branch (what CI Build on master pulls);
+    directory on the default branch (what CI Build on master pulls) or in a
+    tree given with --also-tree (dev, what pull requests to it pull, #1097);
   - carries an inputs hash tag (64 hex digits) pushed within the retention
     period, so a pull request based on a recent master still pulls its image
     instead of building it;
@@ -28,7 +29,7 @@ docker-pull-or-build, as for any new inputs hash.
 
 Usage (from the repository root, on the default branch):
   ghcr-cleanup.py --owner OWNER --image PACKAGE=DIR [--image ...]
-                  [--retention-days N] [--min-age-days N] [--dry-run]
+                  [--also-tree PATH ...] [--retention-days N] [--min-age-days N] [--dry-run]
 Needs `gh` authenticated with packages: write (read for --dry-run) and the
 same token in GH_TOKEN for the registry.
 """
@@ -169,11 +170,12 @@ def registry_children(owner: str, package: str, token: str) -> Callable[[str], l
     return children
 
 
-def inputs_hash(directory: str) -> str:
-    out = subprocess.run(["sh", "docker/image-hash.sh", directory], check=True, capture_output=True, text=True)
+def inputs_hash(directory: str, tree: str = ".") -> str:
+    # The script hashes the docker/ directory it lies in.
+    out = subprocess.run(["sh", f"{tree}/docker/image-hash.sh", directory], check=True, capture_output=True, text=True)
     value = out.stdout.strip()
     if not HASH_TAG.match(value):
-        raise CleanupError(f"docker/image-hash.sh {directory} printed {value!r}")
+        raise CleanupError(f"{tree}/docker/image-hash.sh {directory} printed {value!r}")
     return value
 
 
@@ -181,6 +183,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--owner", required=True)
     parser.add_argument("--image", action="append", required=True, type=parse_image, metavar="PACKAGE=DIR")
+    parser.add_argument("--also-tree", action="append", default=[], metavar="PATH",
+                        help="another checkout whose docker/ directories' images are kept")
     parser.add_argument("--retention-days", type=float, default=30)
     parser.add_argument("--min-age-days", type=float, default=2)
     parser.add_argument("--dry-run", action="store_true")
@@ -190,7 +194,7 @@ def main(argv: list[str] | None = None) -> int:
 
     status = 0
     for package, directory in args.image:
-        protected = {"latest", inputs_hash(directory)}
+        protected = {"latest", *(inputs_hash(directory, tree) for tree in [".", *args.also_tree])}
         print(f"::group::{package} (keeps {' and '.join(sorted(protected))})")
         try:
             versions = list_versions(args.owner, package)
