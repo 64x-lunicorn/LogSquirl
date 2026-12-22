@@ -15,6 +15,8 @@
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: ["config:recommended", "schedule:weekly"],
   enabledManagers: ["custom.regex", "pip-compile"],
+  // The next milestone (#1097). Renovate still reads this file from master.
+  baseBranchPatterns: ["dev"],
   dependencyDashboard: true,
   labels: ["ci", "dependencies"],
   timezone: "Europe/Berlin",

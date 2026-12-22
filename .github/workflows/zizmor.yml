@@ -3,18 +3,18 @@ name: "Workflow Security"
 # zizmor audits the workflows, composite actions and Dependabot config for
 # template injection, credential leaks, excessive permissions and dangerous
 # triggers (#204). Its own workflow, not a CI Build job: the path filter would
-# otherwise leave "CI passed" waiting on a skipped job. The master push keeps
-# the code scanning baseline that pull requests are compared against, and the
+# otherwise leave "CI passed" waiting on a skipped job. The push to master or
+# dev keeps the code scanning baseline that pull requests are compared against, and the
 # weekly run picks up newly published advisories for the pinned actions.
 # The action-allowlist job lives here for the same path filter: it catches a
 # workflow change that needs a repository allowlist update before merge (#201).
 on:
   pull_request:
-    branches: [master]
+    branches: [master, dev]
     paths:
       - '.github/**'
   push:
-    branches: [master]
+    branches: [master, dev]
     paths:
       - '.github/**'
   schedule:

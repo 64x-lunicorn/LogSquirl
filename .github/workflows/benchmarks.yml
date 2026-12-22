@@ -92,7 +92,7 @@ on:
   # A pull request runs with the defaults of the inputs above: see the
   # benchmarks job's env, which repeats them.
   pull_request:
-    branches: [master]
+    branches: [master, dev]
     types: [opened, synchronize, reopened, labeled]
 
 # A dispatch waits for the one before it with the same ref and base_ref. A

@@ -154,7 +154,7 @@ def test_a_failed_delete_is_reported_and_the_rest_still_deleted(monkeypatch, cap
         return ""
 
     monkeypatch.setattr(gc, "gh_api", gh_api)
-    monkeypatch.setattr(gc, "inputs_hash", lambda directory: CURRENT)
+    monkeypatch.setattr(gc, "inputs_hash", lambda directory, tree=".": CURRENT)
     monkeypatch.setattr(gc, "registry_children", lambda owner, package, token: lambda d: [])
     monkeypatch.setattr(gc, "datetime", type("FixedNow", (datetime,), {"now": staticmethod(lambda tz=None: NOW)}))
 
@@ -165,3 +165,31 @@ def test_a_failed_delete_is_reported_and_the_rest_still_deleted(monkeypatch, cap
     out = capsys.readouterr().out
     assert "::error::logsquirl-x: deleting" in out
     assert "deleted 1 of 3 versions" in out
+
+
+def test_the_images_of_another_tree_are_kept(monkeypatch, capsys):
+    versions = [version(1, ["latest", CURRENT], 90), version(2, [OLD_HASH], 90), version(3, [COMMIT_TAG], 90)]
+    deleted = []
+
+    def gh_api(*args):
+        if args[0] == "--paginate":
+            return json.dumps([versions])
+        deleted.append(args[-1])
+        return ""
+
+    monkeypatch.setattr(gc, "gh_api", gh_api)
+    monkeypatch.setattr(gc, "inputs_hash", lambda directory, tree=".": OLD_HASH if tree == "dev-tree" else CURRENT)
+    monkeypatch.setattr(gc, "registry_children", lambda owner, package, token: lambda d: [])
+    monkeypatch.setattr(gc, "datetime", type("FixedNow", (datetime,), {"now": staticmethod(lambda tz=None: NOW)}))
+
+    assert gc.main(["--owner", "me", "--image", "logsquirl-x=docker/x", "--also-tree", "dev-tree"]) == 0
+    assert deleted == ["/users/me/packages/container/logsquirl-x/versions/3"]
+
+
+def test_the_inputs_hash_of_a_tree_is_that_of_its_own_docker_directory(tmp_path):
+    for name in ("one", "two"):
+        docker = tmp_path / name / "docker"
+        docker.mkdir(parents=True)
+        (docker / "image-hash.sh").write_text(f"echo {name} \"$1\" | shasum -a 256 | cut -d' ' -f1\n")
+    one = gc.inputs_hash("docker/x", str(tmp_path / "one"))
+    assert one != gc.inputs_hash("docker/x", str(tmp_path / "two"))

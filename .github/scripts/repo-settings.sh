@@ -2,9 +2,9 @@
 # The repository settings the workflows rely on but cannot declare themselves
 # (#201): read-only GITHUB_TOKEN by default, no pull requests created or
 # approved by workflows, an explicit allowlist of third-party actions, SHA
-# pinning required (#202), and protected release tags; plus the head branch
-# of a pull request deleted when it is merged (#773), which nothing else
-# cleans up. .github/scripts/stale-branches.sh lists what is left over.
+# pinning required (#202), protected release tags, and the same protection for
+# master and dev (#1097); plus the head branch of a pull request deleted when it
+# is merged (#773), which nothing else cleans up. .github/scripts/stale-branches.sh lists what is left over.
 #
 # Usage:
 #   .github/scripts/repo-settings.sh check    # report drift, exit 1 on any
@@ -62,6 +62,94 @@ ALLOWED_ACTIONS=(
 )
 
 TAG_RULESET_NAME="Protect release tags"
+MASTER_RULESET_NAME="Protect Master"
+DEV_RULESET_NAME="Protect dev"
+KEEP_DEV_RULESET_NAME="Keep dev"
+
+# What master and dev both ask for (#1097): changes only by a pull request that
+# is up to date with the branch and passed the required checks. No linear
+# history: dev is merged into master, and master into dev, with a merge commit,
+# so that neither loses track of what it has from the other. Admins may merge a
+# pull request past the rules, but not push past them.
+protected_branch_ruleset() { # name, ref
+  jq -n --arg name "$1" --arg ref "$2" '{
+    name: $name,
+    target: "branch",
+    enforcement: "active",
+    bypass_actors: [{actor_id: 5, actor_type: "RepositoryRole", bypass_mode: "pull_request"}],
+    conditions: {ref_name: {include: [$ref], exclude: []}},
+    rules: [
+      {type: "deletion"},
+      {type: "non_fast_forward"},
+      {type: "pull_request", parameters: {
+        allowed_merge_methods: ["merge", "squash"],
+        dismiss_stale_reviews_on_push: true,
+        require_code_owner_review: true,
+        require_extra_approval_for_unattributed_changes: true,
+        require_last_push_approval: false,
+        required_approving_review_count: 0,
+        required_review_thread_resolution: false
+      }},
+      {type: "required_status_checks", parameters: {
+        do_not_enforce_on_create: false,
+        strict_required_status_checks_policy: true,
+        required_status_checks: [
+          {context: "CI passed", integration_id: 15368},
+          {context: "Changelog", integration_id: 15368}
+        ]
+      }}
+    ]
+  }'
+}
+
+# dev is the head branch of the pull request that releases a milestone, and
+# delete_branch_on_merge would delete it then. Nobody bypasses this one, not
+# even the admin who merges.
+keep_dev_ruleset() {
+  jq -n --arg name "$KEEP_DEV_RULESET_NAME" '{
+    name: $name,
+    target: "branch",
+    enforcement: "active",
+    bypass_actors: [],
+    conditions: {ref_name: {include: ["refs/heads/dev"], exclude: []}},
+    rules: [{type: "deletion"}, {type: "non_fast_forward"}]
+  }'
+}
+
+branch_rulesets() { # one ruleset per line
+  protected_branch_ruleset "$MASTER_RULESET_NAME" "~DEFAULT_BRANCH" | jq -c .
+  protected_branch_ruleset "$DEV_RULESET_NAME" refs/heads/dev | jq -c .
+  keep_dev_ruleset | jq -c .
+}
+
+# The parts of a ruleset this script decides, in one order, so that a field
+# GitHub adds later is no drift.
+ruleset_facts() {
+  jq -cS '{
+    target, enforcement,
+    refs: .conditions.ref_name,
+    bypass: [.bypass_actors[] | {actor_id, actor_type, bypass_mode}],
+    rules: ([.rules[].type] | sort),
+    merge_methods: ([.rules[] | select(.type == "pull_request").parameters.allowed_merge_methods[]] | sort),
+    code_owner: [.rules[] | select(.type == "pull_request").parameters.require_code_owner_review],
+    up_to_date: [.rules[] | select(.type == "required_status_checks").parameters.strict_required_status_checks_policy],
+    checks: ([.rules[] | select(.type == "required_status_checks").parameters.required_status_checks[].context] | sort)
+  }'
+}
+
+ruleset_id() { # name
+  gh api --paginate "repos/$REPO/rulesets" | jq -r --arg name "$1" '.[] | select(.name == $name) | .id'
+}
+
+put_ruleset() { # ruleset
+  local id
+  id=$(ruleset_id "$(jq -r .name <<<"$1")")
+  if [ -z "$id" ]; then
+    gh api -X POST "repos/$REPO/rulesets" --input - <<<"$1" > /dev/null
+  else
+    gh api -X PUT "repos/$REPO/rulesets/$id" --input - <<<"$1" > /dev/null
+  fi
+}
 
 drift=0
 report() { # name, expected, actual
@@ -78,7 +166,7 @@ allowed_json() {
 }
 
 check() {
-  local perms workflow selected ruleset_id
+  local perms workflow selected ruleset_id wanted name id
   perms=$(gh api "repos/$REPO/actions/permissions")
   report "actions allowed_actions" selected "$(jq -r .allowed_actions <<<"$perms")"
   if [ "$defer_sha_pinning" = false ]; then
@@ -98,7 +186,20 @@ check() {
     report "patterns_allowed" "$(allowed_json)" "$(jq -c '.patterns_allowed | sort' <<<"$selected")"
   fi
 
-  ruleset_id=$(gh api "repos/$REPO/rulesets" --jq ".[] | select(.name == \"$TAG_RULESET_NAME\") | .id")
+  report "merge commits and squash merges allowed" "true true" \
+    "$(gh api "repos/$REPO" --jq '"\(.allow_merge_commit) \(.allow_squash_merge)"')"
+
+  while IFS= read -r wanted; do
+    name=$(jq -r .name <<<"$wanted")
+    id=$(ruleset_id "$name")
+    if [ -z "$id" ]; then
+      report "ruleset $name" present missing
+    else
+      report "ruleset $name" "$(ruleset_facts <<<"$wanted")" "$(gh api "repos/$REPO/rulesets/$id" | ruleset_facts)"
+    fi
+  done < <(branch_rulesets)
+
+  ruleset_id=$(ruleset_id "$TAG_RULESET_NAME")
   if [ -z "$ruleset_id" ]; then
     report "tag ruleset" present missing
   else
@@ -124,11 +225,17 @@ apply() {
     gh api -X PUT "repos/$REPO/actions/permissions/selected-actions" --input - > /dev/null
   gh api -X PUT "repos/$REPO/actions/permissions/workflow" \
     -f default_workflow_permissions=read -F can_approve_pull_request_reviews=false > /dev/null
-  gh api -X PATCH "repos/$REPO" -F delete_branch_on_merge=true > /dev/null
+  gh api -X PATCH "repos/$REPO" -F delete_branch_on_merge=true \
+    -F allow_merge_commit=true -F allow_squash_merge=true > /dev/null
+
+  local ruleset
+  while IFS= read -r ruleset; do
+    put_ruleset "$ruleset"
+  done < <(branch_rulesets)
 
   # Only repository admins (role id 5) may create release tags; nobody may move
   # or delete one, so a published release keeps pointing at what was attested.
-  local body ruleset_id
+  local body
   body=$(jq -n --arg name "$TAG_RULESET_NAME" '{
     name: $name,
     target: "tag",
@@ -137,12 +244,7 @@ apply() {
     conditions: {ref_name: {include: ["refs/tags/v*"], exclude: []}},
     rules: [{type: "creation"}, {type: "update"}, {type: "deletion"}]
   }')
-  ruleset_id=$(gh api "repos/$REPO/rulesets" --jq ".[] | select(.name == \"$TAG_RULESET_NAME\") | .id")
-  if [ -z "$ruleset_id" ]; then
-    gh api -X POST "repos/$REPO/rulesets" --input - <<<"$body" > /dev/null
-  else
-    gh api -X PUT "repos/$REPO/rulesets/$ruleset_id" --input - <<<"$body" > /dev/null
-  fi
+  put_ruleset "$body"
 }
 
 case "$mode" in
