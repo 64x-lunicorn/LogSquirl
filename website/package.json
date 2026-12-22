@@ -11,11 +11,11 @@
     "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.43.2",
-    "astro": "^7.4.14",
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "^7.5.1",
     "github-slugger": "^2.0.0",
     "sharp": "^0.35.6",
-    "starlight-links-validator": "^0.27.1"
+    "starlight-links-validator": "^0.27.2"
   },
   "overrides": {
     "css-what": "^8.1.0",
