@@ -905,6 +905,13 @@ running it on master without that publishes any hash tag still missing.
 
 ### Release Process
 
+LogSquirl is in maintenance mode (`CONTRIBUTING.md`, *Maintenance mode*), which sets when a release is made:
+
+- **A planned release**, the release of a milestone, comes at most once every three months.
+- **A patch release** ships bug fixes and security patches whenever they are needed, as a patch version of the current
+  stable release (27.03.1, 27.03.2, ...).
+- **Betas** come only before a planned release, not before a patch release.
+
 A milestone's release is prepared on dev, which is then merged into master; a patch is prepared on master (see
 *Branches*). A release is prepared in one pull request that sets the version in `CMakeLists.txt`, turns `# Unreleased` in
 `CHANGELOG.md` into the release's section, adds the release's `changelog` entry to `latest.json` and its page on
