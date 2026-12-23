@@ -454,7 +454,7 @@ jobs:
 
       - name: Upload to code scanning
         if: ${{ !cancelled() && hashFiles('sbom-vulns.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: sbom-vulns.sarif
           category: sbom-vulns
@@ -751,7 +751,7 @@ jobs:
       # to be rebuilt in shell, so it stays (#204).
       - name: Create draft release # zizmor: ignore[superfluous-actions]
         id: draft
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           tag_name: ${{ needs.prepare.outputs.tag }}
           name: "LogSquirl ${{ needs.prepare.outputs.tag }}"
