@@ -1,6 +1,6 @@
-"""Finds where a benchmark's series of nightly runs moved up (#677).
+"""Finds where a benchmark's series of runs moved up (#677).
 
-The nightly Performance workflow keeps one value per benchmark and run on the
+The weekly Performance workflow keeps one value per benchmark and run on the
 perf-data branch: the median wall-clock of the e2e suite, and the instruction
 count of each Catch2 benchmark. A regression is a *change point* in that
 series: a run from which on every run, up to the latest, is above the limit

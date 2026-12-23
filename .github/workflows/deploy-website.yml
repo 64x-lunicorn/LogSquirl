@@ -8,7 +8,7 @@ on:
   # for the next release (#350). That such a change builds and its links hold
   # is checked per pull request by CI Build's Website job (#311).
   #
-  # The nightly Performance run dispatches it too, with performance_trend, once
+  # The weekly Performance run dispatches it too, with performance_trend, once
   # it has recorded a run of master on the perf-data branch (#678). That
   # rebuilds the site of the last published release with the new run on its
   # Performance page: the website code stays the release's, so #350 holds.
@@ -44,7 +44,7 @@ jobs:
     # the default 6 hours (#206).
     timeout-minutes: 20
     steps:
-      # A release deploys master as it is; the nightly update rebuilds what
+      # A release deploys master as it is; the performance update rebuilds what
       # the last release deployed, the newest GitHub release that is not a
       # draft (a beta deploys as well), so no website change of master since
       # then goes live with it (#350, #678).
@@ -77,7 +77,7 @@ jobs:
 
       # These steps are master's, the tree is the release's: a release made
       # before a file they use existed cannot be rebuilt by them. A release
-      # without the Performance page has nothing for the nightly update to
+      # without the Performance page has nothing for that update to
       # bring, either. The site stays as it is until the next release
       # deploys (#731).
       - name: Check that the release's site can be rebuilt

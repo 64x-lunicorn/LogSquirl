@@ -1,4 +1,4 @@
-"""Tests for perf-history.py (#441, #677): finding change points in the nightly
+"""Tests for perf-history.py (#441, #677): finding change points in the weekly
 performance runs, wall-clock and instruction counts, checking the Budgets, and
 recording each run on the data branch."""
 
@@ -90,7 +90,7 @@ def test_a_wall_clock_shift_that_persists_is_a_change_point_with_its_commits():
     assert row.streak == 2
 
 
-def test_one_slow_night_is_pending():
+def test_one_slow_run_is_pending():
     runs = series([1.0] * 8 + [1.5])
     assert only(ph.compare(runs[-1], runs[:-1])).status == "pending"
 
@@ -105,10 +105,27 @@ def test_a_budget_may_set_the_absolute_margin_of_its_benchmark():
 
 
 def test_too_few_runs_report_only():
-    runs = series([1.0] * 3 + [5.0])
+    runs = series([1.0] * 2 + [5.0])
     row = only(ph.compare(runs[-1], runs[:-1]))
     assert row.status == "warming-up"
-    assert row.history_count == 3
+    assert row.history_count == 2
+
+
+def test_three_runs_of_a_cpu_model_are_enough_to_compare_wall_clock():
+    # Weekly runs are spread over several CPU models: six on one would take
+    # three months or more (#1081).
+    runs = series([1.0] * 3 + [5.0, 5.0])
+    assert only(ph.compare(runs[-2], runs[:-2])).status == "pending"
+    assert only(ph.compare(runs[-1], runs[:-1])).status == "regression"
+
+
+def test_the_reference_follows_an_improvement_within_a_few_runs():
+    # 14 weekly runs on one CPU model are seven months or more; a reference that old
+    # would hide a regression back to the level before an improvement (#1081).
+    runs = count_series([1_000_000] * 10 + [800_000] * 5 + [1_000_000])
+    row = only(rows_of(ph.compare(runs[-1], runs[:-1]), "instructions"))
+    assert row.status == "regression"
+    assert row.reference == 800_000
 
 
 def test_no_history_reports_every_benchmark_as_new():
@@ -136,6 +153,22 @@ def test_more_instructions_than_the_threshold_is_a_regression_at_once():
     assert row.last_good["commit"] == sha(5)
     assert row.first_bad["commit"] == sha(6)
     assert row.limit == pytest.approx(1_020_000)
+
+
+def test_two_runs_of_counts_are_enough_to_compare():
+    # Weekly runs, spread over CPU models, reach a third one only after
+    # months (#1081).
+    runs = count_series([1_000_000] * 2 + [1_030_000])
+    assert only(rows_of(ph.compare(runs[-1], runs[:-1]), "instructions")).status == "regression"
+    runs = count_series([1_000_000, 1_030_000])
+    assert only(rows_of(ph.compare(runs[-1], runs[:-1]), "instructions")).status == "warming-up"
+
+
+def test_two_runs_of_counts_that_differ_leave_room_for_both():
+    # A benchmark whose count jumps between two values (5 % in
+    # logsquirl_filteredview_read_benchmark) is no regression at the higher one.
+    runs = count_series([1_000_000, 1_050_000, 1_050_000])
+    assert only(rows_of(ph.compare(runs[-1], runs[:-1]), "instructions")).status == "ok"
 
 
 def test_a_count_within_its_threshold_is_ok():
@@ -534,13 +567,13 @@ def test_wall_clock_compares_only_with_runs_of_the_same_cpu_model():
     # Medians differ by up to 24 % between CPU models, by about 1.4 % on one
     # (#675): a run compares only with earlier runs of its own model.
     epyc = series([1.0] * 8)
-    xeon = [entry(20 + i, {"grep": 1.25}, cpu=OTHER_CPU) for i in range(3)]
+    xeon = [entry(20 + i, {"grep": 1.25}, cpu=OTHER_CPU) for i in range(2)]
     row = only(ph.compare(entry(30, {"grep": 1.25}, cpu=OTHER_CPU), epyc + xeon))
     assert row.status == "warming-up"
-    assert row.history_count == 3
+    assert row.history_count == 2
     row = only(ph.compare(entry(31, {"grep": 1.0}), epyc + xeon))
     assert row.status == "ok"
-    assert row.history_count == 8
+    assert row.history_count == 6
 
 
 def test_a_run_landing_on_another_cpu_model_is_no_change_point():
@@ -563,8 +596,8 @@ def test_the_summary_names_the_cpu_model_and_its_earlier_runs():
 
 def test_wall_clock_still_files_nothing():
     # Instruction counts stay the gate (#671, #672); the same-model spread
-    # that would make wall-clock trustworthy enough to file is measured over
-    # eight weeks of nightly runs first (#675).
+    # that would make wall-clock trustworthy enough to file is measured with
+    # `spread` first (#675).
     runs = series([1.0] * 8 + [1.5, 1.5])
     rows = ph.compare(runs[-1], runs[:-1])
     assert only(rows).status == "regression"
@@ -814,3 +847,62 @@ def test_the_spread_command_can_start_at_a_date(tmp_path):
     ph.main(["spread", "--data-dir", str(tmp_path / "data"), "--since", "2026-10-03",
              "--json", str(out_json)])
     assert only(json.loads(out_json.read_text())["models"])["runs"] == 2
+
+
+# --- #1081: a scheduled run skips a commit that was already measured ---------
+
+def measured(tmp_path, capsys, commit: str) -> str:
+    capsys.readouterr()
+    assert ph.main(["measured", "--data-dir", str(tmp_path / "data"), "--commit", commit,
+                    "--e2e-runs", "21", "--counts-log-file-mb", "32"]) == 0
+    return capsys.readouterr().out.strip()
+
+
+def full_run(*, runs: int = 21, counts: dict | None = None) -> dict:
+    e = entry(1, {"grep": 1.0}, counts=counts or counts_block({KEY: 1000}))
+    e["config"] = {"runs": runs}
+    return e
+
+
+def was_measured(e: dict) -> bool:
+    return ph.was_measured([e], sha(1), e2e_runs=21, log_file_mb=32)
+
+
+def test_a_recorded_commit_was_measured(tmp_path, capsys):
+    run_record(tmp_path, {"grep": 1.0}, day=1, counts={KEY: 1000})
+    run_record(tmp_path, {"grep": 1.0}, day=2, counts={KEY: 1000})
+    assert measured(tmp_path, capsys, sha(1)) == "true"
+    assert measured(tmp_path, capsys, sha(2)) == "true"
+    assert measured(tmp_path, capsys, sha(3)) == "false"
+
+
+def test_without_history_nothing_was_measured(tmp_path, capsys):
+    assert measured(tmp_path, capsys, sha(1)) == "false"
+
+
+def test_a_trial_run_does_not_count_as_measured(tmp_path, capsys):
+    run_record(tmp_path, {"grep": 1.0}, day=1, dest="trial", counts={KEY: 1000})
+    assert measured(tmp_path, capsys, sha(1)) == "false"
+
+
+def test_a_run_without_counts_is_measured_again(tmp_path, capsys):
+    run_record(tmp_path, {"grep": 1.0}, day=1)
+    assert measured(tmp_path, capsys, sha(1)) == "false"
+
+
+def test_a_run_whose_counts_are_incomplete_is_measured_again():
+    e = full_run(counts=counts_block({KEY: 1000}, failed=[BIN]))
+    assert was_measured(e) is False
+
+
+def test_a_dispatched_run_with_other_sizes_does_not_count_as_measured():
+    # Counts compare only within one Log File size, so a run with 4 MiB leaves
+    # the commit out of the series of the scheduled runs.
+    assert was_measured(full_run(counts=counts_block({KEY: 1000}, log_file_mb=4))) is False
+    assert was_measured(full_run(runs=3)) is False
+    assert was_measured(full_run(runs=42)) is True
+
+
+def test_an_unusable_run_is_measured_again():
+    assert was_measured(full_run()) is True
+    assert was_measured(noisy(full_run())) is False
