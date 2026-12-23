@@ -1324,13 +1324,21 @@ parent's range allows the fixed version, an override below when it does not. An 
 **Website npm overrides.** `website/package.json` cannot carry comments, so each entry of its `overrides` is listed
 here. Dependabot keeps an override when it updates the lockfile, but never proposes removing one.
 
-- `postcss-nested` → `postcss-selector-parser` `^7.1.6` (#768): GHSA-rj75-hqrm-r3gf has no patched 6.x, and
-  `@expressive-code/core` 0.44.2 still asks for `postcss-nested` `^6`. The built site was byte-identical with 7.1.6.
+- `postcss-nested` → `postcss-selector-parser` `^7.1.8` (#768, #1106): GHSA-rj75-hqrm-r3gf has no patched 6.x, and
+  `@expressive-code/core` 0.44.2 still asks for `postcss-nested` `^6`. 7.1.8 also fixes GHSA-67xj-gfww-g738. The built
+  site was byte-identical with 7.2.1.
   Remove the override once `@expressive-code/core` asks for `postcss-nested` 7 or later.
 - `css-what` `^8.1.0` (#1073): GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4 and GHSA-9j36-46c5-8qff have no patched 7.x,
   and `svgo` 4.1.0 (under Astro) and its `css-select` 6.0.0 still ask for `css-what` `^7.0.0`. The built site was
   byte-identical with 8.1.0, and so was svgo's output for an SVG whose `<style>` uses child, attribute, `:not()`,
   sibling and `:nth-child()` selectors. Remove the override once `svgo` asks for `css-what` 8 or later.
+- `domutils` `^4.1.0` (#1106): six advisories (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr, GHSA-5pwf-qwq7-cwxj,
+  GHSA-f3vc-4w2g-4762, GHSA-pvqx-4ghw-x6gp, GHSA-qx47-vpjg-465w) have no patched 3.x, and `css-select` 6.0.0 (under
+  `svgo`) still asks for 3.x. The built site and svgo's output for an SVG like the one above were byte-identical with
+  4.1.2. Remove the override once `css-select` asks for `domutils` 4.1 or later.
+- `parse5` `^8.1.1` (#1106): GHSA-wp8c-jm64-5g84 has no patched 7.x, and `hast-util-from-html` 2.0.3 (under
+  `starlight-links-validator`) still asks for 7.x. The built site and the tree of a test page were identical with 8.1.1.
+  Remove the override once `hast-util-from-html` asks for `parse5` 8.1.1 or later.
 
 Both open their pull requests against dev (*Branches*). Dependabot's security updates ignore that and go to master;
 a finding of the daily vulnerability scan in what Renovate tracks is fixed on master by hand when it cannot wait.
