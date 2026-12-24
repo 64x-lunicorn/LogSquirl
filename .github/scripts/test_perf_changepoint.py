@@ -1,5 +1,5 @@
 """Tests for perf_changepoint.py (#677): a regression is a change point in a
-benchmark's series of nightly runs, not one run against a threshold."""
+benchmark's series of runs, not one run against a threshold."""
 
 from __future__ import annotations
 

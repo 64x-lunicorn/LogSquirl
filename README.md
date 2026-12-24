@@ -148,7 +148,7 @@ The [user guide](https://logsquirl.lunicorn-lab.de/docs/) covers filters, charts
 
 - **Fast where it matters.** Multi-threaded, SIMD-optimized search. Persistent index caching for
   reopening files. Automatic encoding detection. Direct support for `.gz`, `.bz2`, `.xz`, `.zst`,
-  `.lz4`, and tarballs. Master is measured every night against its own history and budgets; the
+  `.lz4`, and tarballs. Master is measured every week it changed, against its own history and budgets; the
   [performance trend](https://logsquirl.lunicorn-lab.de/performance/) shows each scenario over time.
 - **Make the important parts stand out.** Save and group filters, pin them across sessions, and
   switch between color highlighter sets. Browse supported formats as structured tables, or chart

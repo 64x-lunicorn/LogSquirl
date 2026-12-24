@@ -12,7 +12,7 @@ import perf_margin as pm
 
 # The e2e suite's numbers: 5 % tolerance, an absolute margin of at most 1 ms.
 SUITE = {"tolerance_percent": 5, "min_delta_cap_seconds": 0.001}
-# The nightly wall-clock series' (perf-history.py WALL_CLOCK, at a change
+# The wall-clock series' (perf-history.py WALL_CLOCK, at a change
 # point): 10 %, at most 10 ms.
 HISTORY = {"tolerance_percent": 10, "min_delta_cap_seconds": 0.010}
 

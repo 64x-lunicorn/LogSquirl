@@ -1,4 +1,4 @@
-"""What the nightly performance scripts share (#677): loading a sibling script
+"""What the performance scripts share (#677): loading a sibling script
 and writing seconds.
 
 perf-history.py, perf-budgets.py and perf-issues.py are scripts with a dash in
