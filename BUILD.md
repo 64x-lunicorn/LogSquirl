@@ -1212,7 +1212,8 @@ Worth knowing:
 - A merge to dev starts no CI Build; the pull request was built merged onto the tip of dev. CodeQL and zizmor do run
   there, as the baseline its pull requests are compared with, and Docker Images publishes changed build images.
 - Scheduled workflows run from master, so a change to one has no effect before it is there.
-- `Closes #N` closes an issue when the change reaches master. For milestone work that is the release.
+- `Closes #N` closes an issue only when the change reaches master. An issue whose pull request is merged to dev is closed
+  by hand once it is done (`docs/agents/issue-tracker.md`, *Release planning*).
 
 ### Workflows
 

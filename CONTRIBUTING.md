@@ -129,8 +129,9 @@ For something that is bigger than a ten line fix:
 request against **`dev`**, which GitHub does not preselect. Against **`master`** go only urgent bug
 fixes and security patches for the current release, changes to CI only, and documentation of the
 released state; the maintainer merges them into `dev` afterwards. If you picked the wrong one,
-the base can be changed on the pull request. An issue closes when the change reaches `master`,
-for milestone work with the release. BUILD.md, *Branches*, has the details.
+the base can be changed on the pull request. An issue is closed once the
+change that resolves it is merged; its milestone says which release brings it. BUILD.md,
+*Branches*, has the details.
 
 ## Tests for new functionality
 
