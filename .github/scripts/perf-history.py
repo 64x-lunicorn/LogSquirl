@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Finds the change points of a nightly performance run, checks its Budgets and records it (#441, #677, #685).
+"""Finds the change points of a weekly performance run, checks its Budgets and records it (#441, #677, #685).
 
 The Performance workflow (.github/workflows/performance.yml) measures master
-every night on a GitHub-hosted runner, two ways:
+once a week, when it changed, on a GitHub-hosted runner, two ways:
 
 - wall-clock: the e2e performance suite's median per benchmark
   (benchmark_report.json), the benchmark mode's scenarios on the large
@@ -65,7 +65,12 @@ Usage:
       [--instruction-counts after.json --counts-cpu CPU [--counts-log-file-mb N]] \\
       [--reference-report reference_report.json --reference-tag TAG [--reference-commit SHA]] \\
       [--budgets tests/e2e/budgets.json] [--accept] [--markdown OUT.md] [--json OUT.json]
+  perf-history.py measured --data-dir DIR --commit SHA --e2e-runs N --counts-log-file-mb N
   perf-history.py spread --data-dir DIR [--since YYYY-MM-DD] [--markdown OUT.md] [--json OUT.json]
+
+`measured` prints true when history/ holds a complete run of the commit, one
+with usable wall-clock, every benchmark binary counted and the given sizes,
+and false when it does not; a scheduled run measures only on false (#1081).
 
 `spread` computes, per runner CPU model, how much the medians of the usable
 history/ runs vary (the CV of each benchmark's medians), for the reference
@@ -97,15 +102,20 @@ from perf_common import format_seconds, load_script
 perf_budgets = load_script("perf_budgets", "perf-budgets.py")
 instruction_counts = load_script("instruction_counts", "instruction-counts.py")
 
-WALL_CLOCK = perf_changepoint.Rule(window=14, min_history=6, persistence=2,
+# Sized for one run a week (#1081) spread over about seven CPU models, of which
+# the most common gets a third to a half of the runs: `window` runs of one model are
+# three to five months, `min_history` of them about seven weeks (counts
+# are spread over the models more evenly than wall-clock, so they need fewer). BUILD.md,
+# "Weekly performance", has the reasons and the replay of the recorded runs
+# behind each number.
+WALL_CLOCK = perf_changepoint.Rule(window=6, min_history=3, persistence=2,
                                    tolerance_percent=10.0, min_delta_cap=0.010)
 INSTRUCTIONS = perf_changepoint.Rule(
-    window=14, min_history=3, persistence=1,
+    window=6, min_history=2, persistence=1,
     tolerance_percent=instruction_counts.DEFAULT_THRESHOLD_PERCENT, min_delta_cap=0.0)
-# Wall-clock is compared within one runner CPU model (#685), but the spread
-# of one model is known from a single pair of runs (1.4 %, #675). Instruction
+# Wall-clock is compared within one runner CPU model (#685). Instruction
 # counts stay the gate; whether wall-clock may file issues is re-decided with
-# the spread `spread` measures over eight weeks of nightly runs.
+# the spread `spread` measures (#675).
 WALL_CLOCK_FILES_ISSUES = False
 # A run whose median within-run CV is above this is recorded, not compared
 # (#685): run 36156375955 had 61 %, the others 4-7 % (#675).
@@ -226,6 +236,20 @@ def usable(entry: dict) -> bool:
     """Whether the run's wall-clock may be compared: its median within-run CV
     is at most MAX_USABLE_CV_PERCENT. A run recorded before #685 is."""
     return entry.get("usable", True) is not False
+
+
+def was_measured(entries: list[dict], commit: str, *, e2e_runs: int, log_file_mb: int) -> bool:
+    """Whether a run of commit is recorded that a new one would only repeat.
+    One without all its counts, with unusable wall-clock, with fewer runs per
+    benchmark or with counts on Log Files of another size is not."""
+    for entry in entries:
+        counts = entry.get("instruction_counts")
+        if entry.get("commit") == commit and usable(entry) \
+                and (entry.get("config") or {}).get("runs", 0) >= e2e_runs \
+                and counts is not None and not counts.get("failed_binaries") \
+                and counts.get("log_file_mb") == log_file_mb:
+            return True
+    return False
 
 
 def median_cv_percent(benchmarks: dict) -> float | None:
@@ -687,7 +711,7 @@ def _run_lines(info: dict) -> list[str]:
 
 
 def markdown(rows: list[Row], budget_rows: list[BudgetRow],
-             title: str = "Nightly performance", info: dict | None = None) -> str:
+             title: str = "Performance of master", info: dict | None = None) -> str:
     wall = [r for r in rows if r.metric == "wall-clock"]
     counts = [r for r in rows if r.metric == "instructions"]
     lines = [f"## {title}", ""]
@@ -934,7 +958,7 @@ def spread_markdown(result: dict) -> str:
         return "–" if value is None else f"{value:.1f} %"
 
     lines = [
-        "## Spread of the nightly wall-clock medians within one CPU model",
+        "## Spread of the wall-clock medians within one CPU model",
         "",
         "For the re-decision on a dedicated benchmark runner (#675): a machine pays off if the "
         "same-model medians vary by more than 3 %. *Reference build* is the CV of each "
@@ -979,6 +1003,14 @@ def spread_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def measured_command(args: argparse.Namespace) -> int:
+    entries = load_entries(Path(args.data_dir) / "history")
+    print("true" if was_measured(
+        entries, args.commit, e2e_runs=args.e2e_runs,
+        log_file_mb=args.counts_log_file_mb) else "false")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -1004,6 +1036,13 @@ def main(argv: list[str] | None = None) -> int:
                      help="record this run as the start of a new level; it finds no regression")
     rec.add_argument("--markdown", help="write the summary here")
     rec.add_argument("--json", help="write the comparison and its findings as JSON here")
+    mea = sub.add_parser("measured", help="whether history/ holds a complete run of a commit (#1081)")
+    mea.add_argument("--data-dir", required=True, help="a checkout of the perf-data branch")
+    mea.add_argument("--commit", required=True)
+    mea.add_argument("--e2e-runs", type=int, required=True,
+                     help="the runs per benchmark a new run would do")
+    mea.add_argument("--counts-log-file-mb", type=int, required=True,
+                     help="the LOGSQUIRL_BENCHMARK_LOG_FILE_MB a new run would count with")
     spr = sub.add_parser("spread", help="the spread of the medians within each CPU model (#675)")
     spr.add_argument("--data-dir", required=True, help="a checkout of the perf-data branch")
     spr.add_argument("--since", help="only runs recorded on or after this date, YYYY-MM-DD")
@@ -1012,6 +1051,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "spread":
         return spread_command(args)
+    if args.command == "measured":
+        return measured_command(args)
     return record(args)
 
 

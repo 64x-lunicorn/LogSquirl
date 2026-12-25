@@ -26,7 +26,7 @@
 # LOGSQUIRL_BUILD_ROOT, LOGSQUIRL_CMAKE_OPTS and LOGSQUIRL_VERSION, as the
 # composite actions set them; LOGSQUIRL_BENCHMARK_LOG_FILE_MB and
 # LOGSQUIRL_BENCHMARK_SESSION_LOG_FILE_MB, when set, reach instruction-counts.sh
-# (the nightly Performance run counts larger Log Files than a pull request).
+# (the weekly Performance run counts larger Log Files than a pull request).
 set -euo pipefail
 
 usage="usage: instruction-counts-side.sh before|after, or recount <target>..."

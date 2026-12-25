@@ -1,4 +1,4 @@
-"""Tests for perf-issues.py (#677): which issue the nightly Performance run
+"""Tests for perf-issues.py (#677): which issue the Performance run
 opens, updates or leaves alone for its findings, and what the issue says."""
 
 from __future__ import annotations
@@ -137,7 +137,7 @@ def test_issues_of_other_scenarios_are_left_alone():
     assert only(plan(regression(), issues=[issue(3, other["body"])]))["action"] == "create"
 
 
-def test_the_fingerprint_ignores_the_numbers_of_the_night():
+def test_the_fingerprint_ignores_the_numbers_of_the_run():
     a = regression()
     b = {**regression(), "measured": 1_040_000, "delta_percent": 4.0, "streak": 2}
     assert pi.fingerprint([a]) == pi.fingerprint([b])
@@ -201,7 +201,7 @@ def test_a_synthetic_regression_files_an_issue_naming_its_commit_range(tmp_path)
         sys.modules["perf_history"] = ph
         spec.loader.exec_module(ph)
 
-    def night(day: int, instructions: int) -> int:
+    def run(day: int, instructions: int) -> int:
         report = tmp_path / f"report-{day}.json"
         report.write_text(json.dumps({"system": {"cpu": "EPYC"}, "benchmarks": {
             "grep_log_1gb_simple": {"median_seconds": 0.8}}}))
@@ -219,9 +219,9 @@ def test_a_synthetic_regression_files_an_issue_naming_its_commit_range(tmp_path)
         ])
 
     for day in range(1, 6):
-        assert night(day, 50_000_000) == 0
+        assert run(day, 50_000_000) == 0
     # The test commit of day 6 costs 3 % more instructions.
-    assert night(6, 51_500_000) == 1
+    assert run(6, 51_500_000) == 1
 
     (tmp_path / "issues.json").write_text("[]")
     assert pi.main(["plan", "--comparison", str(tmp_path / "comparison.json"),

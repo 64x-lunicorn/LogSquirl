@@ -231,10 +231,10 @@ Pull request CI does not run the performance suite. A pull request that changes 
 paint path) or carries the `performance` label gets a before/after comparison of the
 benchmarks and the performance suite as a comment instead, from the **Benchmarks** workflow;
 it reports and never fails the pull request (`tests/benchmarks/README.md`, *Before and after
-in CI*). The nightly **Performance** workflow measures master on GitHub-hosted runners,
+in CI*). The weekly **Performance** workflow measures master on GitHub-hosted runners,
 wall-clock and instruction counts, and checks the Budgets of ADR 0018; when the instruction
 counts of a benchmark step up from one run on, or a Budget breaks, it opens a `needs-triage`
-issue naming the scenario and the commit range it happened in (BUILD.md, *Nightly
+issue naming the scenario and the commit range it happened in (BUILD.md, *Weekly
 performance*).
 
 **Instruction count gate.** Every pull request that CI builds counts the instructions of each

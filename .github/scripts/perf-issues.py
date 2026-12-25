@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plans the issues the nightly Performance run files for its findings (#677).
+"""Plans the issues the Performance run files for its findings (#677).
 
 perf-history.py writes the findings of a run of master: an instruction count
 that moved up at a change point, a Budget it broke, a benchmark that went
@@ -14,10 +14,10 @@ One issue per scenario, found again by the marker SCENARIO_MARKER in its body
 
 - no issue of the scenario is open: one is opened, labelled needs-triage and
   performance;
-- one is open: its body is replaced with this run's findings (the numbers of
-  the night, the run that saw them), and when the findings are not the ones
-  it already holds (another benchmark, another change point) a comment says
-  what is new, so the change notifies;
+- one is open: its body is replaced with this run's findings (its numbers
+  and its link), and when the findings are not the ones it already holds
+  (another benchmark, another change point) a comment says what is new, so
+  the change notifies;
 - none is open, but one was closed holding exactly these findings (the
   findings marker: kind, benchmark and first bad commit of each):
   nothing happens. A maintainer closed it for these findings; the run reports
@@ -53,6 +53,8 @@ from perf_common import format_seconds, load_script
 
 perf_budgets = load_script("perf_budgets", "perf-budgets.py")
 
+# Issues are found by this marker, so it keeps the name it had when the run was
+# nightly (#1081).
 MARKER = "logsquirl-nightly-performance"
 LABELS = ["needs-triage", "performance"]
 
@@ -62,7 +64,7 @@ def scenario_marker(scenario: str) -> str:
 
 
 def finding_id(f: dict) -> str:
-    """What a finding is, without the numbers of the night: its kind, its
+    """What a finding is, without the numbers of the run: its kind, its
     benchmark and its first bad commit."""
     first_bad = (f.get("first_bad") or {}).get("commit", "")
     text = json.dumps([f["kind"], f.get("budget_key") or f["benchmark"], first_bad])
@@ -92,7 +94,7 @@ def _held(issue: dict) -> tuple[str | None, set[str]]:
 
 
 def title(scenario: str) -> str:
-    return f"The nightly performance run found a regression in {scenario}"
+    return f"The Performance run found a regression in {scenario}"
 
 
 # ---------------------------------------------------------------------------
@@ -178,7 +180,7 @@ def render_body(scenario: str, found: list[dict], run: dict, *, server_url: str,
         findings_marker(found),
         "## What happens",
         "",
-        f"The nightly Performance run [{escape(run.get('run_id', ''))}]"
+        f"The Performance run [{escape(run.get('run_id', ''))}]"
         f"({run_url(server_url, repo, run.get('run_id', ''))}) of master at "
         f"[{commit[:12]}]({server_url}/{repo}/commit/{commit}) found in **{escape(scenario)}**:",
         "",
@@ -200,9 +202,9 @@ def render_body(scenario: str, found: list[dict], run: dict, *, server_url: str,
         "- A Budget: ADR 0018 and `tests/e2e/budgets.json` hold it; changing a Budget means "
         "changing the ADR.",
         "- An intended cost: dispatch the Performance workflow from master with "
-        "`accept_new_level` (BUILD.md, *Nightly performance*), then close this issue.",
+        "`accept_new_level` (BUILD.md, *Weekly performance*), then close this issue.",
         "",
-        "Each nightly run updates this issue while the finding stands and comments when a new "
+        "Each run updates this issue while the finding stands and comments when a new "
         "one joins it. Closed, it stays closed for these findings.",
         "",
         "> *Filed by the Performance workflow (#677).*",
@@ -213,7 +215,7 @@ def render_body(scenario: str, found: list[dict], run: dict, *, server_url: str,
 
 def render_comment(found: list[dict], run: dict, *, server_url: str, repo: str) -> str:
     return "\n".join([
-        f"The nightly Performance run [{escape(run.get('run_id', ''))}]"
+        f"The Performance run [{escape(run.get('run_id', ''))}]"
         f"({run_url(server_url, repo, run.get('run_id', ''))}) has findings this issue did "
         "not hold yet; the description now lists them all:",
         "",
