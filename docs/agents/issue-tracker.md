@@ -28,7 +28,9 @@ LogSquirl is in maintenance mode (`CONTRIBUTING.md`, *Maintenance mode*): bugs a
 - **Only the maintainer moves a ticket to another milestone or removes it.**
 - **An agent may filter by milestone** to find the planned work: `gh issue list --milestone "26.11.0" --state open`. Among `ready-for-agent` tickets, those in the nearest open milestone come first.
 - **A release that has gone into beta takes fixes only.** Accepted features go into the next milestone.
-- **Milestone work goes to `dev`**, not to `master` (`BUILD.md`, *Branches*). `Closes #N` takes effect only on `master`, so a ticket merged to `dev` stays open until the release; whoever merges it comments with the pull request. Before picking up a ticket, check that no merged pull request already covers it, and treat a blocker whose pull request is merged to `dev` as done.
+- **Milestone work goes to `dev`**, not to `master` (`BUILD.md`, *Branches*). Its tickets are closed when they are done, not when they are released.
+- **A ticket is closed once its pull request is merged to `dev` and every acceptance criterion is met.** `Closes #N` takes effect only on `master`, so whoever merges it closes the ticket by hand, with a comment that links the pull request and says the change ships with the milestone's release. The ticket keeps its milestone, which says which release that is.
+- **A ticket stays open while a criterion can only be checked on `master`**, such as a scheduled workflow or the configuration of an update bot. Whoever merges it comments with the pull request and what is left to check. Before picking up an open ticket, check that no merged pull request already covers it, and treat a blocker whose pull request is merged to `dev` as done.
 - **At release** the maintainer closes the milestone. Anything still open is moved to the next milestone or back to the backlog, deliberately.
 
 ## Pull requests as a triage surface
