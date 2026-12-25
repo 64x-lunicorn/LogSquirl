@@ -1,6 +1,6 @@
 name: "Performance"
 
-# Measures master every night, keeps every result and files an issue when a
+# Measures master once a week, when it changed, keeps every result and files an issue when a
 # benchmark regressed or a Budget broke (#441, #677, #685).
 #
 # Two jobs measure the same commit on GitHub-hosted runners, side by side:
@@ -21,7 +21,7 @@ name: "Performance"
 #   between the runners' CPU models.
 #
 # The record job finds the change points of each benchmark's series
-# (.github/scripts/perf-history.py and perf_changepoint.py; BUILD.md, "Nightly
+# (.github/scripts/perf-history.py and perf_changepoint.py; BUILD.md, "Weekly
 # performance", states the rule), checks each Budget of ADR 0018
 # (tests/e2e/budgets.json) and commits the run to the perf-data branch
 # (history/ and trend.csv, with the ratios). Wall-clock medians compare only
@@ -42,7 +42,11 @@ name: "Performance"
 # way but lands in trial/, which nothing compares with, so a branch can never
 # move master's series, and files no issue: its findings are in the job
 # summary and the run is red. That is how to check the detection with a test
-# commit (BUILD.md, "Nightly performance").
+# commit (BUILD.md, "Weekly performance").
+#
+# A scheduled run ends after its first job when master's head was already
+# measured (#1081): perf-data holds a complete run of the commit. A dispatched
+# run always measures.
 #
 # The Benchmarks workflow (benchmarks.yml) is the other tool: it compares a
 # branch with its merge base on one runner, on demand, and the Instruction
@@ -55,8 +59,8 @@ name: "Performance"
 # scripts on the record job's findings, may write issues, and nothing else.
 on:
   schedule:
-    # Every night, 02:41 UTC.
-    - cron: '41 2 * * *'
+    # Mondays, 02:41 UTC.
+    - cron: '41 2 * * 1'
   workflow_dispatch:
     inputs:
       e2e_runs:
@@ -85,8 +89,56 @@ env:
   DATA_BRANCH: perf-data
 
 jobs:
+  # Whether there is anything to measure (#1081). An earlier run counts with
+  # findings or without: they were its issues job's to file. When that job or
+  # the website job failed, re-run it; the next scheduled run does not.
+  check:
+    name: Performance / look for an earlier run
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read # check out the scripts and read the data branch
+    outputs:
+      measured: ${{ steps.history.outputs.measured }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'schedule'
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      # A dispatched run leaves the output empty, so it measures.
+      - name: Look for this commit in the data branch
+        id: history
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          # Only the first run finds no branch (2); any other failure is one.
+          status=0
+          git ls-remote --exit-code --heads "$url" "$DATA_BRANCH" > /dev/null || status=$?
+          if [ "$status" = 0 ]; then
+            git clone --quiet --depth 1 --single-branch --branch "$DATA_BRANCH" "$url" perf-data
+          elif [ "$status" != 2 ]; then
+            exit "$status"
+          fi
+          # The sizes of a scheduled run: E2E_RUNS and
+          # LOGSQUIRL_BENCHMARK_LOG_FILE_MB below.
+          measured=$(python3 .github/scripts/perf-history.py measured --data-dir perf-data \
+            --commit "$GITHUB_SHA" --e2e-runs 21 --counts-log-file-mb 32)
+          echo "measured=$measured" >> "$GITHUB_OUTPUT"
+          if [ "$measured" = true ]; then
+            echo "Master is still at ${GITHUB_SHA:0:12}, which was already measured: nothing to do." \
+              "Dispatch the workflow to measure it again." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
   measure:
     name: Performance / measure
+    needs: check
+    if: needs.check.outputs.measured != 'true'
     # Single-entry matrix so the shared composite actions (which read
     # matrix.config.*) work unchanged. artifacts_id is the noble job's, so
     # docker-build restores that job's sccache cache.
@@ -101,8 +153,8 @@ jobs:
 
     runs-on: ubuntu-24.04
     # A build of about 20 minutes with a warm sccache, longer cold; the
-    # reference build when it is not cached (once per release, about as long
-    # again); and the performance suite twice, about a quarter of an hour each
+    # reference build when it is not cached (GitHub evicts a cache nobody read
+    # for seven days, so a weekly run often builds it, about as long again); and the performance suite twice, about a quarter of an hour each
     # with its 1 GB cases.
     timeout-minutes: 180
     permissions:
@@ -189,7 +241,8 @@ jobs:
       # The reference build (#685): the release's code in this commit's
       # container and build options, so the ratio shows what the code
       # changed, on whatever CPU model the runner has. Cached by tag,
-      # container and options: built once per release (or container change).
+      # container and options, but GitHub evicts a cache nobody read for seven
+      # days, so the weekly run often builds it again.
       # -----------------------------------------------------------------
       - name: Name the reference build
         id: reference_key
@@ -334,6 +387,8 @@ jobs:
 
   count:
     name: Performance / count instructions
+    needs: check
+    if: needs.check.outputs.measured != 'true'
     # As in instruction-counts.yml (#671): the noble job's container and
     # options, its caches only restored.
     strategy:
@@ -494,7 +549,7 @@ jobs:
           Written by the Performance workflow (.github/workflows/performance.yml on
           master), one JSON file per run: `history/` for runs of master, `trial/` for
           runs dispatched from other branches. `trend.csv` has one row per `history/`
-          run. BUILD.md ("Nightly performance") explains the comparison. Do not
+          run. BUILD.md ("Weekly performance") explains the comparison. Do not
           edit by hand; do not delete the branch, it is the only copy.
           EOF
           fi

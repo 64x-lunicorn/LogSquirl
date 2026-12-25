@@ -1,5 +1,5 @@
 ---
-// The nightly performance trend (#678), drawn at build time from the
+// The performance trend (#678), drawn at build time from the
 // perf-data branch: src/perf-trend.mjs reads it and draws each chart as SVG.
 // Without a checkout of the branch (LOGSQUIRL_PERF_DATA unset, or no runs in
 // it) the page says so instead of failing the build.
@@ -21,7 +21,7 @@ const sectionText = {
 {
   trend.runCount === 0 ? (
     <p class="perf-empty">
-      No nightly run is part of this build of the website yet. The runs are on the{' '}
+      No run is part of this build of the website yet. The runs are on the{' '}
       <a href={DATA_BRANCH_URL}>perf-data branch</a>.
     </p>
   ) : (

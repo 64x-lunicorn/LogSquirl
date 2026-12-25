@@ -345,7 +345,7 @@ yet; the demo log is recognized as spdlog since #589, so its columns are right.
 End-to-end tests exercise the compiled `logsquirl_grep` and `logsquirl` binaries
 against the files in `test_data/`. They cover search correctness, encoding handling,
 edge cases, GUI smoke tests, and **performance regression detection** (5 % tolerance locally;
-CI checks performance nightly, see *Nightly performance* below).
+CI checks performance weekly, see *Weekly performance* below).
 
 **Prerequisites:** Python >= 3.10
 
@@ -372,10 +372,13 @@ before committing — values should only go down, never up. `baseline.json` is f
 measuring on your own machine; a benchmark it has no entry for is reported as
 skipped with the measured value, never as passed. CI does not compare with it.
 
-#### Nightly performance
+<!-- The released website and the issues filed so far link to the old name. -->
+<a id="nightly-performance"></a>
 
-The **Performance** workflow (`.github/workflows/performance.yml`, #441, #677, #685) measures master every
-night at 02:41 UTC on GitHub-hosted `ubuntu-24.04` runners, two ways, side by side:
+#### Weekly performance
+
+The **Performance** workflow (`.github/workflows/performance.yml`, #441, #677, #685) measures master
+every Monday at 02:41 UTC on GitHub-hosted `ubuntu-24.04` runners, two ways, side by side:
 
 - **Wall-clock** (job *measure*): it builds master as CI ships it (RelWithDebInfo with LTO, in the
   noble build container), generates the 10, 50 and 100 MB test files and the generated 100 MB and
@@ -386,7 +389,8 @@ night at 02:41 UTC on GitHub-hosted `ubuntu-24.04` runners, two ways, side by si
   build**: the last release tag (`vX.Y.Z`, no pre-release) in the commit's history, built in the
   commit's container with the same options (only `logsquirl` and `logsquirl_grep`, in the same
   build directory, so only what differs from the release is recompiled; the binaries are cached
-  per tag, container and options, so this happens once per release). A scenario the release does
+  per tag, container and options, but GitHub evicts a cache nobody read for seven days, so a weekly run
+  often builds it again). A scenario the release does
   not have skips there. Each benchmark measured on both gets the ratio *this commit ÷ reference*,
   which does not depend on the CPU model the runner has.
 - **Instruction counts** (job *count*): every Catch2 benchmark of `tests/benchmarks` runs once
@@ -394,6 +398,13 @@ night at 02:41 UTC on GitHub-hosted `ubuntu-24.04` runners, two ways, side by si
   on generated Log Files of 32 MiB instead of 4 (`count_log_file_mb`). A count repeats to within
   a fraction of a percent on a shared runner, where a time varies by 5–20 % and more between the
   runners' CPU models.
+
+**A scheduled run ends early when master's head was already measured** (#1081): the *check* job looks for
+the commit in `history/` on the `perf-data` branch, and the other jobs are skipped. A run without its
+instruction counts, one flagged unusable (below), or one dispatched with fewer runs or another Log File size
+does not count, so the next one measures the commit again. If the *issues* or *website* job of a run failed,
+re-run that job: the next scheduled run skips the commit and does not make up for it. **A manual run always measures** (`gh workflow run performance.yml --ref master`): dispatch one to
+measure the same commit once more, for example when a single run looks odd.
 
 The *record* job puts each benchmark's value next to its earlier values: the runs since the
 latest accepted one, on the same runner CPU model (`system.cpu` of the suite's report; for counts
@@ -406,7 +417,7 @@ every run up to the latest is above
 
     limit(c) = reference + max(tolerance × reference, min_delta, 3 × IQR)
 
-where *reference* is the median and *IQR* the interquartile range of the up to 14 runs before *c*
+where *reference* is the median and *IQR* the interquartile range of the up to 6 runs before *c*
 (for wall-clock, the median IQR within those runs when that is larger), and *min_delta* the
 absolute margin of `perf_margin.py` (ADR 0018). The earliest such run is the
 change point, the run before it the last good one: the commits between the two are where the
@@ -416,12 +427,11 @@ room for its own scatter.
 
 | Series | Tolerance | min_delta | Lasting | Runs before it | Files an issue |
 |---|---|---|---|---|---|
-| Instruction counts | the benchmark's threshold of the *Instruction count gate* (+2 % by default) | none | 1 run | 3 | yes |
-| Wall-clock medians | 10 % | half the reference, at most 10 ms, at least 1 µs, or the `min_delta_seconds` beside the benchmark's Budget | 2 runs | 6 of the same CPU model | no, the trend only |
+| Instruction counts | the benchmark's threshold of the *Instruction count gate* (+2 % by default) | none | 1 run | 2 of the same CPU model | yes |
+| Wall-clock medians | 10 % | half the reference, at most 10 ms, at least 1 µs, or the `min_delta_seconds` beside the benchmark's Budget | 2 runs | 3 of the same CPU model | no, the trend only |
 
 With fewer runs before it, a benchmark is reported only. Wall-clock is shown in the job summary as
-the trend and files nothing: instruction counts are the gate, and the spread within one CPU model
-is known from a single pair of runs so far. **A run whose median within-run CV is above 20 %**
+the trend and files nothing: instruction counts are the gate. **A run whose median within-run CV is above 20 %**
 (one run in four had 61 %, #675) is recorded but flagged unusable: its wall-clock is neither
 compared nor part of a later run's series, its e2e Budgets are not checked, and the summary says
 so; a reference run above 20 % flags only the ratios. Each **Budget** of ADR
@@ -431,11 +441,31 @@ so; a reference run above 20 % flags only the ratios. Each **Budget** of ADR
 finding; they become one once the maintainer sets it to `accepted` (ADR 0018). A benchmark the previous run
 measured and this one did not is a finding too, and so are counts that were not taken at all.
 
+**Why these numbers fit weekly runs** (#1081). The rules were made for nightly runs, with 14 runs of
+history, 3 (counts) and 6 (wall-clock) runs before a comparison. Runs land on about seven CPU models and
+compare only within one, and the most common model gets a third to a half of them. The runs recorded from
+October to December 2026 were replayed with the old and the new rules, every night and as one run a week
+(seven replays, one per weekday, each leaving out commits it already had; percentages are over all seven and start
+without history, so they compare the rules and do not predict a share):
+
+| | Before | Now | Why |
+|---|---|---|---|
+| Runs in the reference | 14 | 6 | 14 weekly runs on one model reach back seven months or more, 6 three to five months. After an improvement the reference follows sooner, so a regression back to the old level is noticed. The nightly replay finds the same number of count regressions with either |
+| Runs before a count is compared | 3 | 2 | About seven weeks on the most common model instead of ten. In the weekly replay 22 % of the counts were compared instead of 8 %; in the nightly one there were 35 new findings instead of 34. With 1 there were 38, because one odd run is then the whole reference |
+| Runs before wall-clock is compared | 6 | 3 | 18 % compared instead of 4 % in the weekly replay, with 3 change points instead of 1 in the nightly one. It files nothing |
+| Runs a count regression must last | 1 | 1 | Counts repeat, and a second run would take a week or more and never come while master stands still |
+| Runs a wall-clock change must last | 2 | 2 | With 1, the nightly replay has more than 50 change points, nearly all noise. It can take weeks to confirm one, which a trend can afford |
+| Runs that break a Budget | 1 | 1 | It has its noise margin (ADR 0018), and waiting costs a week |
+
+Two things follow. A new CPU model, a new benchmark or an accepted new level reports only for weeks;
+a few manual runs shorten that. And a commit range covers a week or more of commits instead of a day; the
+Instruction Counts comments of its pull requests narrow it down.
+
 **A finding files an issue.** For a run of master, the *issues* job opens one issue per scenario
 (the scenario of the Budget or the benchmark's name; for counts, the benchmark binary), labelled
 `needs-triage` and `performance`, with a table of the findings and, for each, the commit range
 from the last good run to the first bad one (a compare link and the `git log` to run). The issue
-is found again by a marker in its body: while it is open, each night updates its description and
+is found again by a marker in its body: while it is open, each run updates its description and
 comments when a new finding joins it; closed, it stays closed for the same findings, and a new
 change point opens a new one. `.github/scripts/perf-issues.py` decides and writes the texts; the
 job only calls `gh issue create/edit/comment` and may write issues and nothing else. The run is red
@@ -452,7 +482,7 @@ The ratio column is the one to read across CPU models; it steps when a new relea
 reference.
 
 **The trend is on the website**, on the [Performance](https://logsquirl.lunicorn-lab.de/performance/) page
-(#678): one chart per benchmark, grouped by Benchmark Scenario, for the last 120 days of `history/`, with the
+(#678): one chart per benchmark, grouped by Benchmark Scenario, for the last 365 days of `history/`, with the
 releases marked and each Budget drawn as a line; wall-clock with one line per CPU model, instruction counts
 per benchmark binary. The website build draws it as SVG from the checkout of the branch that
 `LOGSQUIRL_PERF_DATA` names (`website/src/perf-trend.mjs`); without it the page says it has no runs. The
@@ -467,7 +497,7 @@ pays off if same-model medians vary by more than 3 %):
 
 prints, per CPU model, the CV of each benchmark's medians over the usable runs: of the reference
 build (one tag, so fixed code: the runner's own spread), of master (with its own changes) and of
-the ratio. After eight weeks of nightly runs, post its table on #675. The raw runs stay in each run's `perf-result`
+the ratio. The raw runs stay in each run's `perf-result`
 artifact, the Callgrind dumps for a week in `perf-instruction-counts-dumps`. Only the *record* job
 may push, and only to that branch. Do not delete or rewrite the branch; it is the only copy.
 
@@ -1029,10 +1059,10 @@ the next release (a wrong download link, legal text), and a release whose deploy
 leaves the site on the previous release until someone dispatches it. Nothing retries that on its own, and the
 dispatch must be on `master`, because the `website` environment admits no other branch.
 
-The nightly **Performance** run dispatches it as well, from its *website* job after recording a run of master,
+The weekly **Performance** run dispatches it as well, from its *website* job after recording a run of master,
 with `performance_trend` (#678): that deploy builds the
 newest published release's tag instead of master, with the newest runs of the `perf-data` branch on its
-Performance page, so the trend is current every morning and no unreleased website change goes live with it.
+Performance page, so the trend is current after every run and no unreleased website change goes live with it.
 The Budgets drawn are that tag's `tests/e2e/budgets.json`, so a Budget changed on master shows with the next release.
 The deploy runs master's steps on the tag's tree: a tag that lacks a file they use (`website/src/perf-trend.mjs`,
 `website/scripts/leave-out-unpublished.mjs`), such as a release from before #678, leaves the site as it is with a
@@ -1221,7 +1251,7 @@ Worth knowing:
 |----------|---------|---------|
 | `ci-build.yml` | push to master, PR to master or dev | Build + test all platforms, check the update feed; on a pull request also check a release preparation, that dev contains master before it is released, and build the website with its link check |
 | `changelog.yml` | PR to master or dev (also on label changes) | Require a CHANGELOG entry under `# Unreleased`, or the `no-changelog` label |
-| `deploy-website.yml` | dispatch only: by CI Release after a release is published, by the nightly Performance run (`performance_trend`), or by hand from the Actions tab | Build the website without the pages of unpublished releases, with the performance trend of the `perf-data` branch, and upload it; `performance_trend` rebuilds the last published release's site |
+| `deploy-website.yml` | dispatch only: by CI Release after a release is published, by the weekly Performance run (`performance_trend`), or by hand from the Actions tab | Build the website without the pages of unpublished releases, with the performance trend of the `perf-data` branch, and upload it; `performance_trend` rebuilds the last published release's site |
 | `ci-release.yml` | tag push `v*` | Sign and publish the CI Build packages of the tagged commit as a GitHub Release |
 | `publish-packages.yml` | called by CI Release after a stable release; dispatch from a release tag | Build the signed APT and DNF repositories from the last three stable releases and deploy them with GitHub Pages |
 | `ci-docker.yml` | `docker/**` changes on master or dev | Build + push Docker images to GHCR |
@@ -1230,7 +1260,7 @@ Worth knowing:
 | `instruction-counts.yml` | called by CI Build for a push or PR it builds | Count the instructions of every Catch2 benchmark under Callgrind, with its allocations and peak heap: before and after a pull request, reported in the job summary and the artifact, and judged by CI Build's gate; a push to master keeps its counts for the pull requests based on it (see *Instruction counts*) |
 | `instruction-counts-comment.yml` | `workflow_run` of CI Build | Post the report and the gate's verdict as one pull request comment, updated on every run, with master's code only |
 | `instruction-counts-label.yml` | `perf-accepted` added to or removed from a PR | Re-run CI Build's instruction counts gate and update the comment (see *Instruction counts*) |
-| `performance.yml` | nightly schedule (02:41 UTC), dispatch | Measure master's e2e performance suite and the instruction counts of its benchmarks in an optimized build, find change points and broken Budgets, record the run on the `perf-data` branch and file an issue per scenario with a finding (see *Nightly performance*) |
+| `performance.yml` | weekly schedule (Monday 02:41 UTC), dispatch | Unless the scheduled run finds master's head already measured, measure master's e2e performance suite and the instruction counts of its benchmarks in an optimized build, find change points and broken Budgets, record the run on the `perf-data` branch and file an issue per scenario with a finding (see *Weekly performance*) |
 | `pgo.yml` | dispatch; pull requests changing the PGO/BOLT actions or what they run on (build only) | Build each platform without and with profile-guided optimization (and BOLT on Linux), measure the micro-benchmarks and the e2e performance suite of all of them on one runner, and report the A/B tables and the build times (see *Profile-guided optimization*) |
 | `codeql-analysis.yml` | push/PR to master or dev + weekly schedule | CodeQL security analysis of the C++ code and the workflows; results in third-party code (`build/_deps`, `cpm_cache`) are dropped before upload, because `paths-ignore` has no effect for compiled languages. The C++ build runs on the runner with the Qt copied out of the `logsquirl-ubuntu-noble` image (`qt-from-build-image`, #850) |
 | `cflite.yml` | PR touching the fuzzers, their image or what they build; weekly schedule | Build and run the libFuzzer targets with ClusterFuzzLite, with the Qt of the `logsquirl-ubuntu-noble` image (see *Fuzzing*) |
@@ -1303,13 +1333,18 @@ parent's range allows the fixed version, an override below when it does not. An 
 **Website npm overrides.** `website/package.json` cannot carry comments, so each entry of its `overrides` is listed
 here. Dependabot keeps an override when it updates the lockfile, but never proposes removing one.
 
-- `postcss-nested` → `postcss-selector-parser` `^7.1.6` (#768): GHSA-rj75-hqrm-r3gf has no patched 6.x, and
-  `@expressive-code/core` 0.44.2 still asks for `postcss-nested` `^6`. The built site was byte-identical with 7.1.6.
+- `postcss-nested` → `postcss-selector-parser` `^7.1.8` (#768, #1106): GHSA-rj75-hqrm-r3gf has no patched 6.x, and
+  `@expressive-code/core` 0.44.2 still asks for `postcss-nested` `^6`. 7.1.8 also fixes GHSA-67xj-gfww-g738. The built
+  site was byte-identical with 7.2.1.
   Remove the override once `@expressive-code/core` asks for `postcss-nested` 7 or later.
 - `css-what` `^8.1.0` (#1073): GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4 and GHSA-9j36-46c5-8qff have no patched 7.x,
   and `svgo` 4.1.0 (under Astro) and its `css-select` 6.0.0 still ask for `css-what` `^7.0.0`. The built site was
   byte-identical with 8.1.0, and so was svgo's output for an SVG whose `<style>` uses child, attribute, `:not()`,
   sibling and `:nth-child()` selectors. Remove the override once `svgo` asks for `css-what` 8 or later.
+- `domutils` `^4.1.0` (#1106): six advisories (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr, GHSA-5pwf-qwq7-cwxj,
+  GHSA-f3vc-4w2g-4762, GHSA-pvqx-4ghw-x6gp, GHSA-qx47-vpjg-465w) have no patched 3.x, and `css-select` 6.0.0 (under
+  `svgo`) still asks for 3.x. The built site and svgo's output for an SVG like the one above were byte-identical with
+  4.1.2. Remove the override once `css-select` asks for `domutils` 4.1 or later.
 - `parse5` `^8.1.1` (#1101): GHSA-wp8c-jm64-5g84 has no patched 7.x, and `starlight-links-validator` 0.27.1 still
   brings `hast-util-from-html` 2.0.3, which asks for `parse5` `^7.0.0`. The built site was byte-identical with 8.1.1,
   and the validator still reported a broken link. Remove the override once `starlight-links-validator` brings
