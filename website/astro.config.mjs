@@ -55,7 +55,7 @@ export default defineConfig({
           label: 'About',
           items: [
             { label: 'Getting Involved', slug: 'getting-involved' },
-            // The nightly performance trend, from the perf-data branch (#678).
+            // The performance trend, from the perf-data branch (#678).
             { label: 'Performance', slug: 'performance' },
             { label: 'Legal Notice', slug: 'legal-notice' },
             { label: 'Privacy Policy', slug: 'privacy-policy' },

@@ -129,8 +129,9 @@ For something that is bigger than a ten line fix:
 request against **`dev`**, which GitHub does not preselect. Against **`master`** go only urgent bug
 fixes and security patches for the current release, changes to CI only, and documentation of the
 released state; the maintainer merges them into `dev` afterwards. If you picked the wrong one,
-the base can be changed on the pull request. An issue closes when the change reaches `master`,
-for milestone work with the release. BUILD.md, *Branches*, has the details.
+the base can be changed on the pull request. An issue is closed once the
+change that resolves it is merged; its milestone says which release brings it. BUILD.md,
+*Branches*, has the details.
 
 ## Tests for new functionality
 
@@ -231,10 +232,10 @@ Pull request CI does not run the performance suite. A pull request that changes 
 paint path) or carries the `performance` label gets a before/after comparison of the
 benchmarks and the performance suite as a comment instead, from the **Benchmarks** workflow;
 it reports and never fails the pull request (`tests/benchmarks/README.md`, *Before and after
-in CI*). The nightly **Performance** workflow measures master on GitHub-hosted runners,
+in CI*). The weekly **Performance** workflow measures master on GitHub-hosted runners,
 wall-clock and instruction counts, and checks the Budgets of ADR 0018; when the instruction
 counts of a benchmark step up from one run on, or a Budget breaks, it opens a `needs-triage`
-issue naming the scenario and the commit range it happened in (BUILD.md, *Nightly
+issue naming the scenario and the commit range it happened in (BUILD.md, *Weekly
 performance*).
 
 **Instruction count gate.** Every pull request that CI builds counts the instructions of each

@@ -1,8 +1,8 @@
 // The performance trend page, built from the perf-data branch (#678).
 //
-// The nightly Performance workflow (.github/workflows/performance.yml, #677)
+// The weekly Performance workflow (.github/workflows/performance.yml, #677)
 // records every run of master as one JSON file in history/ on the perf-data
-// branch (.github/scripts/perf-history.py writes them; BUILD.md, "Nightly
+// branch (.github/scripts/perf-history.py writes them; BUILD.md, "Weekly
 // performance"). The website build reads that directory when the environment
 // variable LOGSQUIRL_PERF_DATA names a checkout of the branch, and draws:
 //
@@ -35,9 +35,10 @@ export const DATA_BRANCH_URL = 'https://github.com/64x-lunicorn/LogSquirl/tree/p
 
 const DAY = 86400000;
 // The page shows the runs of this many days before the latest one: a point per
-// night and chart adds to every build of the page. Older runs stay on the
-// branch.
-export const WINDOW_DAYS = 120;
+// run and chart adds to every build of the page. A year of weekly runs, at
+// most 53 (#1081), is less than the 120 nightly ones it used to show. Older
+// runs stay on the branch.
+export const WINDOW_DAYS = 365;
 // The categorical color slots (perf-trend.css); a fifth series and beyond is
 // drawn in the neutral "other" slot instead of a repeated color.
 export const SLOTS = 4;
@@ -367,7 +368,7 @@ function round(value) {
 /** One chart as an SVG element; perf-trend.css styles its classes. A chart
  *  with a Budget marks every run, with its date, version, commit and runner on
  *  hover; any other only its latest run and the unusable ones, since a marked
- *  point per night and chart is most of what the page weighs. */
+ *  point per run and chart is most of what the page weighs. */
 export function renderChart(chart, { domain, markers = [] }) {
   const points = chart.groups.flatMap((g) => g.points);
   const values = points.map((p) => p.value);
