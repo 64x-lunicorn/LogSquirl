@@ -306,7 +306,9 @@ public:
     bool sendToPrimaryInstance( const QByteArray& message )
     {
 #ifdef Q_OS_WIN
-        // TODO: fix pid passing
+        // Windows keeps a process in the background from bringing its window to
+        // the front. This one, started by the process in the foreground, may,
+        // and passes that right on to the primary instance.
         ::AllowSetForegroundWindow( static_cast<DWORD>( primaryPid() ) );
 #endif
 

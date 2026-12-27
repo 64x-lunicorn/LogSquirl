@@ -84,9 +84,6 @@ QString QFNotification::withUndecided( const QString& message, int undecidedLine
 QuickFindWidget::QuickFindWidget( QWidget* parent )
     : QWidget( parent )
 {
-    // ui_.setupUi( this );
-    // setFocusProxy(ui_.findEdit);
-    // setProperty("topBorder", true);
     auto* layout = new QHBoxLayout( this );
 
     layout->setContentsMargins( 6, 0, 6, 6 );
@@ -97,7 +94,6 @@ QuickFindWidget::QuickFindWidget( QWidget* parent )
     layout->addWidget( closeButton_ );
 
     editQuickFind_ = new QLineEdit( this );
-    // FIXME: set MinimumSize might be to constraining
     editQuickFind_->setMinimumSize( QSize( 150, 0 ) );
     layout->addWidget( editQuickFind_ );
 
@@ -115,7 +111,7 @@ QuickFindWidget::QuickFindWidget( QWidget* parent )
     layout->addWidget( nextButton_ );
 
     notificationText_ = new QLabel( "" );
-    // FIXME: set MinimumSize might be too constraining
+    // Room for the notices, so that showing one does not move the bar.
     int width = QFNotification::maxWidth( notificationText_ );
     notificationText_->setMinimumSize( width, 0 );
     layout->addWidget( notificationText_ );
