@@ -32,6 +32,10 @@
 #include <QThread>
 #include <QTimer>
 
+#ifndef Q_OS_WIN
+#include <sys/stat.h>
+#endif
+
 namespace {
 
 // Writes a temporary file with the given lines and returns the file path.
@@ -187,6 +191,23 @@ SCENARIO( "MergeController deduplicates lines", "[mergecontroller]" )
         }
     }
 }
+
+#ifndef Q_OS_WIN
+// Nothing writes to the pipe: opening it to read would block for good (#1086).
+SCENARIO( "MergeController leaves out a source that is a named pipe", "[mergecontroller]" )
+{
+    QTemporaryDir tmpDir;
+    REQUIRE( tmpDir.isValid() );
+    const auto path = writeTestFile( tmpDir, "a.log", { "alpha" } );
+    const auto pipe = QDir( tmpDir.path() ).filePath( "pipe" );
+    REQUIRE( ::mkfifo( QFile::encodeName( pipe ).constData(), 0600 ) == 0 );
+
+    MergeController controller( tmpDir.path() );
+    const auto mergedPath = controller.merge( { pipe, path }, false );
+
+    REQUIRE( readAllLines( mergedPath ) == QStringList{ "alpha" } );
+}
+#endif
 
 SCENARIO( "MergeController handles empty file list", "[mergecontroller]" )
 {

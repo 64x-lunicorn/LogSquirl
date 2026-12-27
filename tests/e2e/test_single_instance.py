@@ -63,6 +63,23 @@ def test_handover_while_primary_instance_is_busy(instances, log_file):
     instances.wait_for_primary_line(instances.opened_line(log_file), timeout=15)
 
 
+@pytest.mark.skipif(not Path("/dev/fd").is_dir(), reason="no /dev/fd")
+def test_process_substitution_is_refused_by_the_secondary_instance(instances):
+    # /dev/fd/N is a pipe of the secondary instance: the primary would find
+    # nothing there and open an empty Log File (#1086).
+    # Standard input is a pipe here, so /dev/fd/0 names one.
+    result = subprocess.run(
+        [str(instances.binary), "/dev/fd/0"],
+        input="test line\n",
+        capture_output=True,
+        env=instances.env,
+        text=True,
+        timeout=15,
+    )
+    assert result.returncode != 0
+    assert "/dev/fd/0 is not a regular file" in result.stderr
+
+
 def test_secondary_instance_does_not_start_like_a_primary(instances, log_file):
     secondary = instances.launch_secondary("-d", "2", str(log_file))
     output, _ = secondary.communicate(timeout=15)

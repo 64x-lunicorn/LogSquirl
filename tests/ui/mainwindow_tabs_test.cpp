@@ -97,6 +97,10 @@
 #include "command_process_probe.h"
 #endif
 
+#ifndef Q_OS_WIN
+#include <sys/stat.h>
+#endif
+
 namespace {
 
 constexpr int UiTimeoutMs = 10'000;
@@ -1899,6 +1903,37 @@ SCENARIO( "Dropping several Log Files offers to merge them while the setting say
                 REQUIRE( logFileTabTexts().size() == 1 );
             }
         }
+
+#ifndef Q_OS_WIN
+        // Merging a named pipe would block the window as it reads it (#1086).
+        WHEN( "a named pipe nothing writes to is dropped with a file" )
+        {
+            QTemporaryDir folder;
+            REQUIRE( folder.isValid() );
+            const auto pipe = folder.filePath( "pipe.log" );
+            REQUIRE( ::mkfifo( QFile::encodeName( pipe ).constData(), 0600 ) == 0 );
+
+            QStringList messages;
+            QTimer answerer;
+            QObject::connect( &answerer, &QTimer::timeout, [ &messages ] {
+                if ( auto* box = qobject_cast<QMessageBox*>( QApplication::activeModalWidget() ) ) {
+                    messages.append( box->text() );
+                    box->accept();
+                }
+            } );
+            answerer.start( 10 );
+            dropFiles( *target, { files.paths[ 0 ], pipe } );
+
+            THEN( "the pipe is refused with a message and the file opens" )
+            {
+                REQUIRE(
+                    waitUiState( [ & ] { return logFileTabTexts().size() == 1; }, UiTimeoutMs ) );
+                REQUIRE( window.logFileTabPaths().contains( files.paths[ 0 ] ) );
+                REQUIRE( messages.size() == 1 );
+                REQUIRE( messages.front().contains( "pipe.log" ) );
+            }
+        }
+#endif
 
         WHEN( "two files are dropped and merged with Also open the Log Files separately" )
         {

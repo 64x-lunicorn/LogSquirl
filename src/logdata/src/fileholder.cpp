@@ -150,13 +150,15 @@ void FileHolder::reOpenFile()
     auto reopened = std::make_unique<QFile>( file_name_ );
     // Opening a named pipe would block the caller, which is the UI thread
     // (#1086): the index run tells that it cannot be read.
-    if ( !isNotSeekable( file_name_ ) && QFileInfo( file_name_ ).isReadable() ) {
+    const auto refused = isNotSeekable( file_name_ );
+    if ( !refused && QFileInfo( file_name_ ).isReadable() ) {
         openFileByHandle( reopened.get() );
     }
 
     ScopedRecursiveLock locker( file_mutex_ );
     attached_file_ = std::move( reopened );
-    attached_file_id_ = FileId::getFileId( file_name_ );
+    // On Windows, asking for it opens the file too.
+    attached_file_id_ = refused ? FileId{} : FileId::getFileId( file_name_ );
 }
 
 QFile* FileHolder::getFile()

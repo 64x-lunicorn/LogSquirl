@@ -7,6 +7,7 @@ add_executable(logsquirl_logdata_tests
     loglinereader_test.cpp
     indexing_test.cpp
     indexoutcome_test.cpp
+    seekablefile_test.cpp
     indexingblocks_test.cpp
     indexjobqueue_test.cpp
     worker_destruction_test.cpp

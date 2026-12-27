@@ -927,7 +927,8 @@ TEST_CASE( "A link picked from an archive's extraction folder is refused", "[ui]
 
 // Opening a named pipe blocks until something writes to it, which froze the
 // window (#1086). It is refused before anything opens it, with a message and
-// no offer to report an issue; a restored Session meets it in the engine.
+// no offer to report an issue; one that took an open Log File's name is met in
+// the engine.
 TEST_CASE( "A named pipe is refused with a message and opens no tab", "[ui][modal][notseekable]" )
 {
     QTemporaryDir directory;
