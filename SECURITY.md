@@ -6,8 +6,12 @@ Versions of LogSquirl that are currently supported with security updates:
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 26.10   | :white_check_mark: |
-| < 26.10 | :x:                |
+| 26.12   | :white_check_mark: |
+| < 26.12 | :x:                |
+
+Security fixes ship as a patch release of the current stable release, so update
+to the latest one to get them. That release stays supported while betas of the
+next one are out, until the next stable release replaces it.
 
 ## Reporting a Vulnerability
 

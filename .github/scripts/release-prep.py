@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """Checks that a pull request keeps the CHANGELOG and a release preparation
-complete (#312, #314).
+complete (#312, #314, #1083).
 
   changelog-entry --base B --head H --author A --labels JSON
       The pull request adds to the `# Unreleased` section of the CHANGELOG
       (base B, head H), or starts a release section. The `no-changelog` label
       and the dependency bots need no entry, nor does a release's update feed
       pull request from a feed/ branch (--branch).
-  release-preparation --base-cmakelists B [--cmakelists C] [--changelog L]
-                      [--feed F] [--news-dir D]
+  release-preparation --base-cmakelists B --base-changelog M [--cmakelists C]
+                      [--changelog L] [--feed F] [--news-dir D]
+                      [--security-policy S]
       When the project version in C differs from base B, the preparation
       names that release everywhere a release needs it: the top CHANGELOG
       section, a changelog entry in the update feed, and a website release
       page.
+      When the top section of CHANGELOG L is a stable release that base M does
+      not have, the security policy names its release line as the only
+      supported version.
 
 A failed check exits 1 with an ::error:: annotation per problem.
 """
@@ -129,6 +133,47 @@ def release_preparation_problems(*, base_cmake: str, head_cmake: str, changelog:
     return found
 
 
+# A row of the security policy's table of supported versions, such as
+# `| < 26.12 | :x: |`.
+_POLICY_ROW = re.compile(r"^\|\s*(<?)\s*([0-9]+\.[0-9]+)\s*\|\s*:(white_check_mark|x):\s*\|\s*$",
+                         re.MULTILINE)
+
+
+def supported_version_problem(security: str, release: str) -> str | None:
+    """Why the security policy does not name the line YY.MM of a stable release
+    as the only supported one, or None when it does."""
+    line = ".".join(release.split(".")[:2])
+    rows = _POLICY_ROW.findall(security)
+    if sorted(rows) == [("", line, "white_check_mark"), ("<", line, "x")]:
+        return None
+    supported = ", ".join(f"{below}{version}" for below, version, mark in rows
+                          if mark == "white_check_mark") or "missing"
+    return (f"SECURITY.md: the supported version is {supported}, but this pull request prepares the "
+            f"stable release {release}; under 'Supported Versions', mark only {line} as supported "
+            f"and < {line} as not")
+
+
+def security_policy_problems(*, base_cmake: str, head_cmake: str, base_changelog: str,
+                             changelog: str, security: str) -> list[str]:
+    """What the security policy lacks for the stable release a pull request
+    prepares; empty when it prepares none. A beta changes nothing: the last
+    stable release stays supported until the next one is out."""
+    # The betas of a release already set its project version, so the stable
+    # release after them shows only as a new top section of the CHANGELOG.
+    all_sections = sections(changelog)
+    release = release_heading(all_sections[0][0]) if all_sections else None
+    if release is None or "-" in release:
+        return []
+    if release in {release_heading(heading) for heading, _ in sections(base_changelog)}:
+        return []
+    # Taking a preparation back lowers the version (#338).
+    version, base_version = _project_version(head_cmake), _project_version(base_cmake)
+    if version and base_version and version_key(version) < version_key(base_version):
+        return []
+    problem = supported_version_problem(security, release)
+    return [problem] if problem else []
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -140,10 +185,12 @@ def main(argv: list[str] | None = None) -> int:
     entry.add_argument("--branch", default="", help="the pull request's head branch")
     prep = sub.add_parser("release-preparation")
     prep.add_argument("--base-cmakelists", type=Path, required=True)
+    prep.add_argument("--base-changelog", type=Path, required=True)
     prep.add_argument("--cmakelists", type=Path, default=Path("CMakeLists.txt"))
     prep.add_argument("--changelog", type=Path, default=Path("CHANGELOG.md"))
     prep.add_argument("--feed", type=Path, default=Path("latest.json"))
     prep.add_argument("--news-dir", type=Path, default=Path("website/src/content/docs/news"))
+    prep.add_argument("--security-policy", type=Path, default=Path("SECURITY.md"))
     args = parser.parse_args(argv)
 
     try:
@@ -154,12 +201,18 @@ def main(argv: list[str] | None = None) -> int:
                 labels=json.loads(args.labels), author=args.author, branch=args.branch)
             found = [problem] if problem else []
         else:
+            base_cmake = args.base_cmakelists.read_text(encoding="utf-8")
+            head_cmake = args.cmakelists.read_text(encoding="utf-8")
+            changelog = args.changelog.read_text(encoding="utf-8")
             found = release_preparation_problems(
-                base_cmake=args.base_cmakelists.read_text(encoding="utf-8"),
-                head_cmake=args.cmakelists.read_text(encoding="utf-8"),
-                changelog=args.changelog.read_text(encoding="utf-8"),
+                base_cmake=base_cmake, head_cmake=head_cmake, changelog=changelog,
                 feed=json.loads(args.feed.read_text(encoding="utf-8")),
                 news_dir=args.news_dir)
+            found += security_policy_problems(
+                base_cmake=base_cmake, head_cmake=head_cmake,
+                base_changelog=args.base_changelog.read_text(encoding="utf-8"),
+                changelog=changelog,
+                security=args.security_policy.read_text(encoding="utf-8"))
     except (OSError, ValueError, ReleaseError) as err:
         found = [str(err)]
     return report(found)
