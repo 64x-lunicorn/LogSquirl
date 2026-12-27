@@ -11,6 +11,7 @@ import platform
 import re
 import signal
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -71,6 +72,105 @@ def test_secondary_instance_does_not_start_like_a_primary(instances, log_file):
     # Logged by a primary once the crash handler runs and translations are in.
     assert "LogSquirl instance" not in output
     assert "Configuration::retrieveFromStorage" not in output
+
+
+def test_secondary_instance_knows_the_process_id_of_the_primary(instances, log_file):
+    # On Windows it passes the right to come to the front to that process.
+    secondary = instances.launch_secondary("-d", "2", str(log_file))
+    output, _ = secondary.communicate(timeout=15)
+
+    assert secondary.returncode == 0
+    assert re.search(rf"Found another logsquirl, pid {instances.primary.pid}\b", output), output
+
+
+# Stands in for the Explorer: a process whose window is in the foreground and
+# that starts LogSquirl with a Log File. Windows gives a process the right to
+# come to the front only when it was started by the one in the foreground, so
+# the test cannot start the secondary instance itself. The Alt key pressed here
+# is what lets this window, started by a process in the background, come to the
+# front, and as the last input it is what the foreground lock counts from.
+_OPENER = """
+import ctypes, os, subprocess, sys, time, tkinter
+
+user32 = ctypes.WinDLL("user32")
+user32.GetForegroundWindow.restype = ctypes.c_void_p
+user32.GetWindowThreadProcessId.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_ulong)]
+user32.SetForegroundWindow.argtypes = [ctypes.c_void_p]
+user32.GetAncestor.argtypes = [ctypes.c_void_p, ctypes.c_uint]
+user32.GetAncestor.restype = ctypes.c_void_p
+
+def is_foreground():
+    pid = ctypes.c_ulong()
+    user32.GetWindowThreadProcessId(user32.GetForegroundWindow(), ctypes.byref(pid))
+    return pid.value == os.getpid()
+
+window = tkinter.Tk()
+window.update()
+VK_MENU, KEYUP, GA_ROOT = 0x12, 2, 2
+deadline = time.monotonic() + 15
+while not is_foreground():
+    if time.monotonic() > deadline:
+        sys.exit("the opener's window did not come to the front")
+    user32.keybd_event(VK_MENU, 0, 0, 0)
+    user32.SetForegroundWindow(user32.GetAncestor(window.winfo_id(), GA_ROOT))
+    user32.keybd_event(VK_MENU, 0, KEYUP, 0)
+    window.update()
+    time.sleep(0.05)
+
+lock_timeout = ctypes.c_uint()
+SPI_GETFOREGROUNDLOCKTIMEOUT = 0x2000
+user32.SystemParametersInfoW(SPI_GETFOREGROUNDLOCKTIMEOUT, 0, ctypes.byref(lock_timeout), 0)
+if lock_timeout.value == 0:
+    sys.exit("any process may come to the front here: the test would show nothing")
+
+print("foreground", flush=True)
+subprocess.Popen(sys.argv[1:])
+window.mainloop()
+"""
+
+
+def _foreground_process_id() -> int:
+    import ctypes
+
+    user32 = ctypes.WinDLL("user32")
+    user32.GetForegroundWindow.restype = ctypes.c_void_p
+    user32.GetWindowThreadProcessId.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_ulong)]
+    pid = ctypes.c_ulong()
+    user32.GetWindowThreadProcessId(user32.GetForegroundWindow(), ctypes.byref(pid))
+    return pid.value
+
+
+@pytest.mark.skipif(
+    platform.system() != "Windows",
+    reason="only Windows keeps a process in the background from coming to the front",
+)
+def test_window_of_the_primary_comes_to_the_front_on_a_hand_over(logsquirl_binary):
+    with IsolatedLogSquirl(logsquirl_binary) as env:
+        # Real windows: offscreen ones are not known to Windows.
+        env.env["QT_QPA_PLATFORM"] = "windows"
+        log_file = env.root / "handed_over.log"
+        log_file.write_text("first line\nsecond line\n")
+        env.start_primary()
+
+        opener = subprocess.Popen(
+            [sys.executable, "-c", _OPENER, str(env.binary), str(log_file)],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            env=env.env,
+            text=True,
+        )
+        try:
+            line = opener.stdout.readline()
+            assert line.strip() == "foreground", line + opener.stdout.read()
+
+            env.wait_for_primary_line(env.opened_line(log_file), timeout=15)
+            deadline = time.monotonic() + 15
+            while _foreground_process_id() != env.primary.pid:
+                assert time.monotonic() < deadline, "the primary's window stayed in the background"
+                time.sleep(0.05)
+        finally:
+            opener.kill()
+            opener.wait(timeout=10)
 
 
 # -- standard input handed over (#623) ---------------------------------------
