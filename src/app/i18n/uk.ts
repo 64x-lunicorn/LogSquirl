@@ -2772,6 +2772,15 @@ Working folder: %2
         <translation>Система не має достатньо пам&apos;яті для зберігання індексу цього файлу. Файл буде закрито.</translation>
     </message>
     <message>
+        <location filename="../../ui/src/mainwindow.cpp" line="2955"/>
+        <source>%1 cannot be opened: it is not a regular file.
+
+A named pipe, a device or a folder cannot be opened as a Log File. To read a stream, pipe it into &quot;logsquirl -&quot;.</source>
+        <translation>Не вдалося відкрити %1: це не звичайний файл.
+
+Іменований канал, пристрій або теку не можна відкрити як файл журналу. Щоб прочитати потік, передайте його через канал до &quot;logsquirl -&quot;.</translation>
+    </message>
+    <message>
         <location filename="../../ui/src/mainwindow.cpp" line="2995"/>
         <source>Close Tab</source>
         <translation>Закрити вкладку</translation>

@@ -9,6 +9,7 @@
 #endif
 
 #include "log.h"
+#include "seekablefile.h"
 #include "sparselineread.h"
 #include <QtCore/QFileInfo>
 
@@ -147,7 +148,9 @@ void FileHolder::reOpenFile()
     LOG_DEBUG << "reopen " << file_name_;
 
     auto reopened = std::make_unique<QFile>( file_name_ );
-    if ( QFileInfo( file_name_ ).isReadable() ) {
+    // Opening a named pipe would block the caller, which is the UI thread
+    // (#1086): the index run tells that it cannot be read.
+    if ( !isNotSeekable( file_name_ ) && QFileInfo( file_name_ ).isReadable() ) {
         openFileByHandle( reopened.get() );
     }
 

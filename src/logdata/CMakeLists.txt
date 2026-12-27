@@ -25,6 +25,7 @@ add_library(
   ${CMAKE_CURRENT_SOURCE_DIR}/include/searchresults.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/searchsession.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/searchsessionstate.h
+  ${CMAKE_CURRENT_SOURCE_DIR}/include/seekablefile.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/sparselineread.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/linetypes.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/fileholder.h
@@ -51,6 +52,7 @@ add_library(
   ${CMAKE_CURRENT_SOURCE_DIR}/src/loglinereader.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/loglinetext.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/searchsession.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/seekablefile.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/sparselineread.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/fileholder.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/filedigest.cpp

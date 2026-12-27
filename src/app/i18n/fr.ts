@@ -2770,6 +2770,15 @@ Dossier de travail : %2
         <translation>Le système ne dispose pas de suffisamment de mémoire pour conserver l&apos;index de ce fichier. Le fichier va maintenant être fermé.</translation>
     </message>
     <message>
+        <location filename="../../ui/src/mainwindow.cpp" line="2955"/>
+        <source>%1 cannot be opened: it is not a regular file.
+
+A named pipe, a device or a folder cannot be opened as a Log File. To read a stream, pipe it into &quot;logsquirl -&quot;.</source>
+        <translation>Impossible d&apos;ouvrir %1 : ce n&apos;est pas un fichier ordinaire.
+
+Un tube nommé, un périphérique ou un dossier ne peut pas être ouvert comme fichier journal. Pour lire un flux, redirigez-le vers &quot;logsquirl -&quot; avec un tube.</translation>
+    </message>
+    <message>
         <location filename="../../ui/src/mainwindow.cpp" line="2995"/>
         <source>Close Tab</source>
         <translation>Fermer l&apos;onglet</translation>

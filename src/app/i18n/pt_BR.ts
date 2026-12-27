@@ -2770,6 +2770,15 @@ Pasta de trabalho: %2
         <translation>O sistema não possui memória suficiente para manter o índice deste arquivo. O arquivo será fechado agora.</translation>
     </message>
     <message>
+        <location filename="../../ui/src/mainwindow.cpp" line="2955"/>
+        <source>%1 cannot be opened: it is not a regular file.
+
+A named pipe, a device or a folder cannot be opened as a Log File. To read a stream, pipe it into &quot;logsquirl -&quot;.</source>
+        <translation>Não é possível abrir %1: não é um arquivo comum.
+
+Um pipe nomeado, um dispositivo ou uma pasta não pode ser aberto como arquivo de log. Para ler um fluxo, redirecione-o para &quot;logsquirl -&quot; com um pipe.</translation>
+    </message>
+    <message>
         <location filename="../../ui/src/mainwindow.cpp" line="2995"/>
         <source>Close Tab</source>
         <translation>Fechar aba</translation>

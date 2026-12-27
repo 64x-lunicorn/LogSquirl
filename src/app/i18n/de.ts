@@ -2770,6 +2770,15 @@ Arbeitsordner: %2
         <translation>Das System hat nicht genügend Speicher für den Index dieser Datei. Die Datei wird jetzt geschlossen.</translation>
     </message>
     <message>
+        <location filename="../../ui/src/mainwindow.cpp" line="2955"/>
+        <source>%1 cannot be opened: it is not a regular file.
+
+A named pipe, a device or a folder cannot be opened as a Log File. To read a stream, pipe it into &quot;logsquirl -&quot;.</source>
+        <translation>%1 kann nicht geöffnet werden: Es ist keine reguläre Datei.
+
+Eine Named Pipe, ein Gerät oder ein Ordner kann nicht als Logdatei geöffnet werden. Um einen Datenstrom zu lesen, leiten Sie ihn an &quot;logsquirl -&quot; weiter.</translation>
+    </message>
+    <message>
         <location filename="../../ui/src/mainwindow.cpp" line="2995"/>
         <source>Close Tab</source>
         <translation>Tab schließen</translation>

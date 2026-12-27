@@ -70,6 +70,7 @@
 #include "progress.h"
 #include "readablesize.h"
 #include "runnable_lambda.h"
+#include "seekablefile.h"
 
 #include "logdataworker.h"
 
@@ -652,7 +653,6 @@ bool IndexOperation::doIndex( OffsetInFile initialPosition )
     QFile file( fileName_ );
 
     if ( !( file.isOpen() || file.open( QIODevice::ReadOnly ) ) ) {
-        // TODO: Check that the file is seekable?
         // If the file cannot be open, we do as if it was empty
         LOG_WARNING << "Cannot open file " << fileName_.toStdString();
 
@@ -1012,6 +1012,22 @@ bool FullIndexOperation::resumeFrom( CachedIndex& cached, qint64 fileSize )
 
 IndexOutcome IndexOperation::run()
 {
+    // Told before anything opens it: reading a named pipe may block for good
+    // (#1086). The Index of what was there before is dropped.
+    if ( isNotSeekable( fileName_ ) ) {
+        const auto failure
+            = QString( "%1 is not a regular file. A named pipe, a device or a folder "
+                       "cannot be opened as a Log File; save its content to a file "
+                       "first." )
+                  .arg( fileName_ );
+        LOG_WARNING << failure;
+        auto outcome = reportFailure( failure );
+        if ( std::holds_alternative<LoadingStatus>( outcome.status ) ) {
+            outcome.status = LoadingStatus::NotSeekable;
+        }
+        return outcome;
+    }
+
     QString failure;
     try {
         return doRun();

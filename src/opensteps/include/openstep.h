@@ -35,6 +35,10 @@ enum class OpenStep {
     // to the front (#615). Or it is on its way, by a Conversion or a content
     // claim under way: nothing more is done.
     ShowOpenTab,
+    // It is no regular file but a named pipe, a device or a folder, which has
+    // no offsets to read Log Lines at: it is refused with a message, before
+    // anything opens it and waits for a writer (#1086).
+    RefuseNotSeekable,
     // A converter plugin for the file's extension converts it.
     ConvertByExtension,
     // The converter plugins are asked whether one claims the Ordinary Log
@@ -72,6 +76,8 @@ struct OpenFacts {
     // Open, or converted, in any window; or on its way, by a Conversion or a
     // content claim under way.
     bool alreadyOpen = false;
+    // A named pipe, a device or a folder.
+    bool notSeekable = false;
     // A converter plugin handles the file's extension.
     bool extensionConverter = false;
     LogFileLifetime lifetime = LogFileLifetime::Ordinary;

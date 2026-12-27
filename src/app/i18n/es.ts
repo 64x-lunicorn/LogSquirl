@@ -2770,6 +2770,15 @@ Carpeta de trabajo: %2
         <translation>El sistema no tiene suficiente memoria para mantener el índice de este archivo. El archivo se cerrará ahora.</translation>
     </message>
     <message>
+        <location filename="../../ui/src/mainwindow.cpp" line="2955"/>
+        <source>%1 cannot be opened: it is not a regular file.
+
+A named pipe, a device or a folder cannot be opened as a Log File. To read a stream, pipe it into &quot;logsquirl -&quot;.</source>
+        <translation>No se puede abrir %1: no es un archivo normal.
+
+Una tubería con nombre, un dispositivo o una carpeta no se puede abrir como archivo de registro. Para leer un flujo, rediríjalo a &quot;logsquirl -&quot; mediante una tubería.</translation>
+    </message>
+    <message>
         <location filename="../../ui/src/mainwindow.cpp" line="2995"/>
         <source>Close Tab</source>
         <translation>Cerrar pestaña</translation>

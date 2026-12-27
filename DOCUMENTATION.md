@@ -375,6 +375,11 @@ ordinary Log Lines expand as before.
 * running a command and following its output (see [Command output](#Command-output))
 * using recent files or favorite menu items.
 
+Only regular files, and links to them, can be opened. A named pipe, a device or a folder, or what a
+shell passes for `<(command)`, is refused with a message: *logsquirl* reads a Log File at any position,
+which a stream does not allow. Pipe a stream into `logsquirl -` instead. `logsquirl_grep` refuses them as
+well, with a message and a non-zero exit code; save the stream to a file for it first.
+
 On Windows, the installer has a page *File types* that chooses which files open in *logsquirl* on a
 double-click: *General log files* (`.log`) and *Android Logcat traces* (`.adb`, `.adb0` to `.adb9`) are
 checked, *Program output* (`.out`, `.err`), *Trace files* (`.trace`) and *Text files* (`.txt`) are not.

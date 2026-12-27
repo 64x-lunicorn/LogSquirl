@@ -2903,6 +2903,15 @@ Working folder: %2
         <translation>系統記憶體不足，無法存放此檔案的索引。檔案將會被關閉。</translation>
     </message>
     <message>
+        <location filename="../../ui/src/mainwindow.cpp" line="2955"/>
+        <source>%1 cannot be opened: it is not a regular file.
+
+A named pipe, a device or a folder cannot be opened as a Log File. To read a stream, pipe it into &quot;logsquirl -&quot;.</source>
+        <translation>無法開啟 %1：它不是一般檔案。
+
+具名管道、裝置或資料夾不能作為日誌檔案開啟。若要讀取資料流，請透過管道將其傳給 &quot;logsquirl -&quot;。</translation>
+    </message>
+    <message>
         <location filename="../../ui/src/mainwindow.cpp" line="2995"/>
         <source>Close Tab</source>
         <translation>關閉分頁</translation>

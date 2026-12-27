@@ -59,6 +59,23 @@ TEST_CASE( "A Log File open or converted in a window shows its tab (#615)", "[op
     CHECK( nextOpenStep( known ) == OpenStep::ShowOpenTab );
 }
 
+TEST_CASE( "A Log File that is not seekable is refused before anything reads it (#1086)",
+           "[openstep]" )
+{
+    auto known = justAsked();
+    known.notSeekable = true;
+    known.extensionConverter = true;
+
+    CHECK( nextOpenStep( known ) == OpenStep::RefuseNotSeekable );
+
+    known.lifetime = LogFileLifetime::Transient;
+    CHECK( nextOpenStep( known ) == OpenStep::RefuseNotSeekable );
+
+    // One that is open has its tab shown all the same.
+    known.alreadyOpen = true;
+    CHECK( nextOpenStep( known ) == OpenStep::ShowOpenTab );
+}
+
 TEST_CASE( "A converter for the extension converts before any content claim is asked",
            "[openstep]" )
 {

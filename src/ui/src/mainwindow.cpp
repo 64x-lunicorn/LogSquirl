@@ -137,6 +137,7 @@
 #include "regexlabsource.h"
 #include "regexlabwindow.h"
 #include "releasepages.h"
+#include "seekablefile.h"
 #include "shortcuts.h"
 #include "sidebardock.h"
 #include "tabbedcrawlerwidget.h"
@@ -2935,12 +2936,26 @@ void MainWindow::handleLoadingFinished( LoadingStatus status, const QString& fai
                 if ( index < 0 ) {
                     return;
                 }
+                const auto fileName = session_.getFilename( failed );
                 closeTab( index, ActionInitiator::App );
                 if ( status == LoadingStatus::Failed ) {
                     IssueReporter::askUserAndReportIssue( IssueTemplate::Exception, failure );
                 }
+                else if ( status == LoadingStatus::NotSeekable ) {
+                    warnNotSeekable( fileName );
+                }
             } );
     }
+}
+
+void MainWindow::warnNotSeekable( const QString& fileName )
+{
+    logsquirl::plaintext::warning(
+        this, tr( "logsquirl" ),
+        tr( "%1 cannot be opened: it is not a regular file.\n\n"
+            "A named pipe, a device or a folder cannot be opened as a Log File. To read a stream, "
+            "pipe it into \"logsquirl -\"." )
+            .arg( QDir::toNativeSeparators( fileName ) ) );
 }
 
 void MainWindow::showStatusMessage( QString message )
@@ -3662,6 +3677,7 @@ bool MainWindow::openNow( const QString& fileName, bool followFile, const LogFil
         .pluginsLoaded = true,
         .alreadyOpen = session_.viewShowing( fileName ) != nullptr
                        || conversions_.contains( fileName ) || contentChecks_.contains( fileName ),
+        .notSeekable = isNotSeekable( fileName ),
         .extensionConverter = !converterId.isEmpty(),
         .lifetime = origin.lifetime,
     };
@@ -3685,6 +3701,9 @@ bool MainWindow::openNow( const QString& fileName, bool followFile, const LogFil
         // The window showing it brings its tab to the front (#642).
         session_.showOpen( fileName );
         return finish( true );
+    case OpenStep::RefuseNotSeekable:
+        warnNotSeekable( fileName );
+        return finish( false );
     case OpenStep::ConvertByExtension:
         convertAndOpen( converterId, fileName, followFile, origin );
         return finish( true );
@@ -3726,6 +3745,7 @@ bool MainWindow::checkContentAndOpen( const QString& fileName, bool followFile,
                   done( true );
                   return;
               case OpenStep::WaitForPlugins:
+              case OpenStep::RefuseNotSeekable:
               case OpenStep::ConvertByExtension:
               case OpenStep::AskContentClaim:
               case OpenStep::LookForCompression:
