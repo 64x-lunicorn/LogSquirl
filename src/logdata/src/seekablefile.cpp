@@ -21,16 +21,15 @@
 
 #include <QFileInfo>
 
-#ifdef Q_OS_WIN
-#include <QDir>
-#endif
-
 bool isNotSeekable( const QString& fileName )
 {
 #ifdef Q_OS_WIN
     // A named pipe has no entry in a folder here, and asking for its
-    // attributes may connect to it: it is known by its name.
-    const auto path = QDir::fromNativeSeparators( fileName );
+    // attributes may connect to it: it is known by its name. The separators
+    // are replaced here, as QDir::fromNativeSeparators() drops the \\?\ prefix in
+    // front of one.
+    auto path = fileName;
+    path.replace( '\\', '/' );
     if ( path.startsWith( "//./pipe/", Qt::CaseInsensitive )
          || path.startsWith( "//?/pipe/", Qt::CaseInsensitive ) ) {
         return true;
