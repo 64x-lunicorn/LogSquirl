@@ -2941,8 +2941,6 @@ void MainWindow::handleLoadingFinished( LoadingStatus status, const QString& fai
                 }
             } );
     }
-
-    // mainTabWidget_.setEnabled( true );
 }
 
 void MainWindow::showStatusMessage( QString message )
@@ -3778,10 +3776,6 @@ bool MainWindow::loadNow( const QString& fileName, bool followFile, const LogFil
             // We won't show the widget until the file is fully loaded
             crawlerWidget->hide();
 
-            // We disable the tab widget to avoid having someone switch
-            // tab during loading. (maybe FIXME)
-            // mainTabWidget_.setEnabled( false );
-
             // It opens with the title given to it, if any (#606). One from an
             // archive keeps its name and group by the archive (#609).
             int index = mainTabWidget_.addCrawler( crawlerWidget, fileName, origin.lifetime,
@@ -3789,7 +3783,7 @@ bool MainWindow::loadNow( const QString& fileName, bool followFile, const LogFil
             tellPluginsOfLogFile( crawlerWidget, fileName );
 
             // Setting the new tab, the user will see a blank page for the duration
-            // of the loading, with no way to switch to another tab
+            // of the loading, and can switch to another tab meanwhile.
             mainTabWidget_.setCurrentIndex( index );
 
             // A Transient Log File's path is gone after a restart (#597); a
@@ -4560,13 +4554,6 @@ void MainWindow::restoreSessionFile( const SessionFileRead& read )
 // Read settings from permanent storage
 void MainWindow::readSettings()
 {
-    // Get and restore the session
-    // auto& session = SessionInfo::getSynced();
-    /*
-     * FIXME: should be in the session
-    crawlerWidget->restoreState( session.crawlerState() );
-    */
-
     // History of recent files
     RecentFiles::getSynced();
     updateRecentFileActions();
