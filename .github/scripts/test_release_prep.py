@@ -229,22 +229,18 @@ BETA = "# v26.12.0-beta3 (2026-11-13)\n\n- Beta.\n"
 STABLE = "# v26.12.0 (2026-12-01)\n\n- Stable.\n\n---\n\n" + BETA
 
 
-def policy_problems(*, base="26.12.0", head="26.12.0", base_changelog=BETA, changelog=STABLE, security):
-    return rp.security_policy_problems(
-        base_cmake=cmake(base), head_cmake=cmake(head), base_changelog=base_changelog,
-        changelog=changelog, security=security)
+def policy_problems(*, base_changelog=BETA, changelog=STABLE, security):
+    return rp.security_policy_problems(base_changelog=base_changelog, changelog=changelog, security=security)
 
 
-def test_a_stable_release_after_its_betas_needs_its_line_in_the_security_policy():
-    # The betas already set the project version, so only the CHANGELOG says
-    # that this pull request prepares a release.
+def test_a_stable_release_needs_its_line_in_the_security_policy():
     assert policy_problems(security=policy("26.10")) == [
         "SECURITY.md: the supported version is 26.10, but this pull request prepares the stable "
-        "release 26.12.0; under 'Supported Versions', mark only 26.12 as supported and < 26.12 as not"]
+        "release 26.12.0; under 'Supported Versions', mark only '26.12' as supported and '< 26.12' as not"]
 
 
-def test_a_stable_release_that_raises_the_version_needs_its_line_too():
-    assert policy_problems(base="26.10.0", security=policy("26.10")) != []
+def test_a_stable_release_below_a_leftover_unreleased_section_is_checked_too():
+    assert policy_problems(changelog="# Unreleased\n\n---\n\n" + STABLE, security=policy("26.10")) != []
 
 
 def test_a_stable_release_whose_line_the_security_policy_names_passes():
@@ -253,24 +249,22 @@ def test_a_stable_release_whose_line_the_security_policy_names_passes():
 
 def test_a_patch_release_keeps_the_supported_line():
     patch = "# v26.12.1 (2026-12-03)\n\n- Fix.\n\n---\n\n" + STABLE
-    assert policy_problems(head="26.12.1", base_changelog=STABLE, changelog=patch,
-                           security=policy("26.12")) == []
+    assert policy_problems(base_changelog=STABLE, changelog=patch, security=policy("26.12")) == []
 
 
 def test_a_beta_leaves_the_last_stable_release_supported():
-    assert policy_problems(base="26.10.0", base_changelog="", changelog=BETA,
-                           security=policy("26.10")) == []
+    beta = "# v27.01.0-beta1 (2026-12-09)\n\n- Beta.\n\n---\n\n" + STABLE
+    assert policy_problems(base_changelog=STABLE, changelog=beta, security=policy("26.12")) == []
 
 
-def test_a_pull_request_after_a_stable_release_does_not_check_the_policy():
-    assert policy_problems(base_changelog=STABLE, security=policy("26.10")) == []
+def test_a_pull_request_that_adds_no_stable_release_does_not_check_the_policy():
     assert policy_problems(base_changelog=STABLE, changelog="# Unreleased\n\n- New.\n\n---\n\n" + STABLE,
                            security=policy("26.10")) == []
 
 
 def test_taking_a_preparation_back_does_not_check_the_policy():
-    older = "# v26.10.0 (2026-10-01)\n\n- Older, reworded.\n"
-    assert policy_problems(head="26.10.0", base_changelog=STABLE, changelog=older,
+    older = "# v26.10.0 (2026-10-01)\n\n- Older.\n"
+    assert policy_problems(base_changelog=STABLE + "\n---\n\n" + older, changelog=older,
                            security=policy("26.12")) == []
 
 
@@ -278,6 +272,8 @@ def test_taking_a_preparation_back_does_not_check_the_policy():
     "# Security Policy\n",
     policy("26.12", below="26.10"),
     policy("26.12") + "| 26.10 | :white_check_mark: |\n",
+    policy("26.12") + "| 26.10.x | :white_check_mark: |\n",
+    policy("26.12") + "| >= 26.07 | :white_check_mark: |\n",
     policy("26.12").replace(":white_check_mark:", ":x:"),
 ])
 def test_a_table_that_does_not_say_the_line_alone_is_supported_fails(security):
