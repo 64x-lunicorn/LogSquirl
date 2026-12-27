@@ -78,8 +78,6 @@ Session::Session( const SettingsPolicies& policies,
 
 Session::~Session()
 {
-    // FIXME Clean up all the data objects...
-
     // The views may keep an Open Log File beyond the Session: what it tells
     // of its first load must not reach a Session that is gone.
     for ( auto& [ view, openFile ] : openFiles_ ) {
