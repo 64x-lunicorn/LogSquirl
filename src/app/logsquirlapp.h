@@ -65,6 +65,7 @@
 #include "logformatcatalog.h"
 #include "logsquirl_version.h"
 #include "pluginlogformats.h"
+#include "seekablefile.h"
 #include "session.h"
 #include "settingspolicies.h"
 #include "singleinstancedirectory.h"
@@ -245,9 +246,29 @@ public:
     // does not see as stale, or one taken by something that is not LogSquirl.
     // This instance then runs on its own, as if it were the first, instead
     // of exiting with its Log Files handed to nobody.
-    std::optional<int> handOverToPrimaryInstance( const std::vector<QString>& filenames,
+    std::optional<int> handOverToPrimaryInstance( const std::vector<QString>& allFilenames,
                                                   bool readStdin )
     {
+        // What a shell passes for <(command) names a pipe of this process,
+        // /dev/fd/63: in the primary instance the same path is another file,
+        // or none. It is refused here (#1086); anything else that is not
+        // seekable the primary instance refuses, in its window.
+        std::vector<QString> filenames;
+        for ( const auto& filename : allFilenames ) {
+            if ( isNotSeekable( filename )
+                 && ( filename.startsWith( "/dev/" ) || filename.startsWith( "/proc/" ) ) ) {
+                std::cerr << "logsquirl: " << filename.toStdString()
+                          << " is not a regular file and cannot be opened as a Log File. To read a "
+                             "stream, pipe it into 'logsquirl -'.\n";
+            }
+            else {
+                filenames.push_back( filename );
+            }
+        }
+        if ( filenames.size() < allFilenames.size() && filenames.empty() && !readStdin ) {
+            return EXIT_FAILURE;
+        }
+
         if ( readStdin ) {
             // No event loop runs meanwhile: a Log File macOS would deliver
             // as a QFileOpenEvent is not waited for. What went wrong is told

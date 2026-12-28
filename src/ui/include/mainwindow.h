@@ -435,6 +435,9 @@ private:
     void writeSettings();
     // Opens an Ordinary Log File the user asked for (see openLogFile()).
     bool loadFile( const QString& fileName, bool followFile = false );
+    // Says that the file is no regular file, such as a named pipe, and so
+    // cannot be a Log File (#1086).
+    void warnNotSeekable( const QString& fileName );
     // What becomes of an open: whether the Log File is open, or on its way.
     using OpenDone = std::function<void( bool isOpen )>;
     // Opens a Log File now that the plugins have loaded: shows its tab if it

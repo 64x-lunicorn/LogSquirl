@@ -5,6 +5,7 @@ Tests boundary conditions: empty files, tiny files, large files,
 missing files, files without trailing newlines, and binary-safe handling.
 """
 
+import os
 import subprocess
 import tempfile
 from pathlib import Path
@@ -134,6 +135,45 @@ class TestGrepErrorHandling:
             # We don't assert specific exit code — just that it didn't hang
         except subprocess.TimeoutExpired:
             pytest.fail("logsquirl_grep hung on non-existent file")
+
+    @pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="no named pipes in the file system")
+    @pytest.mark.parametrize("has_writer", [False, True])
+    def test_grep_named_pipe_is_refused(self, logsquirl_grep_binary, tmp_path, has_writer):
+        """A named pipe ends with a message, whether or not something writes to it (#1086)."""
+        pipe = tmp_path / "stream.log"
+        os.mkfifo(pipe)
+        # Open for both, which never blocks: the pipe has a writer and content.
+        writer = os.open(pipe, os.O_RDWR) if has_writer else None
+        try:
+            if writer is not None:
+                os.write(writer, b"test line\n")
+            result = run_grep(logsquirl_grep_binary, "test", pipe, timeout=10)
+        finally:
+            if writer is not None:
+                os.close(writer)
+        assert result.returncode != 0
+        assert result.stdout == ""
+        assert "not a regular file" in result.stderr
+        assert str(pipe) in result.stderr
+
+    @pytest.mark.skipif(not os.path.isdir("/dev/fd"), reason="no /dev/fd")
+    def test_grep_process_substitution_is_refused(self, logsquirl_grep_binary):
+        """What a shell passes for <(command) is a pipe too, and is never read as empty (#1086)."""
+        read_end, write_end = os.pipe()
+        try:
+            os.write(write_end, b"test line\n")
+            os.close(write_end)
+            result = subprocess.run(
+                [str(logsquirl_grep_binary), "-e", "test", f"/dev/fd/{read_end}"],
+                capture_output=True,
+                text=True,
+                timeout=10,
+                pass_fds=(read_end,),
+            )
+        finally:
+            os.close(read_end)
+        assert result.returncode != 0
+        assert "not a regular file" in result.stderr
 
     def test_grep_no_pattern_flag(self, logsquirl_grep_binary, test_data_dir):
         """Running without -e pattern should not hang (may show usage or exit)."""

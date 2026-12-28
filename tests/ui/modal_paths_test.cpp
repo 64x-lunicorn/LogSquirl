@@ -54,6 +54,10 @@
 #include <utility>
 #include <vector>
 
+#ifndef Q_OS_WIN
+#include <sys/stat.h>
+#endif
+
 #include <kcompressiondevice.h>
 #include <kzip.h>
 
@@ -918,6 +922,50 @@ TEST_CASE( "A link picked from an archive's extraction folder is refused", "[ui]
     QTest::qWait( 500 );
 
     CHECK( logFileTabs( window ).empty() );
+    CHECK( modals.unexpectedMessageBoxes() == 0 );
+}
+
+// Opening a named pipe blocks until something writes to it, which froze the
+// window (#1086). It is refused before anything opens it, with a message and
+// no offer to report an issue; one that took an open Log File's name is met in
+// the engine.
+TEST_CASE( "A named pipe is refused with a message and opens no tab", "[ui][modal][notseekable]" )
+{
+    QTemporaryDir directory;
+    REQUIRE( directory.isValid() );
+    const auto path = directory.filePath( "stream.log" );
+
+    WindowFixture window;
+    ModalAnswers modals;
+
+    SECTION( "asked for by name" )
+    {
+        REQUIRE( ::mkfifo( QFile::encodeName( path ).constData(), 0600 ) == 0 );
+        modals.click( QMessageBox::Ok );
+        window.mainWindow->loadInitialFile( path, false );
+    }
+
+    SECTION( "found under the name of an open Log File as it is reloaded" )
+    {
+        REQUIRE( writeFile( path, "first Log Line\nsecond Log Line\n" ) );
+        window.mainWindow->loadInitialFile( path, false );
+        REQUIRE( waitUiState( [ & ] {
+            const auto tabs = logFileTabs( window );
+            return tabs.size() == 1 && tabs.front()->hasLoaded();
+        } ) );
+        REQUIRE( QFile::remove( path ) );
+        REQUIRE( ::mkfifo( QFile::encodeName( path ).constData(), 0600 ) == 0 );
+        modals.click( QMessageBox::Ok );
+        logFileTabs( window ).front()->reload();
+    }
+
+    REQUIRE( waitUiState( [ & ] { return modals.unanswered() == 0; } ) );
+    REQUIRE( waitUiState( [ & ] { return logFileTabs( window ).empty(); } ) );
+    REQUIRE( modals.messages().size() == 1 );
+    const auto message = modals.messages().front();
+    CAPTURE( message.toStdString() );
+    CHECK( message.contains( "stream.log" ) );
+    CHECK( message.contains( "not a regular file" ) );
     CHECK( modals.unexpectedMessageBoxes() == 0 );
 }
 #endif

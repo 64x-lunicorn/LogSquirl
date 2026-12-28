@@ -1,5 +1,13 @@
 # Unreleased
 
+## Bug fixes
+
+- **A named pipe no longer freezes LogSquirl or opens as an empty Log File**:
+  Opening something that is not a regular file, such as a named pipe, a
+  device, a folder or a shell's `<(command)`, ends with a message that says
+  so. `logsquirl_grep` prints it and exits with a non-zero code. To read a
+  stream, pipe it into `logsquirl -`. (#1086)
+
 ## Documentation
 
 - **LogSquirl is in maintenance mode**: Bugs and vulnerabilities are still

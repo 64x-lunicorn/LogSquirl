@@ -405,8 +405,9 @@ struct IndexingState {
 // the index worker sends for it.
 struct IndexOutcome {
     std::variant<LoadingStatus, MonitoredFileStatus> status = LoadingStatus::Successful;
-    // What went wrong: indexing is then Failed, and a Check Truncated, so the
-    // Log File is indexed again from the start. Empty otherwise.
+    // What went wrong: indexing is then Failed or NotSeekable, and a Check
+    // Truncated, so the Log File is indexed again from the start. Empty
+    // otherwise.
     QString failure;
     // The first Log Line the run may have changed, and every one after it:
     // the last Log Line indexed before the data a Partial added, which that
@@ -472,7 +473,8 @@ public:
     IndexOperation& operator=( IndexOperation&& ) = delete;
 
     // Runs the operation and tells how it ended: Interrupted when the run was
-    // superseded before it was done (what it indexed is then dropped). An
+    // superseded before it was done (what it indexed is then dropped),
+    // NotSeekable, without opening it, when it is no regular file. An
     // exception escaping the run is a failure of the engine: it is told as a
     // failed outcome with a description, never by opening a dialog, and
     // never thrown further.

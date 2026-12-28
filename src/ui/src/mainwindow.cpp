@@ -137,6 +137,7 @@
 #include "regexlabsource.h"
 #include "regexlabwindow.h"
 #include "releasepages.h"
+#include "seekablefile.h"
 #include "shortcuts.h"
 #include "sidebardock.h"
 #include "tabbedcrawlerwidget.h"
@@ -2625,6 +2626,17 @@ void MainWindow::showCommandPalette()
 
 void MainWindow::openMergedFiles( QStringList filePaths, bool dedup )
 {
+    // Reading a named pipe for the merge would block the window (#1086).
+    QStringList refused;
+    for ( const auto& path : filePaths ) {
+        if ( isNotSeekable( path ) ) {
+            refused.append( path );
+        }
+    }
+    for ( const auto& path : refused ) {
+        filePaths.removeAll( path );
+        warnNotSeekable( path );
+    }
     if ( filePaths.isEmpty() ) {
         return;
     }
@@ -2928,19 +2940,34 @@ void MainWindow::handleLoadingFinished( LoadingStatus status, const QString& fai
 
         // Heard as the load ended, or read as its tab is brought to the front
         // after it failed there (#540): the tab is closed once the tab switch
-        // is done, and a Failed load is offered to be reported.
+        // is done, and a Failed load is offered to be reported. One that is
+        // NotSeekable is only told (#1086).
         QTimer::singleShot(
             0, this, [ this, failed = QPointer<CrawlerWidget>( crawler ), status, failure ] {
                 const auto index = failed ? mainTabWidget_.indexOf( failed ) : -1;
                 if ( index < 0 ) {
                     return;
                 }
+                const auto fileName = session_.getFilename( failed );
                 closeTab( index, ActionInitiator::App );
                 if ( status == LoadingStatus::Failed ) {
                     IssueReporter::askUserAndReportIssue( IssueTemplate::Exception, failure );
                 }
+                else if ( status == LoadingStatus::NotSeekable ) {
+                    warnNotSeekable( fileName );
+                }
             } );
     }
+}
+
+void MainWindow::warnNotSeekable( const QString& fileName )
+{
+    logsquirl::plaintext::warning(
+        this, tr( "logsquirl" ),
+        tr( "%1 cannot be opened: it is not a regular file.\n\n"
+            "A named pipe, a device or a folder cannot be opened as a Log File. To read a stream, "
+            "pipe it into \"logsquirl -\"." )
+            .arg( QDir::toNativeSeparators( fileName ) ) );
 }
 
 void MainWindow::showStatusMessage( QString message )
@@ -3290,14 +3317,14 @@ void MainWindow::openDroppedFiles( const QStringList& paths )
         }
     };
 
-    // A folder is not expanded into its files: it is opened as it always was.
-    // Nor is a compressed file or an archive offered for a merge: the open
-    // decompresses or extracts it, a merge would concatenate its raw bytes. It
-    // opens in its own tab, as a drop has always opened it.
+    // A folder is not expanded into its files: like a named pipe, it is
+    // refused as it is opened (#1086). Nor is a compressed file or an archive offered for a merge:
+    // the open decompresses or extracts it, a merge would concatenate its raw bytes. It opens in
+    // its own tab, as a drop has always opened it.
     QStringList files;
     QStringList unmergeable;
     for ( const auto& path : paths ) {
-        if ( QFileInfo( path ).isDir() || Decompressor::action( path ) != DecompressAction::None ) {
+        if ( isNotSeekable( path ) || Decompressor::action( path ) != DecompressAction::None ) {
             unmergeable.append( path );
         }
         else {
@@ -3662,6 +3689,7 @@ bool MainWindow::openNow( const QString& fileName, bool followFile, const LogFil
         .pluginsLoaded = true,
         .alreadyOpen = session_.viewShowing( fileName ) != nullptr
                        || conversions_.contains( fileName ) || contentChecks_.contains( fileName ),
+        .notSeekable = isNotSeekable( fileName ),
         .extensionConverter = !converterId.isEmpty(),
         .lifetime = origin.lifetime,
     };
@@ -3685,6 +3713,9 @@ bool MainWindow::openNow( const QString& fileName, bool followFile, const LogFil
         // The window showing it brings its tab to the front (#642).
         session_.showOpen( fileName );
         return finish( true );
+    case OpenStep::RefuseNotSeekable:
+        warnNotSeekable( fileName );
+        return finish( false );
     case OpenStep::ConvertByExtension:
         convertAndOpen( converterId, fileName, followFile, origin );
         return finish( true );
@@ -3726,6 +3757,7 @@ bool MainWindow::checkContentAndOpen( const QString& fileName, bool followFile,
                   done( true );
                   return;
               case OpenStep::WaitForPlugins:
+              case OpenStep::RefuseNotSeekable:
               case OpenStep::ConvertByExtension:
               case OpenStep::AskContentClaim:
               case OpenStep::LookForCompression:

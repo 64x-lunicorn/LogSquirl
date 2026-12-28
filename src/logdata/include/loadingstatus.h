@@ -25,8 +25,10 @@
 // Loading status of a file. A Failed load comes with a description of what
 // went wrong: the engine reports it and opens no dialog, and each caller
 // decides what to do with it -- the desktop application offers an issue
-// report, the command line tool prints it and exits non-zero.
-enum class LoadingStatus { Successful, Interrupted, NoMemory, Failed };
+// report, the command line tool prints it and exits non-zero. A
+// NotSeekable load, of a named pipe for example (#1086), has a description too;
+// it is no fault of the engine, so the desktop application only says so.
+enum class LoadingStatus { Successful, Interrupted, NoMemory, Failed, NotSeekable };
 
 enum class MonitoredFileStatus { Unchanged, DataAdded, Truncated };
 

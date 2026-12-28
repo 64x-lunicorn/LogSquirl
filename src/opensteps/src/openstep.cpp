@@ -32,6 +32,11 @@ OpenStep nextOpenStep( const OpenFacts& known )
     if ( known.alreadyOpen ) {
         return OpenStep::ShowOpenTab;
     }
+    // Converters, the content claim and the look for compression all read the
+    // file, and a named pipe may block whoever does (#1086).
+    if ( known.notSeekable ) {
+        return OpenStep::RefuseNotSeekable;
+    }
     if ( known.extensionConverter ) {
         return OpenStep::ConvertByExtension;
     }

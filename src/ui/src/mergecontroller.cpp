@@ -28,6 +28,7 @@
 #include <QUuid>
 
 #include "log.h"
+#include "seekablefile.h"
 
 MergeController::MergeController( const QString& directory, QObject* parent )
     : QObject( parent )
@@ -147,7 +148,8 @@ void MergeController::doMerge()
     for ( const auto& path : sourcePaths_ ) {
         mergedSourceStates_.insert( path, sourceStateOnDisk( path ) );
         QFile srcFile( path );
-        if ( !srcFile.open( QIODevice::ReadOnly | QIODevice::Text ) ) {
+        // A named pipe that took a source's name would block (#1086).
+        if ( isNotSeekable( path ) || !srcFile.open( QIODevice::ReadOnly | QIODevice::Text ) ) {
             LOG_WARNING << "MergeController: cannot read source " << path;
             continue;
         }

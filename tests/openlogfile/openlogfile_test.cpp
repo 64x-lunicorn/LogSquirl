@@ -48,6 +48,10 @@
 // change through the File Watch Port it is built with (#249): here a fake one,
 // which reports the change at once, so no test waits on a watcher.
 
+#ifndef Q_OS_WIN
+#include <sys/stat.h>
+#endif
+
 namespace {
 
 using Phase = SearchSession::Phase;
@@ -1374,6 +1378,70 @@ SCENARIO( "An Open Log File follows a Log File replaced under its name", "[openl
         }
     }
 }
+
+#ifndef Q_OS_WIN
+// Named pipes live in the file system on these platforms (#1086). Nothing
+// writes to them here: opening one to read would block for good.
+SCENARIO( "An Open Log File refuses what is not seekable without opening it", "[openlogfile]" )
+{
+    QTemporaryDir directory;
+    REQUIRE( directory.isValid() );
+    const auto path = directory.filePath( "app.log" );
+
+    GIVEN( "a named pipe nothing writes to, a link to one, a folder and a device" )
+    {
+        const auto pipe = directory.filePath( "pipe" );
+        REQUIRE( ::mkfifo( QFile::encodeName( pipe ).constData(), 0600 ) == 0 );
+        const auto link = directory.filePath( "link" );
+        REQUIRE( QFile::link( pipe, link ) );
+
+        for ( const auto& notSeekable :
+              { pipe, link, directory.path(), QStringLiteral( "/dev/null" ) } ) {
+            CAPTURE( notSeekable.toStdString() );
+            OpenedLogFile logFile( notSeekable );
+            REQUIRE( logFile.observer.waitLoads( 1 ) );
+
+            const auto& load = logFile.observer.loads.front();
+            CHECK( load.status == LoadingStatus::NotSeekable );
+            CHECK( load.failure.contains( notSeekable ) );
+            CHECK( load.failure.contains( "not a regular file" ) );
+            CHECK( logFile.nbLines() == 0_lcount );
+        }
+    }
+
+    GIVEN( "an open Log File whose name a named pipe took" )
+    {
+        REQUIRE( writeLogFile( path, FirstLineCount ) );
+        OpenedLogFile logFile( path );
+        REQUIRE( logFile.observer.waitLoads( 1 ) );
+        REQUIRE( logFile.observer.loads.front().status == LoadingStatus::Successful );
+        REQUIRE( QFile::remove( path ) );
+        REQUIRE( ::mkfifo( QFile::encodeName( path ).constData(), 0600 ) == 0 );
+
+        WHEN( "it is reloaded" )
+        {
+            logFile.openLogFile.reload();
+            REQUIRE( logFile.observer.waitLoads( 2 ) );
+
+            THEN( "the load tells so" )
+            {
+                CHECK( logFile.observer.loads.back().status == LoadingStatus::NotSeekable );
+            }
+        }
+
+        WHEN( "the change on disk is noticed" )
+        {
+            Q_EMIT logFile.fileWatch->fileChanged( path );
+            REQUIRE( logFile.observer.waitLoads( 2 ) );
+
+            THEN( "the load tells so" )
+            {
+                CHECK( logFile.observer.loads.back().status == LoadingStatus::NotSeekable );
+            }
+        }
+    }
+}
+#endif
 
 SCENARIO( "An Open Log File has its Log File watched from its first load until it is closed",
           "[openlogfile][filewatch]" )
