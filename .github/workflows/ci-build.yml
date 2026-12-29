@@ -194,6 +194,8 @@ jobs:
       # A pull request that changes the project version prepares a release:
       # the top CHANGELOG section, the feed's changelog entry and a website
       # release page must name it, or tagging after the merge fails (#314).
+      # One that adds a stable release to the CHANGELOG also makes its line the
+      # supported version in SECURITY.md (#1083).
       # Not when master is merged into dev: that brings the version of a patch
       # already released, below dev's own `# Unreleased` (#1097).
       - name: Check a release preparation is complete
@@ -204,7 +206,10 @@ jobs:
         run: |
           set -euo pipefail
           git show HEAD^1:CMakeLists.txt > "$RUNNER_TEMP/base-CMakeLists.txt"
-          .github/scripts/release-prep.py release-preparation --base-cmakelists "$RUNNER_TEMP/base-CMakeLists.txt"
+          git show HEAD^1:CHANGELOG.md > "$RUNNER_TEMP/base-CHANGELOG.md"
+          .github/scripts/release-prep.py release-preparation \
+            --base-cmakelists "$RUNNER_TEMP/base-CMakeLists.txt" \
+            --base-changelog "$RUNNER_TEMP/base-CHANGELOG.md"
 
       # Every `# renovate:` version with a SHA-256 below it needs a download
       # URL rule in the script, or a Renovate bump would leave the hash stale

@@ -941,6 +941,11 @@ A milestone's release is prepared on dev, which is then merged into master; a pa
 the website (*Release pages on the website*). CI Build's Format job checks a pull request that changes the version
 for all of these (`.github/scripts/release-prep.py release-preparation`) and names every missing piece.
 
+The preparation of a stable release also makes its line (`YY.MM`) the supported version in `SECURITY.md`. The same
+check fails a pull request that adds a stable release to `CHANGELOG.md` while another line is named there, even when
+the version was already set by its betas. A beta leaves the policy alone: the last stable release stays supported until
+the next one is out.
+
 Releases are triggered by pushing a git tag to a master commit whose CI Build
 push run succeeded, whose `CMakeLists.txt` declares the tag's version and whose
 `CHANGELOG.md` has the tag's section (see *Version Numbering*):

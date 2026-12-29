@@ -163,9 +163,9 @@ Between a release preparation and the release itself the top section is no longe
 `# Unreleased` but the prepared release, for example `# v26.10.0-beta1 (2026-09-17)`. An
 entry then goes under a **new `# Unreleased` heading above** that release section — never
 into the release section, which is the notes of a release that is being published. The
-release-preparation check does not object: it only runs on a pull request that changes the
-project version, which an ordinary one does not, so the `no-changelog` label is not needed
-for this (#338).
+release-preparation check does not object: it only looks at a pull request that changes the
+project version or adds a release section, which an ordinary one does not, so the
+`no-changelog` label is not needed for this (#338).
 
 ## Translations
 

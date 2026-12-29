@@ -27,8 +27,9 @@ Status: everything is Met or N/A except the items under "Unmet or needs your con
   honour it; otherwise edit before answering.
 - **report_responses / enhancement_responses**: "majority of reports in the last 2-12 months
   answered" is a fact of the issue history, not verifiable from files. Check the issue list.
-- **SECURITY.md "Supported Versions"** now lists 26.07 (latest stable tag v26.07.0); keep it
-  current at each release.
+- **SECURITY.md "Supported Versions"** names the current stable release line. CI Build fails
+  the preparation of a stable release while it names another one
+  (`.github/scripts/release-prep.py`).
 - **know_secure_design / know_common_errors**: need the primary developer to attest; evidence
   below is supportive only.
 - **Unmet outright: none found.** Suggested-level items not met: `test_most` (no coverage
