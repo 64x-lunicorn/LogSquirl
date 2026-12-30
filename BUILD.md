@@ -1226,7 +1226,9 @@ git push -u origin sync/master
 gh pr create --base dev --title "Merge master into dev" --body "Brings dev up to date with master."
 ```
 
-Several merges to master can share one. The Changelog check needs no entry for a `sync/` branch, and the check of a
+The sync is the one place where a size in `.github/source-file-sizes.json` may go up by hand: to what the file already
+has on dev, when the check introduced on master (#1084) first meets it. Several merges to master can share one sync.
+The Changelog check needs no entry for a `sync/` branch, and the check of a
 release preparation leaves it out, since the version it may bring was already released.
 
 **Releasing a milestone**: the last pull request to dev is the release preparation (*Release Process*). Then a pull
@@ -1268,7 +1270,8 @@ skips the build, test and SBOM jobs for a pull request that changes only the fil
 (`website/**`, `latest.json`, `BUILD.md`, `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `.gitignore`), and
 runs the *Website* job only when the website changed: `npm test`, then `npm run build` (which fails on a broken
 internal link) twice, as is and as deployed without the pages of unpublished releases. The *Format* job checks the
-update feed on every run (`.github/scripts/release-feed.py check`).
+update feed on every run (`.github/scripts/release-feed.py check`), and that no source file grows too long
+(`.github/scripts/check-source-file-size.py`; CONTRIBUTING.md, *File size*).
 
 The *GCC / changed files* job runs for a pull request that changes C++ sources under `src/` or `tests/`. It
 compiles those sources with GCC in the Ubuntu 24.04 container, each with the compile command the Linux noble
