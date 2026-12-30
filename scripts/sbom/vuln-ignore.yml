@@ -46,3 +46,10 @@ ignore:
       gives only a commit range on KArchive's kf5 branch, whose "fix" is a
       translation sync, so it cannot rule out a KF6 release.
     expires: 2027-10-31
+  - id: CVE-2026-158277
+    component: boost
+    reason: >-
+      A false match on the name: the flaw is in Laravel Boost, a PHP package,
+      which has its own version numbers. LogSquirl ships the Boost C++
+      libraries, which do not contain that code.
+    expires: 2027-12-31
