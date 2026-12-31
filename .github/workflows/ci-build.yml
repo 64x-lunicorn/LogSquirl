@@ -138,8 +138,9 @@ jobs:
   # Format — clang-format dry-run over project-owned C++ sources. No Qt,
   # no build; just checks the tree matches .clang-format (#120), that
   # every action is pinned to a commit SHA (#202), that the Renovate
-  # config and its checksum pairs are sound (#211) and that a test waits
-  # until a widget it shows is exposed (#754).
+  # config and its checksum pairs are sound (#211), that a test waits
+  # until a widget it shows is exposed (#754) and that no source file grows
+  # too long (#1084).
   # -----------------------------------------------------------------------
   Format:
     name: Format
@@ -185,6 +186,11 @@ jobs:
       # docstring holds the rule.
       - name: Check shown test widgets wait until exposed
         run: .github/scripts/check-shown-widget-wait.py
+
+      # A new source file stays small, a large one may only shrink (#1084);
+      # the script's docstring holds the rule.
+      - name: Check source file sizes
+        run: .github/scripts/check-source-file-size.py
 
       # The update feed reaches every installation as soon as it is merged, so
       # a pull request cannot break it (#310).
@@ -265,8 +271,8 @@ jobs:
         run: python -m pytest scripts/sbom -p no:cacheprovider
 
       # The Renovate checksum updater (#211), the action allowlist check
-      # (#201), the release build lookup (#221) and the shown test widget
-      # check (#754), among others; they share only pytest
+      # (#201), the release build lookup (#221), the shown test widget check
+      # (#754) and the source file sizes (#1084), among others; they share only pytest
       # with the SBOM tooling, which this job already installs.
       - name: Test the CI scripts
         run: python -m pytest .github/scripts -p no:cacheprovider
