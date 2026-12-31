@@ -162,6 +162,27 @@ finding inside oneTBB, mimalloc or Qt themselves that calls no code of LogSquirl
 frame (`race_top:`, `deadlock:`). Every entry says why and how it goes away (`cmake/tsan.supp`,
 ADR 0007).
 
+## File size
+
+A C++ source or header file under `src/` has at most **1,000 lines**. The files that were already
+longer are listed with their size in `.github/source-file-sizes.json` and may only shrink. CI's
+Format job checks both; run the same locally, without a build:
+
+```bash
+.github/scripts/check-source-file-size.py
+```
+
+- **A file is too long**: split it by responsibility, that is, move one thing it does into a class
+  or file of its own. Cutting it into numbered parts only hides the problem. Do not raise the
+  recorded size of a listed file.
+- **A listed file shrank**: run the script with `--update` and commit the result. It lowers the
+  recorded size, or removes the entry at 1,000 lines or fewer, so the file cannot grow back.
+- **A file is long for a good reason**, like the plugin API header or the Theme definitions: add
+  it under `exceptions` with that reason. It may then grow, so this is for files that a split would
+  make worse, and the pull request says why.
+
+Tests are not checked.
+
 ## Changelog entry
 
 A pull request with a change users, packagers or plugin authors notice adds an entry to
@@ -182,9 +203,9 @@ Between a release preparation and the release itself the top section is no longe
 `# Unreleased` but the prepared release, for example `# v26.10.0-beta1 (2026-09-17)`. An
 entry then goes under a **new `# Unreleased` heading above** that release section — never
 into the release section, which is the notes of a release that is being published. The
-release-preparation check does not object: it only runs on a pull request that changes the
-project version, which an ordinary one does not, so the `no-changelog` label is not needed
-for this (#338).
+release-preparation check does not object: it only looks at a pull request that changes the
+project version or adds a release section, which an ordinary one does not, so the
+`no-changelog` label is not needed for this (#338).
 
 ## Translations
 

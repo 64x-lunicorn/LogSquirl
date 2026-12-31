@@ -138,8 +138,9 @@ jobs:
   # Format — clang-format dry-run over project-owned C++ sources. No Qt,
   # no build; just checks the tree matches .clang-format (#120), that
   # every action is pinned to a commit SHA (#202), that the Renovate
-  # config and its checksum pairs are sound (#211) and that a test waits
-  # until a widget it shows is exposed (#754).
+  # config and its checksum pairs are sound (#211), that a test waits
+  # until a widget it shows is exposed (#754) and that no source file grows
+  # too long (#1084).
   # -----------------------------------------------------------------------
   Format:
     name: Format
@@ -186,6 +187,11 @@ jobs:
       - name: Check shown test widgets wait until exposed
         run: .github/scripts/check-shown-widget-wait.py
 
+      # A new source file stays small, a large one may only shrink (#1084);
+      # the script's docstring holds the rule.
+      - name: Check source file sizes
+        run: .github/scripts/check-source-file-size.py
+
       # The update feed reaches every installation as soon as it is merged, so
       # a pull request cannot break it (#310).
       - name: Check the update feed
@@ -194,6 +200,8 @@ jobs:
       # A pull request that changes the project version prepares a release:
       # the top CHANGELOG section, the feed's changelog entry and a website
       # release page must name it, or tagging after the merge fails (#314).
+      # One that adds a stable release to the CHANGELOG also makes its line the
+      # supported version in SECURITY.md (#1083).
       # Not when master is merged into dev: that brings the version of a patch
       # already released, below dev's own `# Unreleased` (#1097).
       - name: Check a release preparation is complete
@@ -204,7 +212,10 @@ jobs:
         run: |
           set -euo pipefail
           git show HEAD^1:CMakeLists.txt > "$RUNNER_TEMP/base-CMakeLists.txt"
-          .github/scripts/release-prep.py release-preparation --base-cmakelists "$RUNNER_TEMP/base-CMakeLists.txt"
+          git show HEAD^1:CHANGELOG.md > "$RUNNER_TEMP/base-CHANGELOG.md"
+          .github/scripts/release-prep.py release-preparation \
+            --base-cmakelists "$RUNNER_TEMP/base-CMakeLists.txt" \
+            --base-changelog "$RUNNER_TEMP/base-CHANGELOG.md"
 
       # Every `# renovate:` version with a SHA-256 below it needs a download
       # URL rule in the script, or a Renovate bump would leave the hash stale
@@ -260,8 +271,8 @@ jobs:
         run: python -m pytest scripts/sbom -p no:cacheprovider
 
       # The Renovate checksum updater (#211), the action allowlist check
-      # (#201), the release build lookup (#221) and the shown test widget
-      # check (#754), among others; they share only pytest
+      # (#201), the release build lookup (#221), the shown test widget check
+      # (#754) and the source file sizes (#1084), among others; they share only pytest
       # with the SBOM tooling, which this job already installs.
       - name: Test the CI scripts
         run: python -m pytest .github/scripts -p no:cacheprovider

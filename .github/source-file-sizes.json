@@ -1,0 +1,20 @@
+{
+  "limits": {
+    "src/logdata/src/logdataworker.cpp": 1224,
+    "src/plugins/src/pluginhost.cpp": 2264,
+    "src/settings/include/configuration.h": 1046,
+    "src/ui/src/abstractlogview.cpp": 3229,
+    "src/ui/src/crawlerwidget.cpp": 2503,
+    "src/ui/src/logtableview.cpp": 2035,
+    "src/ui/src/mainwindow.cpp": 4644,
+    "src/ui/src/optionsdialog.cpp": 1375,
+    "src/ui/src/regexlabwindow.cpp": 1001,
+    "src/ui/src/session.cpp": 1096,
+    "src/ui/src/teamfolder.cpp": 1925,
+    "src/ui/src/valuenamesdialog.cpp": 2403
+  },
+  "exceptions": {
+    "src/plugins/include/logsquirl_plugin_api.h": "The one header a plugin includes; it documents the whole API and grows by appending (ADR 0017).",
+    "src/settings/src/theme.cpp": "Mostly the color and style tables of the built-in Themes, which grow with every token."
+  }
+}
