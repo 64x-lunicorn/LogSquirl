@@ -82,7 +82,9 @@ add_library(
   ${CMAKE_CURRENT_SOURCE_DIR}/include/session.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/logfileprovenance.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/sessionfile.h
+  ${CMAKE_CURRENT_SOURCE_DIR}/include/archivecontroller.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/archivemember.h
+  ${CMAKE_CURRENT_SOURCE_DIR}/include/backgroundprogress.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/changed.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/sessioninfo.h
   ${CMAKE_CURRENT_SOURCE_DIR}/include/tabbedcrawlerwidget.h
@@ -220,7 +222,9 @@ add_library(
   ${CMAKE_CURRENT_SOURCE_DIR}/src/session.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/logfileprovenance.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/sessionfile.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/archivecontroller.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/archivemember.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/backgroundprogress.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/sessioninfo.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/tabbedcrawlerwidget.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/src/timenavigation.cpp

@@ -98,7 +98,7 @@
 #include "mainwindow.h"
 
 #include "addpredefinedfilterdialog.h"
-#include "archiveextraction.h"
+#include "backgroundprogress.h"
 #include "chipmunkimporter.h"
 #include "clipboard.h"
 #include "commandpalette.h"
@@ -224,7 +224,10 @@ MainWindow::MainWindow( WindowSession session,
     , quickFindMux_( session_.getQuickFindPattern() )
     , mainTabWidget_()
     , tempDir_( QDir::temp().filePath( "logsquirl_temp_" ) )
-    , archiveRestores_( tempDir_.path(), this )
+    , archives_( tempDir_.path(), this,
+                 [ this ]( const QString& fileName, LogFileProvenance provenance ) {
+                     return openLogFile( fileName, std::move( provenance ) );
+                 } )
     , plugins_( std::move( plugins ) )
 {
     recentAndFavorites_ = new RecentAndFavoritesController( this );
@@ -446,11 +449,6 @@ MainWindow::MainWindow( WindowSession session,
 
     connectTeamFolder();
 
-    connect( &archiveRestores_, &ArchiveMemberDecompression::decompressing, this,
-             &MainWindow::showArchiveRestoreProgress );
-    connect( &archiveRestores_, &ArchiveMemberDecompression::idle, this,
-             &MainWindow::closeArchiveRestoreProgress );
-
     // The Filter Groups and Highlighter Sets the plugins ship come and go as
     // plugins are enabled and disabled, in this window's Plugins dialog or
     // another's (#865). The Session takes them into the Collections once for
@@ -533,7 +531,7 @@ std::vector<QString> MainWindow::restoreWindow( const WindowSnapshot& window )
         // Its name and group are found by its archive, not by the new
         // temporary path (#609).
         mainTabWidget_.addCrawler( crawlerWidget, fileName, LogFileLifetime::Ordinary,
-                                   archiveMembers_.value( fileName ).key() );
+                                   archives_.memberOf( fileName ).key() );
         tellPluginsOfLogFile( crawlerWidget, fileName );
 
         if ( followFileOnLoad ) {
@@ -555,7 +553,7 @@ std::vector<QString> MainWindow::restoreWindow( const WindowSnapshot& window )
     // user opened it, with no question asked (#596), and in the background:
     // the window is in use meanwhile, and its tab comes once it is done (#610).
     for ( const auto& file : fromArchives ) {
-        archiveRestores_.decompress(
+        archives_.restore(
             file.archiveMember, session_.fileAccessPolicy().decompressionBudgetBytes,
             [ this, id = file.id, member = file.archiveMember ]( const QString& fileName ) {
                 openRestoredFromArchive( id, member, fileName );
@@ -570,11 +568,9 @@ void MainWindow::openRestoredFromArchive( int deferredId, const ArchiveMember& m
 {
     // Gone, broken or cancelled: left out as quietly as a gone Log File (#596).
     if ( fileName.isEmpty() ) {
-        LOG_INFO << "Not restoring " << member.archive << ": it cannot be decompressed again";
         session_.dropDeferred( deferredId );
         return;
     }
-    archiveMembers_.insert( fileName, member );
 
     std::vector<const ViewInterface*> tabs;
     const auto logFileTabs = mainTabWidget_.logFileTabs();
@@ -628,42 +624,6 @@ void MainWindow::openRestoredFromArchive( int deferredId, const ArchiveMember& m
 
     mainTabWidget_.refreshAllTabGroupAppearances();
     updateOpenedFilesMenu();
-}
-
-void MainWindow::showArchiveRestoreProgress( const QString& archive )
-{
-    // The progress opening an archive by hand shows, but beside the window,
-    // which stays in use; only an archive that takes a while shows it.
-    if ( !archiveRestoreProgress_ ) {
-        archiveRestoreProgress_ = newBackgroundProgressDialog();
-        // Cancelling it leaves out the tab of the archive it shows.
-        connect( archiveRestoreProgress_, &QProgressDialog::canceled, this, [ this ] {
-            archiveRestores_.cancelCurrent();
-            closeArchiveRestoreProgress();
-        } );
-    }
-    archiveRestoreProgress_->setLabelText(
-        tr( "Extracting %1" ).arg( QDir::toNativeSeparators( archive ) ) );
-}
-
-QProgressDialog* MainWindow::newBackgroundProgressDialog()
-{
-    auto* progress = new QProgressDialog( this );
-    progress->setAttribute( Qt::WA_ShowWithoutActivating );
-    progress->setWindowModality( Qt::NonModal );
-    progress->setAutoClose( false );
-    progress->setAutoReset( false );
-    progress->setRange( 0, 0 );
-    QTimer::singleShot( progress->minimumDuration(), progress, [ progress ] { progress->show(); } );
-    return progress;
-}
-
-void MainWindow::closeArchiveRestoreProgress()
-{
-    if ( archiveRestoreProgress_ ) {
-        archiveRestoreProgress_->deleteLater();
-        archiveRestoreProgress_ = nullptr;
-    }
 }
 
 void MainWindow::loadInitialFile( QString fileName, bool followFile )
@@ -3164,7 +3124,7 @@ void MainWindow::closeEvent( QCloseEvent* event )
         // A Log File still decompressing for a restore was saved as it was
         // stored, and gets no tab in a closed window (#610); nor does one
         // still converting (#795).
-        archiveRestores_.cancelAll();
+        archives_.cancelRestores();
         cancelConversions();
 
         closeAll( ActionInitiator::App );
@@ -3356,138 +3316,9 @@ bool MainWindow::event( QEvent* event )
 // Private functions
 //
 
-bool MainWindow::extractAndLoadFile( const QString& fileName )
+void MainWindow::setArchiveMemberChooser( ArchiveController::MemberChooser chooser )
 {
-    const auto& fileAccess = session_.fileAccessPolicy();
-
-    if ( !fileAccess.extractArchives ) {
-        return false;
-    }
-
-    if ( !fileAccess.extractArchivesAlways ) {
-        const auto userChoice = QMessageBox::question( this, tr( "logsquirl" ),
-                                                       tr( "Extract archive to temp folder?" ) );
-        if ( userChoice == QMessageBox::No ) {
-            return false;
-        }
-    }
-
-    const auto decompressAction = Decompressor::action( fileName );
-
-    // The archive this is, or the member of one it was decompressed from: a
-    // Log File decompressed from it is saved with that, one level down (#596).
-    const auto archiveMember = archiveMembers_.value( fileName );
-
-    // The most the Log File, or the archive as a whole, is decompressed to;
-    // the user is told the budget by the MB the Options dialog shows (#816).
-    const auto budgetBytes = fileAccess.decompressionBudgetBytes;
-    Decompressor decompressor{ budgetBytes };
-    AtomicFlag decompressInterrupt;
-    auto started = false;
-
-    // What the user is told when it fails: the budget is theirs to raise, so
-    // that failure names it and where to change it.
-    const auto failureMessage = [ & ]( const QString& otherwise ) {
-        const auto name = QDir::toNativeSeparators( fileName );
-        if ( started && decompressor.failure() == DecompressionFailure::BudgetExceeded ) {
-            return tr( "%1 expands past the %2 MB LogSquirl decompresses at most, so it was not "
-                       "opened. Raise the limit on the File page of the Preferences, under "
-                       "Archives." )
-                .arg( name )
-                .arg( budgetBytes / ( 1024 * 1024 ) );
-        }
-        return otherwise.arg( name );
-    };
-
-    QProgressDialog progressDialog;
-    progressDialog.setLabelText( tr( "Extracting %1" ).arg( fileName ) );
-    progressDialog.setRange( 0, 0 );
-
-    connect( &decompressor, &Decompressor::finished,
-             [ &progressDialog ]( bool isOk ) { progressDialog.done( isOk ? 0 : 1 ); } );
-    connect( &progressDialog, &QProgressDialog::canceled,
-             [ &decompressInterrupt, &decompressor ]() {
-                 decompressInterrupt.set();
-                 decompressor.waitForResult();
-             } );
-
-    if ( decompressAction == DecompressAction::Decompress ) {
-
-        auto tempFile = new QTemporaryFile(
-            this->tempDir_.filePath( QFileInfo( fileName ).fileName() ), this );
-
-        started = tempFile->open()
-                  && decompressor.decompress( fileName, tempFile, decompressInterrupt );
-        if ( started && !progressDialog.exec() ) {
-
-            if ( decompressInterrupt ) {
-                delete tempFile;
-                return false;
-            }
-
-            return openLogFile( tempFile->fileName(), LogFileProvenance::fromArchive(
-                                                          archiveMember.inside( fileName, {} ) ) );
-        }
-        else {
-            // The partial output goes with the failure (#816).
-            delete tempFile;
-            logsquirl::plaintext::warning( this, tr( "logsquirl" ),
-                                           failureMessage( tr( "Failed to decompress %1" ) ) );
-        }
-    }
-    else if ( decompressAction == DecompressAction::Extract ) {
-        QTemporaryDir archiveDir{ this->tempDir_.filePath( QFileInfo( fileName ).fileName() ) };
-        archiveDir.setAutoRemove( false );
-        started = decompressor.extract( fileName, archiveDir.path(), decompressInterrupt );
-        if ( started && !progressDialog.exec() ) {
-
-            if ( decompressInterrupt ) {
-                archiveDir.remove();
-                return false;
-            }
-
-            const auto selectedFiles
-                = chooseArchiveMembers_
-                      ? chooseArchiveMembers_( this, archiveDir.path() )
-                      : QFileDialog::getOpenFileNames( this, tr( "Open file from archive" ),
-                                                       archiveDir.path(), tr( "All files (*)" ) );
-
-            const QDir extracted{ archiveDir.path() };
-            for ( const auto& extractedFile : selectedFiles ) {
-                // A file picked beside the archive's is a Log File of its own.
-                const auto member = extracted.relativeFilePath( extractedFile );
-                if ( member.startsWith( "../" ) || QDir::isAbsolutePath( member ) ) {
-                    openLogFile( extractedFile, LogFileProvenance::ordinary() );
-                    continue;
-                }
-                // Checked as a member chosen by name is (#815): a regular file
-                // inside the folder, not a link planted there, whose target
-                // would open otherwise (#847).
-                const auto memberPath = extractedMemberPath( archiveDir.path(), member );
-                if ( memberPath.isEmpty() ) {
-                    LOG_WARNING << "No member " << member << " in " << fileName;
-                    continue;
-                }
-                openLogFile( memberPath, LogFileProvenance::fromArchive(
-                                             archiveMember.inside( fileName, member ) ) );
-            }
-
-            return true;
-        }
-        else {
-            // The partial extraction goes with the failure (#816).
-            archiveDir.remove();
-            logsquirl::plaintext::warning( this, tr( "logsquirl" ),
-                                           failureMessage( tr( "Failed to extract %1" ) ) );
-        }
-    }
-
-    return false;
-}
-
-void MainWindow::setArchiveMemberChooser( ArchiveMemberChooser chooser )
-{
-    chooseArchiveMembers_ = std::move( chooser );
+    archives_.setMemberChooser( std::move( chooser ) );
 }
 
 bool MainWindow::loadFile( const QString& fileName, bool followFile )
@@ -3510,10 +3341,10 @@ bool MainWindow::openLogFile( const QString& fileName, LogFileProvenance provena
     // the recent files, tab names and groups know it by that (#609). One
     // decompressed into tempDir_ before is known by it again.
     if ( provenance.origin.archiveMember.isEmpty() ) {
-        provenance.origin.archiveMember = archiveMembers_.value( fileName );
+        provenance.origin.archiveMember = archives_.memberOf( fileName );
     }
     else {
-        archiveMembers_.insert( fileName, provenance.origin.archiveMember );
+        archives_.remember( fileName, provenance.origin.archiveMember );
     }
     // The Command Source lives as long as the tab (#575).
     if ( provenance.commandSource ) {
@@ -3569,7 +3400,7 @@ bool MainWindow::openLogFile( const QString& fileName, LogFileProvenance provena
 void MainWindow::forgetOpening( const QString& fileName )
 {
     mainTabWidget_.setOpeningTitle( fileName, {} );
-    archiveMembers_.remove( fileName );
+    archives_.forget( fileName );
     stopCommandSource( fileName );
 }
 
@@ -3760,7 +3591,7 @@ bool MainWindow::loadNow( const QString& fileName, bool followFile, const LogFil
         return true;
     }
     else {
-        return extractAndLoadFile( fileName );
+        return archives_.open( fileName, session_.fileAccessPolicy() );
     }
 }
 
@@ -3833,7 +3664,7 @@ void MainWindow::convertAndOpen( const QString& converterId, const QString& file
                 // Shown beside the window, which stays in use, as the
                 // progress of a restored archive is, and only once the
                 // Conversion takes a while.
-                auto* progress = newBackgroundProgressDialog();
+                auto* progress = newBackgroundProgressDialog( this );
                 progress->setLabelText(
                     tr( "Converting %1 with %2" ).arg( shownName, pluginName ) );
                 connect( progress, &QProgressDialog::canceled, this,
@@ -4215,7 +4046,7 @@ void MainWindow::saveSessionAs()
         // A decompressed Log File is read from a temporary file: beside its
         // archive instead.
         const auto fileName = session_.getFilename( current );
-        const auto member = archiveMembers_.value( fileName );
+        const auto member = archives_.memberOf( fileName );
         const auto shown = member.isEmpty() ? fileName : member.archive;
         proposed = QFileInfo( shown ).dir().filePath( QStringLiteral( "session" ) );
     }

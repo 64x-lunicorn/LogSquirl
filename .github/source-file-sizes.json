@@ -6,7 +6,7 @@
     "src/ui/src/abstractlogview.cpp": 3229,
     "src/ui/src/crawlerwidget.cpp": 2503,
     "src/ui/src/logtableview.cpp": 2035,
-    "src/ui/src/mainwindow.cpp": 4384,
+    "src/ui/src/mainwindow.cpp": 4215,
     "src/ui/src/optionsdialog.cpp": 1375,
     "src/ui/src/regexlabwindow.cpp": 1001,
     "src/ui/src/session.cpp": 1096,

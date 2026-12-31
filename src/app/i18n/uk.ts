@@ -250,6 +250,52 @@
     </message>
 </context>
 <context>
+    <name>ArchiveController</name>
+    <message>
+        <location filename="../../ui/src/archivecontroller.cpp" line="65"/>
+        <location filename="../../ui/src/archivecontroller.cpp" line="129"/>
+        <location filename="../../ui/src/archivecontroller.cpp" line="148"/>
+        <source>logsquirl</source>
+        <translation>logsquirl</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/archivecontroller.cpp" line="66"/>
+        <source>Extract archive to temp folder?</source>
+        <translation>Розпакувати архів у тимчасову теку?</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/archivecontroller.cpp" line="90"/>
+        <source>%1 expands past the %2 MB LogSquirl decompresses at most, so it was not opened. Raise the limit on the File page of the Preferences, under Archives.</source>
+        <translation>%1 розпаковується понад %2 МБ, які LogSquirl розпаковує щонайбільше, тому його не відкрито. Збільште обмеження на сторінці «Файл» у Налаштуваннях, у розділі «Архіви».</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/archivecontroller.cpp" line="100"/>
+        <location filename="../../ui/src/archivecontroller.cpp" line="240"/>
+        <source>Extracting %1</source>
+        <translation>Розпакування %1</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/archivecontroller.cpp" line="130"/>
+        <source>Failed to decompress %1</source>
+        <translation>Не вдалося розпакувати %1</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/archivecontroller.cpp" line="149"/>
+        <source>Failed to extract %1</source>
+        <translation>Не вдалося розпакувати %1</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/archivecontroller.cpp" line="160"/>
+        <source>Open file from archive</source>
+        <translation>Відкрити файл з архіву</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/archivecontroller.cpp" line="161"/>
+        <source>All files (*)</source>
+        <translation>Усі файли (*)</translation>
+    </message>
+</context>
+<context>
     <name>ChartPanel</name>
     <message>
         <location filename="../../ui/src/chartpanel.cpp" line="155"/>
@@ -1252,27 +1298,27 @@ Pattern: %2</source>
         <translation>Шаблон пошуку</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1559"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1538"/>
         <source>Clear search history</source>
         <translation>Очистити історію пошуку</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1560"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1539"/>
         <source>Edit search history</source>
         <translation>Редагувати історію пошуку</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1565"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1544"/>
         <source>Open in Regex Lab...</source>
         <translation>Відкрити в Лабораторії регулярних виразів...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1567"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1546"/>
         <source>Try out the pattern and its options on Log Lines in the Regex Lab</source>
         <translation>Випробувати шаблон і його параметри на рядках журналу в Лабораторії регулярних виразів</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1573"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1552"/>
         <source>Count values of capture group</source>
         <translation>Підрахунок значень групи захоплення</translation>
     </message>
@@ -1297,47 +1343,47 @@ Pattern: %2</source>
         <translation>Зберегти ці результати й показувати наступні результати в новому вікні</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1562"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1541"/>
         <source>Add as Predefined Filter...</source>
         <translation>Додати як попередньо визначений фільтр...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1564"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1543"/>
         <source>Add the pattern to a Filter Group, read as the Search reads it</source>
         <translation>Додати шаблон до групи фільтрів, прочитаний так, як його читає пошук</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1588"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1567"/>
         <source>Toggle table/text view</source>
         <translation>Перемкнути табличний/текстовий вигляд</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1589"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1568"/>
         <source>Toggle table view</source>
         <translation>Перемкнути табличний вигляд</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2027"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2006"/>
         <source>Group %1</source>
         <translation>Група %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2028"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2007"/>
         <source>Group %1 (%2)</source>
         <translation>Група %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2056"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2035"/>
         <source>group %1 of &quot;%2&quot;</source>
         <translation>група %1 з &quot;%2&quot;</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2069"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2048"/>
         <source>Value</source>
         <translation>Значення</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2470"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2449"/>
         <source>Toggle table/text view (%1)</source>
         <translation>Перемкнути табличний/текстовий вигляд (%1)</translation>
     </message>
@@ -1377,12 +1423,12 @@ Pattern: %2</source>
         <translation>Файл обрізаний на диску</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2342"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2321"/>
         <source>Displayed as %1</source>
         <translation>Відображено як %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2342"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2321"/>
         <source>Detected as %1</source>
         <translation>Визначено як %1</translation>
     </message>
@@ -2367,22 +2413,22 @@ Do you want to replace it?</source>
         <translation>%1 (сортування %2%)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/logtableview.cpp" line="1305"/>
+        <location filename="../../ui/src/logtableview.cpp" line="1313"/>
         <source>Matches Only</source>
         <translation>Лише збіги</translation>
     </message>
     <message>
-        <location filename="../../ui/src/logtableview.cpp" line="1320"/>
+        <location filename="../../ui/src/logtableview.cpp" line="1328"/>
         <source>Count values</source>
         <translation>Підрахунок значень</translation>
     </message>
     <message>
-        <location filename="../../ui/src/logtableview.cpp" line="1343"/>
+        <location filename="../../ui/src/logtableview.cpp" line="1351"/>
         <source>Reset columns</source>
         <translation>Скинути стовпці</translation>
     </message>
     <message>
-        <location filename="../../ui/src/logtableview.cpp" line="1749"/>
+        <location filename="../../ui/src/logtableview.cpp" line="1757"/>
         <source>Line</source>
         <translation>Рядок</translation>
     </message>
@@ -2451,77 +2497,76 @@ Do you want to replace it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1853"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1723"/>
         <source>Open URL as log file</source>
         <translation>Відкрити URL як лог-файл</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1543"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1457"/>
         <source>Open window</source>
         <translation>Відкрити вікно</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1544"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1458"/>
         <source>Quit</source>
         <translation>Вийти</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1605"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1519"/>
         <source>Open file</source>
         <translation>Відкрити файл</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1600"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3513"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1514"/>
         <source>All files (*)</source>
         <translation>Усі файли (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="266"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="273"/>
         <source>Filters</source>
         <translation>Фільтри</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="267"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="274"/>
         <source>Scratchpad</source>
         <translation>Чернетка</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="385"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3121"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="392"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3022"/>
         <source>Dashboard</source>
         <translation>Стартова сторінка</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="484"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="485"/>
         <source>LogSquirl main window</source>
         <translation>Головне вікно LogSquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="485"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="486"/>
         <source>Open files</source>
         <translation>Відкриті файли</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="687"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="650"/>
         <source>Standard input</source>
         <translation>Стандартний ввід</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="711"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="674"/>
         <source>Standard input
 %1</source>
         <translation>Стандартний ввід
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="691"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="703"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="654"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="666"/>
         <source>stdin</source>
         <translation>stdin</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="717"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="680"/>
         <source>%1
 Working folder: %2
 %3</source>
@@ -2530,229 +2575,229 @@ Working folder: %2
 %3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="727"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="690"/>
         <source>Open Command Output</source>
         <translation>Відкрити вивід команди</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="761"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="724"/>
         <source>Standard input closed</source>
         <translation>Стандартний ввід закрито</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1628"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1542"/>
         <source>Downloading %1</source>
         <translation>Завантаження %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1649"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="1654"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1563"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1568"/>
         <source>LogSquirl - File download</source>
         <translation>LogSquirl - Завантаження файлу</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1655"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1569"/>
         <source>Failed to create temp file</source>
         <translation>Не вдалося створити тимчасовий файл</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1794"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1664"/>
         <source>logsquirl - clear file</source>
         <translation>logsquirl - Очистити файл</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1795"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1665"/>
         <source>Clear file %1? File content will be removed from disk, this is irreversible</source>
         <translation>Очистити файл %1? Вміст файлу буде видалено з диска, цю дію неможливо скасувати</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1853"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1723"/>
         <source>URL to download:</source>
         <translation>URL для завантаження:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2337"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2207"/>
         <source>Team group changed</source>
         <translation>Командну групу змінено</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2338"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2208"/>
         <source>Somebody else changed the Team group &quot;%1&quot; since you started editing it.</source>
         <translation>Хтось інший змінив командну групу &quot;%1&quot; відтоді, як ви почали її редагувати.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2345"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2215"/>
         <source>Keep your version and replace theirs, take theirs and drop your change, or save yours as a copy next to theirs?</source>
         <translation>Залишити вашу версію й замінити їхню, прийняти їхню й відкинути вашу зміну чи зберегти вашу як копію поруч з їхньою?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2347"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2217"/>
         <source>Somebody deleted it. Keep your version to publish it again, or take the deletion and drop your change?</source>
         <translation>Хтось її видалив. Залишити вашу версію, щоб опублікувати її знову, чи прийняти видалення й відкинути вашу зміну?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2349"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2219"/>
         <source>Keep mine</source>
         <translation>Залишити мою</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2350"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2220"/>
         <source>Take theirs</source>
         <translation>Прийняти їхню</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2351"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2221"/>
         <source>Save mine as a copy</source>
         <translation>Зберегти мою як копію</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2380"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2250"/>
         <source>Click to sync now.</source>
         <translation>Натисніть, щоб синхронізувати зараз.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2408"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2278"/>
         <source>Start %1 data source</source>
         <translation>Запустити джерело даних %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2416"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2286"/>
         <source>(no data source plugins)</source>
         <translation>(немає плагінів джерел даних)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2459"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2329"/>
         <source>Plugin Error</source>
         <translation>Помилка плагіна</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2460"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2330"/>
         <source>Failed to load plugin:
 %1</source>
         <translation>Не вдалося завантажити плагін:
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2472"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2342"/>
         <source>DataSource Error</source>
         <translation>Помилка джерела даних</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2487"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2357"/>
         <source>DataSource: %1
 %2</source>
         <translation>Джерело даних: %1
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2494"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2364"/>
         <source>About LogSquirl</source>
         <translation>Про LogSquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2495"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2365"/>
         <source>&lt;h2&gt;LogSquirl %1&lt;/h2&gt;&lt;p&gt;A fast, advanced log explorer.&lt;/p&gt;&lt;p&gt;Built %2 from %3&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/64x-lunicorn/LogSquirl&quot;&gt;https://github.com/64x-lunicorn/LogSquirl&lt;/a&gt;&lt;/p&gt;&lt;p&gt;This is a fork of &lt;a href=&quot;https://github.com/variar/klogg&quot;&gt;klogg&lt;/a&gt; by Anton Filimonov, which is a fork of &lt;a href=&quot;https://github.com/nickbnf/glogg&quot;&gt;glogg&lt;/a&gt; by Nicolas Bonnefon.&lt;/p&gt;&lt;p&gt;Using icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt; project&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2020 Nicolas Bonnefon, Anton Filimonov and other contributors&lt;/p&gt;&lt;p&gt;You may modify and redistribute the program under the terms of the GPL (version 3 or later).&lt;/p&gt;</source>
         <translation>&lt;h2&gt;LogSquirl %1&lt;/h2&gt;&lt;p&gt;Швидкий та просунутий переглядач логів.&lt;/p&gt;&lt;p&gt;Зібрано %2 з %3&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/64x-lunicorn/LogSquirl&quot;&gt;https://github.com/64x-lunicorn/LogSquirl&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Це форк &lt;a href=&quot;https://github.com/variar/klogg&quot;&gt;klogg&lt;/a&gt; від Anton Filimonov, який є форком &lt;a href=&quot;https://github.com/nickbnf/glogg&quot;&gt;glogg&lt;/a&gt; від Nicolas Bonnefon.&lt;/p&gt;&lt;p&gt;Використовує іконки з проєкту &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2020 Nicolas Bonnefon, Anton Filimonov та інші учасники&lt;/p&gt;&lt;p&gt;Ви можете змінювати та розповсюджувати програму відповідно до умов GPL (версія 3 або пізніша).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2514"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2384"/>
         <source>About Qt</source>
         <translation>Про Qt</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2527"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2397"/>
         <source>logsquirl documentation</source>
         <translation>Документація logsquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2572"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2442"/>
         <source>Index cache cleared (%1 MB freed)</source>
         <translation>Кеш індексів очищено (звільнено %1 МБ)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2641"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2522"/>
         <source>Merged (dedup)</source>
         <translation>Об&apos;єднано (без дублікатів)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2641"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2522"/>
         <source>Merged</source>
         <translation>Об&apos;єднано</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2679"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2560"/>
         <source>Import Chipmunk filters</source>
         <translation>Імпорт фільтрів Chipmunk</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2680"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2561"/>
         <source>Chipmunk filters (*.json);;All files (*)</source>
         <translation>Фільтри Chipmunk (*.json);;Усі файли (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2688"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2569"/>
         <source>Import error</source>
         <translation>Помилка імпорту</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2689"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2570"/>
         <source>Could not open file: %1</source>
         <translation>Не вдалося відкрити файл: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2697"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="2709"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="2743"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2578"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2590"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2624"/>
         <source>Import result</source>
         <translation>Результат імпорту</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2698"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2579"/>
         <source>No filters found in the selected file.</source>
         <translation>У вибраному файлі не знайдено фільтрів.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2710"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2591"/>
         <source>A filter group named &apos;%1&apos; already exists. Skipping filter import.</source>
         <translation>Група фільтрів з назвою &apos;%1&apos; вже існує. Імпорт фільтрів пропущено.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2744"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2625"/>
         <source>Imported %1 filter(s) and %2 highlighter set.</source>
         <translation>Імпортовано фільтрів: %1, наборів підсвічувань: %2.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2827"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2708"/>
         <source>Ln:%1/%2</source>
         <translation>Рд:%1/%2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2832"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2713"/>
         <source>Ln:%1/%2 Col:%3 Sel:%4|%5</source>
         <translation>Рд:%1/%2 Кл:%3 Вид:%4|%5</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2841"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2722"/>
         <source>Ln:%1/%2 Sel:%4|%5</source>
         <translation>Рд:%1/%2 Вид:%4|%5</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2876"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2757"/>
         <source> - Indexing lines... (%1 %)</source>
         <translation> - Індексація рядків... (%1 %)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2921"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2802"/>
         <source>Not enough memory.</source>
         <translation>Недостатньо пам&apos;яті.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2923"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2804"/>
         <source>The system does not have enough memory to hold the index for this file. The file will now be closed.</source>
         <translation>Система не має достатньо пам&apos;яті для зберігання індексу цього файлу. Файл буде закрито.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2955"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2836"/>
         <source>%1 cannot be opened: it is not a regular file.
 
 A named pipe, a device or a folder cannot be opened as a Log File. To read a stream, pipe it into &quot;logsquirl -&quot;.</source>
@@ -2761,27 +2806,27 @@ A named pipe, a device or a folder cannot be opened as a Log File. To read a str
 Іменований канал, пристрій або теку не можна відкрити як файл журналу. Щоб прочитати потік, передайте його через канал до &quot;logsquirl -&quot;.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2995"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2889"/>
         <source>Close Tab</source>
         <translation>Закрити вкладку</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2996"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2890"/>
         <source>Close tab &quot;%1&quot;?</source>
         <translation>Закрити вкладку &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3005"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2899"/>
         <source>Don&apos;t ask again</source>
         <translation>Більше не питати</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2999"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2893"/>
         <source>Close Tabs</source>
         <translation>Закрити вкладки</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../ui/src/mainwindow.cpp" line="3000"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2894"/>
         <source>Close %n tab(s)?</source>
         <translation>
             <numerusform>Закрити %n вкладку?</numerusform>
@@ -2790,140 +2835,107 @@ A named pipe, a device or a folder cannot be opened as a Log File. To read a str
         </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3428"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3494"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3540"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3860"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4084"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2835"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3632"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3856"/>
         <source>logsquirl</source>
         <translation>logsquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3429"/>
-        <source>Extract archive to temp folder?</source>
-        <translation>Розпакувати архів у тимчасову теку?</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="643"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3463"/>
-        <source>Extracting %1</source>
-        <translation>Розпакування %1</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3365"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3265"/>
         <source>Command Output</source>
         <translation>Вивід команди</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3366"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3266"/>
         <source>Standard Input</source>
         <translation>Стандартний ввід</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3370"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3270"/>
         <source>Merged Log Files</source>
         <translation>Об’єднані файли журналу</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3372"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3272"/>
         <source>Transient Log File</source>
         <translation>Тимчасовий файл журналу</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3453"/>
-        <source>%1 expands past the %2 MB LogSquirl decompresses at most, so it was not opened. Raise the limit on the File page of the Preferences, under Archives.</source>
-        <translation>%1 розпаковується понад %2 МБ, які LogSquirl розпаковує щонайбільше, тому його не відкрито. Збільште обмеження на сторінці «Файл» у Налаштуваннях, у розділі «Архіви».</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3495"/>
-        <source>Failed to decompress %1</source>
-        <translation>Не вдалося розпакувати %1</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3512"/>
-        <source>Open file from archive</source>
-        <translation>Відкрити файл з архіву</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3541"/>
-        <source>Failed to extract %1</source>
-        <translation>Не вдалося розпакувати %1</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3861"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3633"/>
         <source>Failed to convert %1 with %2</source>
         <translation>Не вдалося перетворити %1 за допомогою %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3897"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3669"/>
         <source>Converting %1 with %2</source>
         <translation>Перетворення %1 за допомогою %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4074"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3846"/>
         <source>Untitled</source>
         <translation>Без назви</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4084"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3856"/>
         <source>%1 - %2%3</source>
         <translation>%1 - %2%3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4085"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3857"/>
         <source> (build </source>
         <translation> (збірка </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4166"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3887"/>
         <source>modified on %1</source>
         <translation>змінено %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4338"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3940"/>
         <source>logsquirl -- switch to file</source>
         <translation>logsquirl -- Перейти до файлу</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4454"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4478"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4056"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4080"/>
         <source>Save Session As</source>
         <translation>Зберегти сеанс як</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4455"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4490"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4057"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4092"/>
         <source>LogSquirl sessions (*.%1)</source>
         <translation>Сеанси LogSquirl (*.%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4479"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4081"/>
         <source>The session could not be saved to %1:
 %2</source>
         <translation>Не вдалося зберегти сеанс у %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4489"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4499"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4552"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4091"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4101"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4154"/>
         <source>Open Session</source>
         <translation>Відкрити сеанс</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4505"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4107"/>
         <source>The session file %1 could not be read:
 %2</source>
         <translation>Не вдалося прочитати файл сеансу %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4526"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4128"/>
         <source>The session holds no log files.</source>
         <translation>Сеанс не містить файлів журналу.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4527"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4129"/>
         <source>None of the log files of this session could be opened. They are missing or already open:
 
 %1</source>
@@ -2932,7 +2944,7 @@ A named pipe, a device or a folder cannot be opened as a Log File. To read a str
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4553"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4155"/>
         <source>These log files of the session were left out. They are missing or already open in another window:
 
 %1</source>
@@ -2941,12 +2953,12 @@ A named pipe, a device or a folder cannot be opened as a Log File. To read a str
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4618"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4208"/>
         <source>logsquirl - generate crash dump</source>
         <translation>logsquirl - Створити звіт про збій</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4619"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4209"/>
         <source>This will shutdown logsquirl and generate diagnostic crash dump. Continue?</source>
         <translation>LogSquirl буде закрито та створено діагностичний звіт про збій. Продовжити?</translation>
     </message>
@@ -7621,57 +7633,57 @@ Without a date, %1 is used.</source>
 <context>
     <name>logsquirl::plugins::PluginRepository</name>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="104"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="136"/>
         <source>Failed to fetch plugin catalog: %1</source>
         <translation>Не вдалося отримати каталог плагінів: %1</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="121"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="153"/>
         <source>Failed to parse plugin catalog: %1</source>
         <translation>Не вдалося розібрати каталог плагінів: %1</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="126"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="158"/>
         <source>Plugin catalog is not a JSON object</source>
         <translation>Каталог плагінів не є об&apos;єктом JSON</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="451"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="477"/>
         <source>The catalog entry carries no download URL.</source>
         <translation>Запис каталогу не містить URL-адреси завантаження.</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="454"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="480"/>
         <source>The catalog entry&apos;s download URL is not https: %1</source>
         <translation>URL-адреса завантаження запису каталогу не https: %1</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="458"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="484"/>
         <source>The catalog entry carries no SHA-256 checksum, so a download could not be verified.</source>
         <translation>Запис каталогу не містить контрольної суми SHA-256, тож завантаження не вдалося б перевірити.</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="462"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="488"/>
         <source>The catalog entry carries a malformed SHA-256 checksum (not 64 hex digits), so a download could not be verified.</source>
         <translation>Запис каталогу містить некоректну контрольну суму SHA-256 (не 64 шістнадцяткові цифри), тож завантаження не вдалося б перевірити.</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="475"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="501"/>
         <source>Download refused for %1: %2</source>
         <translation>Завантаження %1 відхилено: %2</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="495"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="518"/>
         <source>Download failed for %1: %2</source>
         <translation>Помилка завантаження %1: %2</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="507"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="530"/>
         <source>Checksum mismatch for %1: expected %2, got %3</source>
         <translation>Невідповідність контрольної суми для %1: очікувалося %2, отримано %3</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="516"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="539"/>
         <source>Cannot write to %1</source>
         <translation>Не вдалося записати до %1</translation>
     </message>

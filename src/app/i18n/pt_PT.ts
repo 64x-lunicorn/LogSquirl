@@ -248,6 +248,52 @@
     </message>
 </context>
 <context>
+    <name>ArchiveController</name>
+    <message>
+        <location filename="../../ui/src/archivecontroller.cpp" line="65"/>
+        <location filename="../../ui/src/archivecontroller.cpp" line="129"/>
+        <location filename="../../ui/src/archivecontroller.cpp" line="148"/>
+        <source>logsquirl</source>
+        <translation>logsquirl</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/archivecontroller.cpp" line="66"/>
+        <source>Extract archive to temp folder?</source>
+        <translation>Extrair arquivo comprimido para pasta temporária?</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/archivecontroller.cpp" line="90"/>
+        <source>%1 expands past the %2 MB LogSquirl decompresses at most, so it was not opened. Raise the limit on the File page of the Preferences, under Archives.</source>
+        <translation>%1 expande-se para além dos %2 MB que o LogSquirl descomprime no máximo, por isso não foi aberto. Aumente o limite na página Ficheiro das Preferências, em Arquivos comprimidos.</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/archivecontroller.cpp" line="100"/>
+        <location filename="../../ui/src/archivecontroller.cpp" line="240"/>
+        <source>Extracting %1</source>
+        <translation>A extrair %1</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/archivecontroller.cpp" line="130"/>
+        <source>Failed to decompress %1</source>
+        <translation>Falha ao descomprimir %1</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/archivecontroller.cpp" line="149"/>
+        <source>Failed to extract %1</source>
+        <translation>Falha ao extrair %1</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/archivecontroller.cpp" line="160"/>
+        <source>Open file from archive</source>
+        <translation>Abrir ficheiro do arquivo comprimido</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/archivecontroller.cpp" line="161"/>
+        <source>All files (*)</source>
+        <translation>Todos os ficheiros (*)</translation>
+    </message>
+</context>
+<context>
     <name>ChartPanel</name>
     <message>
         <location filename="../../ui/src/chartpanel.cpp" line="155"/>
@@ -1250,27 +1296,27 @@ Padrão: %2</translation>
         <translation>Padrão de pesquisa</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1559"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1538"/>
         <source>Clear search history</source>
         <translation>Limpar histórico de pesquisa</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1560"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1539"/>
         <source>Edit search history</source>
         <translation>Editar histórico de pesquisa</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1565"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1544"/>
         <source>Open in Regex Lab...</source>
         <translation>Abrir no Laboratório de regex...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1567"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1546"/>
         <source>Try out the pattern and its options on Log Lines in the Regex Lab</source>
         <translation>Experimentar o padrão e as suas opções em linhas do registo no Laboratório de regex</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1573"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1552"/>
         <source>Count values of capture group</source>
         <translation>Contar valores do grupo de captura</translation>
     </message>
@@ -1295,47 +1341,47 @@ Padrão: %2</translation>
         <translation>Manter estes resultados e mostrar os resultados seguintes numa nova janela</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1562"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1541"/>
         <source>Add as Predefined Filter...</source>
         <translation>Adicionar como filtro predefinido...</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1564"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1543"/>
         <source>Add the pattern to a Filter Group, read as the Search reads it</source>
         <translation>Adicionar o padrão a um grupo de filtros, lido como a pesquisa o lê</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1588"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1567"/>
         <source>Toggle table/text view</source>
         <translation>Alternar vista de tabela/texto</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="1589"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="1568"/>
         <source>Toggle table view</source>
         <translation>Alternar vista de tabela</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2027"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2006"/>
         <source>Group %1</source>
         <translation>Grupo %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2028"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2007"/>
         <source>Group %1 (%2)</source>
         <translation>Grupo %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2056"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2035"/>
         <source>group %1 of &quot;%2&quot;</source>
         <translation>grupo %1 de &quot;%2&quot;</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2069"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2048"/>
         <source>Value</source>
         <translation>Valor</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2470"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2449"/>
         <source>Toggle table/text view (%1)</source>
         <translation>Alternar vista de tabela/texto (%1)</translation>
     </message>
@@ -1375,12 +1421,12 @@ Padrão: %2</translation>
         <translation>Ficheiro truncado no disco</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2342"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2321"/>
         <source>Displayed as %1</source>
         <translation>Apresentado como %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/crawlerwidget.cpp" line="2342"/>
+        <location filename="../../ui/src/crawlerwidget.cpp" line="2321"/>
         <source>Detected as %1</source>
         <translation>Detetado como %1</translation>
     </message>
@@ -2365,22 +2411,22 @@ Pretende substituí-lo?</translation>
         <translation>%1 (a ordenar %2%)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/logtableview.cpp" line="1305"/>
+        <location filename="../../ui/src/logtableview.cpp" line="1313"/>
         <source>Matches Only</source>
         <translation>Apenas correspondências</translation>
     </message>
     <message>
-        <location filename="../../ui/src/logtableview.cpp" line="1320"/>
+        <location filename="../../ui/src/logtableview.cpp" line="1328"/>
         <source>Count values</source>
         <translation>Contar valores</translation>
     </message>
     <message>
-        <location filename="../../ui/src/logtableview.cpp" line="1343"/>
+        <location filename="../../ui/src/logtableview.cpp" line="1351"/>
         <source>Reset columns</source>
         <translation>Repor colunas</translation>
     </message>
     <message>
-        <location filename="../../ui/src/logtableview.cpp" line="1749"/>
+        <location filename="../../ui/src/logtableview.cpp" line="1757"/>
         <source>Line</source>
         <translation>Linha</translation>
     </message>
@@ -2449,77 +2495,76 @@ Pretende substituí-lo?</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1853"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1723"/>
         <source>Open URL as log file</source>
         <translation>Abrir URL como ficheiro de log</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1543"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1457"/>
         <source>Open window</source>
         <translation>Abrir janela</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1544"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1458"/>
         <source>Quit</source>
         <translation>Sair</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1605"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1519"/>
         <source>Open file</source>
         <translation>Abrir ficheiro</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1600"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3513"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1514"/>
         <source>All files (*)</source>
         <translation>Todos os ficheiros (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="266"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="273"/>
         <source>Filters</source>
         <translation>Filtros</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="267"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="274"/>
         <source>Scratchpad</source>
         <translation>Rascunho</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="385"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3121"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="392"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3022"/>
         <source>Dashboard</source>
         <translation>Painel inicial</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="484"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="485"/>
         <source>LogSquirl main window</source>
         <translation>Janela principal do LogSquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="485"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="486"/>
         <source>Open files</source>
         <translation>Ficheiros abertos</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="687"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="650"/>
         <source>Standard input</source>
         <translation>Entrada padrão</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="711"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="674"/>
         <source>Standard input
 %1</source>
         <translation>Entrada padrão
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="691"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="703"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="654"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="666"/>
         <source>stdin</source>
         <translation>stdin</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="717"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="680"/>
         <source>%1
 Working folder: %2
 %3</source>
@@ -2528,229 +2573,229 @@ Pasta de trabalho: %2
 %3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="727"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="690"/>
         <source>Open Command Output</source>
         <translation>Abrir saída de comando</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="761"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="724"/>
         <source>Standard input closed</source>
         <translation>Entrada padrão fechada</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1628"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1542"/>
         <source>Downloading %1</source>
         <translation>A transferir %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1649"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="1654"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1563"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1568"/>
         <source>LogSquirl - File download</source>
         <translation>LogSquirl - Transferência de ficheiro</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1655"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1569"/>
         <source>Failed to create temp file</source>
         <translation>Falha ao criar ficheiro temporário</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1794"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1664"/>
         <source>logsquirl - clear file</source>
         <translation>logsquirl - limpar ficheiro</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1795"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1665"/>
         <source>Clear file %1? File content will be removed from disk, this is irreversible</source>
         <translation>Limpar o ficheiro %1? O conteúdo do ficheiro será removido do disco; esta ação é irreversível</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1853"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="1723"/>
         <source>URL to download:</source>
         <translation>URL para transferir:</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2337"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2207"/>
         <source>Team group changed</source>
         <translation>Grupo de equipa alterado</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2338"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2208"/>
         <source>Somebody else changed the Team group &quot;%1&quot; since you started editing it.</source>
         <translation>Outra pessoa alterou o grupo de equipa &quot;%1&quot; desde que começou a editá-lo.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2345"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2215"/>
         <source>Keep your version and replace theirs, take theirs and drop your change, or save yours as a copy next to theirs?</source>
         <translation>Manter a sua versão e substituir a dela, ficar com a dela e descartar a sua alteração, ou guardar a sua como cópia ao lado da dela?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2347"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2217"/>
         <source>Somebody deleted it. Keep your version to publish it again, or take the deletion and drop your change?</source>
         <translation>Alguém o eliminou. Manter a sua versão para o publicar novamente, ou aceitar a eliminação e descartar a sua alteração?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2349"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2219"/>
         <source>Keep mine</source>
         <translation>Manter a minha</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2350"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2220"/>
         <source>Take theirs</source>
         <translation>Ficar com a dela</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2351"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2221"/>
         <source>Save mine as a copy</source>
         <translation>Guardar a minha como cópia</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2380"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2250"/>
         <source>Click to sync now.</source>
         <translation>Clique para sincronizar agora.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2408"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2278"/>
         <source>Start %1 data source</source>
         <translation>Iniciar a fonte de dados %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2416"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2286"/>
         <source>(no data source plugins)</source>
         <translation>(sem plugins de fonte de dados)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2459"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2329"/>
         <source>Plugin Error</source>
         <translation>Erro de plugin</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2460"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2330"/>
         <source>Failed to load plugin:
 %1</source>
         <translation>Falha ao carregar o plugin:
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2472"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2342"/>
         <source>DataSource Error</source>
         <translation>Erro da fonte de dados</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2487"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2357"/>
         <source>DataSource: %1
 %2</source>
         <translation>Fonte de dados: %1
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2494"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2364"/>
         <source>About LogSquirl</source>
         <translation>Acerca do LogSquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2495"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2365"/>
         <source>&lt;h2&gt;LogSquirl %1&lt;/h2&gt;&lt;p&gt;A fast, advanced log explorer.&lt;/p&gt;&lt;p&gt;Built %2 from %3&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/64x-lunicorn/LogSquirl&quot;&gt;https://github.com/64x-lunicorn/LogSquirl&lt;/a&gt;&lt;/p&gt;&lt;p&gt;This is a fork of &lt;a href=&quot;https://github.com/variar/klogg&quot;&gt;klogg&lt;/a&gt; by Anton Filimonov, which is a fork of &lt;a href=&quot;https://github.com/nickbnf/glogg&quot;&gt;glogg&lt;/a&gt; by Nicolas Bonnefon.&lt;/p&gt;&lt;p&gt;Using icons from &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt; project&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2020 Nicolas Bonnefon, Anton Filimonov and other contributors&lt;/p&gt;&lt;p&gt;You may modify and redistribute the program under the terms of the GPL (version 3 or later).&lt;/p&gt;</source>
         <translation>&lt;h2&gt;LogSquirl %1&lt;/h2&gt;&lt;p&gt;Um explorador de logs rápido e avançado.&lt;/p&gt;&lt;p&gt;Compilado em %2 a partir de %3&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/64x-lunicorn/LogSquirl&quot;&gt;https://github.com/64x-lunicorn/LogSquirl&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Este é um fork do &lt;a href=&quot;https://github.com/variar/klogg&quot;&gt;klogg&lt;/a&gt; por Anton Filimonov, que é um fork do &lt;a href=&quot;https://github.com/nickbnf/glogg&quot;&gt;glogg&lt;/a&gt; por Nicolas Bonnefon.&lt;/p&gt;&lt;p&gt;A utilizar ícones do projeto &lt;a href=&quot;https://icons8.com&quot;&gt;icons8.com&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2020 Nicolas Bonnefon, Anton Filimonov e outros colaboradores&lt;/p&gt;&lt;p&gt;Pode modificar e redistribuir o programa nos termos da GPL (versão 3 ou posterior).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2514"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2384"/>
         <source>About Qt</source>
         <translation>Acerca do Qt</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2527"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2397"/>
         <source>logsquirl documentation</source>
         <translation>Documentação do logsquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2572"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2442"/>
         <source>Index cache cleared (%1 MB freed)</source>
         <translation>Cache de índices limpa (%1 MB libertados)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2641"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2522"/>
         <source>Merged (dedup)</source>
         <translation>Combinado (sem duplicados)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2641"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2522"/>
         <source>Merged</source>
         <translation>Combinado</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2679"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2560"/>
         <source>Import Chipmunk filters</source>
         <translation>Importar filtros do Chipmunk</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2680"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2561"/>
         <source>Chipmunk filters (*.json);;All files (*)</source>
         <translation>Filtros do Chipmunk (*.json);;Todos os ficheiros (*)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2688"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2569"/>
         <source>Import error</source>
         <translation>Erro de importação</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2689"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2570"/>
         <source>Could not open file: %1</source>
         <translation>Não foi possível abrir o ficheiro: %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2697"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="2709"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="2743"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2578"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2590"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2624"/>
         <source>Import result</source>
         <translation>Resultado da importação</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2698"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2579"/>
         <source>No filters found in the selected file.</source>
         <translation>Não foram encontrados filtros no ficheiro selecionado.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2710"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2591"/>
         <source>A filter group named &apos;%1&apos; already exists. Skipping filter import.</source>
         <translation>Já existe um grupo de filtros chamado &apos;%1&apos;. A importação de filtros será ignorada.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2744"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2625"/>
         <source>Imported %1 filter(s) and %2 highlighter set.</source>
         <translation>Importados %1 filtro(s) e %2 conjunto(s) de destacadores.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2827"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2708"/>
         <source>Ln:%1/%2</source>
         <translation>Ln:%1/%2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2832"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2713"/>
         <source>Ln:%1/%2 Col:%3 Sel:%4|%5</source>
         <translation>Ln:%1/%2 Col:%3 Sel:%4|%5</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2841"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2722"/>
         <source>Ln:%1/%2 Sel:%4|%5</source>
         <translation>Ln:%1/%2 Sel:%4|%5</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2876"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2757"/>
         <source> - Indexing lines... (%1 %)</source>
         <translation> - A indexar linhas... (%1 %)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2921"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2802"/>
         <source>Not enough memory.</source>
         <translation>Memória insuficiente.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2923"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2804"/>
         <source>The system does not have enough memory to hold the index for this file. The file will now be closed.</source>
         <translation>O sistema não tem memória suficiente para manter o índice deste ficheiro. O ficheiro será fechado agora.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2955"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2836"/>
         <source>%1 cannot be opened: it is not a regular file.
 
 A named pipe, a device or a folder cannot be opened as a Log File. To read a stream, pipe it into &quot;logsquirl -&quot;.</source>
@@ -2759,27 +2804,27 @@ A named pipe, a device or a folder cannot be opened as a Log File. To read a str
 Um pipe com nome, um dispositivo ou uma pasta não pode ser aberto como ficheiro de log. Para ler um fluxo, encaminhe-o para &quot;logsquirl -&quot; com um pipe.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2995"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2889"/>
         <source>Close Tab</source>
         <translation>Fechar separador</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2996"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2890"/>
         <source>Close tab &quot;%1&quot;?</source>
         <translation>Fechar o separador &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3005"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2899"/>
         <source>Don&apos;t ask again</source>
         <translation>Não voltar a perguntar</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="2999"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2893"/>
         <source>Close Tabs</source>
         <translation>Fechar separadores</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../ui/src/mainwindow.cpp" line="3000"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2894"/>
         <source>Close %n tab(s)?</source>
         <translation>
             <numerusform>Fechar %n separador?</numerusform>
@@ -2787,140 +2832,107 @@ Um pipe com nome, um dispositivo ou uma pasta não pode ser aberto como ficheiro
         </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3428"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3494"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3540"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3860"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4084"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="2835"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3632"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3856"/>
         <source>logsquirl</source>
         <translation>logsquirl</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3429"/>
-        <source>Extract archive to temp folder?</source>
-        <translation>Extrair arquivo comprimido para pasta temporária?</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="643"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="3463"/>
-        <source>Extracting %1</source>
-        <translation>A extrair %1</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3365"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3265"/>
         <source>Command Output</source>
         <translation>Saída de comando</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3366"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3266"/>
         <source>Standard Input</source>
         <translation>Entrada padrão</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3370"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3270"/>
         <source>Merged Log Files</source>
         <translation>Ficheiros de registo juntados</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3372"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3272"/>
         <source>Transient Log File</source>
         <translation>Ficheiro de registo temporário</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3453"/>
-        <source>%1 expands past the %2 MB LogSquirl decompresses at most, so it was not opened. Raise the limit on the File page of the Preferences, under Archives.</source>
-        <translation>%1 expande-se para além dos %2 MB que o LogSquirl descomprime no máximo, por isso não foi aberto. Aumente o limite na página Ficheiro das Preferências, em Arquivos comprimidos.</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3495"/>
-        <source>Failed to decompress %1</source>
-        <translation>Falha ao descomprimir %1</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3512"/>
-        <source>Open file from archive</source>
-        <translation>Abrir ficheiro do arquivo comprimido</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3541"/>
-        <source>Failed to extract %1</source>
-        <translation>Falha ao extrair %1</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3861"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3633"/>
         <source>Failed to convert %1 with %2</source>
         <translation>Falha ao converter %1 com %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="3897"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3669"/>
         <source>Converting %1 with %2</source>
         <translation>A converter %1 com %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4074"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3846"/>
         <source>Untitled</source>
         <translation>Sem título</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4084"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3856"/>
         <source>%1 - %2%3</source>
         <translation>%1 - %2%3</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4085"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3857"/>
         <source> (build </source>
         <translation> (versão </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4166"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3887"/>
         <source>modified on %1</source>
         <translation>modificado em %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4338"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="3940"/>
         <source>logsquirl -- switch to file</source>
         <translation>logsquirl -- alternar para ficheiro</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4454"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4478"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4056"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4080"/>
         <source>Save Session As</source>
         <translation>Guardar sessão como</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4455"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4490"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4057"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4092"/>
         <source>LogSquirl sessions (*.%1)</source>
         <translation>Sessões do LogSquirl (*.%1)</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4479"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4081"/>
         <source>The session could not be saved to %1:
 %2</source>
         <translation>Não foi possível guardar a sessão em %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4489"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4499"/>
-        <location filename="../../ui/src/mainwindow.cpp" line="4552"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4091"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4101"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4154"/>
         <source>Open Session</source>
         <translation>Abrir sessão</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4505"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4107"/>
         <source>The session file %1 could not be read:
 %2</source>
         <translation>Não foi possível ler o ficheiro de sessão %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4526"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4128"/>
         <source>The session holds no log files.</source>
         <translation>A sessão não contém ficheiros de registo.</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4527"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4129"/>
         <source>None of the log files of this session could be opened. They are missing or already open:
 
 %1</source>
@@ -2929,7 +2941,7 @@ Um pipe com nome, um dispositivo ou uma pasta não pode ser aberto como ficheiro
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4553"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4155"/>
         <source>These log files of the session were left out. They are missing or already open in another window:
 
 %1</source>
@@ -2938,12 +2950,12 @@ Um pipe com nome, um dispositivo ou uma pasta não pode ser aberto como ficheiro
 %1</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4618"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4208"/>
         <source>logsquirl - generate crash dump</source>
         <translation>logsquirl - gerar relatório de falha</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4619"/>
+        <location filename="../../ui/src/mainwindow.cpp" line="4209"/>
         <source>This will shutdown logsquirl and generate diagnostic crash dump. Continue?</source>
         <translation>Isto irá encerrar o logsquirl e gerar um relatório de diagnóstico de falha. Continuar?</translation>
     </message>
@@ -7613,57 +7625,57 @@ Sem data, é usado %1.</translation>
 <context>
     <name>logsquirl::plugins::PluginRepository</name>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="104"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="136"/>
         <source>Failed to fetch plugin catalog: %1</source>
         <translation>Falha ao obter o catálogo de plugins: %1</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="121"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="153"/>
         <source>Failed to parse plugin catalog: %1</source>
         <translation>Falha ao analisar o catálogo de plugins: %1</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="126"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="158"/>
         <source>Plugin catalog is not a JSON object</source>
         <translation>O catálogo de plugins não é um objeto JSON</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="451"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="477"/>
         <source>The catalog entry carries no download URL.</source>
         <translation>A entrada do catálogo não contém URL de transferência.</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="454"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="480"/>
         <source>The catalog entry&apos;s download URL is not https: %1</source>
         <translation>O URL de transferência da entrada do catálogo não é https: %1</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="458"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="484"/>
         <source>The catalog entry carries no SHA-256 checksum, so a download could not be verified.</source>
         <translation>A entrada do catálogo não contém soma de verificação SHA-256, por isso uma transferência não poderia ser verificada.</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="462"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="488"/>
         <source>The catalog entry carries a malformed SHA-256 checksum (not 64 hex digits), so a download could not be verified.</source>
         <translation>A entrada do catálogo contém uma soma de verificação SHA-256 mal formada (não tem 64 dígitos hexadecimais), por isso uma transferência não poderia ser verificada.</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="475"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="501"/>
         <source>Download refused for %1: %2</source>
         <translation>Transferência de %1 recusada: %2</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="495"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="518"/>
         <source>Download failed for %1: %2</source>
         <translation>Falha na transferência de %1: %2</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="507"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="530"/>
         <source>Checksum mismatch for %1: expected %2, got %3</source>
         <translation>Soma de verificação não coincide para %1: esperado %2, obtido %3</translation>
     </message>
     <message>
-        <location filename="../../plugins/src/pluginrepository.cpp" line="516"/>
+        <location filename="../../plugins/src/pluginrepository.cpp" line="539"/>
         <source>Cannot write to %1</source>
         <translation>Não é possível escrever em %1</translation>
     </message>
