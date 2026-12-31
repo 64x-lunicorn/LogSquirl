@@ -2556,26 +2556,6 @@ Working folder: %2
         <translation>Не вдалося створити тимчасовий файл</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1680"/>
-        <source>logsquirl - remove from recent</source>
-        <translation>logsquirl - Видалити з нещодавніх</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1681"/>
-        <source>Could not read file %1. Remove it from recent files?</source>
-        <translation>Не вдалося прочитати файл %1. Видалити з нещодавніх файлів?</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1702"/>
-        <source>logsquirl - remove from favorites</source>
-        <translation>logsquirl - Видалити з обраного</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1703"/>
-        <source>Could not read file %1. Remove it from favorites?</source>
-        <translation>Не вдалося прочитати файл %1. Видалити з обраного?</translation>
-    </message>
-    <message>
         <location filename="../../ui/src/mainwindow.cpp" line="1794"/>
         <source>logsquirl - clear file</source>
         <translation>logsquirl - Очистити файл</translation>
@@ -2895,24 +2875,9 @@ A named pipe, a device or a folder cannot be opened as a Log File. To read a str
         <translation> (збірка </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4111"/>
-        <source>&amp;%1 %2</source>
-        <translation>&amp;%1 %2</translation>
-    </message>
-    <message>
         <location filename="../../ui/src/mainwindow.cpp" line="4166"/>
         <source>modified on %1</source>
         <translation>змінено %1</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4292"/>
-        <source>Remove from favorites</source>
-        <translation>Видалити з обраного</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4293"/>
-        <source>Select item to remove from favorites</source>
-        <translation>Виберіть елемент для видалення з обраного</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="4338"/>
@@ -5395,6 +5360,44 @@ Restart LogSquirl to try again.</source>
         <location filename="../../ui/src/linessaver.cpp" line="199"/>
         <source>Saving content to %1</source>
         <translation>Збереження вмісту до %1</translation>
+    </message>
+</context>
+<context>
+    <name>RecentAndFavoritesController</name>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="144"/>
+        <source>&amp;%1 %2</source>
+        <translation>&amp;%1 %2</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="235"/>
+        <source>logsquirl - remove from recent</source>
+        <translation>logsquirl - Видалити з нещодавніх</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="236"/>
+        <source>Could not read file %1. Remove it from recent files?</source>
+        <translation>Не вдалося прочитати файл %1. Видалити з нещодавніх файлів?</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="252"/>
+        <source>logsquirl - remove from favorites</source>
+        <translation>logsquirl - Видалити з обраного</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="253"/>
+        <source>Could not read file %1. Remove it from favorites?</source>
+        <translation>Не вдалося прочитати файл %1. Видалити з обраного?</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="309"/>
+        <source>Remove from favorites</source>
+        <translation>Видалити з обраного</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="310"/>
+        <source>Select item to remove from favorites</source>
+        <translation>Виберіть елемент для видалення з обраного</translation>
     </message>
 </context>
 <context>

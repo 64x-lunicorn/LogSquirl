@@ -46,6 +46,7 @@
 #include "log.h"
 #include <QNetworkReply>
 #include <algorithm>
+#include <array>
 #include <cassert>
 #include <exception>
 
@@ -90,7 +91,6 @@
 #include <QTimer>
 #include <QToolBar>
 #include <QToolButton>
-#include <QToolTip>
 #include <QUrl>
 #include <QUrlQuery>
 #include <QWindow>
@@ -106,9 +106,9 @@
 #include "datalocation.h"
 #include "decompressor.h"
 #include "dispatch_to.h"
+#include "displayfilepath.h"
 #include "downloader.h"
 #include "encodings.h"
-#include "favoritefiles.h"
 #include "fileassociationchoice.h"
 #include "fileassociations.h"
 #include "firststartfileassociationsdialog.h"
@@ -133,7 +133,7 @@
 #include "predefinedfiltersdialog.h"
 #include "progress.h"
 #include "readablesize.h"
-#include "recentfiles.h"
+#include "recentandfavoritescontroller.h"
 #include "regexlabsource.h"
 #include "regexlabwindow.h"
 #include "releasepages.h"
@@ -227,6 +227,9 @@ MainWindow::MainWindow( WindowSession session,
     , archiveRestores_( tempDir_.path(), this )
     , plugins_( std::move( plugins ) )
 {
+    recentAndFavorites_ = new RecentAndFavoritesController( this );
+    connect( recentAndFavorites_, &RecentAndFavoritesController::openFileRequested, this,
+             [ this ]( const QString& path ) { loadFile( path ); } );
     createActions();
 
     // The plugins are not discovered here: they load once for the
@@ -476,7 +479,6 @@ MainWindow::MainWindow( WindowSession session,
     Theme::whenApplied( this, [ this ] {
         loadIcons();
         updateOpenedFilesMenu();
-        updateFavoritesMenu();
         updateHighlightersMenu();
     } );
     reTranslateUI();
@@ -809,9 +811,7 @@ void MainWindow::reTranslateUI()
     toolsMenu->setTitle( transMenu( menu::toolsTitle ) );
     highlightersMenu->setTitle( transMenu( menu::highlightersTitle ) );
     valueNamesMenu->setTitle( transMenu( menu::valueNamesTitle ) );
-    favoritesMenu->setTitle( transMenu( menu::favoritesTitle ) );
     helpMenu->setTitle( transMenu( menu::helpTitle ) );
-    recentFilesMenu->setTitle( transMenu( menu::recentFilesTitle ) );
     pluginsMenu->setTitle( transMenu( menu::pluginsTitle ) );
     sourcesMenu->setTitle( transMenu( menu::sourcesTitle ) );
     // With its families and its Auto and System entries (#915).
@@ -884,8 +884,6 @@ std::span<const MainWindow::ActionEntry> MainWindow::actionTable()
                      action::newWindowStatusTip, SA::MainWindowNewWindow },
         ActionEntry{ &MainWindow::openAction, action::openText, action::openStatusTip,
                      SA::MainWindowOpenFile },
-        ActionEntry{ &MainWindow::recentFilesCleanup, action::recentFilesCleanupText, nullptr,
-                     nullptr },
         ActionEntry{ &MainWindow::closeAction, action::closeText, action::closeStatusTip,
                      SA::MainWindowCloseFile },
         ActionEntry{ &MainWindow::closeAllAction, action::closeAllText, action::closeAllStatusTip,
@@ -977,12 +975,6 @@ std::span<const MainWindow::ActionEntry> MainWindow::actionTable()
                      action::showFilterFrequencyStatusTip, nullptr },
         ActionEntry{ &MainWindow::importChipmunkFiltersAction, action::importChipmunkFiltersText,
                      action::importChipmunkFiltersStatusTip, nullptr },
-        ActionEntry{ &MainWindow::addToFavoritesAction, action::addToFavoritesText, nullptr,
-                     nullptr },
-        ActionEntry{ &MainWindow::addToFavoritesMenuAction, action::addToFavoritesText, nullptr,
-                     nullptr },
-        ActionEntry{ &MainWindow::removeFromFavoritesAction, action::removeFromFavoritesText,
-                     nullptr, nullptr },
         ActionEntry{ &MainWindow::selectOpenFileAction, action::selectOpenFileText, nullptr,
                      SA::MainWindowSelectOpenFile },
         ActionEntry{ &MainWindow::predefinedFiltersDialogAction,
@@ -1016,14 +1008,10 @@ void MainWindow::translateActions()
         }
     }
 
-    // The two whose text is more than their translation: What's New names
-    // the version, and the toolbar's star says it removes the tab in front
-    // from the favorites once it is one.
+    // Its text is more than its translation: What's New names the version.
     whatsNewAction->setText(
         whatsNewAction->text().arg( logsquirl::versioncheck::runningVersionMonth() ) );
-    if ( !addToFavoritesAction->data().toBool() ) {
-        addToFavoritesAction->setText( translated( action::removeFromFavoritesText ) );
-    }
+    recentAndFavorites_->retranslate();
 }
 
 // Menu actions
@@ -1040,25 +1028,11 @@ void MainWindow::createActions()
 
     connect( openAction, &QAction::triggered, [ this ]( auto ) { this->open(); } );
 
-    connect( recentFilesCleanup, &QAction::triggered, this,
-             [ this ]( auto ) { this->clearRecentFileActions(); } );
-
     connect( closeAction, &QAction::triggered, this,
              [ this ]( auto ) { this->closeTab( ActionInitiator::User ); } );
 
     connect( closeAllAction, &QAction::triggered, this,
              [ this ]( auto ) { this->closeAll( ActionInitiator::User ); } );
-
-    recentFilesGroup = new QActionGroup( this );
-    connect( recentFilesGroup, &QActionGroup::triggered, this, &MainWindow::openFileFromRecent );
-    for ( auto i = 0u; i < recentFileActions.size(); ++i ) {
-        recentFileActions[ i ] = new QAction( this );
-        connect( recentFileActions[ i ], &QAction::hovered, [ this, a = recentFileActions[ i ] ]() {
-            QToolTip::showText( QCursor::pos(), a->toolTip(), this );
-        } );
-        recentFileActions[ i ]->setVisible( false );
-        recentFileActions[ i ]->setActionGroup( recentFilesGroup );
-    }
 
     connect( exitAction, &QAction::triggered, this, &MainWindow::exitRequested );
 
@@ -1216,21 +1190,8 @@ void MainWindow::createActions()
     encodingGroup = new QActionGroup( this );
     connect( encodingGroup, &QActionGroup::triggered, this, &MainWindow::encodingChanged );
 
-    favoritesGroup = new QActionGroup( this );
-    connect( favoritesGroup, &QActionGroup::triggered, this, &MainWindow::openFileFromFavorites );
-
     openedFilesGroup = new QActionGroup( this );
     connect( openedFilesGroup, &QActionGroup::triggered, this, &MainWindow::switchToOpenedFile );
-
-    addToFavoritesAction->setData( true );
-    connect( addToFavoritesAction, &QAction::triggered, this,
-             [ this ]( auto ) { this->addToFavorites(); } );
-
-    connect( addToFavoritesMenuAction, &QAction::triggered, this,
-             [ this ]( auto ) { this->addToFavorites(); } );
-
-    connect( removeFromFavoritesAction, &QAction::triggered, this,
-             [ this ]( auto ) { this->removeFromFavorites(); } );
 
     connect( selectOpenFileAction, &QAction::triggered, this,
              [ this ]( auto ) { this->selectOpenedFile(); } );
@@ -1320,8 +1281,7 @@ void MainWindow::loadIcons()
     toggleSidebarAction->setIcon( iconLoader_.load( "icons8-sidebar" ) );
     toggleChartPanelAction->setIcon( iconLoader_.load( "icons8-chart" ) );
     showFilterFrequencyAction->setIcon( iconLoader_.load( "icons8-frequency" ) );
-    addToFavoritesAction->setIcon( iconLoader_.load( "icons8-star" ) );
-    addToFavoritesMenuAction->setIcon( iconLoader_.load( "icons8-star" ) );
+    recentAndFavorites_->updateFavorites();
     sidebarFloatButton_->setIcon( iconLoader_.load( "icons8-undock-16" ) );
     sidebarCloseButton_->setIcon( iconLoader_.load( "icons8-close-window-16" ) );
 
@@ -1345,13 +1305,7 @@ void MainWindow::createMenus()
     fileMenu->addAction( openClipboardAction );
     fileMenu->addAction( openCommandOutputAction );
     fileMenu->addAction( openUrlAction );
-    recentFilesMenu = fileMenu->addMenu( tr( menu::recentFilesTitle ) );
-    for ( auto i = 0u; i < recentFileActions.size(); ++i ) {
-        recentFilesMenu->addAction( recentFileActions[ i ] );
-    }
-    recentFilesMenu->addSeparator();
-    recentFilesMenu->addAction( recentFilesCleanup );
-    recentFilesMenu->setEnabled( false );
+    recentAndFavorites_->addRecentFilesMenuTo( *fileMenu );
     fileMenu->addSeparator();
 
     fileMenu->addAction( openSessionAction );
@@ -1444,8 +1398,7 @@ void MainWindow::createMenus()
     // On macOS, Qt moves it to the application menu, by its role.
     toolsMenu->addAction( optionsAction );
 
-    favoritesMenu = menuBar()->addMenu( tr( menu::favoritesTitle ) );
-    favoritesMenu->setToolTipsVisible( true );
+    recentAndFavorites_->addFavoritesMenuTo( *menuBar() );
 
     // Everything plugins bring is in one menu of the menu bar: the data
     // sources, the plugins' own items and Plugin Management.
@@ -1509,7 +1462,7 @@ void MainWindow::createToolBars()
     toolBar->addAction( openAction );
     toolBar->addAction( reloadAction );
     toolBar->addAction( followAction );
-    toolBar->addAction( addToFavoritesAction );
+    toolBar->addAction( recentAndFavorites_->toggleFavoriteAction() );
     toolBar->addSeparator();
     toolBar->addWidget( infoLine );
     toolBar->addAction( stopAction );
@@ -1664,50 +1617,6 @@ void MainWindow::switchToOpenedFile( QAction* action )
     }
 
     loadFile( action->data().toString() );
-}
-
-void MainWindow::openFileFromRecent( QAction* action )
-{
-    if ( !action ) {
-        return;
-    }
-
-    const auto filename = action->data().toString();
-    if ( QFileInfo{ filename }.isReadable() ) {
-        loadFile( filename );
-    }
-    else {
-        const auto userAction = logsquirl::plaintext::question(
-            this, tr( "logsquirl - remove from recent" ),
-            tr( "Could not read file %1. Remove it from recent files?" ).arg( filename ),
-            QMessageBox::Yes | QMessageBox::No, QMessageBox::No );
-
-        if ( userAction == QMessageBox::Yes ) {
-            removeFromRecent( filename );
-        }
-    }
-}
-
-void MainWindow::openFileFromFavorites( QAction* action )
-{
-    if ( !action ) {
-        return;
-    }
-
-    const auto filename = action->data().toString();
-    if ( QFileInfo{ filename }.isReadable() ) {
-        loadFile( filename );
-    }
-    else {
-        const auto userAction = logsquirl::plaintext::question(
-            this, tr( "logsquirl - remove from favorites" ),
-            tr( "Could not read file %1. Remove it from favorites?" ).arg( filename ),
-            QMessageBox::Yes | QMessageBox::No, QMessageBox::No );
-
-        if ( userAction == QMessageBox::Yes ) {
-            removeFromFavorites( filename );
-        }
-    }
 }
 
 // Close current tab
@@ -2397,7 +2306,7 @@ void MainWindow::applySettingsChange()
     }
 
     updateShortcuts();
-    updateRecentFileActions();
+    recentAndFavorites_->updateRecentFiles();
 }
 
 void MainWindow::updateSourcesMenu()
@@ -3054,7 +2963,7 @@ void MainWindow::closeTabs( const QList<int>& indices, ActionInitiator initiator
         if ( initiator == ActionInitiator::User ) {
             const auto recentFile = session_.originOf( crawler ).recentFile( fileName );
             if ( !recentFile.isEmpty() ) {
-                addRecentFile( recentFile );
+                recentAndFavorites_->addRecentFile( recentFile );
             }
         }
 
@@ -3124,7 +3033,14 @@ void MainWindow::currentTabChanged( int index )
         lineNumberHandler( state.selectedLine, 0_lcount, 0_lcol, 0_length );
         frontTab_.apply();
         updateTitleBar( session_.getFilename( crawler_widget ) );
-        updateFavoritesMenu();
+        // The tab in front now: another may have come there while a failed
+        // load's message box was open.
+        if ( const auto* inFront = currentCrawlerWidget() ) {
+            recentAndFavorites_->setCurrentFile( session_.getFilename( inFront ) );
+        }
+        else {
+            recentAndFavorites_->clearCurrentFile();
+        }
 
         // Notify plugins about the active file change
         plugins_->host().notifyActiveFileChanged( session_.getFilename( crawler_widget ) );
@@ -3149,8 +3065,7 @@ void MainWindow::currentTabChanged( int index )
             updateTitleBar( QString() );
         }
 
-        addToFavoritesAction->setEnabled( false );
-        addToFavoritesMenuAction->setEnabled( false );
+        recentAndFavorites_->clearCurrentFile();
 
         // Notify plugins that no file is active
         plugins_->host().notifyActiveFileChanged( QString() );
@@ -3822,7 +3737,7 @@ bool MainWindow::loadNow( const QString& fileName, bool followFile, const LogFil
             // converted one is kept by the file it was converted from (#605),
             // a decompressed one by its archive (#609).
             if ( const auto recentFile = origin.recentFile( fileName ); !recentFile.isEmpty() ) {
-                addRecentFile( recentFile );
+                recentAndFavorites_->addRecentFile( recentFile );
             }
             updateOpenedFilesMenu();
 
@@ -4111,57 +4026,6 @@ void MainWindow::updateTitleBar( const QString& file_name )
                     + tr( " (build " ) + logsquirlVersion() + ")" );
 }
 
-void MainWindow::addRecentFile( const QString& fileName )
-{
-    auto& recentFiles = RecentFiles::getSynced();
-    recentFiles.addRecent( fileName );
-    recentFiles.save();
-    updateRecentFileActions();
-}
-
-// Updates the actions for the recent files.
-// Must be called after having added a new name to the list.
-void MainWindow::updateRecentFileActions()
-{
-    auto& recentFiles = RecentFiles::get();
-    QStringList recent_files = recentFiles.recentFiles();
-    int recent_files_max_items = recentFiles.getNumberItemsToShow();
-
-    if ( recentFiles.recentFiles().count() > 0 ) {
-        recentFilesMenu->setEnabled( true );
-        for ( auto j = 0; j < MAX_RECENT_FILES; ++j ) {
-            const auto actionIndex = static_cast<size_t>( j );
-            if ( j < recent_files_max_items && j < recent_files.size() ) {
-                int key = j + ( ( j < 9 ) ? 0x31 : ( 0x61 - 9 ) ); // shortcuts: 1..9 next a,b...
-                QString text
-                    = tr( "&%1 %2" ).arg( QChar( key ) ).arg( strippedName( recent_files[ j ] ) );
-                recentFileActions[ actionIndex ]->setText( text );
-                recentFileActions[ actionIndex ]->setToolTip(
-                    logsquirl::plaintext::toolTip( recent_files[ j ] ) );
-                recentFileActions[ actionIndex ]->setData( recent_files[ j ] );
-                recentFileActions[ actionIndex ]->setVisible( true );
-            }
-            else {
-                recentFileActions[ actionIndex ]->setVisible( false );
-            }
-        }
-    }
-    else {
-        recentFilesMenu->setEnabled( false );
-    }
-
-    // separatorAction->setVisible(!recentFiles.isEmpty());
-}
-
-// Clear the list of the recent files
-void MainWindow::clearRecentFileActions()
-{
-    auto& recentFiles = RecentFiles::getSynced();
-    recentFiles.removeAll();
-    recentFiles.save();
-    updateRecentFileActions();
-}
-
 // Update the top info line from the session
 void MainWindow::updateInfoLine()
 {
@@ -4226,125 +4090,6 @@ void MainWindow::updateHighlightersMenu()
     highlightersMenu->createHighlightersMenu();
     highlightersMenu->addAction( editHighlightersAction, true );
     highlightersMenu->populateHighlightersMenu();
-}
-
-void MainWindow::updateFavoritesMenu()
-{
-    favoritesMenu->clear();
-
-    favoritesMenu->addAction( addToFavoritesMenuAction );
-    favoritesMenu->addAction( removeFromFavoritesAction );
-
-    addToFavoritesMenuAction->setIcon( iconLoader_.load( "icons8-star" ) );
-
-    using namespace logsquirl::mainwindow;
-
-    addToFavoritesAction->setText(
-        QApplication::translate( "logsquirl::mainwindow::action", action::addToFavoritesText ) );
-    addToFavoritesAction->setIcon( iconLoader_.load( "icons8-star" ) );
-    addToFavoritesAction->setData( true );
-
-    const auto& favorites = FavoriteFiles::get().favorites();
-    auto crawler = currentCrawlerWidget();
-
-    addToFavoritesAction->setEnabled( crawler != nullptr );
-    addToFavoritesMenuAction->setEnabled( crawler != nullptr );
-    removeFromFavoritesAction->setEnabled( !favorites.empty() );
-
-    if ( crawler ) {
-        const auto path = session_.getFilename( crawler );
-        if ( std::any_of( favorites.begin(), favorites.end(), FullPathComparator( path ) ) ) {
-
-            addToFavoritesAction->setText( QApplication::translate(
-                "logsquirl::mainwindow::action", action::removeFromFavoritesText ) );
-            addToFavoritesAction->setIcon( iconLoader_.load( "icons8-star-filled" ) );
-            addToFavoritesAction->setData( false );
-
-            addToFavoritesMenuAction->setEnabled( false );
-            addToFavoritesMenuAction->setIcon( iconLoader_.load( "icons8-star-filled" ) );
-        }
-    }
-
-    favoritesMenu->addSeparator();
-
-    for ( const auto& file : favorites ) {
-        auto action = favoritesMenu->addAction( file.displayName() );
-
-        action->setActionGroup( favoritesGroup );
-        action->setToolTip( logsquirl::plaintext::toolTip( file.nativeFullPath() ) );
-        action->setData( file.fullPath() );
-    }
-}
-
-void MainWindow::addToFavorites()
-{
-    if ( const auto crawler = currentCrawlerWidget() ) {
-        auto& favorites = FavoriteFiles::get();
-        const auto path = session_.getFilename( crawler );
-
-        if ( addToFavoritesAction->data().toBool() ) {
-            favorites.add( path );
-        }
-        else {
-            favorites.remove( path );
-        }
-
-        favorites.save();
-
-        updateFavoritesMenu();
-    }
-}
-
-void MainWindow::removeFromFavorites()
-{
-    const auto& favoriteFiles = FavoriteFiles::get();
-    const auto& favorites = favoriteFiles.favorites();
-    QStringList files;
-    std::transform( favorites.cbegin(), favorites.cend(), std::back_inserter( files ),
-                    []( const auto& f ) { return f.nativeFullPath(); } );
-
-    auto currentIndex = 0;
-
-    if ( const auto crawler = currentCrawlerWidget() ) {
-        const auto currentPath = session_.getFilename( crawler );
-        const auto currentItem
-            = std::find_if( favorites.begin(), favorites.end(), FullPathComparator( currentPath ) );
-        if ( currentItem != favorites.end() ) {
-            currentIndex = static_cast<int>( std::distance( favorites.begin(), currentItem ) );
-        }
-    }
-
-    bool ok = false;
-    const auto pathToRemove = QInputDialog::getItem( this, tr( "Remove from favorites" ),
-                                                     tr( "Select item to remove from favorites" ),
-                                                     files, currentIndex, false, &ok );
-    if ( ok ) {
-        removeFromFavorites( pathToRemove );
-    }
-}
-
-void MainWindow::removeFromFavorites( const QString& pathToRemove )
-{
-    auto& favoriteFiles = FavoriteFiles::get();
-    const auto& favorites = favoriteFiles.favorites();
-    const auto selectedFile = std::find_if( favorites.begin(), favorites.end(),
-                                            [ pathToRemove ]( const DisplayFilePath& f ) {
-                                                return f.nativeFullPath() == pathToRemove;
-                                            } );
-
-    if ( selectedFile != favorites.end() ) {
-        favoriteFiles.remove( selectedFile->fullPath() );
-        favoriteFiles.save();
-        updateFavoritesMenu();
-    }
-}
-
-void MainWindow::removeFromRecent( const QString& pathToRemove )
-{
-    auto& recentFiles = RecentFiles::get();
-    recentFiles.removeRecent( pathToRemove );
-    recentFiles.save();
-    updateRecentFileActions();
 }
 
 void MainWindow::selectOpenedFile()
@@ -4586,12 +4331,7 @@ void MainWindow::restoreSessionFile( const SessionFileRead& read )
 // Read settings from permanent storage
 void MainWindow::readSettings()
 {
-    // History of recent files
-    RecentFiles::getSynced();
-    updateRecentFileActions();
-
-    FavoriteFiles::getSynced();
-    updateFavoritesMenu();
+    recentAndFavorites_->readStored();
 
     HighlighterSetCollection::getSynced();
     updateHighlightersMenu();

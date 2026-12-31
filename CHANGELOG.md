@@ -23,6 +23,8 @@
 - **The README shows the differences from klogg openly**: The section is no
   longer folded, lists what the stable releases have today and is linked from
   the top.
+- **The security policy names the current stable release again**: 26.12 is the
+  supported version. (#1083)
 
 # v27.01.0-beta1 (2026-12-09)
 

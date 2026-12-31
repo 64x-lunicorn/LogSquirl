@@ -1,4 +1,4 @@
-"""Tests for release-prep.py (#312, #314): whether a pull request brings its
+"""Tests for release-prep.py (#312, #314, #1083): whether a pull request brings its
 CHANGELOG entry, and whether a release preparation is complete. No network."""
 
 from __future__ import annotations
@@ -215,3 +215,89 @@ def test_the_preparation_of_this_repository_passes():
         changelog=changelog,
         feed=json.loads((root / "latest.json").read_text(encoding="utf-8")),
         news_dir=root / "website/src/content/docs/news") == []
+
+
+# ── supported version in the security policy (#1083) ──────────────────────
+
+def policy(line, below=None):
+    return ("# Security Policy\n\n## Supported Versions\n\n"
+            "| Version | Supported          |\n| ------- | ------------------ |\n"
+            f"| {line}   | :white_check_mark: |\n| < {below or line} | :x:                |\n")
+
+
+BETA = "# v26.12.0-beta3 (2026-11-13)\n\n- Beta.\n"
+STABLE = "# v26.12.0 (2026-12-01)\n\n- Stable.\n\n---\n\n" + BETA
+
+
+def policy_problems(*, base_changelog=BETA, changelog=STABLE, security):
+    return rp.security_policy_problems(base_changelog=base_changelog, changelog=changelog, security=security)
+
+
+def test_a_stable_release_needs_its_line_in_the_security_policy():
+    assert policy_problems(security=policy("26.10")) == [
+        "SECURITY.md: the supported version is 26.10, but this pull request prepares the stable "
+        "release 26.12.0; under 'Supported Versions', mark only '26.12' as supported and '< 26.12' as not"]
+
+
+def test_a_stable_release_below_a_leftover_unreleased_section_is_checked_too():
+    assert policy_problems(changelog="# Unreleased\n\n---\n\n" + STABLE, security=policy("26.10")) != []
+
+
+def test_a_stable_release_whose_line_the_security_policy_names_passes():
+    assert policy_problems(security=policy("26.12")) == []
+
+
+def test_a_patch_release_keeps_the_supported_line():
+    patch = "# v26.12.1 (2026-12-03)\n\n- Fix.\n\n---\n\n" + STABLE
+    assert policy_problems(base_changelog=STABLE, changelog=patch, security=policy("26.12")) == []
+
+
+def test_a_beta_leaves_the_last_stable_release_supported():
+    beta = "# v27.01.0-beta1 (2026-12-09)\n\n- Beta.\n\n---\n\n" + STABLE
+    assert policy_problems(base_changelog=STABLE, changelog=beta, security=policy("26.12")) == []
+
+
+def test_a_pull_request_that_adds_no_stable_release_does_not_check_the_policy():
+    assert policy_problems(base_changelog=STABLE, changelog="# Unreleased\n\n- New.\n\n---\n\n" + STABLE,
+                           security=policy("26.10")) == []
+
+
+def test_taking_a_preparation_back_does_not_check_the_policy():
+    older = "# v26.10.0 (2026-10-01)\n\n- Older.\n"
+    assert policy_problems(base_changelog=STABLE + "\n---\n\n" + older, changelog=older,
+                           security=policy("26.12")) == []
+
+
+@pytest.mark.parametrize("security", [
+    "# Security Policy\n",
+    policy("26.12", below="26.10"),
+    policy("26.12") + "| 26.10 | :white_check_mark: |\n",
+    policy("26.12") + "| 26.10.x | :white_check_mark: |\n",
+    policy("26.12") + "| >= 26.07 | :white_check_mark: |\n",
+    policy("26.12").replace(":white_check_mark:", ":x:"),
+])
+def test_a_table_that_does_not_say_the_line_alone_is_supported_fails(security):
+    assert len(policy_problems(security=security)) == 1
+
+
+def test_the_command_line_checks_the_security_policy(tmp_path, capsys):
+    files = {"base.txt": cmake("26.12.0"), "head.txt": cmake("26.12.0"), "base.md": BETA,
+             "head.md": STABLE, "feed.json": "{}", "SECURITY.md": policy("26.10")}
+    for name, text in files.items():
+        (tmp_path / name).write_text(text, encoding="utf-8")
+    args = ["release-preparation", "--base-cmakelists", str(tmp_path / "base.txt"),
+            "--cmakelists", str(tmp_path / "head.txt"), "--base-changelog", str(tmp_path / "base.md"),
+            "--changelog", str(tmp_path / "head.md"), "--feed", str(tmp_path / "feed.json"),
+            "--news-dir", str(tmp_path), "--security-policy", str(tmp_path / "SECURITY.md")]
+    assert rp.main(args) == 1
+    assert capsys.readouterr().out.startswith("::error::SECURITY.md: the supported version is 26.10")
+    (tmp_path / "SECURITY.md").write_text(policy("26.12"), encoding="utf-8")
+    assert rp.main(args) == 0
+
+
+def test_the_security_policy_of_this_repository_names_its_latest_stable_release():
+    root = Path(__file__).parents[2]
+    released = [rp.release_heading(heading) for heading, _ in
+                rp.sections((root / "CHANGELOG.md").read_text(encoding="utf-8"))]
+    stable = next(name for name in released if name and "-" not in name)
+    assert rp.supported_version_problem((root / "SECURITY.md").read_text(encoding="utf-8"), stable) is None
