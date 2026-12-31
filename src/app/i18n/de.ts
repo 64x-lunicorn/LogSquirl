@@ -2554,26 +2554,6 @@ Arbeitsordner: %2
         <translation>Temporäre Datei konnte nicht erstellt werden</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1680"/>
-        <source>logsquirl - remove from recent</source>
-        <translation>logsquirl - Aus Verlauf entfernen</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1681"/>
-        <source>Could not read file %1. Remove it from recent files?</source>
-        <translation>Datei %1 konnte nicht gelesen werden. Aus den zuletzt geöffneten Dateien entfernen?</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1702"/>
-        <source>logsquirl - remove from favorites</source>
-        <translation>logsquirl - Aus Favoriten entfernen</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1703"/>
-        <source>Could not read file %1. Remove it from favorites?</source>
-        <translation>Datei %1 konnte nicht gelesen werden. Aus den Favoriten entfernen?</translation>
-    </message>
-    <message>
         <location filename="../../ui/src/mainwindow.cpp" line="1794"/>
         <source>logsquirl - clear file</source>
         <translation>logsquirl - Datei leeren</translation>
@@ -2892,24 +2872,9 @@ Eine Named Pipe, ein Gerät oder ein Ordner kann nicht als Logdatei geöffnet we
         <translation> (Build </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4111"/>
-        <source>&amp;%1 %2</source>
-        <translation>&amp;%1 %2</translation>
-    </message>
-    <message>
         <location filename="../../ui/src/mainwindow.cpp" line="4166"/>
         <source>modified on %1</source>
         <translation>geändert am %1</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4292"/>
-        <source>Remove from favorites</source>
-        <translation>Aus Favoriten entfernen</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4293"/>
-        <source>Select item to remove from favorites</source>
-        <translation>Element zum Entfernen aus Favoriten auswählen</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="4338"/>
@@ -5389,6 +5354,44 @@ Starten Sie LogSquirl neu, um es erneut zu versuchen.</translation>
         <location filename="../../ui/src/linessaver.cpp" line="199"/>
         <source>Saving content to %1</source>
         <translation>Inhalt wird gespeichert in %1</translation>
+    </message>
+</context>
+<context>
+    <name>RecentAndFavoritesController</name>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="144"/>
+        <source>&amp;%1 %2</source>
+        <translation>&amp;%1 %2</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="235"/>
+        <source>logsquirl - remove from recent</source>
+        <translation>logsquirl - Aus Verlauf entfernen</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="236"/>
+        <source>Could not read file %1. Remove it from recent files?</source>
+        <translation>Datei %1 konnte nicht gelesen werden. Aus den zuletzt geöffneten Dateien entfernen?</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="252"/>
+        <source>logsquirl - remove from favorites</source>
+        <translation>logsquirl - Aus Favoriten entfernen</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="253"/>
+        <source>Could not read file %1. Remove it from favorites?</source>
+        <translation>Datei %1 konnte nicht gelesen werden. Aus den Favoriten entfernen?</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="309"/>
+        <source>Remove from favorites</source>
+        <translation>Aus Favoriten entfernen</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="310"/>
+        <source>Select item to remove from favorites</source>
+        <translation>Element zum Entfernen aus Favoriten auswählen</translation>
     </message>
 </context>
 <context>

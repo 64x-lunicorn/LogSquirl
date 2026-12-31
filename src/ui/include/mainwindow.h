@@ -53,7 +53,6 @@
 #include <QTabWidget>
 #include <QToolButton>
 #include <QTranslator>
-#include <array>
 #include <functional>
 #include <map>
 #include <memory>
@@ -87,7 +86,7 @@ class CommandPalette;
 class QAction;
 class QActionGroup;
 class Session;
-class RecentFiles;
+class RecentAndFavoritesController;
 class RegexLabWindow;
 class SidebarDock;
 struct RegexLabAccess;
@@ -271,8 +270,6 @@ private:
 
 private Q_SLOTS:
     void open();
-    void openFileFromRecent( QAction* action );
-    void openFileFromFavorites( QAction* action );
     void switchToOpenedFile( QAction* action );
     void closeTab( ActionInitiator initiator );
     void closeAll( ActionInitiator initiator );
@@ -338,8 +335,6 @@ private Q_SLOTS:
     // Make this window the one plugins open files in and ask for the active file.
     void servePluginCallbacks();
     void encodingChanged( QAction* action );
-    void addToFavorites();
-    void removeFromFavorites();
     void selectOpenedFile();
     void generateDump();
 
@@ -525,10 +520,6 @@ private:
     // Encoding is chosen for it already.
     void applyCommandOutputEncoding( const QString& spoolPath );
     void updateTitleBar( const QString& fileName );
-    void addRecentFile( const QString& fileName );
-    void updateRecentFileActions();
-    void clearRecentFileActions();
-    void updateFavoritesMenu();
     void updateOpenedFilesMenu();
     void updateHighlightersMenu();
     QString strippedName( const QString& fullFileName ) const;
@@ -546,8 +537,6 @@ private:
     void updateInfoLine();
     void showInfoLabels( bool show );
     void logScreenInfo( QScreen* screen );
-    void removeFromFavorites( const QString& pathToRemove );
-    void removeFromRecent( const QString& pathToRemove );
     void tryOpenClipboard( int tryTimes );
     void updateShortcuts();
     void showDashboardOrTabs();
@@ -580,15 +569,13 @@ private:
     // The window's ties to the Log File in front, and to it alone (#635).
     FrontTabBinding frontTab_{ *this };
 
-    std::array<QAction*, MAX_RECENT_FILES> recentFileActions;
-    QActionGroup* recentFilesGroup;
+    // Open Recent, the Favorites menu and the toolbar's star (#1087).
+    RecentAndFavoritesController* recentAndFavorites_ = nullptr;
 
     QMenu* fileMenu;
-    QMenu* recentFilesMenu;
     QMenu* editMenu;
     QMenu* viewMenu;
     QMenu* toolsMenu;
-    QMenu* favoritesMenu;
     HighlightersMenu* highlightersMenu;
     // Tools -> Value Names (#997).
     ValueNamesMenu* valueNamesMenu;
@@ -671,12 +658,7 @@ private:
     QAction* generateDumpAction;
     QAction* pluginsAction;
     QActionGroup* encodingGroup;
-    QAction* addToFavoritesAction;
-    QAction* addToFavoritesMenuAction;
-    QAction* removeFromFavoritesAction;
     QAction* selectOpenFileAction;
-    QAction* recentFilesCleanup;
-    QActionGroup* favoritesGroup;
     QActionGroup* openedFilesGroup;
     QActionGroup* highlightersActionGroup = nullptr;
 

@@ -2554,26 +2554,6 @@ Working folder: %2
         <translation>Failed to create temp file</translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1680"/>
-        <source>logsquirl - remove from recent</source>
-        <translation>logsquirl - remove from recent</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1681"/>
-        <source>Could not read file %1. Remove it from recent files?</source>
-        <translation>Could not read file %1. Remove it from recent files?</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1702"/>
-        <source>logsquirl - remove from favorites</source>
-        <translation>logsquirl - remove from favorites</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="1703"/>
-        <source>Could not read file %1. Remove it from favorites?</source>
-        <translation>Could not read file %1. Remove it from favorites?</translation>
-    </message>
-    <message>
         <location filename="../../ui/src/mainwindow.cpp" line="1794"/>
         <source>logsquirl - clear file</source>
         <translation>logsquirl - clear file</translation>
@@ -2892,24 +2872,9 @@ A named pipe, a device or a folder cannot be opened as a Log File. To read a str
         <translation> (build </translation>
     </message>
     <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4111"/>
-        <source>&amp;%1 %2</source>
-        <translation>&amp;%1 %2</translation>
-    </message>
-    <message>
         <location filename="../../ui/src/mainwindow.cpp" line="4166"/>
         <source>modified on %1</source>
         <translation>modified on %1</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4292"/>
-        <source>Remove from favorites</source>
-        <translation>Remove from favorites</translation>
-    </message>
-    <message>
-        <location filename="../../ui/src/mainwindow.cpp" line="4293"/>
-        <source>Select item to remove from favorites</source>
-        <translation>Select item to remove from favorites</translation>
     </message>
     <message>
         <location filename="../../ui/src/mainwindow.cpp" line="4338"/>
@@ -5389,6 +5354,44 @@ Restart LogSquirl to try again.</translation>
         <location filename="../../ui/src/linessaver.cpp" line="199"/>
         <source>Saving content to %1</source>
         <translation>Saving content to %1</translation>
+    </message>
+</context>
+<context>
+    <name>RecentAndFavoritesController</name>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="144"/>
+        <source>&amp;%1 %2</source>
+        <translation>&amp;%1 %2</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="235"/>
+        <source>logsquirl - remove from recent</source>
+        <translation>logsquirl - remove from recent</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="236"/>
+        <source>Could not read file %1. Remove it from recent files?</source>
+        <translation>Could not read file %1. Remove it from recent files?</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="252"/>
+        <source>logsquirl - remove from favorites</source>
+        <translation>logsquirl - remove from favorites</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="253"/>
+        <source>Could not read file %1. Remove it from favorites?</source>
+        <translation>Could not read file %1. Remove it from favorites?</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="309"/>
+        <source>Remove from favorites</source>
+        <translation>Remove from favorites</translation>
+    </message>
+    <message>
+        <location filename="../../ui/src/recentandfavoritescontroller.cpp" line="310"/>
+        <source>Select item to remove from favorites</source>
+        <translation>Select item to remove from favorites</translation>
     </message>
 </context>
 <context>
