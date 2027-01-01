@@ -39,7 +39,6 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-#include <QHash>
 #include <QMainWindow>
 #include <QMenu>
 #include <QPair>
@@ -62,6 +61,7 @@
 #include <vector>
 
 #include "applicationplugins.h"
+#include "archivecontroller.h"
 #include "commandsource.h"
 #include "configuration.h"
 #include "crawlerwidget.h"
@@ -186,13 +186,9 @@ public:
     bool openLogFile( const QString& fileName, LogFileProvenance provenance,
                       bool followFile = false );
 
-    // Asks which of the files an archive was extracted into `directory` to
-    // open; empty when the user cancels. A QFileDialog unless a test hands its
-    // own: Qt's file dialog starts a thread that ThreadSanitizer sees race
-    // with the dialog itself (#634).
-    using ArchiveMemberChooser
-        = std::function<QStringList( QWidget* parent, const QString& directory )>;
-    void setArchiveMemberChooser( ArchiveMemberChooser chooser );
+    // Hands the archives a chooser of a test's own instead of the file dialog
+    // (see ArchiveController::MemberChooser).
+    void setArchiveMemberChooser( ArchiveController::MemberChooser chooser );
 
     void reTranslateUI();
 
@@ -468,7 +464,6 @@ private:
     void forgetOpening( const QString& fileName );
     // Stops the Command Source of the tab of `fileName`, if it has one.
     void stopCommandSource( const QString& fileName );
-    bool extractAndLoadFile( const QString& fileName );
     // Opens the Log Files of `window` as a restore does, and reloadSession()
     // does with the window stored in the Session (#576). Returns the paths of
     // those whose tabs it added; the ones from an archive come later.
@@ -483,14 +478,6 @@ private:
     // the restore, `fileName`, where it stood among the tabs (#610).
     void openRestoredFromArchive( int deferredId, const ArchiveMember& member,
                                   const QString& fileName );
-    // Shows the progress of the archive decompressing for a restore, or
-    // closes it once none is.
-    void showArchiveRestoreProgress( const QString& archive );
-    void closeArchiveRestoreProgress();
-    // A busy progress dialog for work in the background, beside the window,
-    // which stays in use: non-modal, shown only once the work has taken the
-    // usual minimum duration, and left to its owner to label and close.
-    QProgressDialog* newBackgroundProgressDialog();
     // Raises the window and gives it the focus, as a hand-over from another
     // instance does.
     void bringToFront();
@@ -705,19 +692,13 @@ private:
     bool sidebarWidthApplied_ = false;
 
     QTemporaryDir tempDir_;
-    // Where each Log File decompressed into tempDir_ came from, by the path
-    // it is read from: the Session saves that instead (#596), and the recent
-    // files, tab names and tab groups know it by that (#609).
-    QHash<QString, ArchiveMember> archiveMembers_;
-    ArchiveMemberChooser chooseArchiveMembers_;
     // The tab names and groups of a Session File for its Log Files from an
     // archive, applied to each as it opens (#576).
     WindowSnapshot pendingTabLabels_;
-    // Decompresses the archives of a restored Session into tempDir_ while the
-    // window is in use; declared after it, so that it is gone, and has waited
-    // for the decompression under way, before tempDir_ is removed (#610).
-    ArchiveMemberDecompression archiveRestores_;
-    QPointer<QProgressDialog> archiveRestoreProgress_;
+    // Opens Log Files from archives, decompressed into tempDir_; declared
+    // after it, so that it is gone, and has waited for the decompression
+    // under way, before tempDir_ is removed (#610).
+    ArchiveController archives_;
     // The Conversions this window started that have not finished, by the Log
     // File asked for: asked for again meanwhile, it is not converted twice.
     std::map<QString, logsquirl::plugins::ConversionId> conversions_;
