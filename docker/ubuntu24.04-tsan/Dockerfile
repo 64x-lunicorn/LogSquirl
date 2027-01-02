@@ -1,4 +1,4 @@
-FROM ubuntu:noble@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
+FROM ubuntu:noble@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
 
 # The image of the Sanitizers / tsan job (#510): docker/ubuntu24.04 with a Qt
 # built from source with ThreadSanitizer instead of the prebuilt one, so TSan

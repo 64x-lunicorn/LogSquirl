@@ -1,4 +1,4 @@
-FROM oraclelinux:10@sha256:c45341d07ee8d2397656d34e3e17306bc60c92ac4243da2ecfe8cdee8f25c01e
+FROM oraclelinux:10@sha256:14b1e29a37e22cbe49733010249b6c25c808e1be4a434619c516a4ad97ecd23f
 
 COPY oracle10/epel.repo /etc/yum.repos.d/
 
